@@ -1,168 +1,183 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CS2680 作业 3：构建智能体运行框架，通过课程调度器解决 SWE-bench Pro 任务，并按解决任务数、平均成本和平均用时参与排行榜竞赛。">
-<meta name="author" content="Yunjia Zheng">
-<title>CS2680 作业 3：智能体运行框架竞赛</title>
-<link rel="stylesheet" href="../_template/course.css">
-<style>
-  main.article { overflow-wrap: anywhere; }
-  .deadline { border-inline-start: .25rem solid #98172d; padding-inline-start: 1rem; }
-  .diagram { overflow: auto; }
-  .diagram svg { display: block; width: 100%; min-width: 40rem; height: auto; }
-  main.article :is(th, td):nth-child(-n+2) { white-space: nowrap; }
-  .assignment-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-  main.article > footer { margin-block-start: 2rem; border-block-start: 1px solid #ccc; }
-  @media print {
-    @page { size: A4; margin: 14mm; }
-    main.article { padding: 0; border: 0; }
-    .diagram, main.article pre { break-inside: avoid; }
-    .diagram svg { min-width: 0; }
-    main.article pre { white-space: pre-wrap; }
-    main.article tr { break-inside: avoid; }
-    main.article :is(h2, h3, h4) { break-after: avoid; }
-  }
-</style>
-<body class="article">
-<main class="article" id="assignment-3">
-  <header>
-    <p>CS2680 现代 AI 系统：智能体与系统优化</p>
-    <h1>作业 3 — 智能体运行框架竞赛（20%）</h1>
-    <p><a href="../../origin-doc/assignments/assignment3.html">英文原作业说明</a></p>
-    <p><strong>发布</strong> 10 月 5 日（周一） · <strong>截止</strong> 10 月 20 日（周二）晚 11:59 · <a href="../../origin-doc/slides/8_assignment3.pdf">幻灯片</a> · <a href="../../origin-doc/assignments/index.html">全部五份作业</a></p>
-    <aside class="deadline">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <meta name="description" content="CS2680 作业 3：构建智能体运行框架，参加排行榜竞赛。">
+  <meta name="author" content="Yunjia Zheng">
+
+  <link rel="icon" href="../../origin-doc/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="CS2680 现代 AI 系统：智能体与系统优化 · 作业 3 — 智能体运行框架竞赛">
+  <meta property="og:description" content="CS2680 作业 3：构建智能体运行框架，参加排行榜竞赛。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CS2680 现代 AI 系统：智能体与系统优化">
+  <meta name="twitter:card" content="summary">
+
+  <link href="../../origin-doc/css/main.css" rel="stylesheet">
+
+  <title>CS2680 现代 AI 系统：智能体与系统优化 · 作业 3 — 智能体运行框架竞赛</title>
+</head>
+
+<body>
+  <div class="container site-header">
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav">
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="header-spacer"></div>
+  </div>
+
+  <div class="container page">
+    <div class="row">
+      <div class="col-12">
+        <div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+      </div>
+      <div class="col-12 title2">作业 3 — 智能体运行框架竞赛</div>
+
+      <div class="col-12 section" id="assignment-3">
+        <h1>作业 3 — 智能体运行框架竞赛 <span class="para-heading-inline">（20%）</span></h1>
+        <p><strong>发布</strong> 10 月 5 日（周一） · <strong>截止</strong> 10 月 20 日（周二）晚 11:59 · <a href="../slides/8_assignment3.html">幻灯片</a> · <a href="../../origin-doc/assignments/index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment3.html" hreflang="en">英文原文</a></p>
+        <div class="tip">
       <p><strong>⚠️ 排行榜不接受延期，将于 10 月 20 日（周二）晚 11:59 关闭。</strong></p>
       <p>如果排行榜关闭时你还没有提交，排行榜部分计 0 分。延期天数只适用于仓库提交和视频。</p>
-    </aside>
-  </header>
-
-  <section>
-    <h2 id="part-0-the-framework">第 0 部分：作业框架</h2>
-    <h3 id="two-kinds-of-containers">两类容器</h3>
-    <p>主智能体运行在<strong>智能体容器</strong>中。该容器由课程提供的 <code>dispatcher/agent.Dockerfile</code> 构建，并挂载你的 <code>src/</code>。主智能体循环从一开始就运行在这里，记忆、子智能体和其他功能也应放在这里。<code>starter_code</code> 目录以只读方式挂载到 <code>/madsOpt</code>。智能体只能写入其中的两个目录：<code>.tasks/</code>（工作目录）和 <code>madsOpt_logs/</code>（日志目录）。临时文件、缓存等其他需要写入的数据应放到容器中的其他位置，例如 <code>/tmp</code>。</p>
-    <p>每个任务都运行在<strong>独立的任务容器</strong>中。容器由该任务的专用镜像构建，其中的仓库检出到任务的起始提交，并装有任务所需的工具链和测试依赖。智能体要读取和修改的代码就在这个容器中。有些 Go 任务需要在修复时添加模块。对应的任务容器已预填充模块缓存并设置 <code>GOPROXY=off</code>，因此可以离线运行 <code>go get &lt;module&gt;@&lt;version&gt;</code> 和 <code>go mod tidy</code>。要查看哪些版本可用，请运行 <code>ls $(go env GOMODCACHE)/cache/download/&lt;module&gt;/@v/</code>。<code>evaluation_scripts/prepare_images.sh</code> 会构建镜像，使任务能够离线完成。</p>
-    <p>智能体通过评测平台的调度器启动任务、生成补丁并评测补丁。两类容器都无法直接访问互联网。智能体容器唯一的出站通道是通往课程 API 的出站代理，<code>CS2680_BASE_URL</code> 指向该代理。任务容器没有出站通道。</p>
-    <p id="container-diagram-label">下图展示各组件的运行位置和通信方式。</p>
-    <div class="diagram" role="region" aria-labelledby="container-diagram-label" tabindex="0">
-      <svg viewBox="0 0 724 440" role="img" aria-label="宿主机上的智能体容器运行智能体和调度器客户端。智能体通过 HTTP 向各任务容器中的 sandbox_server.py 发送请求。调度器客户端与宿主机上的评测平台 run_all.py 交换请求和结果。评测平台启动和移除任务容器，并在独立的评分容器中评测各个补丁。模型调用经出站代理发往课程 API。">
-        <defs>
-          <marker id="a3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B4147"/></marker>
-        </defs>
-        <rect x="24" y="12" width="280" height="36" rx="6" fill="#FFFFFF" stroke="#C4CAD3" stroke-width="1.5"/>
-        <text x="164" y="35" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">课程 API</tspan><tspan font-family="'Lucida Console', Monaco, monospace" font-size="12" fill="#3B4147"> api.cs2680.com</tspan></text>
-        <rect x="8" y="66" width="708" height="364" rx="10" fill="#F7F8FA" stroke="#C4CAD3" stroke-width="1.5"/>
-        <text x="700" y="86" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="12" fill="#646A72">宿主机</text>
-        <line x1="164" y1="100" x2="164" y2="51" stroke="#3B4147" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a3-arrow)"/>
-        <text x="174" y="84" font-family="Lato, Arial, sans-serif" font-size="12" fill="#646A72">模型调用（经出站代理，HTTPS）</text>
-        <rect x="24" y="100" width="280" height="196" rx="8" fill="#FFFFFF" stroke="#8C1515" stroke-width="1.5"/>
-        <text x="40" y="122" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C1515">智能体容器</text>
-        <rect x="40" y="134" width="248" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"/>
-        <text x="52" y="156" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">智能体</tspan><tspan fill="#646A72">（你的 src/）</tspan></text>
-        <text x="52" y="176" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">循环、提示词、工具、子智能体、记忆</text>
-        <line x1="164" y1="190" x2="164" y2="220" stroke="#3B4147" stroke-width="1.5" marker-start="url(#a3-arrow)" marker-end="url(#a3-arrow)"/>
-        <rect x="40" y="222" width="248" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"/>
-        <text x="52" y="244" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">调度器客户端</tspan><tspan fill="#646A72"> (dispatcher/)</tspan></text>
-        <text x="52" y="264" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">next_task, extract_patch, evaluate, done</text>
-        <rect x="460" y="88" width="248" height="196" rx="8" fill="#FFFFFF" stroke="#DEE2E7"/>
-        <rect x="452" y="94" width="252" height="196" rx="8" fill="#FFFFFF" stroke="#DEE2E7"/>
-        <rect x="444" y="100" width="256" height="196" rx="8" fill="#FFFFFF" stroke="#8C1515" stroke-width="1.5"/>
-        <text x="460" y="122" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C1515">任务容器 k</text>
-        <text x="684" y="122" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">最多打开 5 个</text>
-        <rect x="458" y="134" width="228" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"/>
-        <text x="470" y="156" font-family="'Lucida Console', Monaco, monospace" font-size="12.5" font-weight="700" fill="#1E2126">sandbox_server.py</text>
-        <text x="470" y="176" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">/health /exec /read /write（端口 8000）</text>
-        <line x1="572" y1="190" x2="572" y2="220" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"/>
-        <rect x="458" y="222" width="228" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"/>
-        <text x="470" y="244" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E2126">仓库位于 /app</text>
-        <text x="470" y="264" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">检出到任务的起始提交</text>
-        <line x1="290" y1="161" x2="456" y2="161" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"/>
-        <text x="374" y="152" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" fill="#3B4147">HTTP POST</text>
-        <text x="374" y="179" text-anchor="middle" font-family="'Lucida Console', Monaco, monospace" font-size="10.5" fill="#3B4147">Sandbox(url, workdir)</text>
-        <rect x="24" y="340" width="280" height="72" rx="6" fill="#EFF1F4" stroke="#C4CAD3" stroke-width="1.5"/>
-        <text x="40" y="362" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">评测平台</tspan><tspan font-family="'Lucida Console', Monaco, monospace" font-size="12" fill="#3B4147"> run_all.py</tspan></text>
-        <text x="40" y="382" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">响应调度器的请求，</text>
-        <text x="40" y="398" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">启动容器并记录评测结果</text>
-        <line x1="110" y1="278" x2="110" y2="338" stroke="#3B4147" stroke-width="1.5" marker-start="url(#a3-arrow)" marker-end="url(#a3-arrow)"/>
-        <text x="118" y="314" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">请求及</text>
-        <text x="118" y="329" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">评测结果</text>
-        <path d="M280,340 V318 H572 V299" fill="none" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"/>
-        <text x="430" y="312" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">启动和移除任务容器</text>
-        <rect x="444" y="340" width="256" height="72" rx="8" fill="#FFFFFF" stroke="#8C1515" stroke-width="1.5"/>
-        <text x="460" y="362" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C1515">评分容器</text>
-        <text x="460" y="382" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">使用任务镜像的全新副本、</text>
-        <text x="460" y="398" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">你的补丁和隐藏测试</text>
-        <line x1="306" y1="366" x2="442" y2="366" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"/>
-        <text x="374" y="359" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">evaluate(k)：你的补丁</text>
-        <line x1="442" y1="390" x2="306" y2="390" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"/>
-        <text x="374" y="406" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">失败测试数 / 测试总数</text>
-      </svg>
     </div>
-
-    <h3 id="how-your-agent-reaches-a-task">智能体如何访问任务</h3>
-    <p>智能体请求任务时，调度器会启动任务容器，等待容器就绪后，向智能体返回一个字典，其中包含任务规范、任务编号、容器地址和仓库路径。</p>
-    <pre><code>problem_statement, requirements, interface   # the issue and its specification
+        <h2 id="part-0-the-framework">第 0 部分：作业框架</h2>
+        <h3 id="two-kinds-of-containers">两类容器</h3>
+        <p>主智能体运行在<strong>智能体容器</strong>中。该容器由课程提供的 <code>dispatcher/agent.Dockerfile</code> 构建，并挂载你的 <code>src/</code>。主智能体循环从一开始就运行在这里，记忆、子智能体和其他功能也应放在这里。<code>starter_code</code> 目录以只读方式挂载到 <code>/madsOpt</code>。智能体只能写入其中的两个目录：<code>.tasks/</code>（工作目录）和 <code>madsOpt_logs/</code>（日志目录）。临时文件、缓存等其他需要写入的数据应放到容器中的其他位置，例如 <code>/tmp</code>。</p>
+        <p>每个任务都运行在<strong>独立的任务容器</strong>中。容器由该任务的专用镜像构建，其中的仓库检出到任务的起始提交，并装有任务所需的工具链和测试依赖。智能体要读取和修改的代码就在这个容器中。有些 Go 任务需要在修复时添加模块。对应的任务容器已预填充模块缓存并设置 <code>GOPROXY=off</code>，因此可以离线运行 <code>go get &lt;module&gt;@&lt;version&gt;</code> 和 <code>go mod tidy</code>。要查看哪些版本可用，请运行 <code>ls $(go env GOMODCACHE)/cache/download/&lt;module&gt;/@v/</code>。<code>evaluation_scripts/prepare_images.sh</code> 会构建镜像，使任务能够离线完成。</p>
+        <p>智能体通过评测平台的调度器启动任务、生成补丁并评测补丁。两类容器都无法直接访问互联网。智能体容器唯一的出站通道是通往课程 API 的出站代理，<code>CS2680_BASE_URL</code> 指向该代理。任务容器没有出站通道。</p>
+        <p>下图展示各组件的运行位置和通信方式。</p>
+        <svg class="feature-demo feature-demo-full" role="img" aria-label="宿主机上的智能体容器运行智能体和调度器客户端。智能体通过 HTTP 向各任务容器中的 sandbox_server.py 发送请求。调度器客户端与宿主机上的评测平台 run_all.py 交换请求和结果。评测平台启动和移除任务容器，并在独立的评分容器中评测各个补丁。模型调用经出站代理发往课程 API。" viewBox="0 0 724 440">
+          <defs>
+            <marker id="a3-arrow" orient="auto-start-reverse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"><path d="M0,0 L10,5 L0,10 z" fill="#3B4147"></path></marker>
+          </defs>
+          <rect x="24" y="12" width="280" height="36" rx="6" fill="#FFFFFF" stroke="#C4CAD3" stroke-width="1.5"></rect>
+          <text x="164" y="35" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">课程 API</tspan><tspan font-family="'Lucida Console', Monaco, monospace" font-size="12" fill="#3B4147"> api.cs2680.com</tspan></text>
+          <rect x="8" y="66" width="708" height="364" rx="10" fill="#F7F8FA" stroke="#C4CAD3" stroke-width="1.5"></rect>
+          <text x="700" y="86" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="12" fill="#646A72">宿主机</text>
+          <line x1="164" y1="100" x2="164" y2="51" stroke="#3B4147" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a3-arrow)"></line>
+          <text x="174" y="84" font-family="Lato, Arial, sans-serif" font-size="12" fill="#646A72">模型调用（经出站代理，HTTPS）</text>
+          <rect x="24" y="100" width="280" height="196" rx="8" fill="#FFFFFF" stroke="#8C1515" stroke-width="1.5"></rect>
+          <text x="40" y="122" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C1515">智能体容器</text>
+          <rect x="40" y="134" width="248" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"></rect>
+          <text x="52" y="156" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">智能体</tspan><tspan fill="#646A72">（你的 src/）</tspan></text>
+          <text x="52" y="176" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">循环、提示词、工具、子智能体、记忆</text>
+          <line x1="164" y1="190" x2="164" y2="220" stroke="#3B4147" stroke-width="1.5" marker-start="url(#a3-arrow)" marker-end="url(#a3-arrow)"></line>
+          <rect x="40" y="222" width="248" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"></rect>
+          <text x="52" y="244" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">调度器客户端</tspan><tspan fill="#646A72"> (dispatcher/)</tspan></text>
+          <text x="52" y="264" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">next_task, extract_patch, evaluate, done</text>
+          <rect x="460" y="88" width="248" height="196" rx="8" fill="#FFFFFF" stroke="#DEE2E7"></rect>
+          <rect x="452" y="94" width="252" height="196" rx="8" fill="#FFFFFF" stroke="#DEE2E7"></rect>
+          <rect x="444" y="100" width="256" height="196" rx="8" fill="#FFFFFF" stroke="#8C1515" stroke-width="1.5"></rect>
+          <text x="460" y="122" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C1515">任务容器 k</text>
+          <text x="684" y="122" text-anchor="end" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">最多打开 5 个</text>
+          <rect x="458" y="134" width="228" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"></rect>
+          <text x="470" y="156" font-family="'Lucida Console', Monaco, monospace" font-size="12.5" font-weight="700" fill="#1E2126">sandbox_server.py</text>
+          <text x="470" y="176" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">/health /exec /read /write（端口 8000）</text>
+          <line x1="572" y1="190" x2="572" y2="220" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"></line>
+          <rect x="458" y="222" width="228" height="54" rx="4" fill="#F7F8FA" stroke="#DEE2E7"></rect>
+          <text x="470" y="244" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E2126">仓库位于 /app</text>
+          <text x="470" y="264" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">检出到任务的起始提交</text>
+          <line x1="290" y1="161" x2="456" y2="161" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"></line>
+          <text x="374" y="152" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" fill="#3B4147">HTTP POST</text>
+          <text x="374" y="179" text-anchor="middle" font-family="'Lucida Console', Monaco, monospace" font-size="10.5" fill="#3B4147">Sandbox(url, workdir)</text>
+          <rect x="24" y="340" width="280" height="72" rx="6" fill="#EFF1F4" stroke="#C4CAD3" stroke-width="1.5"></rect>
+          <text x="40" y="362" font-family="Lato, Arial, sans-serif" font-size="13" fill="#1E2126"><tspan font-weight="700">评测平台</tspan><tspan font-family="'Lucida Console', Monaco, monospace" font-size="12" fill="#3B4147"> run_all.py</tspan></text>
+          <text x="40" y="382" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">响应调度器的请求，</text>
+          <text x="40" y="398" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">启动容器并记录评测结果</text>
+          <line x1="110" y1="278" x2="110" y2="338" stroke="#3B4147" stroke-width="1.5" marker-start="url(#a3-arrow)" marker-end="url(#a3-arrow)"></line>
+          <text x="118" y="314" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">请求及</text>
+          <text x="118" y="329" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">评测结果</text>
+          <path d="M280,340 V318 H572 V299" fill="none" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"></path>
+          <text x="430" y="312" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">启动和移除任务容器</text>
+          <rect x="444" y="340" width="256" height="72" rx="8" fill="#FFFFFF" stroke="#8C1515" stroke-width="1.5"></rect>
+          <text x="460" y="362" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C1515">评分容器</text>
+          <text x="460" y="382" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">使用任务镜像的全新副本、</text>
+          <text x="460" y="398" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">你的补丁和隐藏测试</text>
+          <line x1="306" y1="366" x2="442" y2="366" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"></line>
+          <text x="374" y="359" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">evaluate(k)：你的补丁</text>
+          <line x1="442" y1="390" x2="306" y2="390" stroke="#3B4147" stroke-width="1.5" marker-end="url(#a3-arrow)"></line>
+          <text x="374" y="406" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#646A72">失败测试数 / 测试总数</text>
+        </svg>
+        <h3 id="how-your-agent-reaches-a-task">智能体如何访问任务</h3>
+        <p>智能体请求任务时，调度器会启动任务容器，等待容器就绪后，向智能体返回一个字典，其中包含任务规范、任务编号、容器地址和仓库路径。</p>
+        <pre><code>problem_statement, requirements, interface   # the issue and its specification
 task                                         # the task index k
 sandbox_url                                  # http://&lt;container&gt;:8000
 workdir                                      # the repository path inside it, e.g. /app</code></pre>
-    <p>任务容器内有一个轻量 HTTP 服务器（<code>src/sandbox_server.py</code>），提供四个路由：<code>/health</code>、<code>/exec</code>（在仓库内运行 shell 命令并返回标准输出、标准错误和退出码）、<code>/read</code>（读取文件）和 <code>/write</code>（写入文件）。智能体通过普通 HTTP POST 请求与之通信。<code>src/sandbox.py</code> 将这些请求封装在 <code>Sandbox(url, workdir)</code> 中，提供 <code>exec</code>、<code>read_text</code> 和 <code>write_text</code>。智能体对仓库的所有操作都通过这些调用完成。你可以为新工具、子智能体等所需功能增加路由。请勿用本地 <code>open()</code> 或 <code>subprocess</code> 访问任务仓库，因为这些操作作用于没有任务仓库的智能体容器。</p>
-
-    <h3 id="getting-graded-and-deciding-what-to-do-next">评测与后续决策</h3>
-    <p>智能体认为任务已解决时，生成补丁并请求评测平台评分。你也可以提交自己生成的补丁。</p>
-    <pre><code>dispatcher.extract_patch(k)        # `git diff` of the task container -&gt; the task's patch folder
+        <p>任务容器内有一个轻量 HTTP 服务器（<code>src/sandbox_server.py</code>），提供四个路由：<code>/health</code>、<code>/exec</code>（在仓库内运行 shell 命令并返回标准输出、标准错误和退出码）、<code>/read</code>（读取文件）和 <code>/write</code>（写入文件）。智能体通过普通 HTTP POST 请求与之通信。<code>src/sandbox.py</code> 将这些请求封装在 <code>Sandbox(url, workdir)</code> 中，提供 <code>exec</code>、<code>read_text</code> 和 <code>write_text</code>。智能体对仓库的所有操作都通过这些调用完成。你可以为新工具、子智能体等所需功能增加路由。请勿用本地 <code>open()</code> 或 <code>subprocess</code> 访问任务仓库，因为这些操作作用于没有任务仓库的智能体容器。</p>
+        <h3 id="getting-graded-and-deciding-what-to-do-next">评测与后续决策</h3>
+        <p>智能体认为任务已解决时，生成补丁并请求评测平台评分。你也可以提交自己生成的补丁。</p>
+        <pre><code>dispatcher.extract_patch(k)        # `git diff` of the task container -&gt; the task's patch folder
                                    # (or dispatcher.submit_patch(k, text) to write your own)
 ev = dispatcher.evaluate(k)        # -&gt; {"tests_failed": F, "tests_total": T, "attempt": a}</code></pre>
-    <p>评测平台将补丁复制到从任务镜像创建的全新环境中（使用相同的预填充 Go 模块缓存，且没有网络），应用并运行该任务的隐藏测试，再将测试总数和失败数返回给智能体。智能体可以继续当前任务，也可以结束它。</p>
-    <pre><code>dispatcher.continue_task(k)   # keep working: the task container and your edits stay exactly as
-                              # they are, the submitted patch is deleted, and you may call
-                              # evaluate(k) again when you have a new one
-dispatcher.done(k, reason, iterations)
-                              # the task is final. Its last evaluation is its result; a patch you
-                              # submitted but never evaluated is graded now; no patch counts as a
-                              # failure. The task container and the patch folder are removed.</code></pre>
-    <ul>
-      <li>继续任务时会保留任务容器和已有改动，删除已提交的补丁。准备好新补丁后可以再次评测。</li>
-      <li>结束任务时以最后一次评测为准。已提交但尚未评测的补丁会在此时评分。没有补丁则记为失败。任务容器和补丁目录都会被移除。</li>
-    </ul>
+        <p>评测平台将补丁复制到从任务镜像创建的全新环境中（使用相同的预填充 Go 模块缓存，且没有网络），应用并运行该任务的隐藏测试，再将测试总数和失败数返回给智能体。智能体可以继续当前任务，也可以结束它。</p>
+        <pre><code>dispatcher.continue_task(k)   # 继续处理：保留任务容器和已有改动，删除已提交的补丁。
+                              # 准备好新补丁后，可以再次调用 evaluate(k)。
 
-    <h3 id="the-rules-the-dispatcher-enforces">调度器执行的规则</h3>
-    <ul>
+dispatcher.done(k, reason, iterations)
+                              # 结束任务后，以最后一次评测为准。
+                              # 已提交但尚未评测的补丁会在此时评分。没有补丁则记为失败。
+                              # 任务容器和补丁目录都会被移除。</code></pre>
+        <h3 id="the-rules-the-dispatcher-enforces">调度器执行的规则</h3>
+        <ul>
       <li><strong>最多同时运行 5 个任务。</strong>有 5 个任务处于打开状态时，<code>next_task()</code> 会抛出 <code>DispatcherError</code>。没有剩余任务时，它返回 <code>None</code>。</li>
       <li><strong>同一任务一次只能评测一轮。</strong>任务 k 仍在评测时，调度器会拒绝 <code>continue_task(k)</code>、<code>evaluate(k)</code> 和 <code>done(k)</code> 调用。</li>
       <li><strong>单次评测限时 35 分钟。</strong>如果测试套件卡住，则其中的全部测试都计为失败。</li>
       <li><strong>整次运行限时 4 小时。</strong>从智能体打开首个任务时开始计时。4 小时后运行停止，智能体下一次调用调度器时将收到 <code>DispatcherShutdown</code> 异常。仍打开的任务按超时时刻调用了 <code>done(k)</code> 处理：采用最后一次评测结果，已提交但未评测的补丁会被评测，没有补丁算作失败。始终未打开的任务也算失败。已在进行的评测仍会完成。</li>
     </ul>
-
-    <h3 id="entry-point">入口</h3>
-    <pre><code>class Agent:
+        <h3 id="entry-point">入口</h3>
+        <pre><code>class Agent:
     def __init__(self, dispatcher): ...
     def run(self): ...</code></pre>
-    <p>运行器先创建 <code>Agent(dispatcher)</code>，再调用 <code>run()</code>。接下来的流程由你决定：同时打开多少任务、是否并行处理、何时评测、失败后是再试一次还是转向下一个任务，以及在任务之间传递哪些信息。<code>src/agentic_loop.py</code> 中的起始 <code>Agent</code> 只演示这些调用。它每次取一个任务，且不尝试修复，所以在你实现自己的智能体前，所有任务都会失败。</p>
-    <p>请通过 <code>dispatcher.logger(k)</code> 记录模型调用和工具调用。排行榜从这份跟踪日志读取轮次统计。</p>
-  </section>
-
-  <section>
-    <h2 id="part-1-starter-code">第 1 部分：起始代码</h2>
-    <h3 id="initialize-your-repository">先初始化仓库</h3>
-    <p>将<a href="../../origin-doc/assignments/assignment3.tar.gz" download>作业 3 起始代码压缩包</a>下载到你们共享的私有课程仓库根目录，并在那里解压。解压后会创建 <code>assignment3/</code>，起始代码位于 <code>assignment3/starter_code/</code>，其中包括 <code>init.sh</code> 和 <code>package_claude_sessions.py</code>。如果已经从课程作业仓库复制了起始代码，请跳过这一步。在现有 <code>assignment3/</code> 上解压会覆盖已修改的文件。</p>
-    <pre><code># From your shared course repository:
+        <p>运行器先创建 <code>Agent(dispatcher)</code>，再调用 <code>run()</code>。接下来的流程由你决定：同时打开多少任务、是否并行处理、何时评测、失败后是再试一次还是转向下一个任务，以及在任务之间传递哪些信息。<code>src/agentic_loop.py</code> 中的起始 <code>Agent</code> 只演示这些调用。它每次取一个任务，且不尝试修复，所以在你实现自己的智能体前，所有任务都会失败。</p>
+        <p>请通过 <code>dispatcher.logger(k)</code> 记录模型调用和工具调用。排行榜从这份跟踪日志读取轮次统计。</p>
+        <h2 id="part-1-starter-code">第 1 部分：起始代码</h2>
+        <h3 id="initialize-your-repository">先初始化仓库</h3>
+        <p>将<a href="../../origin-doc/assignments/assignment3.tar.gz" download>作业 3 起始代码压缩包</a>下载到你们共享的私有课程仓库根目录，并在那里解压。解压后会创建 <code>assignment3/</code>，起始代码位于 <code>assignment3/starter_code/</code>，其中包括 <code>init.sh</code> 和 <code>package_claude_sessions.py</code>。如果已经从课程作业仓库复制了起始代码，请跳过这一步。在现有 <code>assignment3/</code> 上解压会覆盖已修改的文件。</p>
+        <pre><code># From your shared course repository:
 tar -xzf assignment3.tar.gz
 rm assignment3.tar.gz</code></pre>
-    <p><strong>开始使用 Claude Code 前，先运行 <code>init.sh</code>。</strong></p>
-    <pre><code># From your shared course repository:
+        <p><strong>开始使用 Claude Code 前，先运行 <code>init.sh</code>。</strong></p>
+        <pre><code># From your shared course repository:
 bash assignment3/starter_code/init.sh</code></pre>
-    <p>脚本会把 <code>package_claude_sessions.py</code> 复制到仓库根目录，并在同一位置创建 <code>CLAUDE.local.md</code>，说明仓库中所有工作的流程。Claude Code 会把你的改动和仓库的会话日志一并提交，会话日志打包在仓库根目录的 <code>claude-sessions.tar.gz</code> 中。</p>
-
-    <h3 id="what-is-in-it">文件结构</h3>
-    <p>初始化后，工作流程说明和会话打包脚本这两个辅助文件都位于仓库根目录。</p>
-    <pre><code>course-repository/
+        <p>脚本会把 <code>package_claude_sessions.py</code> 复制到仓库根目录，并在同一位置创建 <code>CLAUDE.local.md</code>，说明仓库中所有工作的流程。Claude Code 会把你的改动和仓库的会话日志一并提交，会话日志打包在仓库根目录的 <code>claude-sessions.tar.gz</code> 中。</p>
+        <h3 id="what-is-in-it">文件结构</h3>
+        <p>初始化后，工作流程说明和会话打包脚本这两个辅助文件都位于仓库根目录。</p>
+        <pre><code>course-repository/
 ├── CLAUDE.local.md               repository workflow instructions for Claude Code
 ├── package_claude_sessions.py    session packager copied by init.sh
 └── assignment3/
     └── starter_code/            starter files listed below</code></pre>
-    <p>共享工作流程会在仓库根目录运行 <code>python3 package_claude_sessions.py --path . --output claude-sessions.tar.gz</code>，打包所有作业及仓库中其他工作的会话。提交作业 3 时，从仓库根目录运行 <code>python3 package_claude_sessions.py</code>，创建 <code>assignment3/a3-sessions.tar.gz</code>。以下说明中的路径均相对于 <code>assignment3/starter_code/</code>。</p>
-    <p>你可以修改 <code>src/</code> 下的任何内容，也可以在其中添加功能。其余部分（<code>dispatcher/</code>、<code>madsOpt.py</code> 和 <code>evaluation_scripts/</code>）与排行榜使用的版本相同。唯一的例外是 <code>dispatcher/student_name.json</code>，你需要在其中填写姓名（见步骤 2），排行榜则使用评分器自己的会话 ID。</p>
-    <pre><code>assignment3/starter_code/
+        <p>共享工作流程会在仓库根目录运行 <code>python3 package_claude_sessions.py --path . --output claude-sessions.tar.gz</code>，打包所有作业及仓库中其他工作的会话。提交作业 3 时，从仓库根目录运行 <code>python3 package_claude_sessions.py</code>，创建 <code>assignment3/a3-sessions.tar.gz</code>。以下说明中的路径均相对于 <code>assignment3/starter_code/</code>。</p>
+        <p>你可以修改 <code>src/</code> 下的任何内容，也可以在其中添加功能。其余部分（<code>dispatcher/</code>、<code>madsOpt.py</code> 和 <code>evaluation_scripts/</code>）与排行榜使用的版本相同。唯一的例外是 <code>dispatcher/student_name.json</code>，你需要在其中填写姓名（见步骤 2），排行榜则使用评分器自己的会话 ID。</p>
+        <pre><code>assignment3/starter_code/
 ├── init.sh                      run first: copies the session packager and creates CLAUDE.local.md at the repository root
 ├── package_claude_sessions.py    packager source, copied to the repository root by init.sh
 ├── src/                          YOURS: everything here may change (the leaderboard takes only src/)
@@ -185,10 +200,9 @@ bash assignment3/starter_code/init.sh</code></pre>
     ├── trace_logger.py           the JSONL trace your agent writes through dispatcher.logger(k)
     ├── agent_task_input.json     the tasks
     └── task_test.json            the tests each task is graded with</code></pre>
-
-    <h3 id="running-it">运行起始代码</h3>
-    <p><strong>步骤 0：准备环境。</strong>需要 Linux x86_64、Docker、<code>git</code>、带 <code>pip</code> 的 <code>python3</code>（3.10 或以上版本），以及约 15 GB 可用磁盘空间用于存放镜像。如果本机环境有困难，可以使用 <a href="../../origin-doc/computing/cloudlab.html">CloudLab</a> 或 <a href="../../origin-doc/computing/aws.html">AWS</a> 的机器。下面两组命令分别用于尚未安装 Docker 和 Python 3 缺少 pip 的情况。</p>
-    <pre><code># only if Docker is not installed:
+        <h3 id="running-it">运行起始代码</h3>
+        <p><strong>步骤 0：准备环境。</strong>需要 Linux x86_64、Docker、<code>git</code>、带 <code>pip</code> 的 <code>python3</code>（3.10 或以上版本），以及约 15 GB 可用磁盘空间用于存放镜像。如果本机环境有困难，可以使用 <a href="../../origin-doc/computing/cloudlab.html">CloudLab</a> 或 <a href="../../origin-doc/computing/aws.html">AWS</a> 的机器。下面两组命令分别用于尚未安装 Docker 和 Python 3 缺少 pip 的情况。</p>
+        <pre><code># only if Docker is not installed:
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER
 newgrp docker            # or log out and back in
@@ -197,53 +211,48 @@ docker run hello-world   # check that it works
 # only if python3 has no pip ("No module named pip"):
 sudo apt update
 sudo apt install python3-pip</code></pre>
-    <p><strong>步骤 1：准备镜像。</strong></p>
-    <pre><code># From your shared course repository:
+        <p><strong>步骤 1：准备镜像。</strong></p>
+        <pre><code># From your shared course repository:
 cd assignment3/starter_code
 bash evaluation_scripts/prepare_images.sh</code></pre>
-    <p>脚本会获取任务数据（固定提交版本的 SWE-bench Pro），为任务容器安装可移植的 Python，下载 openai 的 wheel 包，拉取每个任务的镜像，构建智能体镜像，并为每个需要额外软件包的 Go 任务构建预填充缓存的镜像。构建成功时，最后会输出 <code>== all images present</code>。</p>
-    <p><strong>步骤 2：设置环境变量并进行检查。</strong></p>
-    <pre><code>export CS2680_API_KEY=...
-export CS2680_MODEL_EXPERT=expert        # Expert: most capable model; per 1M tokens: $2.00 input, $0.10 cached input, $10.00 output
-export CS2680_MODEL_STANDARD=standard    # Standard: per 1M tokens: $0.08 input, $0.004 cached input, $0.28 output
-export CS2680_MODEL_STARTER=starter      # Starter: cheapest model; per 1M tokens: $0.01 input, $0.0005 cached input, $0.04 output
+        <p>脚本会获取任务数据（固定提交版本的 SWE-bench Pro），为任务容器安装可移植的 Python，下载 openai 的 wheel 包，拉取每个任务的镜像，构建智能体镜像，并为每个需要额外软件包的 Go 任务构建预填充缓存的镜像。构建成功时，最后会输出 <code>== all images present</code>。</p>
+        <p><strong>步骤 2：设置环境变量并进行检查。</strong></p>
+        <pre><code>export CS2680_API_KEY=...
+export CS2680_MODEL_EXPERT=expert        # Expert：能力最强。每百万 token：输入 $2.00，缓存输入 $0.10，输出 $10.00
+export CS2680_MODEL_STANDARD=standard    # Standard：每百万 token：输入 $0.08，缓存输入 $0.004，输出 $0.28
+export CS2680_MODEL_STARTER=starter      # Starter：费用最低。每百万 token：输入 $0.01，缓存输入 $0.0005，输出 $0.04
 python3 evaluation_scripts/run_all.py --limit 0</code></pre>
-    <p>Expert 是能力最强的档位，Starter 是费用最低的档位。按每百万 token 计，Expert 的输入、缓存输入和输出依次为 2.00、0.10 和 10.00 美元，Standard 为 0.08、0.004 和 0.28 美元，Starter 为 0.01、0.0005 和 0.04 美元。</p>
-    <p><code>run_all.py</code> 会将所有 <code>CS2680_*</code> 变量传入智能体容器，并将 <code>CS2680_BASE_URL</code> 设置为出站代理地址。该代理是智能体访问课程 API 的唯一途径。请在智能体中通过 <code>os.environ</code> 读取这些变量，切勿硬编码 API 地址。同一次运行中可以按需使用这三个模型中的任意一个或多个。</p>
-    <p>这条命令会启动智能体容器和代理，检查网络规则（课程 API 可以访问，其他地址均被阻止），启动每个任务容器并检查它们的健康状态，然后在不运行智能体的情况下退出。请确认输出中有 <code>EGRESS OK</code>，并且每个任务都有 <code>preflight k: ... ok</code>。</p>
-    <p>第一次在终端运行 <code>run_all.py</code> 时，脚本会要求你用拉丁字母输入名和姓，并将其保存到 <code>dispatcher/student_name.json</code>。同一次运行中，出站代理会为每个课程 API 请求附加会话 ID，格式为 <code>&lt;First&gt;_&lt;Last&gt;_&lt;UTC start time&gt;</code>，例如 <code>Jane_Doe_20261006T172408Z</code>。运行时会输出该 ID，并将其保存到 <code>run_logs/session_id</code>。如果在没有终端的情况下运行（例如使用 <code>nohup</code>），请先填写姓名文件，否则程序会在启动任何组件之前退出。</p>
-    <p><strong>步骤 3：正式运行。</strong></p>
-    <pre><code>python3 evaluation_scripts/run_all.py</code></pre>
-    <p>运行进度会写入 <code>run_logs/sequence.log</code>。运行结束后，<code>starter_code</code> 中会包含 <code>run_all_results.md</code>（例如 <code>3/5 passed</code>）、<code>pro_eval/</code>（每个任务的评测输出）、<code>model_patch_&lt;k&gt;.diff</code> 和 <code>madsOpt_logs/&lt;k&gt;/run.jsonl</code>（智能体的跟踪日志）。起始智能体只提供框架，不会修复任何任务，因此预期结果为 <code>0/5 passed</code>。下次运行之前，请把上一次的输出归档到其他目录。</p>
-  </section>
-
-  <section>
-    <h2 id="part-2-leaderboard-submission">第 2 部分：提交到排行榜</h2>
-    <p>排行榜使用与起始代码相同的 <code>dispatcher/</code>、<code>madsOpt.py</code> 和 <code>evaluation_scripts/</code>，在评测任务集上对你的 <code>src/</code> 进行评分。它只从上传内容中取用 <code>src/</code>。排行榜地址为 <a href="https://leaderboard.cs2680.com/">https://leaderboard.cs2680.com/</a>。</p>
-    <p><strong>步骤 1：登录并修改密码。</strong>在排行榜页面，使用与 Canvas 账号关联的哈佛邮箱登录。初始密码为 Cs2680-&lt;你的 8 位学号&gt;。初始登录凭据和 API 账号相同。登录后，点击你的姓名，在下拉菜单中选择 <code>Change Password</code>（修改密码）。</p>
-    <p><strong>步骤 2：查看排行榜。</strong>登录后，<code>Leaderboard</code>（排行榜）页面会显示前 10 名学生，每人展示其最佳提交。下方会显示你自己的最佳提交及其名次。每有一次评测结束，排行榜就会更新。</p>
-    <p><strong>步骤 3：提交。</strong>在 Submit（提交）页面上传 <code>src/</code> 目录的 ZIP 压缩包，并选择本次运行最多评测多少个任务。系统会取评测集的前 <em>k</em> 个任务，留空则评测全部任务。</p>
-    <p><strong>步骤 4：了解评测指标。</strong>每次提交都按以下三个指标评估。</p>
-    <ul>
+        <p><code>run_all.py</code> 会将所有 <code>CS2680_*</code> 变量传入智能体容器，并将 <code>CS2680_BASE_URL</code> 设置为出站代理地址。该代理是智能体访问课程 API 的唯一途径。请在智能体中通过 <code>os.environ</code> 读取这些变量，切勿硬编码 API 地址。同一次运行中可以按需使用这三个模型中的任意一个或多个。</p>
+        <p>这条命令会启动智能体容器和代理，检查网络规则（课程 API 可以访问，其他地址均被阻止），启动每个任务容器并检查它们的健康状态，然后在不运行智能体的情况下退出。请确认输出中有 <code>EGRESS OK</code>，并且每个任务都有 <code>preflight k: ... ok</code>。</p>
+        <p>第一次在终端运行 <code>run_all.py</code> 时，脚本会要求你用拉丁字母输入名和姓，并将其保存到 <code>dispatcher/student_name.json</code>。同一次运行中，出站代理会为每个课程 API 请求附加会话 ID，格式为 <code>&lt;First&gt;_&lt;Last&gt;_&lt;UTC start time&gt;</code>，例如 <code>Jane_Doe_20261006T172408Z</code>。运行时会输出该 ID，并将其保存到 <code>run_logs/session_id</code>。如果在没有终端的情况下运行（例如使用 <code>nohup</code>），请先填写姓名文件，否则程序会在启动任何组件之前退出。</p>
+        <p><strong>步骤 3：正式运行。</strong></p>
+        <pre><code>python3 evaluation_scripts/run_all.py</code></pre>
+        <p>运行进度会写入 <code>run_logs/sequence.log</code>。运行结束后，<code>starter_code</code> 中会包含 <code>run_all_results.md</code>（例如 <code>3/5 passed</code>）、<code>pro_eval/</code>（每个任务的评测输出）、<code>model_patch_&lt;k&gt;.diff</code> 和 <code>madsOpt_logs/&lt;k&gt;/run.jsonl</code>（智能体的跟踪日志）。起始智能体只提供框架，不会修复任何任务，因此预期结果为 <code>0/5 passed</code>。下次运行之前，请把上一次的输出归档到其他目录。</p>
+        <h2 id="part-2-leaderboard-submission">第 2 部分：提交到排行榜</h2>
+        <p>排行榜使用与起始代码相同的 <code>dispatcher/</code>、<code>madsOpt.py</code> 和 <code>evaluation_scripts/</code>，在评测任务集上对你的 <code>src/</code> 进行评分。它只从上传内容中取用 <code>src/</code>。排行榜地址为 <a href="https://leaderboard.cs2680.com/">https://leaderboard.cs2680.com/</a>。</p>
+        <p><strong>步骤 1：登录并修改密码。</strong>在排行榜页面，使用与 Canvas 账号关联的哈佛邮箱登录。初始密码为 Cs2680-&lt;你的 8 位学号&gt;。初始登录凭据和 API 账号相同。登录后，点击你的姓名，在下拉菜单中选择 <code>Change Password</code>（修改密码）。</p>
+        <p><strong>步骤 2：查看排行榜。</strong>登录后，<code>Leaderboard</code>（排行榜）页面会显示前 10 名学生，每人展示其最佳提交。下方会显示你自己的最佳提交及其名次。每有一次评测结束，排行榜就会更新。</p>
+        <p><strong>步骤 3：提交。</strong>在 Submit（提交）页面上传 <code>src/</code> 目录的 ZIP 压缩包，并选择本次运行最多评测多少个任务。系统会取评测集的前 <em>k</em> 个任务，留空则评测全部任务。</p>
+        <p><strong>步骤 4：了解评测指标。</strong>每次提交都按以下三个指标评估。</p>
+        <ul>
       <li>解决的任务数。</li>
       <li>每解决一个任务的平均成本，即本次运行记入课程 API 账号的费用除以解决的任务数。</li>
       <li>每解决一个任务的平均用时，即从打开首个任务到结束最后一个任务之间，按宿主机时钟计算的实际总用时除以解决的任务数。</li>
     </ul>
-    <p><strong>步骤 5：历史提交、取消与每日预算。</strong>Past submissions（历史提交）页面会列出正在处理和已经处理的提交。任一时刻最多只能有一份提交处于排队或评测中，这份提交会显示 <strong>Cancel</strong>（取消）按钮。每位学生每天有 <strong>30 美元</strong>的排行榜评测预算，<strong>每次提交上限为 10 美元</strong>。达到任一上限时，评测会停止，并把截至当时已完成的评测记录为该次提交的结果。</p>
-    <ul>
+        <p><strong>步骤 5：历史提交、取消与每日预算。</strong>Past submissions（历史提交）页面会列出正在处理和已经处理的提交。任一时刻最多只能有一份提交处于排队或评测中，这份提交会显示 <strong>Cancel</strong>（取消）按钮。每位学生每天有 <strong>30 美元</strong>的排行榜评测预算，<strong>每次提交上限为 10 美元</strong>。达到任一上限时，评测会停止，并把截至当时已完成的评测记录为该次提交的结果。</p>
+        <ul>
       <li>取消<strong>仍在排队</strong>的提交会将其移出队列，不产生费用。</li>
       <li>取消<strong>正在评测</strong>的提交会停止本次运行。已产生的费用从当天的 30 美元预算中扣除，并保存取消时的三项指标。</li>
     </ul>
-    <p><strong>步骤 6：按非支配层（skyline）排名。</strong>每位学生以其最佳提交参与排名。</p>
-    <ul>
+        <p><strong>步骤 6：按非支配层（skyline）排名。</strong>每位学生以其最佳提交参与排名。</p>
+        <ul>
       <li>解决了<strong>至少 7 个任务</strong>的最佳提交，按三项指标划分非支配层。如果一份提交的三项指标均不逊于另一份，且至少一项更好，前者就支配后者。所有未被其他提交支配的提交并列第 1。再对其余提交应用同样的规则确定第 2 层，依此类推。</li>
       <li>解决的任务少于 7 个的最佳提交排在上述所有提交之后，只按解决的任务数排序。</li>
       <li>相同名次为并列。下一名次按排在它前面的人数计算，例如 1、1、1、4……</li>
       <li>只有新提交的名次严格优于当前最佳提交时，它才会成为新的最佳提交。名次相同则保留当前最佳提交。</li>
     </ul>
-
-    <h3 id="more-information-about-leaderboard-submission">排行榜提交的补充说明</h3>
-    <ul>
+        <h3 id="more-information-about-leaderboard-submission">排行榜提交的补充说明</h3>
+        <ul>
       <li><strong>排行榜共有 26 个任务</strong>，编号为 1 至 26。如果在 Submit 页面指定任务数，则只评测前 <em>k</em> 个。</li>
       <li><strong>运行满 4 小时即停止</strong>，从智能体打开首个任务时起计时（见第 0 部分的规则）。</li>
       <li><strong>崩溃或超时的运行也计入结果</strong>，以截至当时已完成的任务为准。Past submissions 页面还显示每次提交的逐任务结果（编号 1 至 26），包括每个任务的用时和轮次，以及未解决任务的简短原因。
@@ -259,38 +268,31 @@ python3 evaluation_scripts/run_all.py --limit 0</code></pre>
       </li>
       <li><strong>评测过程中会检查费用。</strong>评分器每 2 分钟累计一次本次运行已产生的费用。如果达到当天的剩余预算，评测就会停止，并以 <code>Reached the budget</code> 状态保存截至当时的结果。</li>
     </ul>
-  </section>
-
-  <section>
-    <h2 id="part-3-submission-and-grading">第 3 部分：提交与评分</h2>
-    <h3 id="submission">提交内容</h3>
-    <p>提交包含三部分：<strong>代码</strong>（提交到排行榜的 <code>src/</code>）、<strong>书面报告</strong>和<strong>视频</strong>。</p>
-
-    <h4 id="code">代码</h4>
-    <p>将 <code>assignment3/starter_code/src/</code> 打包为 <code>src.zip</code>，并上传到排行榜的 Submit 页面（第 2 部分，步骤 3）。</p>
-    <pre><code># Run from assignment3/starter_code/:
+        <h2 id="part-3-submission-and-grading">第 3 部分：提交与评分</h2>
+        <h3 id="submission">提交内容</h3>
+        <p>提交包含三部分：<strong>代码</strong>（提交到排行榜的 <code>src/</code>）、<strong>书面报告</strong>和<strong>视频</strong>。</p>
+        <h4 id="code">代码</h4>
+        <p>将 <code>assignment3/starter_code/src/</code> 打包为 <code>src.zip</code>，并上传到排行榜的 Submit 页面（第 2 部分，步骤 3）。</p>
+        <pre><code># Run from assignment3/starter_code/:
 zip -r src.zip src</code></pre>
-    <p>另请按<a href="../../origin-doc/computing/claude-code.html#export">每次作业应提交的内容</a>中的说明归档 Claude Code 会话文件，并提交到仓库的 <code>assignment3/</code> 目录。请确认 <code>.gitignore</code> 未排除该压缩包。和其他作业一样，会话文件本身不计分，但它们是书面报告中各项陈述的依据。</p>
-
-    <h4 id="write-up">书面报告</h4>
-    <p>请用一份 PDF 回答以下问题。</p>
-    <ol>
+        <p>另请按<a href="../../origin-doc/computing/claude-code.html#export">每次作业应提交的内容</a>中的说明归档 Claude Code 会话文件，并提交到仓库的 <code>assignment3/</code> 目录。请确认 <code>.gitignore</code> 未排除该压缩包。和其他作业一样，会话文件本身不计分，但它们是书面报告中各项陈述的依据。</p>
+        <h4 id="write-up">书面报告</h4>
+        <p>请用一份 PDF 回答以下问题。</p>
+        <ol>
       <li><strong>你的智能体运行框架有哪些主要组件？</strong>例如子智能体、任务间传递的记忆，以及各模型档位分别负责什么。</li>
       <li><strong>你做了哪些优化和权衡？</strong>例如如何决定继续处理一个失败的任务还是放弃，以及同时打开多少个任务。</li>
       <li><strong>你遇到了哪些问题？哪些做法有帮助？</strong>描述你遇到的问题，以及你认为哪些做法提高了准确度（解决的任务数）、降低了每解决一个任务的平均成本，或缩短了平均用时。</li>
     </ol>
-    <p>书面报告必须完全由你自己撰写，不得包含 AI 生成的文字。请将其作为 <code>assignment3/writeup.pdf</code> 提交到仓库。提交后，仓库的 <code>assignment3/</code> 目录应包含以下内容。</p>
-    <pre><code>assignment3/
+        <p>书面报告必须完全由你自己撰写，不得包含 AI 生成的文字。请将其作为 <code>assignment3/writeup.pdf</code> 提交到仓库。提交后，仓库的 <code>assignment3/</code> 目录应包含以下内容。</p>
+        <pre><code>assignment3/
 ├── starter_code/         your agent code and local run outputs
 ├── a3-sessions.tar.gz    your Claude Code session files
 └── writeup.pdf           the write-up</code></pre>
-
-    <h4 id="video">视频</h4>
-    <p>请在视频中出镜，用自己的声音讲解同样的经验。打开代码并移动光标浏览你的智能体运行框架，指出报告中提到的各个组件位于何处，并说明遇到的问题和有帮助的技巧。将视频提交到 Canvas。</p>
-
-    <h3 id="grading">评分</h3>
-    <table>
-      <thead>
+        <h4 id="video">视频</h4>
+        <p>请在视频中出镜，用自己的声音讲解同样的经验。打开代码并移动光标浏览你的智能体运行框架，指出报告中提到的各个组件位于何处，并说明遇到的问题和有帮助的技巧。将视频提交到 Canvas。</p>
+        <h3 id="grading">评分</h3>
+        <div class="table-responsive"><table class="table table-bordered">
+      <thead class="table-light">
         <tr>
           <th scope="col">部分</th>
           <th scope="col">分值</th>
@@ -315,24 +317,31 @@ zip -r src.zip src</code></pre>
         </tr>
       </tbody>
     </table>
-    <p><strong>排行榜得分。</strong>设 <em>r</em> 为最佳提交的名次。任意一次提交达到基准时，以 <code>81 − r</code> 和 50 中较大的值计分，否则得分为 <code>81 − r</code>。</p>
-    <pre><code>score = max(81 − r, 50)    if any of your submissions achieves the baseline
+    </div>
+        <p><strong>排行榜得分。</strong>设 <em>r</em> 为最佳提交的名次。任意一次提交达到基准时，以 <code>81 − r</code> 和 50 中较大的值计分，否则得分为 <code>81 − r</code>。</p>
+        <pre><code>score = max(81 − r, 50)    if any of your submissions achieves the baseline
 score = 81 − r             otherwise</code></pre>
-    <p><strong>基准</strong>是在 4 小时内、花费不超过 10 美元的情况下解决 16 个任务。只要有任意一次提交达到基准，就能获得基准对应的分数保障，无论该次提交是否是你的最佳提交。例如，第 1 名得 80 分。第 12 名无论是否达到基准都得 69 分。第 40 名达到基准时得 50 分，否则得 41 分。</p>
+        <p><strong>基准</strong>是在 4 小时内、花费不超过 10 美元的情况下解决 16 个任务。只要有任意一次提交达到基准，就能获得基准对应的分数保障，无论该次提交是否是你的最佳提交。例如，第 1 名得 80 分。第 12 名无论是否达到基准都得 69 分。第 40 名达到基准时得 50 分，否则得 41 分。</p>
+        <h4 id="bonus">加分项</h4>
+        <p>如果你发现并报告安全漏洞，课程总评最多可加 3 分。滥用漏洞会使你的提交失去资格。</p>
 
-    <h4 id="bonus">加分项</h4>
-    <p>如果你发现并报告安全漏洞，课程总评最多可加 3 分。滥用漏洞会使你的提交失去资格。</p>
-  </section>
-
-  <div class="assignment-links" role="navigation" aria-label="相邻作业">
+        <div class="note-nav" role="navigation" aria-label="相邻作业">
     <a href="../../origin-doc/assignments/assignment2.html">← 作业 2 — 构建智能体运行框架</a>
-    <a href="../../origin-doc/assignments/assignment4.html">作业 4 — Mads-Serve：掌控模型 →</a>
+    <a href="assignment4.html">作业 4 — Mads-Serve：掌控模型 →</a>
   </div>
-  <footer>
+      </div>
+    </div>
+  </div>
+
+<footer class="site-footer">
+  <div class="container">
+
     <p><a href="https://madsys.seas.harvard.edu/" target="_blank" rel="noopener">MadSys 研究组</a> · <a href="https://seas.harvard.edu/" target="_blank" rel="noopener">哈佛大学约翰·保尔森工程与应用科学学院</a></p>
-    <p><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">商标声明</a> · <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">数字无障碍</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">隐私声明</a></p>
-    <p>&copy; 2026 Juncheng Yang</p>
-  </footer>
-</main>
+    <p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">商标声明</a> · <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">数字无障碍</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">隐私声明</a></p>
+    <p class="footer-copyright">© 2026 Juncheng Yang</p>
+  </div>
+</footer>
+
 </body>
+
 </html>
