@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2680 · LLM 推理服务基础 II：GPU 入门</title>
+<link rel="stylesheet" href="../_template/course.css">
+<style>
+  main.deck > section { padding-bottom: 5cqw; }
+  main.deck > .cover { display: grid; align-content: center; text-align: center; color: white; background: #98172d; }
+  .deck > .divider { display: grid; align-content: center; text-align: center; }
+  main.deck > .dense { font-size: 2.25cqw; }
+  .dense h2 { font-size: 3.85cqw; margin-bottom: 1.6cqw; }
+  .deck h3 { font-size: 1em; color: #800000; margin: .7em 0 .18em; }
+  .deck p { margin: .42em 0; }
+  .deck p:empty { display: none; }
+  .deck ol { padding-left: 1.6em; }
+  .deck ol li + li { margin-top: .55em; }
+  .deck .columns { display: flex; align-items: start; gap: 2cqw; }
+  .deck .columns > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .deck table { width: 100%; margin: .5em 0; border-collapse: collapse; font-size: .9em; }
+  .deck :is(th, td) { padding: .3em .48em; border: 1px solid #dccdd0; text-align: left; vertical-align: top; }
+  .deck th, .deck .flow { background: #f7edef; }
+  .deck .flow { padding: .34em .55em; }
+  .deck pre { font-size: 1.34cqw; background: #f5f3f3; padding: .55em; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .deck footer { position: absolute; bottom: .65cqw; inset-inline: 3cqw; display: grid; grid-template-columns: auto 1fr auto; gap: 1.5cqw; align-items: end; font-size: 1.14cqw; }
+  .deck footer span:nth-child(2) { text-align: right; }
+  .deck a { color: #800000; }
+  .deck .advanced { position: absolute; top: 1.15cqw; inset-inline-end: 3cqw; font-size: 1.18cqw; color: #800000; }
+  @media print {
+    main.deck { width: 13.333in; }
+    main.deck > .dense { font-size: 1.9cqw; line-height: 1.24; }
+    .dense :is(th, td) { padding-block: .2em; }
+    .dense p { margin-block: .3em; }
+    .dense h2 { font-size: 3.5cqw; }
+    .deck pre { font-size: 1.2cqw; }
+    main.deck > section, main.deck > section[hidden] { height: 7.49in; }
+    main.deck > :is(.cover, .divider)[hidden] { display: grid; }
+  }
+</style>
+<main class="deck" aria-label="LLM 推理服务基础 II 中文幻灯片">
+<section class="cover">
+  <h1>现代 AI 系统：Agent 与系统优化</h1>
+  <p>LLM 推理服务基础 II：GPU 入门</p><p>Juncheng Yang</p>
+
+</section>
+<section hidden>
+  <h2>课程安排</h2>
+  <ul>
+<li>作业 4 今天发布，两周半后截止
+  <ul><li>目标：分析性能和瓶颈，迭代改进，理解真实负载与合成基准测试的差异</li>
+  <li>书面报告很重要，代码只需写少量几行</li>
+  <li>排行榜提交无宽限日。每人最多占用一块 GPU</li>
+  <li>系统编程经验有限的话，这份作业会比较难</li></ul></li>
+<li>提案下周三（10 月 28 日）截止
+  <ul><li>格式和页数不限</li><li>请勿上传 AI 生成的内容</li></ul></li>
+</ul>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>2</span></footer>
+</section>
+<section hidden>
+  <h2>今天的内容</h2>
+  <ul><li>面向 LLM 推理服务的 GPU 入门<sup>[1]</sup>
+<ul><li>GPU 基础</li><li>GPU 架构</li><li>GPU 编程与近期内核进展</li></ul></li></ul>
+<p class="gap">[1] 本讲侧重建立直觉，细节从略。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>3</span></footer>
+</section>
+<section class="divider" hidden>
+  <h2>GPU 编程</h2>
+
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>4</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>GPU 代码异步执行</h2>
+  <p class="flow">主机：CPU + DRAM 执行 <code>main()</code>　↔　PCIe Gen5 ×16（约 64 GB/s，约为 HBM 的 1/75）　↔　设备：GPU + HBM 执行内核</p><table><thead><tr><th scope="col">时间 →</th><th scope="col">分配</th><th scope="col">传入</th><th scope="col">启动</th><th scope="col">并行执行</th><th scope="col">回传</th></tr></thead><tbody>
+<tr><td>CPU 线程</td><td><code>cudaMalloc</code></td><td><code>memcpy</code> H→D</td><td>启动内核</td><td>执行其他 CPU 工作</td><td><code>memcpy</code> 回传（等待）</td></tr>
+<tr><td>拷贝引擎</td><td></td><td>传入 a、b</td><td></td><td></td><td>传出 c</td></tr>
+<tr><td>SM</td><td></td><td></td><td></td><td>执行 <code>vec_add</code> 内核</td><td></td></tr></tbody></table><div class="columns"><div><h3>异步启动</h3><p>CPU 可在 GPU 内核运行期间继续执行。</p></div><div><h3>错误延后报告</h3><p>内核故障会在下一次同步调用时报告。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA C++ 编程指南》，2024；PCI-SIG，PCIe 5.0，2019</span><span>5</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>按单线程编写内核（SIMT）</h2>
+  <div class="columns"><div><pre><code>// one thread computes one output element
+__global__ void add(float* x, float* y,
+                    float* out, int n) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i &lt; n) out[i] = x[i] + y[i];
+}
+// launch: n = 1M elements
+int threads = 256;
+int blocks = (n + threads - 1) / threads;
+add&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(x, y, out, n);</code></pre><table><thead><tr><th scope="col">限定符</th><th scope="col">执行位置</th><th scope="col">调用位置</th></tr></thead><tbody>
+<tr><td><code>__global__</code></td><td>设备</td><td>主机</td></tr>
+<tr><td><code>__device__</code></td><td>设备</td><td>设备</td></tr>
+<tr><td><code>__host__ __device__</code></td><td>两者均可</td><td>任一处</td></tr></tbody></table></div><div><h3>全局索引</h3><p>每个线程根据线程块和线程的编号找到自己的元素。</p><h3>4,096 个线程块</h3><p>按 1M ÷ 256 划分，每块 256 个线程。GPU 把这些块分配到 132 个 SM。</p><h3>线程块大小取 32 的倍数</h3><p>常用 128–256 个线程。线程束按线性线程编号划分。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>6</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>每个线程用自己的编号定位数组元素</h2>
+  <h3>1. 启动 4,096 个线程块，每块 256 个线程</h3><p></p><table><thead><tr><th scope="col">块 0</th><th scope="col">块 1</th><th scope="col">块 2</th><th scope="col">…</th><th scope="col">块 4,095</th></tr></thead><tbody>
+<tr><td>0, 1, …, 255</td><td>0, 1, …, 255</td><td>0, 1, …, 255</td><td>…</td><td>0, 1, …, 255</td></tr></tbody></table><h3>2. 每个线程计算自己的索引</h3><p></p><table><thead><tr><th scope="col">元素索引</th><th scope="col">=</th><th scope="col">块编号</th><th scope="col">×</th><th scope="col">块大小</th><th scope="col">+</th><th scope="col">块内编号</th></tr></thead><tbody>
+<tr><td><code>i</code></td><td>=</td><td><code>blockIdx.x</code></td><td>×</td><td><code>blockDim.x</code></td><td>+</td><td><code>threadIdx.x</code></td></tr>
+<tr><td>513</td><td>=</td><td>2</td><td>×</td><td>256</td><td>+</td><td>1</td></tr></tbody></table><h3>3. 写入自己的元素 <code>out[i]</code></h3><p></p><p class="flow">0, 1, …, 255 ｜ 256, 257, …, 511 ｜ 512, <strong>513</strong>, …, 767 ｜ … 1,048,575</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA C++ 编程指南》</span><span>7</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>线程块在 SM 上以 32 线程为一束执行</h2>
+  <table><thead><tr><th scope="col">软件</th><th scope="col">硬件</th></tr></thead><tbody>
+<tr><td>网格（Grid） · 一次内核启动的全部线程块</td><td>整个 GPU · 线程块分散到 132 个 SM</td></tr>
+<tr><td>线程块（Block） · 最多 1,024 个线程，使用共享内存</td><td>单个 SM · 线程块留在该 SM 上直至执行完毕</td></tr>
+<tr><td>线程束（Warp） · 32 个线程同步推进</td><td>一个分区 · 调度器按周期发射线程束指令</td></tr>
+<tr><td>线程（Thread） · 有自己的寄存器和索引</td><td>一个核心（也称 lane） · 线程束的 32 条 SIMT 执行通道之一</td></tr></tbody></table>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA C++ 编程指南》，2024</span><span>8</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>图编译器（torch.compile）<br>你写模型，编译器生成内核</h2>
+  <div class="columns"><div><h3>torch.compile</h3><p></p><pre><code>import torch
+
+def block(x, w, b):
+    h = x @ w + b
+    return gelu(h) * 0.5
+
+# capture the graph, fuse, generate kernels
+fast = torch.compile(block,
+                     mode=&quot;max-autotune&quot;)
+y = fast(x, w, b) # first call compiles
+
+# JAX: jax.jit(block) lowers to XLA</code></pre></div><div><h3>你决定</h3><p>用普通的 PyTorch 或 JAX 表达数学运算，无需处理线程、分块或内存。</p><h3>编译器决定</h3><p>融合哪些算子、分块大小，以及生成的 Triton 或 XLA 内核。</p><h3>失效情形</h3><p>控制流导致计算图中断，或慢算子无法融合。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Ansel 等，PyTorch 2，ASPLOS 2024；OpenXLA 文档，2026</span><span>9</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>分块语言以整个数据块为单位</h2>
+  <table><thead><tr><th scope="col">方面</th><th scope="col">CUDA C++</th><th scope="col">分块语言</th></tr></thead><tbody>
+<tr><td>你编写的工作</td><td>单个线程的任务</td><td>整个数据块（tile）的任务</td></tr>
+<tr><td>索引</td><td><code>blockIdx × blockDim + threadIdx</code></td><td><code>program_id</code> 加块内范围</td></tr>
+<tr><td>内存暂存与同步</td><td>自行暂存数据块并调用 <code>__syncthreads()</code></td><td>编译器处理暂存和同步</td></tr>
+<tr><td>Tensor Core</td><td>线程束级的 MMA 指令</td><td>对整个分块执行点积</td></tr></tbody></table><h3>常用分块语言</h3><p></p><div class="columns"><div><p><b>Triton</b><br>Python，支持 NVIDIA 和 AMD GPU</p></div><div><p><b>Pallas</b><br>面向 TPU 和 GPU 的 JAX 内核</p></div><div><p><b>TileLang</b><br>基于 TVM 的 Python DSL</p></div><div><p><b>ThunderKittens</b><br>C++ 分块模板</p></div><div><p><b>cuTile</b><br>CUDA 中 NVIDIA 的分块模型</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Tillet 等，MAPL 2019；Spector 等，ThunderKittens，2024；NVIDIA CUDA 13.1，2025</span><span>10</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>Triton：每个程序实例处理一个数据块</h2>
+  <div class="columns"><div><pre><code># each program handles one BLOCK
+@triton.jit
+def add(x, y, out, n, BLOCK: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK + tl.arange(0, BLOCK)
+    mask = offs &lt; n
+    a = tl.load(x + offs, mask=mask)
+    b = tl.load(y + offs, mask=mask)
+    tl.store(out + offs, a + b, mask=mask)
+
+# launch: one program per tile
+grid = (triton.cdiv(n, 1024),)
+add[grid](x, y, out, n, BLOCK=1024)</code></pre></div><div><h3>每个分块对应一个程序实例</h3><p>一个实例对应一个 CUDA 线程块，负责 <code>BLOCK</code> 个元素。</p><h3>其余交给编译器</h3><p>合并内存访问、共享内存暂存，以及通过 <code>tl.dot</code> 使用 Tensor Core 执行 MMA。</p><h3>自动调优选择分块</h3><p><code>@triton.autotune</code> 为每种形状试验不同的 <code>BLOCK</code> 大小和线程束数。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Tillet、Kung 与 Cox，Triton，MAPL 2019</span><span>11</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>TileLang：显式暂存数据块，由编译器映射线程</h2>
+  <div class="columns"><div><h3>TileLang 矩阵乘法</h3><p></p><pre><code>@T.prim_func
+def mm(A, B, C):
+  with T.Kernel(N // bn, M // bm,
+                 threads=128) as (bx, by):
+    As = T.alloc_shared((bm, bk), &quot;float16&quot;)
+    Bs = T.alloc_shared((bk, bn), &quot;float16&quot;)
+    Cl = T.alloc_fragment((bm, bn), &quot;float&quot;)
+    T.clear(Cl)
+    for k in T.Pipelined(K // bk, num_stages=3):
+      T.copy(A[by * bm, k * bk], As)
+      T.copy(B[k * bk, bx * bn], Bs)
+      T.gemm(As, Bs, Cl)
+    T.copy(Cl, C[by * bm, bx * bn])</code></pre></div><div><h3>你决定</h3><p>分块形状、使用共享内存还是寄存器，以及流水线级数（提前加载的分块）。</p><h3>TileLang 决定</h3><p>线程映射、拷贝指令、地址重排（swizzle）和 MMA 调用。</p><h3>适用场景</h3><p>需要显式暂存的 GEMM 与注意力变体。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Wang 等，TileLang，arXiv 2025</span><span>12</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>CuTe、CUTLASS 与 ThunderKittens<br>自行选择布局、异步拷贝和线程束分工</h2>
+  <div class="columns"><div><h3>CuTe 布局（CuTe DSL，Python）</h3><p></p><pre><code># a layout maps a coordinate to an offset
+row = cute.make_layout((8, 4), stride=(4, 1))
+col = cute.make_layout((8, 4), stride=(1, 8))
+# (i, j) -&gt; i*4 + j       versus   i + j*8
+
+# the same algebra describes:
+# thread -&gt; data in a warp
+# swizzled shared-memory tiles
+# TMA boxes and MMA fragments</code></pre></div><div><h3>你决定</h3><p>布局、TMA、异步流水线，以及哪些线程束加载、哪些负责计算。</p><h3>库提供</h3><p>针对各类 GPU 验证过的拷贝、MMA 和流水线组件。</p><h3>适用场景</h3><p>把 GEMM 和注意力的性能推向峰值。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>13</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>不同的抽象层级</h2>
+  <table><thead><tr><th scope="col">层级</th><th scope="col">适用场景</th><th scope="col">代价</th></tr></thead><tbody>
+<tr><td>图编译器 · torch.compile、XLA</td><td>整个模型的默认选择</td><td>对慢算子的控制有限</td></tr>
+<tr><td>分块语言 · Helion、Triton、Pallas</td><td>单个算子未融合或缺失</td><td>数小时，可跨 GPU 移植</td></tr>
+<tr><td>显式分块 · TileLang</td><td>需要控制数据暂存</td><td>数天</td></tr>
+<tr><td>布局与线程束分工 · CuTe、CUTLASS、ThunderKittens</td><td>GEMM 或注意力必须达到峰值</td><td>数周，需针对每一代 GPU</td></tr>
+<tr><td>线程 · CUDA C++</td><td>排序、稀疏运算、图等不规则任务</td><td>所有细节自行处理</td></tr></tbody></table>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>课程对前几页的综合归纳</span><span>14</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>GPU 程序最终都编译为 SASS</h2>
+  <table><thead><tr><th scope="col">路径</th><th scope="col">从源代码到产物</th></tr></thead><tbody>
+<tr><td>NVCC 设备端</td><td>设备代码 → NVVM → PTX → ptxas → SASS → fatbinary → fatbin（SASS + PTX）</td></tr>
+<tr><td>NVCC 主机端</td><td>主机代码 → GCC / Clang / MSVC → 主机目标文件 → 链接器 → 可执行文件 + fatbin</td></tr>
+<tr><td>加载时</td><td>驱动运行与 GPU 匹配的 SASS，否则即时编译并缓存 PTX。</td></tr>
+<tr><td>Triton</td><td><code>@triton.jit</code> → Triton IR → TritonGPU IR → LLVM / LLVM IR → PTX → ptxas → SASS（cubin）</td></tr>
+<tr><td>CUDA Tile</td><td>cuTile Python、C++ → CUDA Tile IR → tileiras 工具 → SASS</td></tr></tbody></table><p class="flow">阶段：源代码 → 中间代码 → 虚拟指令集（ISA） → 机器码</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>16</span></footer>
+</section>
+<section class="divider" hidden>
+  <h2>GPU 效率与利用率</h2>
+
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>21</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>推理中的 MFU：模型 FLOPs 利用率</h2>
+  <div class="columns"><div><h3>模型 FLOPs 利用率</h3><p>MFU = 实测模型 FLOP/s ÷ 峰值 FLOP/s</p><p>模型 FLOPs：每生成一个 token 约需 2N 次浮点运算，仅计前向传播。</p><p>峰值：GPU 的稠密 Tensor Core 运算速率。</p></div><div><h3>8 块 H100 上的 Llama 2 70B</h3><p>每 token 的模型 FLOPs：2 × 70B ≈ 140 GFLOP</p><p>每块 GPU 的实测速率：3,040 tok/s × 140 GFLOP ≈ 426 TFLOP/s</p><p>MFU：426 ÷ 1,979 TFLOP/s ≈ 22%</p><p>经验范围：训练 35–45%，推理预填充 40–60%，解码 10–40%。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>22</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>MFU 偏低的四个原因</h2>
+  <div class="columns"><div><h3>受内存带宽限制的内核</h3><p>归一化、softmax 和优化器步骤的速度由带宽决定。</p><h3>流水线气泡</h3><p>各批次填充和排空流水线时，有些阶段处于空闲状态。</p></div><div><h3>通信</h3><p>张量并行、流水线并行和数据并行的传输有时无法与计算重叠。</p><h3>重计算（训练）</h3><p>激活检查点会重新执行前向计算，MFU 不计入这部分运算。</p></div></div><p class="flow">MFU 将硬件能力与软件成熟度区分开来。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Chowdhery 等，PaLM，JMLR 2023；Korthikanti 等，Activation Recomputation，MLSys 2023</span><span>23</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>MBU：用每秒搬运的字节数衡量解码效率</h2>
+  <div class="columns"><div><h3>模型带宽利用率</h3><p>MBU = 实测字节数/秒 ÷ HBM 峰值带宽</p><p>每个解码步搬运的字节包括全部权重和读取的 KV 缓存。</p><p>Llama 3 8B，BF16，批大小 1，H200：每 token 读取 16 GB。</p><p>达到 200 tok/s 时：3.2 TB/s ÷ 4.8 TB/s ≈ 67%。</p><p>经验做法：预填充和训练报告 MFU，解码报告 MBU。</p></div><div><h3>推理服务的其他指标</h3><p><b>每块 GPU 的 tokens/s</b>：在给定延迟目标（如 p50 每输出 token 耗时）下测得的吞吐量。</p><p><b>每 token 能耗</b>：焦耳数 = 平均板卡功率 ÷ tokens/s。</p><p><b>每百万 token 成本</b>：每 GPU 小时的美元成本 ÷（tokens/s × 3,600）× 10⁶。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Databricks，LLM Inference Performance Engineering，2023</span><span>24</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>先分析时间线，再查看内核</h2>
+  <div class="columns"><div><h3>Nsight Systems（nsys）</h3><p></p><pre><code>nsys profile -o run ./app</code></pre><p>同一条时间线上显示 CPU 线程、CUDA API 调用、拷贝、内核和流。</p><p>用于找出空闲间隙、流的串行化和启动开销。</p></div><div><h3>Nsight Compute（ncu）</h3><p></p><pre><code>ncu --set full -k vec_add ./app</code></pre><p>重放各内核，采集理论峰值、内存流量、线程束停顿和热点代码行等指标。</p><p>用于解释单个内核为什么慢。重放耗时仅供比较。</p></div></div><p class="flow">nsys 找到慢区段 → ncu 分析一个内核 → 只改一项 → 重新测量</p><p>先看整条时间线，定位时间花在哪里，再放大到单个内核，找出原因。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，Nsight Systems 与 Nsight Compute 文档，2026</span><span>25</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>GPU 利用率</h2>
+  <table><thead><tr><th scope="col">计数器</th><th scope="col">衡量什么</th></tr></thead><tbody>
+<tr><td>nvidia-smi utilization</td><td>至少有一个内核运行的时间占比</td></tr>
+<tr><td>SM active</td><td>有驻留线程束的 SM 周期占比</td></tr>
+<tr><td>SM occupancy</td><td>所有 SM 上驻留线程束数 ÷ 可驻留的最大线程束数</td></tr>
+<tr><td>Tensor pipe active</td><td>Tensor Core 忙碌的周期占比</td></tr>
+<tr><td>DRAM active</td><td>HBM 搬运数据的周期占比</td></tr></tbody></table><pre><code>dcgmi dmon -e 203,1002,1003,1004,1005</code></pre><p>上述每项计数器对应一列。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《DCGM 用户指南：性能分析指标》，2026</span><span>26</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>读计数器，找出哪个单元在忙</h2>
+  <p class="flow">1. GPU 忙吗？（nvidia-smi 为 100%） → 是 → 2. SM 忙吗？（SM active 高） → 是 → 3. 哪个单元忙？（比较 DRAM 与 Tensor pipe active）</p><div class="columns"><div><h3>1. 否 · 内核间 GPU 空闲</h3><p>可能是 CPU 启动开销或数据加载。下一步看 Nsight Systems 时间线，或使用 CUDA Graph。</p></div><div><h3>2. 否 · 线程块过少</h3><p>工作量填不满所有 SM。下一步增大批大小，或给每个内核更多线程块。</p></div><div><h3>3. 对比两个计数器</h3><p>DRAM active 高：受内存带宽限制，看 MBU。</p><p>Tensor pipe active 高：受计算限制，看 MFU。</p><p>两者都低：受延迟限制，用 Nsight Compute 排查。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《DCGM 用户指南：性能分析指标》，2026</span><span>27</span></footer>
+</section>
+<section hidden>
+  <h2>GPU 效率小结</h2>
+  <ol>
+<li>MFU = 实测模型 FLOP/s ÷ 稠密算力峰值，用于评估预填充和训练。</li>
+<li>通信、流水线气泡、带宽受限的内核和重计算都会拉低 MFU。</li>
+<li>MBU = 实测字节数/秒 ÷ HBM 峰值带宽，用于评估解码。</li>
+<li>nvidia-smi 达到 100% 只代表有内核在运行，还要查看 SM、Tensor Core 和 DRAM 的活跃程度。</li>
+</ol>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>30</span></footer>
+</section>
+<section class="divider" hidden>
+  <h2>GPU 内核优化的近期进展</h2>
+
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>31</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>GPU 内核在三个地方损失时间</h2>
+  <table><thead><tr><th scope="col">1. 内核内部</th><th scope="col">2. SM 之间</th><th scope="col">3. GPU 之间</th><th scope="col">编写内核</th></tr></thead><tbody>
+<tr><td>SM 内：MMA、exp、加载</td><td>SM 执行轮次不均匀</td><td>GPU 0 ↔ GPU 1</td><td>编写 → 测试</td></tr>
+<tr><td>时间损失：Tensor Core 等待加载、softmax 和 exp。</td><td>时间损失：SM 在不均匀的轮次及内核启动间隔中空闲。</td><td>时间损失：GPU 互相等待数据。</td><td>工程时间损失：每一代 GPU 都需要手工调优的新内核。</td></tr>
+<tr><td>进展：FlashAttention、线程束专门化、FlashAttention-4</td><td>进展：持久化内核、Split-KV、CUDA Graph、PDL、巨型内核</td><td>进展：集合通信融合、MoE 全互换与计算重叠</td><td>进展：由 Agent 编写和测试内核</td></tr></tbody></table>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>32</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>内核融合</h2>
+  <p>纵向融合串联步骤，横向融合合并并行算子。</p><table><thead><tr><th scope="col">方式</th><th scope="col">HBM 访问</th><th scope="col">耗时</th></tr></thead><tbody>
+<tr><td>未融合</td><td>读 x → 写 t → 读 t → 写 u → 读 u → 写 y</td><td>1.25 ms</td></tr>
+<tr><td>融合</td><td>读 x → 写 y</td><td>0.42 ms，HBM 流量降为 1/3</td></tr></tbody></table><p>在 1 GB 的 FP32 数据上依次缩放、加偏置、做 ReLU。拆分为 3 个内核时，每一步都经过 HBM。</p><div class="columns"><div><h3>纵向融合</h3><p>生产者在同一内核内直接把结果交给消费者。</p><p class="flow">GEMM → 加偏置 → GELU</p><p>结果留在寄存器里，省去 HBM 往返。例：GEMM 尾部运算、LayerNorm、带掩码的 softmax。</p></div><div><h3>横向融合</h3><p>共享输入的算子合并到同一个内核。</p><p class="flow">x · W<sub>q</sub>、x · W<sub>k</sub>、x · W<sub>v</sub> → x · [W<sub>q</sub> W<sub>k</sub> W<sub>v</sub>]</p><p>一次 GEMM 只读一次 x，只启动一次。例：QKV 投影、FFN 的 gate 与 up 投影。</p></div></div><p>编译器可做两类融合。torch.compile 将纵向链融合为一个 Triton 内核。模型代码也常手动拼接 QKV 权重及 gate 和 up 权重。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>34</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>FlashAttention：分块计算，分数矩阵 S 留在片上</h2>
+  <div class="columns"><div><h3>问题</h3><p>标准注意力把 n × n 的分数矩阵 S 和 softmax 结果 P 写到 HBM，再读回来。</p><p>序列长 8K token 时，每层的每个注意力头有 6,700 万个分数，全都要经过 HBM。</p></div><div><h3>方案</h3><p>在片上使用一个线程块的共享内存和寄存器。</p><p class="flow">Q 分块 × K₁、K₂、K₃、…（各自对应 V₁、V₂、V₃、…）</p><p class="flow">S 分块 = Q · Kᵀ → softmax · V（维护滚动最大值和累加和） → O 分块</p><p>对每对 K、V 分块重复计算。S 和 P 始终留在芯片内。从 HBM 读一次 K、V，向 HBM 写一次 O。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Dao 等，FlashAttention，NeurIPS 2022；Dao，FlashAttention-2，ICLR 2024</span><span>35</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>从 FlashAttention 到 FlashAttention-4</h2>
+  <table><thead><tr><th scope="col">FlashAttention<br>2022 · A100</th><th scope="col">FlashAttention-2<br>2023 · A100</th><th scope="col">FlashAttention-3<br>2024 · H100</th><th scope="col">FlashAttention-4<br>2025 · B200</th></tr></thead><tbody>
+<tr><td>瓶颈：n × n 分数矩阵需写入再读回 HBM。</td><td>瓶颈：每个头只有一个线程块，occupancy 低，非矩阵乘法 FLOPs 多。</td><td>瓶颈：Tensor Core 等待线程束加载和计算 softmax。</td><td>瓶颈：Tensor Core 翻倍，exp 单元无变化，softmax 成为瓶颈。</td></tr>
+<tr><td>改进：在共享内存中对 Q、K、V 分块，使用在线 softmax。</td><td>改进：沿序列拆分工作，减少重新缩放。</td><td>改进：TMA、线程束专门化、softmax 与 GEMM 重叠、FP8。</td><td>改进：用 TMEM 存累加器，部分 exp 改用 FMA 单元。</td></tr>
+<tr><td>注意力快 2–4 倍，内存用量随长度线性增长。</td><td>约为 FA1 的 2 倍，最高约达 A100 峰值的 70%。</td><td>FP16 达 H100 峰值约 75%。</td><td>在 B200 上快于 cuDNN attention。</td></tr></tbody></table>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Dao 等 2022；Dao 2023；Shah 等 2024；Dao 等 2025</span><span>36</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>持久化内核：每个 SM 上的一个线程块处理多个数据块</h2>
+  <div class="columns"><div><h3>问题</h3><p>矩阵乘法切成 160 个输出分块，各分配一个线程块。GPU 有 132 个 SM，需要两轮。第二轮只有 28 块，104 个 SM 空闲。每个线程块都要重新执行初始化。 </p></div><div><h3>解决方案</h3><p></p><p><b>普通启动</b>：每个分块对应一个线程块。第一轮 132 块填满 SM，第二轮 28 块，104 个 SM 空闲。</p><p><b>持久化内核</b>：132 个线程块留在原位，逐个取分块。</p><table><thead><tr><th scope="col">时间 →</th><th scope="col">起步</th><th scope="col">重叠 1</th><th scope="col">重叠 2</th><th scope="col">收尾</th></tr></thead><tbody>
+<tr><td>计算</td><td>分块 0</td><td>分块 1</td><td>分块 2</td><td></td></tr>
+<tr><td>写出</td><td></td><td>分块 0</td><td>分块 1</td><td>分块 2</td></tr></tbody></table><p>Stream-K 把分块切得更小，让所有 SM 一起结束。</p></div></div><p class="flow">每个 SM 启动一个线程块，让它循环处理分块。这样消除了空闲轮次，初始化只执行一次。CUTLASS 和 DeepGEMM 采用了这一方法。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Osama 等，Stream-K，PPoPP 2023；NVIDIA CUTLASS 3.x，2024</span><span>39</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>Split-KV 将解码工作均衡分到各个 SM</h2>
+  <div class="columns"><div><h3>问题</h3><p>解码时每个请求只有一个查询 token，仅按批次 × 注意力头切分会让部分 SM 空闲。请求间的 KV 长度可相差 100 倍，KV 页分散在 HBM 中。</p></div><div><h3>解决方案</h3><p></p><table><thead><tr><th scope="col">请求的 KV 页（示意）</th><th scope="col">Split-KV：每 SM 4 页</th></tr></thead><tbody>
+<tr><td>R1：8 页</td><td>SM0：4 页 R1</td></tr>
+<tr><td>R2：2 页</td><td>SM1：4 页 R1</td></tr>
+<tr><td>R3：6 页</td><td>SM2：4 页 R3</td></tr>
+<tr><td></td><td>SM3：2 页 R3 + 2 页 R2</td></tr></tbody></table><p>为每个请求合并部分结果 (m, ℓ, O)，与在线 softmax 中的合并方式相同。</p><p>分页 KV 表示为块稀疏行。固定网格可用于 CUDA Graph。</p></div></div><p class="flow">FlashInfer（MLSys 2025 杰出论文）结合了块稀疏 KV、JIT 特化内核和此调度器。vLLM 和 SGLang 均采用它。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Dao 等，Flash-Decoding，2023；Ye 等，FlashInfer，MLSys 2025</span><span>40</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>CUDA Graph：记录一次，用一次调用重放全部启动</h2>
+  <div class="columns"><div><h3>问题</h3><p>解码一个 token 要执行几十个小内核。每次启动消耗几微秒的 CPU 和驱动时间，GPU 在内核间等待。</p></div><div><h3>解决方案</h3><p></p><p class="flow">普通流：CPU 逐个启动内核，GPU 时间线上有空档</p><p class="flow">CUDA Graph：CPU 启动一次图，GPU 连续执行所有内核，更早完成</p><pre><code>cudaStreamBeginCapture(s, mode);  // record one step
+  …launch the kernels…; cudaStreamEndCapture(s, &amp;g);
+cudaGraphInstantiate(&amp;e, g, 0); cudaGraphLaunch(e, s);</code></pre></div></div><p class="flow">捕获一次解码步骤，此后每个 token 都重放它。vLLM 和 SGLang 采用了这一方法。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA 编程指南：CUDA Graph》，2025</span><span>41</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>程序化依赖启动（PDL）提前启动下一内核</h2>
+  <div class="columns"><div><h3>问题</h3><p>默认情况下，同一流中的内核 B 要等内核 A 完全结束并完成内存写回。解码每个 token 都运行许多微秒级内核，启动延迟、序言和各内核的尾部耗时不断累积。</p></div><div><h3>解决方案</h3><p></p><p class="flow">默认：内核 A → 间隙 → B 的序言 → 内核 B</p><p class="flow">PDL：A 提前触发 B 的序言。B 等到同步点才继续执行主体。</p><pre><code>A: cudaTriggerProgrammaticLaunchCompletion();
+B: cudaGridDependencySynchronize();</code></pre></div></div><p class="flow">PDL 需要 Hopper（SM 9.0）或更新架构。它缩短解码中的内核间隙，也可用于 CUDA Graph。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA 编程指南》§4.5，2025</span><span>42</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>巨型内核一次启动就运行整个模型</h2>
+  <div class="columns"><div><h3>问题</h3><p>Llama-3.2-1B 以批大小 1 解码时，每个 token 要运行约 7 个内核/层 × 16 层。每到边界，GPU 要先完成当前内核，再为下一内核读取权重。vLLM 和 SGLang 用到约 50% 的 H100 带宽。</p></div><div><h3>解决方案</h3><p></p><p><b>每算子一个内核</b>：每个启动边界都有气泡。</p><p class="flow">归一化 → QKV → 注意力 → 输出投影 → FFN</p><p><b>巨型内核</b>：保留同一算子序列，在执行当前算子时加载下一算子的权重。</p><p>组成：GPU 上的解释器、每 SM 指令队列、用于权重的分页共享内存、用于依赖的全局计数器。</p></div></div><p class="flow">Hazy Research 的巨型内核在批大小 1 时达到 H100 带宽的 78%，每用户吞吐量约为 SGLang 的 1.5 倍。Mirage MPK 可自动编译这类任务图。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Spector、Juravsky 等，Look Ma, No Bubbles!，Hazy Research 2025；Mirage MPK，2025</span><span>43</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>融合集合通信，隐藏张量并行的通信开销</h2>
+  <div class="columns"><div><h3>问题</h3><p>张量并行将每层分到 8 块 GPU。每次分片 GEMM 前后分别加入 AllGather 和 ReduceScatter。使用独立内核时，GEMM 要等整个集合操作完成。</p></div><div><h3>解决方案</h3><p></p><p class="flow">独立内核：GEMM（全部分块） → ReduceScatter</p><p>融合：每个分块的尾部运算直接将结果写到目标 GPU。</p><table><thead><tr><th scope="col">时间 →</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody>
+<tr><td>计算</td><td>t0</td><td>t1</td><td>t2</td><td>t3</td><td>t4</td><td>t5</td><td></td></tr>
+<tr><td>NVLink</td><td></td><td>t0</td><td>t1</td><td>t2</td><td>t3</td><td>t4</td><td>t5</td></tr></tbody></table><p>AllGather + GEMM：分块所需的行一到就开始计算。通过 NVLink 或 NVSHMEM 直接写对端，无需额外内核。</p></div></div><p class="flow">FLUX 最多将 96% 的通信与计算重叠。在 8 块 GPU 上，相较 vLLM，预填充最高达 1.66 倍，解码最高达 1.30 倍。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Chang 等，FLUX，arXiv:2406.06858，2024</span><span>44</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>将 MoE 全互换通信与计算重叠</h2>
+  <div class="columns"><div><h3>问题</h3><p>每个 MoE 层把每个 token 发给其他 GPU 上排名前 8 的专家，再收集输出。串行执行时，分发和合并让 Tensor Core 空闲，NCCL 内核还占用计算所需的 SM。</p></div><div><h3>解决方案</h3><p></p><p class="flow">串行：分发 → 专家 GEMM → 合并 → 下一层注意力</p><table><thead><tr><th scope="col">DeepEP：两个微批次重叠</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody>
+<tr><td>SM</td><td>注意力 A</td><td>注意力 B</td><td>专家 A</td><td>专家 B</td><td></td></tr>
+<tr><td>网络</td><td></td><td>分发 A</td><td>分发 B</td><td>合并 A</td><td>合并 B</td></tr></tbody></table><p>基于钩子的传输由 NIC 执行，无需占用 SM。用 FP8 分发、BF16 合并，并支持 NVLink → RDMA 转发。</p></div></div><p class="flow">DeepEP 的持续分发吞吐量在节点内 NVLink 上约为 153 GB/s，跨节点 RDMA 上约为 43 GB/s，接近链路峰值。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>DeepSeek-AI，DeepEP，2025；DeepSeek-V3，arXiv:2412.19437，2024</span><span>45</span></footer>
+</section>
+<section class="dense" hidden>
+  <p class="advanced">进阶内容 · 可略读或自行深入</p><h2>Agent 成为新的编译器</h2>
+  <div class="columns"><div><h3>问题</h3><p>每一代 GPU（TMA、TMEM、FP4）和每种注意力变体都需要新的手工调优内核，能编写这些内核的工程师很少。生成的内核可能因为测试覆盖不足或钻了评测框架的空子而显得很快。</p></div><div><h3>解决方案</h3><p></p><p class="flow">Agent 编写内核（CUDA、Triton、CuTe DSL） → 编译（nvcc、ptxas 错误） → 多种形状与 PyTorch 参考实现核对 → 分析运行时间和 Nsight 计数器 → 反馈给 Agent</p><p>fast<sub>p</sub>：结果正确且速度超过 PyTorch 的 p 倍的任务占比。静态检查剔除有竞态的调度。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Ouyang 等，KernelBench，2025；AutoMegaKernel，arXiv:2606.09682，2026</span><span>46</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>内核进展小结</h2>
+  <ol>
+<li><b>内核内部</b>：让 Tensor Core 持续有活可做。融合尾部运算，按块做 FP8/FP4 缩放，把线程束分为生产者和消费者，并把一部分工作移出最慢的单元。</li>
+<li><b>跨 SM 和内核启动</b>：减少空闲。持久化 CTA 与 Split-KV 均衡各 SM 的负载，PDL 与巨型内核缩短内核间隙。</li>
+<li><b>跨 GPU</b>：隐藏通信。将张量并行集合通信融入 GEMM 分块，让 MoE 全互换与专家计算重叠。</li>
+<li><b>编写内核</b>：自动搜索。Agent 编写并分析候选内核，通过多种形状上的正确性检查筛选。</li>
+</ol>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>47</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>AI 硬件面临的挑战</h2>
+  <div class="columns"><div><h3>网络 · 跨节点慢 9 倍</h3><p>Llama 3 70B，32K token 提示词的 KV 缓存交接。</p><table><thead><tr><th scope="col">链路</th><th scope="col">用时</th></tr></thead><tbody>
+<tr><td>NVLink（H100）</td><td>24 ms</td></tr>
+<tr><td>400G NIC</td><td>215 ms</td></tr></tbody></table><h3>功耗 · 常规机架的 8 倍</h3><p>每个机架的功耗<sup>2</sup>。</p><table><thead><tr><th scope="col">机架</th><th scope="col">功耗</th></tr></thead><tbody>
+<tr><td>常规</td><td>15 kW</td></tr>
+<tr><td>HGX B200</td><td>60 kW</td></tr>
+<tr><td>GB200 NVL72</td><td>120 kW</td></tr></tbody></table></div><div><h3>可靠性 · 每 3 小时故障 1 次<sup>1</sup></h3><p>Llama 3 训练期间 419 次中断的原因。</p><table><thead><tr><th scope="col">原因</th><th scope="col">比例</th></tr></thead><tbody>
+<tr><td>GPU 故障</td><td>30%</td></tr>
+<tr><td>HBM3 内存</td><td>17%</td></tr>
+<tr><td>网络</td><td>8%</td></tr></tbody></table><h3>冷却和用水</h3><p>GB200 NVL72 机架需要液冷<sup>2</sup>。训练 GPT-3 消耗淡水 700,000 L<sup>3</sup>。预计 2027 年 AI 取水 42 亿–66 亿 m³<sup>3</sup>。</p></div></div>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>1 <a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models</a> · 2 <a href="https://intuitionlabs.ai/articles/nvidia-hgx-data-center-requirements">NVIDIA HGX Platform: Data Center Physical Requirements Guide</a> · 3 <a href="https://arxiv.org/abs/2304.03271">Making AI Less “Thirsty”</a></span><span>48</span></footer>
+</section>
+<section hidden>
+  <h2>下节课</h2>
+
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>49</span></footer>
+</section>
+<section class="divider" hidden>
+  <h2>选读</h2>
+  <p>优化 GPU 代码</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span></span><span>50</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>优化 GPU 代码：一个内核可以同时实现四个目标</h2>
+  <div class="columns"><div><h3>减少数据搬运</h3><p>每个结果搬运更少的字节。例如合并内存访问、分块、融合。</p><h3>增加可并行的工作</h3><p>给每个 SM 足够的独立工作。例如 Split-K、独立累加器。</p></div><div><h3>隐藏等待时间</h3><p>加载时让计算单元继续工作。例如异步拷贝、线程束专门化。</p><h3>使用更快的指令</h3><p>把相同的数学运算交给成本更低的硬件路径。例如 Tensor Core、较低精度。</p></div></div><p class="flow">这些方法可以叠加。高性能 GEMM 会合并加载、对分块使用双缓冲，并使用 Tensor Core。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA C++ 最佳实践指南》；NVIDIA，CUTLASS 文档</span><span>51</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>优化内存流量：少搬运，多复用</h2>
+  <table><thead><tr><th scope="col">技术</th><th scope="col">核心思路</th><th scope="col">示例</th></tr></thead><tbody>
+<tr><td>合并内存访问</td><td>相邻线程读连续地址</td><td>线程 i 读 x[i]，避免跨步读取 x[32·i]</td></tr>
+<tr><td>共享内存分块</td><td>数据块只加载一次，由协作线程复用</td><td>多个输出复用同一矩阵分块</td></tr>
+<tr><td>寄存器分块</td><td>每个线程利用寄存器计算多个输出</td><td>每个线程有多个累加器</td></tr>
+<tr><td>内核融合</td><td>就地使用中间结果，省去 HBM 往返</td><td>一个内核内完成矩阵乘法、加偏置和激活</td></tr>
+<tr><td>填充 / 地址重排</td><td>调整共享内存布局以避免存储体冲突</td><td>转置分块从 32×32 改为 32×33</td></tr>
+<tr><td>缓存感知排序</td><td>把能复用缓存数据的线程块安排在一起</td><td>把读取同一输入的输出分块分组</td></tr></tbody></table>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA C++ 最佳实践指南》；NVIDIA，《CUDA C++ 编程指南》</span><span>52</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>隐藏等待并增加并行，让各 SM 持续发射指令</h2>
+  <table><thead><tr><th scope="col">技术</th><th scope="col">核心思路</th><th scope="col">示例</th></tr></thead><tbody>
+<tr><td>异步拷贝与双缓冲</td><td>计算当前分块时加载下一分块</td><td>GEMM 交替使用两块共享内存缓冲区</td></tr>
+<tr><td>指令级并行</td><td>前序指令等待时发射独立指令</td><td>使用多个独立累加器，打破单一依赖链</td></tr>
+<tr><td>线程束专门化</td><td>不同线程束担任不同的流水线角色</td><td>生产者线程束加载，消费者线程束执行 MMA</td></tr>
+<tr><td>Split-K / 切分归约</td><td>将长归约分给更多执行单元，再合并</td><td>解码时把长 KV 序列分给多个线程块</td></tr>
+<tr><td>线程束内通信</td><td>同一线程束内通过寄存器交换值</td><td>基于 shuffle 的线程束求和或求最大值</td></tr></tbody></table><p>代价：Split-K 增加合并步骤，流水化增加缓冲区和同步操作。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，CUTLASS 文档；NVIDIA，《CUDA C++ 编程指南》</span><span>53</span></footer>
+</section>
+<section class="dense" hidden>
+  <h2>降低计算成本：用更快的指令做相同的运算</h2>
+  <table><thead><tr><th scope="col">技术</th><th scope="col">核心思路</th><th scope="col">示例</th></tr></thead><tbody>
+<tr><td>映射到 Tensor Core</td><td>将矩阵运算组织成硬件支持的分块和布局</td><td>用 MMA 指令取代标量 FMA</td></tr>
+<tr><td>降低精度</td><td>减少存储和搬运字节数，硬件支持时还能加速运算</td><td>FP16/BF16 输入，FP32 累加</td></tr>
+<tr><td>展开与特化</td><td>编译时固定结构，减少运行时工作</td><td>为一种头维度或掩码类型生成内核</td></tr>
+<tr><td>减少分支分歧</td><td>让同一线程束的线程走同一路径</td><td>将控制流相近的任务分组</td></tr>
+<tr><td>自动调优</td><td>针对每种负载形状实测多个方案</td><td>搜索分块大小、线程束数量和流水线深度</td></tr></tbody></table><p>两项独立选择：使用 Tensor Core 要匹配运算形状，选用低精度要保证计算准确性。</p>
+  <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>NVIDIA，《CUDA C++ 编程指南》；NVIDIA，CUTLASS 文档</span><span>54</span></footer>
+</section>
+</main>
+<nav aria-label="幻灯片控制">
+  <button id="previous" type="button">上一页</button>
+  <output id="page" aria-live="polite"></output>
+  <button id="next" type="button">下一页</button>
+  <button id="print" type="button">打印 / 导出 PDF</button>
+  <a href="../../origin-doc/slides/10_llm_serving_basics_2b.pdf">英文原件</a>
+</nav>
+<script src="../_template/slides.js" defer></script>
+</html>
