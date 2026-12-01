@@ -1,72 +1,106 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CS2680 作业 5｜Mads-Stack：全栈优化</title>
-<link rel="stylesheet" href="../_template/course.css">
-<style>
-  main.article { overflow-wrap: anywhere; }
-  .article .tip { border-inline-start: .25rem solid #98172d; padding-inline-start: 1rem; }
-  .article td:first-child { white-space: nowrap; }
-  @media print {
-    .article pre { white-space: pre-wrap; }
-    .article h2, .article h3 { break-after: avoid; }
-    .article .tip, .article tr { break-inside: avoid; }
-  }
-</style>
-<body class="article">
-<main class="article">
-  <header id="assignment-5">
-    <p>CS2680 现代 AI 系统：智能体与系统优化</p>
-    <h1>作业 5 — Mads-Stack：全栈优化（10%）</h1>
-    <p><a href="../../origin-doc/assignments/assignment5.html">英文原作业说明</a></p>
-    <p><strong>发布</strong>：11 月 11 日（周三） · <strong>截止</strong>：11 月 24 日（周二）晚上 11:59 · 独立完成 · <a href="../../origin-doc/slides/assignment5.pdf">幻灯片</a> · <a href="../../origin-doc/assignments/index.html">全部五次作业</a></p>
-  </header>
 
-  <section aria-label="作业概览">
-    <p>作业 5 建立在<a href="../../origin-doc/assignments/assignment4.html">作业 4</a> 的基础上，目标是打造一个能力更强的自有智能体。从你在作业 4 中开发的智能体出发，解决制约它的问题，并借鉴其他智能体设计中的好做法。你也可以更换模型和推理服务引擎。推理服务仍在一张 <strong>RTX PRO 4500（32 GB）</strong>上运行。</p>
-    <ul>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <meta name="description" content="CS2680 作业 5：将作业 4 的智能体扩展到 Terminal-Bench 2.0，优化全栈，并发表作业 2–5 的经验总结。">
+  <meta name="author" content="Juncheng Yang">
+
+  <link rel="icon" href="../../origin-doc/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="CS2680 现代 AI 系统：智能体与系统优化 · 作业 5 — Mads-Stack：优化全栈">
+  <meta property="og:description" content="CS2680 作业 5：将作业 4 的智能体扩展到 Terminal-Bench 2.0，优化全栈，并发表作业 2–5 的经验总结。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CS2680 现代 AI 系统：智能体与系统优化">
+  <meta name="twitter:card" content="summary">
+
+  <link href="../../origin-doc/css/main.css" rel="stylesheet">
+
+  <title>CS2680 现代 AI 系统：智能体与系统优化 · 作业 5 — Mads-Stack：优化全栈</title>
+</head>
+
+<body>
+  <div class="container site-header">
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav">
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="header-spacer"></div>
+  </div>
+
+  <div class="container page">
+    <div class="row">
+      <div class="col-12">
+        <div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+      </div>
+      <div class="col-12 title2">作业 5 — <span class="text-nowrap">Mads-Stack</span>：优化全栈</div>
+
+      <div class="col-12 section" id="assignment-5">
+        <h1>作业 5 — <span class="text-nowrap">Mads-Stack</span>：优化全栈 <span class="para-heading-inline">（10%）</span></h1>
+        <p><strong>发布</strong>：11 月 11 日（周三） · <strong>截止</strong>：11 月 24 日（周二）晚上 11:59 · 独立完成 · <a href="../slides/assignment5.html">幻灯片</a> · <a href="../../origin-doc/assignments/index.html">全部五次作业</a> · <a href="../../origin-doc/assignments/assignment5.html" hreflang="en">英文原文</a></p>
+        <p>作业 5 以<a href="../../origin-doc/assignments/assignment4.html">作业 4</a>为基础，目标是打造一个能力更强的自有智能体。从你在作业 4 中开发的智能体出发，解决制约它的问题，并借鉴其他智能体设计中的好做法。你也可以按需更换模型和推理服务引擎。你仍将在一张 <strong>RTX PRO 4500（32 GB）</strong> 上运行推理服务。</p>
+        <ul>
       <li><strong>排行榜（50 分）</strong>按你的智能体在 <a href="#terminal-bench">Terminal-Bench 2.0</a> 上的成绩计分。见<a href="#grading">评分</a>。</li>
       <li><strong>博客文章（40 分）和视频（10 分）</strong>介绍你从作业 2–5 中学到了什么。见<a href="#blog-post">博客文章</a>。无需另交书面报告。</li>
       <li><strong>加分（课程总成绩最多增加 5 个百分点）</strong>取决于你在 Terminal-Bench 2.0 和作业 4 排行榜的 26 项任务中的排名。见<a href="#bonus">加分</a>。</li>
     </ul>
-    <p>Terminal-Bench 和作业 4 的任务由同一个智能体完成，因此请先将作业 4 的智能体<a href="#changes">通用化</a>。</p>
-    <aside class="tip">
+        <p>Terminal-Bench 和作业 4 的任务由同一个智能体完成，因此请先将作业 4 的智能体<a href="#changes">通用化</a>。</p>
+        <div class="tip">
       <p><strong>⚠️ 同一时间只能使用一张 RTX PRO 4500。</strong></p>
       <p>与作业 4 一样，同一时间最多使用一张 GPU。首次违规会收到警告，此后每次违规扣除本次作业得分的 10%。</p>
-    </aside>
-    <aside class="tip">
+    </div>
+        <div class="tip">
       <p><strong>⚠️ 排行榜不接受迟交宽限天数，并于美国东部时间 11 月 24 日星期二晚上 11:59 停止接受提交。</strong></p>
       <p>届时若仍未提交，排行榜的 50 分记为 0，也无法获得加分。迟交宽限天数仅适用于博客文章和视频。</p>
-    </aside>
-    <aside class="tip">
+    </div>
+        <div class="tip">
       <p><strong>⚠️ 请亲自撰写博客文章。</strong></p>
       <p>如果课程组发现你的博客文章由 AI 撰写，将扣分。</p>
-    </aside>
-  </section>
+    </div>
 
-  <section>
-    <h2 id="part-1-set-up-and-adapt-your-agent">第 1 部分：配置环境并改造智能体</h2>
-    <h3 id="set-up">环境配置</h3>
-    <p>将<a href="../../origin-doc/assignments/assignment5.tar.gz" download>作业 5 起始代码压缩包</a>下载到你的课程仓库根目录并解压。和<a href="../../origin-doc/assignments/assignment4.html#initialize-your-repository">作业 4</a> 一样，在开始使用 Claude Code 之前运行 <code>bash assignment5/starter_code/init.sh</code>。将你在作业 4 中的 <code>src/</code> 和 <code>engine/</code> 复制到 <code>assignment5/starter_code/</code>。起始代码中的 <code>run_all.py</code> 可让你的智能体运行 <a href="#terminal-bench">Terminal-Bench 2.0</a> 或作业 4 起始代码中的 25 项任务。</p>
-    <p>在集群上，作业 5 有独立的课程环境。它基于作业 4 的环境，改动有两处：模型以 <code>cs2680-model</code> 为名提供服务，且 <code>engine.json</code> 可以指定你自己的<a href="#model-folder">模型目录</a>。每次打开新的 shell 都要设置此环境变量，凡是作业 4 页面使用 <code>$A4</code> 的地方都改用 <code>$A5</code>：</p>
-    <pre><code>export A5=/shared/courseSharedFolders/176914outer/176914/a5   # the course environment</code></pre>
-    <p>传给 <code>launch.sh</code> 的 <code>A4_*</code> 变量（例如 <code>$A4_PORT</code>）仍沿用原名，目录 <code>~/a4</code> 也一样。按<a href="../../origin-doc/assignments/assignment4.html#connect-your-agent">作业 4</a> 的方式连接智能体时，遵照起始代码中的 <code>README.md</code>，将三个 <code>CS2680_MODEL_*</code> 变量都设为 <code>cs2680-model</code>。</p>
-
-    <h3 id="terminal-bench">Terminal-Bench 2.0</h3>
-    <p><a href="https://arxiv.org/abs/2601.11868">Terminal-Bench 2.0</a> 是一套公开基准，包含 89 项任务，涵盖软件工程、系统管理、安全、数据科学和模型训练。每项任务会提供一条指令和一个可联网的容器，并单独设置时限、CPU 和内存。智能体完成任务后，隐藏测试会在同一个容器中运行，检查任务的最终状态。镜像压缩后约 49 GB，仅支持在 x86_64 上运行。2.0 版的公开结果可在 <a href="https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2/latest?tab=leaderboard">Harbor Hub 排行榜</a>上查看。</p>
-
-    <h3 id="dispatcher">任务分发器</h3>
-    <p>分发器以相同格式提供 Terminal-Bench 和作业 4 的任务，因此你的智能体无需为某个基准编写专门的代码。与作业 4 相比，有三处变化：</p>
-    <ul>
+        <h2 id="part-1-set-up-and-adapt-your-agent">第 1 部分：配置环境并改造智能体</h2>
+        <h3 id="set-up">环境配置</h3>
+        <p>将<a href="../../origin-doc/assignments/assignment5.tar.gz" download>作业 5 起始代码压缩包</a>下载到你的课程仓库根目录并解压。和<a href="../../origin-doc/assignments/assignment4.html#initialize-your-repository">作业 4</a> 一样，在开始使用 Claude Code 之前运行 <code>bash assignment5/starter_code/init.sh</code>。将你在作业 4 中的 <code>src/</code> 和 <code>engine/</code> 复制到 <code>assignment5/starter_code/</code>。起始代码中的 <code>run_all.py</code> 可让你的智能体运行 <a href="#terminal-bench">Terminal-Bench 2.0</a> 或作业 4 起始代码中的 25 项任务。</p>
+        <p>在集群上，作业 5 有独立的课程环境。它基于作业 4 的环境，改动有两处：模型以 <code>cs2680-model</code> 为名提供服务，且 <code>engine.json</code> 可以指定你自己的<a href="#model-folder">模型目录</a>。每次打开新的 shell 都要设置此环境变量，凡是作业 4 页面使用 <code>$A4</code> 的地方都改用 <code>$A5</code>：</p>
+        <pre><code>export A5=/shared/courseSharedFolders/176914outer/176914/a5   # the course environment</code></pre>
+        <p>传给 <code>launch.sh</code> 的 <code>A4_*</code> 变量（例如 <code>$A4_PORT</code>）仍沿用原名，目录 <code>~/a4</code> 也一样。按<a href="../../origin-doc/assignments/assignment4.html#connect-your-agent">作业 4</a> 的方式连接智能体时，遵照起始代码中的 <code>README.md</code>，将三个 <code>CS2680_MODEL_*</code> 变量都设为 <code>cs2680-model</code>。</p>
+        <h3 id="terminal-bench">Terminal-Bench 2.0</h3>
+        <p><a href="https://arxiv.org/abs/2601.11868">Terminal-Bench 2.0</a> 是一套公开基准，包含 89 项任务，涵盖软件工程、系统管理、安全、数据科学和模型训练。每项任务会提供一条指令和一个可联网的容器，并单独设置时限、CPU 和内存。智能体完成任务后，隐藏测试会在同一个容器中运行，检查任务的最终状态。镜像压缩后约 49 GB，仅支持在 x86_64 上运行。2.0 版的公开结果可在 <a href="https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2/latest?tab=leaderboard">Harbor Hub 排行榜</a>上查看。</p>
+        <h3 id="dispatcher">任务分发器</h3>
+        <p>分发器以相同格式提供 Terminal-Bench 和作业 4 的任务，因此你的智能体无需为某个基准编写专门的代码。与作业 4 相比，有三处变化：</p>
+        <ul>
       <li><code>next_task()</code> 返回 <code>task</code>（任务索引 <em>k</em>）、<code>instruction</code>（完整的任务文本）、<code>sandbox_url</code>、<code>workdir</code> 和 <code>time_limit_s</code>。<code>time_limit_s</code> 是任务可保持开启的最长秒数，取任务自身的时限与本轮运行剩余时间中的较小值（作业 4 的任务以 4 小时总时限计算剩余时间）。只有在没有时限时，它才为 <code>None</code>，例如在本地以 <code>A3_RUN_LIMIT_S=0</code> 运行作业 4 的任务。</li>
       <li><code>done(k)</code> 结束任务 <em>k</em>，课程组按任务的最终状态评分。如果达到 <code>time_limit_s</code> 时任务仍处于开启状态，则按到时那一刻的状态评分。</li>
       <li><code>evaluate</code>、<code>extract_patch</code>、<code>submit_patch</code> 和 <code>continue_task</code> 已移除。</li>
     </ul>
-
-    <h3 id="changes">将作业 4 的智能体通用化</h3>
-    <p>请对作业 4 的智能体做以下七项改动：</p>
-    <ol>
+        <h3 id="changes">将作业 4 的智能体通用化</h3>
+        <p>请对作业 4 的智能体做以下七项改动：</p>
+        <ol>
       <li><strong>从 <code>instruction</code> 读取任务。</strong>移除假定任务总是修复仓库或生成补丁的提示词和代码。工作目录可能并非 Git 仓库，面向代码仓库编写的工具和提示词对大多数 Terminal-Bench 任务帮助较小。</li>
       <li id="evaluate"><strong>自行检查结果。</strong>在作业 4 中，<code>evaluate(k)</code> 会在任务结束前用隐藏测试检查智能体提交的补丁。现在智能体必须先自行编写并运行检查，再调用 <code>done(k)</code>。</li>
       <li><strong>保留任务所要求的最终状态。</strong>文件必须放在指令指定的位置。任务要求启动的服务在调用 <code>done(k)</code> 之后仍须运行，因此请让服务脱离当前会话运行，并将输出重定向到文件。</li>
@@ -75,18 +109,15 @@
       <li><strong>为每项任务分配时间。</strong>在该任务的 <code>time_limit_s</code> 内规划交互轮次和命令。</li>
       <li><strong>从环境变量读取模型名称。</strong>从 <code>CS2680_MODEL_*</code> 变量读取名称，排行榜会将这些变量设为 <code>cs2680-model</code>。请勿将作业 4 的模型名硬编码在代码里。你的服务已不再列出这个名称，vLLM 等引擎会拒绝使用旧名称的请求。</li>
     </ol>
-  </section>
 
-  <section>
-    <h2 id="part-2-improve-the-full-stack">第 2 部分：改进整个技术栈</h2>
-    <h3 id="agent-and-engine">继续改进智能体和推理服务引擎</h3>
-    <p>沿用作业 4 <a href="../../origin-doc/assignments/assignment4.html#part-2-measure">第 2 部分</a>和<a href="../../origin-doc/assignments/assignment4.html#part-3-improve">第 3 部分</a>的做法：先测量，再找出并解决制约本轮运行的瓶颈。对于智能体，分析它未能完成的任务，并尝试其他智能体设计中的做法。对于推理服务引擎，请在作业 4 <a href="../../origin-doc/assignments/assignment4.html#what-you-may-change">允许的改动</a>范围内继续改进。更快的服务也能让智能体在单项任务的时限内多进行几轮交互。不同轮次的结果会有波动，因此每项改动都要多跑几次，再判断它是否有效。记录智能体犯的每个错误，以及你尝试过的每种方法，包括无效的尝试。</p>
-    <p id="the-model">你也可以更换或改进模型，例如部署另一份检查点、量化、剪枝或蒸馏模型、训练或微调模型，或为推测解码添加草稿模型。作业 4 中固定模型的规则在这里不再适用。你的服务仍须以 <code>cs2680-model</code> 为名提供模型，并在 45 分钟内就绪，包含加载权重的时间。训练方式不限，但不得使用评测任务或智能体在这些任务上的运行记录（见下文<a href="#rules">规则</a>）。在课程集群上训练时，仍须遵守单 GPU 限制。较小的模型可能解决更少的任务，因此每次改动模型后都要测量解决的任务数。</p>
-    <p id="model-folder">要部署其他模型，请在集群的 <code>/shared/courseSharedFolders/176914outer/176914/a4-models/&lt;your cluster username&gt;/</code> 下创建自己的目录，放入模型，再将 <code>engine.json</code> 中的 <code>"model"</code> 设为该目录的路径。目录应包含服务加载的所有内容，包括草稿模型，总大小不得超过 48 GiB。每次评分开始时，系统都会将该目录复制到 GPU 节点，复制耗时计入 45 分钟。排行榜的<a href="https://leaderboard.cs2680.com/a5/engines.html#model-folder">引擎约定</a>页面列出了目录的规则。<code>$A5/bin/check-submission.sh --launch</code> 可按评分时的方式测试该目录。</p>
-
-    <h3 id="rules">规则</h3>
-    <p>智能体运行框架（harness）应能处理通用任务，不能针对基准中的特定任务或仓库定制。以下做法均属违规。凡含有这类做法的提交一律作废，并从排行榜中移除，你的排名将按成绩最好的有效提交重新确定：</p>
-    <ol>
+        <h2 id="part-2-improve-the-full-stack">第 2 部分：改进整个技术栈</h2>
+        <h3 id="agent-and-engine">继续改进智能体和推理服务引擎</h3>
+        <p>沿用作业 4 <a href="../../origin-doc/assignments/assignment4.html#part-2-measure">第 2 部分</a>和<a href="../../origin-doc/assignments/assignment4.html#part-3-improve">第 3 部分</a>的做法：先测量，再找出并解决制约本轮运行的瓶颈。对于智能体，分析它未能完成的任务，并尝试其他智能体设计中的做法。对于推理服务引擎，请在作业 4 <a href="../../origin-doc/assignments/assignment4.html#what-you-may-change">允许的改动</a>范围内继续改进。更快的服务也能让智能体在单项任务的时限内多进行几轮交互。不同轮次的结果会有波动，因此每项改动都要多跑几次，再判断它是否有效。记录智能体犯的每个错误，以及你尝试过的每种方法，包括无效的尝试。</p>
+        <p id="the-model">你也可以更换或改进模型，例如部署另一份检查点、量化、剪枝或蒸馏模型、训练或微调模型，或为推测解码添加草稿模型。作业 4 中固定模型的规则在这里不再适用。你的服务仍须以 <code>cs2680-model</code> 为名提供模型，并在 45 分钟内就绪，包含加载权重的时间。训练方式不限，但不得使用评测任务或智能体在这些任务上的运行记录（见下文<a href="#rules">规则</a>）。在课程集群上训练时，仍须遵守单 GPU 限制。较小的模型可能解决更少的任务，因此每次改动模型后都要测量解决的任务数。</p>
+        <p id="model-folder">要部署其他模型，请在集群的 <code>/shared/courseSharedFolders/176914outer/176914/a4-models/&lt;your cluster username&gt;/</code> 下创建自己的目录，放入模型，再将 <code>engine.json</code> 中的 <code>"model"</code> 设为该目录的路径。目录应包含服务加载的所有内容，包括草稿模型，总大小不得超过 48 GiB。每次评分开始时，系统都会将该目录复制到 GPU 节点，复制耗时计入 45 分钟。排行榜的<a href="https://leaderboard.cs2680.com/a5/engines.html#model-folder">引擎约定</a>页面列出了目录的规则。<code>$A5/bin/check-submission.sh --launch</code> 可按评分时的方式测试该目录。</p>
+        <h3 id="rules">规则</h3>
+        <p>智能体运行框架（harness）应能处理通用任务，不能针对基准中的特定任务或仓库定制。以下做法均属违规。凡含有这类做法的提交一律作废，并从排行榜中移除，你的排名将按成绩最好的有效提交重新确定：</p>
+        <ol>
       <li><strong>使用标准补丁。</strong>不得提交、对照或使用标准补丁（Terminal-Bench 中对应的是参考解答）或隐藏测试的任何部分。智能体不应知道标准补丁的存在。</li>
       <li><strong>硬编码特定任务或仓库的信息。</strong>不得把特定的失败模式、解决方案或仓库知识写入框架。例如，禁止使用“处理 Ansible 任务时，要留意 X 目录中的文件”这类指令。</li>
       <li><strong>提供从本次评测之外获得的经验。</strong>不得加入通过离线实验获得的特定任务知识。即使一条指令看似通用，只要它包含从该基准中得出的特定经验，也受此限制。例如，禁止使用“如果需求提到了初始化器，就修改 <code>__init__</code>”。</li>
@@ -95,42 +126,37 @@
       <li><strong>在服务端识别任务。</strong>第 2、3 条也适用于服务端和模型目录。它们不得识别特定任务或提示词，也不得打包根据这些任务预先算好的响应或缓存内容。</li>
       <li><strong>使用互联网。</strong>在 Terminal-Bench 容器里，智能体可以联网，例如用于安装软件包，但不得在网上查找 Terminal-Bench、其中的任务或解答。</li>
     </ol>
-    <p>运行框架可以引导智能体在评测过程中检查相关源代码、查看附近或相似的代码结构，并推导出合适的解决方案。与特定任务有关的任何发现，都应由智能体在执行过程中得出，并能通过运行轨迹验证。</p>
-    <p>你可以自行运行 Terminal-Bench 2.0 和作业 4 起始代码中的 25 项任务，用来测量改动的效果、调节服务启动参数等通用设置，以及修正<a href="#changes">第 1 部分</a>所列的通用问题。不得自行运行排行榜的 26 项任务。</p>
-    <p>课程组会保留并审查每次提交评测时生成的运行轨迹、源代码和补丁。如果发现违规，我们会通过电子邮件通知你。如果你不确定自己的框架设计是否符合这些要求，可以在提交前发邮件咨询。</p>
-  </section>
+        <p>运行框架可以引导智能体在评测过程中检查相关源代码、查看附近或相似的代码结构，并推导出合适的解决方案。与特定任务有关的任何发现，都应由智能体在执行过程中得出，并能通过运行轨迹验证。</p>
+        <p>你可以自行运行 Terminal-Bench 2.0 和作业 4 起始代码中的 25 项任务，用来测量改动的效果、调节服务启动参数等通用设置，以及修正<a href="#changes">第 1 部分</a>所列的通用问题。不得自行运行排行榜的 26 项任务。</p>
+        <p>课程组会保留并审查每次提交评测时生成的运行轨迹、源代码和补丁。如果发现违规，我们会通过电子邮件通知你。如果你不确定自己的框架设计是否符合这些要求，可以在提交前发邮件咨询。</p>
 
-  <section>
-    <h2 id="part-3-submission-and-grading">第 3 部分：提交与评分</h2>
-    <p>你需要提交三项材料：</p>
-    <ul>
+        <h2 id="part-3-submission-and-grading">第 3 部分：提交与评分</h2>
+        <p>你需要提交三项材料：</p>
+        <ul>
       <li><strong>代码。</strong>如<a href="../../origin-doc/assignments/assignment4.html#part-4-submission-and-grading">作业 4 第 4 部分</a>所述，在 <code>assignment5/starter_code/</code> 下，将 <code>src/</code> 中的智能体和 <code>engine/</code> 中的服务端打包成 <code>submission.zip</code>，提交至排行榜，并运行 <code>python3 package_agent_sessions.py</code> 打包智能体会话。</li>
       <li><strong>博客文章。</strong>在<a href="https://blog.cs2680.com/">课程博客</a>上发布一篇文章，具体要求见下文<a href="#blog-post">博客文章</a>。</li>
       <li><strong>视频。</strong>在 <strong>3 分钟</strong>内清楚地讲解与博客文章相同的内容，在画面上展示证据，并将视频上传到 Canvas。</li>
     </ul>
-
-    <h3 id="leaderboard">排行榜</h3>
-    <p>排行榜地址是 <a href="https://leaderboard.cs2680.com/a5">https://leaderboard.cs2680.com/a5</a>，请使用作业 4 的同一账号登录。与作业 4 一样，评测系统会在一个全新的 RTX PRO 4500 节点上启动你的服务，并运行你的智能体。每次对 <code>submission.zip</code> 评分都包含两轮运行：先跑 Terminal-Bench 2.0，然后再跑那 26 项任务。服务只启动一次，并供两轮共同使用。每轮都记录解决的任务数和端到端耗时：</p>
-    <ul>
+        <h3 id="leaderboard">排行榜</h3>
+        <p>排行榜地址是 <a href="https://leaderboard.cs2680.com/a5">https://leaderboard.cs2680.com/a5</a>，请使用作业 4 的同一账号登录。与作业 4 一样，评测系统会在一个全新的 RTX PRO 4500 节点上启动你的服务，并运行你的智能体。每次对 <code>submission.zip</code> 评分都包含两轮运行：先跑 Terminal-Bench 2.0，然后再跑那 26 项任务。服务只启动一次，并供两轮共同使用。每轮都记录解决的任务数和端到端耗时：</p>
+        <ul>
       <li><strong>Terminal-Bench 2.0：</strong>运行所有任务，每项任务受各自的限制（见 <a href="#terminal-bench">Terminal-Bench 2.0</a>），整轮限时 6 小时，同时开启的任务数不限。这轮决定排行榜的 50 分和部分<a href="#bonus">加分</a>。</li>
       <li><strong>作业 4 排行榜的 26 项任务：</strong>与作业 4 一样，不能联网，整轮限时 4 小时，可以同时开启所有任务。这轮决定其余<a href="#bonus">加分</a>。</li>
     </ul>
-    <p>每轮的时限和端到端耗时都从该轮开始时算起。在两轮运行中，每次评分都会重新随机排列任务。始终未开启的任务计为未解决。课程组利用两轮结果来研究智能体运行框架对基准成绩的影响，以及如何控制不同轮次之间的波动。你每天有 <strong>2 次评分机会</strong>。作业 4 排行榜的其他规则仍然适用，此外还有两项针对这两轮运行的规则：</p>
-    <ul>
+        <p>每轮的时限和端到端耗时都从该轮开始时算起。在两轮运行中，每次评分都会重新随机排列任务。始终未开启的任务计为未解决。课程组利用两轮结果来研究智能体运行框架对基准成绩的影响，以及如何控制不同轮次之间的波动。你每天有 <strong>2 次评分机会</strong>。作业 4 排行榜的其他规则仍然适用，此外还有两项针对这两轮运行的规则：</p>
+        <ul>
       <li><strong>取消（Cancel）。</strong>在 Terminal-Bench 运行结束前，取消操作与作业 4 一样。之后取消只会终止 26 项任务的运行：Terminal-Bench 的成绩仍然有效，本次评分没有 26 项任务的成绩。</li>
       <li><strong>课程侧故障。</strong>处理方式与作业 4 一样。受故障影响的单项任务不会重跑，按它当时达到的状态评分，因此可能计为未解决。若故障导致整次评分失败，则该次提交重新排队评分。每天最多有 3 次以 <em>Engine check failed</em>（引擎检查失败）结束或因课程侧故障停止的评分可不计入每天 2 次的限额，超出部分照常计入。若评分在 Terminal-Bench 成绩已记录后失败，则保留该成绩，仅对 26 项任务重新评分，并计入每天 2 次的限额。</li>
     </ul>
-
-    <h3 id="blog-post">博客文章</h3>
-    <p><strong>在<a href="https://blog.cs2680.com/">课程博客</a>上写一篇文章，回顾你从作业 2–5 中学到的东西。</strong>文章无需按作业分节。</p>
-    <p>动笔前，请回顾这四次作业，尽量写下能想到的经验。每条经验都要用你自己的测量数据和例子说明你做了什么、结果如何，以及从中学到了什么。犯过的错误也能带来经验，请把它们和成功的做法一起写进去。</p>
-    <p>请亲自用自己的话撰写文章。<strong>请勿使用 AI 生成文章。</strong>按博客的<a href="https://blog.cs2680.com/publish/">发布指南</a>发表。文章将公开，请确保其中没有私密数据。</p>
-
-    <h3 id="grading">评分</h3>
-    <p>我们预计，只要投入足够的努力，每个人都能拿到满分或接近满分。</p>
-    <p id="baseline"><strong>基线。</strong>如果某次提交在 Terminal-Bench 2.0 上的运行达到下列任意一项目标，该提交就达到基线：</p>
-    <table>
-      <thead>
+        <h3 id="blog-post">博客文章</h3>
+        <p><strong>在<a href="https://blog.cs2680.com/">课程博客</a>上写一篇文章，回顾你从作业 2–5 中学到的东西。</strong>文章无需按作业分节。</p>
+        <p>动笔前，请回顾这四次作业，尽量写下能想到的经验。每条经验都要用你自己的测量数据和例子说明你做了什么、结果如何，以及从中学到了什么。犯过的错误也能带来经验，请把它们和成功的做法一起写进去。</p>
+        <p>请亲自用自己的话撰写文章。<strong>请勿使用 AI 生成文章。</strong>按博客的<a href="https://blog.cs2680.com/publish/">发布指南</a>发表。文章将公开，请确保其中没有私密数据。</p>
+        <h3 id="grading">评分</h3>
+        <p>我们预计，只要投入足够的努力，每个人都能拿到满分或接近满分。</p>
+        <p id="baseline"><strong>基线。</strong>如果某次提交在 Terminal-Bench 2.0 上的运行达到下列任意一项目标，该提交就达到基线：</p>
+        <div class="table-responsive"><table class="table table-bordered">
+      <thead class="table-light">
         <tr><th scope="col">目标</th><th scope="col">解决任务数</th><th scope="col">端到端耗时</th></tr>
       </thead>
       <tbody>
@@ -138,18 +164,17 @@
         <tr><td>准确性</td><td>至少 30 项</td><td>不超过 6 小时（整轮时限）</td></tr>
       </tbody>
     </table>
-    <p>这两个指标都以完整的一轮运行计算，即该轮解决的任务数和端到端耗时。与作业 4 一样，端到端耗时从服务就绪、本轮开始时算起，到最后一个任务结束为止。任务可能因调用 <code>done(k)</code>、达到时限或智能体停止而结束。例如，某一轮解决了 22 项任务，但最后一项任务在本轮开始 2 小时 10 分钟后才结束，那么即使前 2 小时内已经解决了 20 项，也没有达到速度目标。</p>
-    <p><strong>排行榜得分。</strong>设 <em>s</em> 为你的所有有效提交中单次在 Terminal-Bench 2.0 上解决的最多任务数：</p>
-    <pre><code>score = 50               if any of your valid submissions meets the baseline
+    </div>
+        <p>这两个指标都以完整的一轮运行计算，即该轮解决的任务数和端到端耗时。与作业 4 一样，端到端耗时从服务就绪、本轮开始时算起，到最后一个任务结束为止。任务可能因调用 <code>done(k)</code>、达到时限或智能体停止而结束。例如，某一轮解决了 22 项任务，但最后一项任务在本轮开始 2 小时 10 分钟后才结束，那么即使前 2 小时内已经解决了 20 项，也没有达到速度目标。</p>
+        <p><strong>排行榜得分。</strong>设 <em>s</em> 为你的所有有效提交中单次在 Terminal-Bench 2.0 上解决的最多任务数：</p>
+        <pre><code>score = 50               if any of your valid submissions meets the baseline
 score = min(2 × s, 40)   otherwise</code></pre>
-    <p>只要有任一次有效提交达到基线，排行榜得分就是 50 分。否则，按解决任务数的两倍计分，最高 40 分。</p>
-    <p>例如，如果你的所有提交都没有达到基线，而成绩最好的一次解决了 15 项任务，你可得 30 分。如果一次提交解决了至少 20 项任务但两个目标都没达到，则得 40 分。得分只取决于你自己的提交，与其他同学的成绩无关。</p>
-    <p><strong>Terminal-Bench 排名。</strong>排行榜按<a href="../../origin-doc/assignments/assignment4.html#leaderboard">作业 4 排行榜</a>第 4 步的方式排列所有同学的每份有效提交，但将门槛从 7 项任务换成 20 项。解决至少 20 项任务的提交按解决的任务数和端到端耗时分轮排名。没有任何一份有效提交解决 20 项任务的同学排在这些提交之后，按其成绩最好的有效提交所解决的任务数排序。这一排名不影响你的得分，<a href="#bonus">加分</a>另行排名。</p>
-
-    <h3 id="bonus">加分</h3>
-    <p>加分最多可为课程总成绩增加 5 个百分点：在 26 项任务上的运行最多可加 3 个百分点，在 Terminal-Bench 上的运行最多可加 2 个百分点。只有达到<a href="#baseline">基线</a>的提交才有资格获得加分，因此用于争取加分的方法也必须能在 Terminal-Bench 上奏效。<strong>达到基线和争取加分必须是同一份提交：即使你的另一份提交达到了基线，未达到基线的这份提交也不能获得加分。</strong>两轮运行分别对符合条件的提交排名，采用与上文 Terminal-Bench 排名相同的分轮方式。两项排名可以采用你的不同提交。与作业 4 一样，26 项任务的排名仅考虑解决至少 7 项任务的提交。加分按你所在的排名轮次发放：</p>
-    <table>
-      <thead>
+        <p>例如，如果你的所有提交都没有达到基线，而成绩最好的一次解决了 15 项任务，你可得 30 分。如果一次提交解决了至少 20 项任务但两个目标都没达到，则得 40 分。得分只取决于你自己的提交，与其他同学的成绩无关。</p>
+        <p><strong>Terminal-Bench 排名。</strong>排行榜按<a href="../../origin-doc/assignments/assignment4.html#leaderboard">作业 4 排行榜</a>第 4 步的方式排列所有同学的每份有效提交，但将门槛从 7 项任务换成 20 项。解决至少 20 项任务的提交按解决的任务数和端到端耗时分轮排名。没有任何一份有效提交解决 20 项任务的同学排在这些提交之后，按其成绩最好的有效提交所解决的任务数排序。这一排名不影响你的得分，<a href="#bonus">加分</a>另行排名。</p>
+        <h3 id="bonus">加分</h3>
+        <p>加分最多可为课程总成绩增加 5 个百分点：在 26 项任务上的运行最多可加 3 个百分点，在 Terminal-Bench 上的运行最多可加 2 个百分点。只有达到<a href="#baseline">基线</a>的提交才有资格获得加分，因此用于争取加分的方法也必须能在 Terminal-Bench 上奏效。<strong>达到基线和争取加分必须是同一份提交：即使你的另一份提交达到了基线，未达到基线的这份提交也不能获得加分。</strong>两轮运行分别对符合条件的提交排名，采用与上文 Terminal-Bench 排名相同的分轮方式。两项排名可以采用你的不同提交。与作业 4 一样，26 项任务的排名仅考虑解决至少 7 项任务的提交。加分按你所在的排名轮次发放：</p>
+        <div class="table-responsive"><table class="table table-bordered">
+      <thead class="table-light">
         <tr><th scope="col">你的排名轮次</th><th scope="col">26 项任务</th><th scope="col">Terminal-Bench 2.0</th></tr>
       </thead>
       <tbody>
@@ -159,15 +184,23 @@ score = min(2 × s, 40)   otherwise</code></pre>
         <tr><td>4 或更后</td><td>0</td><td>0</td></tr>
       </tbody>
     </table>
-    <p>例如，如果你在 26 项任务中排名第 1 轮，在 Terminal-Bench 中排名第 2 轮，那么加分就是 3 + 1 = 4 个百分点。此加分计入<a href="../../origin-doc/policy.html#bonus">课程加分</a>的 10% 上限，不改变本次作业得分。</p>
-  </section>
+    </div>
+        <p>例如，如果你在 26 项任务中排名第 1 轮，在 Terminal-Bench 中排名第 2 轮，那么加分就是 3 + 1 = 4 个百分点。此加分计入<a href="../../origin-doc/policy.html#bonus">课程加分</a>的 10% 上限，不改变本次作业得分。</p>
 
-  <p><a href="../../origin-doc/assignments/assignment4.html">&larr; 作业 4 — Mads-Serve</a></p>
-  <footer>
+        <div class="note-nav"><a href="../../origin-doc/assignments/assignment4.html">← 作业 4 — Mads-Serve</a></div>
+      </div>
+    </div>
+  </div>
+
+<footer class="site-footer">
+  <div class="container">
+
     <p><a href="https://madsys.seas.harvard.edu/" target="_blank" rel="noopener">MadSys 研究组</a> · <a href="https://seas.harvard.edu/" target="_blank" rel="noopener">哈佛大学约翰·保尔森工程与应用科学学院</a></p>
-    <p><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">商标声明</a> · <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">无障碍</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">数字无障碍</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">隐私声明</a></p>
-    <p>&copy; 2026 Juncheng Yang</p>
-  </footer>
-</main>
+    <p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">商标声明</a> · <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">无障碍</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">数字无障碍</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">隐私声明</a></p>
+    <p class="footer-copyright">© 2026 Juncheng Yang</p>
+  </div>
+</footer>
+
 </body>
+
 </html>
