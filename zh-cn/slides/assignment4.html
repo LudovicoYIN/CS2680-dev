@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2680 作业 4 · MadsServe</title>
+<link rel="stylesheet" href="../_template/course.css">
+<link rel="stylesheet" href="../_template/assignment-slides.css">
+<style>
+  .deck .leaderboard-slide > ul {
+    right: 60%;
+    left: 5.97cqw;
+  }
+  .leaderboard-diagram {
+    position: absolute;
+    top: 13.16cqw;
+    left: 40.15%;
+    width: 59.05%;
+    height: auto;
+    font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .diagram-heading { font-weight: bold; fill: #802318; }
+  .diagram-emphasis { font-weight: bold; fill: #25292e; }
+</style>
+<main class="deck" aria-label="作业 4 中文幻灯片">
+  <section class="cover">
+    <h1>作业 4：<br>MadsServe：掌控推理服务引擎</h1>
+  </section>
+  <section hidden>
+    <h2>概览</h2>
+    <ul>
+      <li>搭建基础的 SGLang 推理服务引擎</li>
+      <li>用自托管的推理服务引擎运行 Agent</li>
+      <li>观察性能瓶颈</li>
+      <li>针对观察到的瓶颈进行优化</li>
+      <li>提交并迭代</li>
+    </ul>
+  </section>
+  <section hidden>
+    <h2>搭建基础的 SGLang 服务</h2>
+    <ul>
+      <li><a href="https://cs2680.com/computing/cluster#first-time">首次配置 ATG 集群环境</a></li>
+      <li>申请一个 RTX Pro 4500 节点</li>
+      <li>按照作业 4 页面上的说明搭建 SGLang 实例，<br>并将其接入你的智能体</li>
+    </ul>
+  </section>
+  <section hidden>
+    <h2>测量性能</h2>
+    <ul>
+      <li>用你的 Agent 跑完分配给你的全部 25 项任务
+        <ul>
+          <li>记录 Agent 和推理服务引擎的日志</li>
+          <li>可以利用 SGLang 的 <code>/metrics</code> 端点</li>
+          <li>这组任务与排行榜上的任务集不同</li>
+        </ul>
+      </li>
+      <li>深入分析时间花在了哪里</li>
+      <li>也运行 SGLang 基准测试，<br>看看实际服务表现与基准测试有多大差异
+        <ul>
+          <li>两者呈现的趋势是否一致？<br>如果不同，可能是什么原因？</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section hidden>
+    <h2>提高推理服务效率</h2>
+    <ul>
+      <li>思考有哪些办法可以解决<br>测量中发现的问题</li>
+      <li>试验这些方案
+        <ul><li>每次只试一种方案</li></ul>
+      </li>
+      <li>允许修改的内容
+        <ul>
+          <li>推理服务引擎的配置与代码</li>
+          <li>Agent 使用服务端的方式</li>
+        </ul>
+      </li>
+      <li>本次作业不得更换模型<br>（本次重点是推理服务）</li>
+    </ul>
+  </section>
+  <section class="leaderboard-slide" hidden>
+    <h2>排行榜</h2>
+    <ul>
+      <li>我们在沙箱中运行<br>推理服务引擎</li>
+      <li>按端到端耗时<br>和完成任务数评分</li>
+      <li>其余规则<br>与作业 3 类似</li>
+      <li>推理服务引擎的<br>加载时间<br>不计入评分</li>
+    </ul>
+    <svg class="leaderboard-diagram" viewBox="0 0 1414 906" role="img"
+         aria-labelledby="grading-title grading-details">
+      <title id="grading-title">排行榜评测流程与计时范围</title>
+      <desc id="grading-details">在提交页面上传 submission.zip（包含 src/ 中的智能体和 engine/ 中的服务端）。每名学生有一个队列，每天可评测 3 次。有空闲 GPU 时，每次评测启用一个新的 RTX PRO 4500 节点，在无网络沙箱中调用 engine/launch.sh 启动服务端，限时 45 分钟。智能体使用起始代码中的 dispatcher/ 和 madsServe.py，仅向自己的服务端发出模型请求。一个智能体可开启所有 26 项任务，同时打开的任务容器数量不限。评分容器包含全新的任务镜像、补丁和隐藏测试，测试限时 35 分钟。排队和服务启动不计时，服务就绪后开始计时，最后一项任务结束时停止，端到端最多 4 小时。</desc>
+      <image href="assets/assignment4-leaderboard.jpg" width="1414" height="906" />
+      <!-- Localized labels overlay the corresponding text areas of the source figure. -->
+      <g fill="#fff">
+        <rect x="126" y="101" width="121" height="27" />
+        <rect x="168" y="137" width="123" height="29" />
+        <rect x="406" y="73" width="135" height="28" />
+        <rect x="812" y="73" width="142" height="28" />
+        <rect x="1184" y="52" width="70" height="30" />
+        <rect x="1004" y="94" width="232" height="30" />
+        <rect x="1021" y="160" width="293" height="30" />
+        <rect x="64" y="257" width="202" height="32" />
+        <rect x="660" y="304" width="133" height="29" />
+        <rect x="626" y="353" width="206" height="31" />
+        <rect x="244" y="519" width="293" height="28" />
+        <rect x="64" y="602" width="204" height="33" />
+        <rect x="320" y="605" width="114" height="28" />
+        <rect x="65" y="647" width="224" height="32" />
+        <rect x="65" y="684" width="311" height="31" />
+        <rect x="580" y="601" width="224" height="34" />
+        <rect x="1132" y="604" width="238" height="29" />
+        <rect x="580" y="648" width="318" height="32" />
+        <rect x="580" y="685" width="333" height="31" />
+        <rect x="150" y="787" width="292" height="33" />
+        <rect x="811" y="786" width="322" height="33" />
+        <rect x="228" y="865" width="135" height="30" />
+        <rect x="417" y="864" width="275" height="31" />
+        <rect x="1113" y="865" width="282" height="30" />
+      </g>
+      <g fill="#f0f1f5">
+        <rect x="580" y="55" width="86" height="32" />
+        <rect x="580" y="101" width="172" height="29" />
+        <rect x="580" y="139" width="166" height="28" />
+      </g>
+      <g fill="#f7f8fa">
+        <rect x="1042" y="254" width="193" height="34" />
+        <rect x="1043" y="353" width="148" height="31" />
+        <rect x="1043" y="401" width="213" height="31" />
+        <rect x="89" y="329" width="200" height="32" />
+        <rect x="89" y="449" width="220" height="30" />
+      </g>
+      <g fill="#565b60" font-size="23">
+        <text x="129" y="123">你的智能体</text>
+        <text x="169" y="160">你的服务端</text>
+        <text x="411" y="94">提交页面</text>
+        <text x="819" y="94">有空闲 GPU</text>
+        <text x="583" y="122">每名学生一个</text>
+        <text x="583" y="160">每天评测 3 次</text>
+        <text x="1007" y="116">每次评测使用全新节点</text>
+        <text x="1023" y="182">课程沙箱（无网络）</text>
+        <text x="1047" y="276">启动你的服务端</text>
+        <text x="1047" y="421">启动限时 45 分钟</text>
+        <text x="630" y="374">仅向你的服务端发送</text>
+        <text x="92" y="472">与起始代码相同</text>
+        <text x="247" y="540">一个智能体开启全部 26 项任务</text>
+        <text x="322" y="625">k = 1 至 26</text>
+        <text x="67" y="669">该任务的代码仓库</text>
+        <text x="67" y="706">可同时开启任意数量的容器</text>
+        <text x="1139" y="625">测试限时 35 分钟</text>
+        <text x="583" y="669">一份全新的任务镜像</text>
+        <text x="583" y="706">你的补丁和隐藏测试</text>
+        <text x="155" y="810">排队等待，随后启动服务端</text>
+        <text x="232" y="886" font-weight="bold">不计时</text>
+        <text x="421" y="885">开始计时：服务就绪</text>
+        <text x="1388" y="886" text-anchor="end">停止计时：最后一项任务结束</text>
+      </g>
+      <g class="diagram-emphasis" font-size="25">
+        <text x="582" y="79">队列</text>
+        <text x="92" y="352">你的智能体（src/）</text>
+        <text x="666" y="327">模型调用</text>
+        <text x="1047" y="380">你的服务端</text>
+      </g>
+      <g class="diagram-heading" font-size="26">
+        <text x="1196" y="78">节点</text>
+        <text x="67" y="282">智能体容器</text>
+        <text x="66" y="626">任务容器 k</text>
+        <text x="583" y="626">评分容器</text>
+        <text x="819" y="810">端到端最多 4 小时</text>
+      </g>
+    </svg>
+  </section>
+  <section hidden>
+    <h2>书面报告与视频</h2>
+    <ul>
+      <li>展示你对所做工作的理解</li>
+      <li>书面报告须包括
+        <ul>
+          <li>测量过程中发现的瓶颈</li>
+          <li>与 SGLang 基准测试对比后得到的发现</li>
+          <li>所做的改动，以及详细的观察和推理过程</li>
+          <li>学到的经验</li>
+        </ul>
+      </li>
+      <li>视频
+        <ul><li>录制 3 分钟视频，本人出镜并展示真实互动</li></ul>
+      </li>
+    </ul>
+  </section>
+  <section hidden>
+    <h2>注意事项</h2>
+    <ul>
+      <li>请顾及他人，同一时间最多使用 1 张 GPU！
+        <ul><li>GPU 资源有限（预留了 80 张 RTX 4500）</li></ul>
+      </li>
+      <li class="gap">到了作业截止时间，排行榜立即<br>停止接收提交
+        <ul><li>已提交的请求会继续评测</li></ul>
+      </li>
+    </ul>
+  </section>
+</main>
+<nav aria-label="幻灯片控制">
+  <button id="previous" type="button">上一页</button>
+  <output id="page" aria-live="polite"></output>
+  <button id="next" type="button">下一页</button>
+  <button id="print" type="button">打印 / 导出 PDF</button>
+  <a href="../../origin-doc/slides/assignment4.pdf">英文原件</a>
+</nav>
+<script src="../_template/slides.js" defer></script>
+</html>
