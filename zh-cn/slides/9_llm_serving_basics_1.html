@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2680 · LLM 服务基础（一）：LLM 导论</title>
+<link rel="stylesheet" href="../_template/course.css">
+<style>
+  .deck { --red: #98172d; --navy: #102d45; --line: #b3bec7; --gray: #f0f2f3; --blue: #e4edf9; --gold: #fff0c9; --teal: #d4f2f0; }
+  .deck > section { height: 56.25cqw; }
+  .deck > .cover { display: grid; place-content: center; gap: 3cqw; background: var(--red); border-bottom: 0; text-align: center; }
+  .cover h1 span { display: block; margin-top: 2cqw; font-size: .78em; }
+  .cover p { margin: 0; }
+  .cover .affiliation { font-size: 1.6cqw; }
+  .deck > .divider { display: grid; align-content: center; }
+  .divider h2 { margin-bottom: 2cqw; }
+  .divider h2::after { content: ""; display: block; width: 12cqw; margin: 2cqw auto 0; border-bottom: .45cqw solid var(--red); }
+  .deck .detail { font-size: 2.12cqw; line-height: 1.38; }
+  .deck .detail h2, .deck .advanced h2 { margin-bottom: 1.7cqw; text-wrap: balance; }
+  .deck .compact { font-size: 1.94cqw; line-height: 1.3; }
+  .deck .compact .stack { gap: .6cqw; }
+  .deck .compact .note { font-size: 1.58cqw; }
+  .deck .attention-weights .matrix-panel { --cell: 1.27cqw; }
+  .deck .advanced h2 { margin-top: .7cqw; }
+  .deck .two-line h2 { line-height: 1.12; }
+  .deck p, .deck figure { margin: 0 0 1.15cqw; }
+  .deck .cover p { margin: 0; }
+  .deck .flush { margin-bottom: 0; }
+  .deck .stack { display: grid; gap: .8cqw; }
+  .deck .stack > *, .deck .cols > * { min-width: 0; }
+  .deck .stack > * { margin: 0; }
+  .detail ul { padding-left: 2.7cqw; }
+  .detail li + li { margin-top: .6cqw; }
+  .deck .note { font-size: 1.64cqw; }
+  .deck .footnotes { margin-top: 1cqw; }
+  .deck .agenda .gap { margin-top: 2.6cqw; }
+  .deck .agenda { font-size: 2.85cqw; }
+  .deck .agenda h2 { margin-bottom: 2.7cqw; }
+  .deck .cols { display: grid; gap: 2.5cqw; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .deck .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1cqw; }
+  .deck .wide-right { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .deck .wide-left { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .deck .callout { border-left: .34cqw solid var(--red); padding: .75cqw 1cqw; background: var(--gray); }
+  .deck .blue { background: var(--blue); }
+  .deck .gold { background: var(--gold); }
+  .deck .teal { background: var(--teal); }
+  .deck .red { color: var(--red); }
+  .deck .navy { background: var(--navy); color: white; }
+  .deck .filled { background: var(--red); color: white; }
+  .deck .callout > :last-child { margin-bottom: 0; }
+  .deck .along { display: flex; gap: .6cqw; align-items: center; justify-content: center; }
+  .deck .along > * { min-width: 0; }
+  .deck .tile { display: block; border: 1px solid var(--line); border-radius: .45cqw; padding: .35cqw .6cqw; text-align: center; }
+  .deck .tile.filled, .deck .tile.navy { border-color: transparent; }
+  .deck .stretch > .tile { flex: 1; }
+  .deck .center { text-align: center; }
+  .deck .arrow { color: #5b6873; line-height: 1; }
+  .deck h3 { margin: 0 0 .55cqw; font-size: 1em; }
+  .deck ol { margin: 0; padding-left: 3.2cqw; }
+  .deck .steps { list-style: none; padding: 0; gap: .6cqw; font-weight: bold; font-size: 1.78cqw; }
+  .deck .steps li { margin: 0; position: relative; padding: 1cqw .15cqw; }
+  .deck .steps li + li { margin-left: 1.55cqw; }
+  .deck .steps li + li::before { content: "→"; position: absolute; right: 100%; width: 2.2cqw; color: var(--navy); }
+  .deck .formula { font-family: "Cambria Math", "STIX Two Text", serif; font-size: 1.12em; }
+  .deck .formula sub, .deck .formula sup { line-height: 0; }
+  .deck .tag { position: absolute; top: .7cqw; right: 1.3cqw; color: var(--red); font-size: 1.35cqw; font-weight: bold; }
+  .deck .source-footer { position: absolute; bottom: .55cqw; inset-inline: 1.8cqw; display: flex; justify-content: space-between; align-items: baseline; gap: .8cqw; font-size: .99cqw; color: #53616b; }
+  .source-footer a { color: inherit; }
+  .source-footer span + span { margin-left: auto; text-align: right; }
+  .source-footer strong { color: var(--red); }
+  .deck table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .deck th, .deck td { border-bottom: 1px solid var(--line); padding: .35cqw .5cqw; text-align: left; vertical-align: top; }
+  .deck .numbers :is(th, td):last-child { text-align: right; }
+  .deck .grid td, .deck .grid th { text-align: center; }
+  .deck .grid .masked { background: repeating-linear-gradient(135deg, transparent 0 4px, #edf0f2 4px 6px); }
+  .deck .grid .allowed { background: var(--blue); }
+  .deck .grid .focus { background: var(--gold); }
+  .deck .diagram-grid { display: grid; gap: .18cqw; justify-content: center; }
+  .deck .diagram-grid i { display: block; border: 1px solid #b4bec8; background: var(--gray); }
+  .deck .diagram-grid .blue { background: var(--blue); }
+  .deck .diagram-grid .gold { background: var(--gold); }
+  .deck .diagram-grid .teal { background: var(--teal); }
+  .deck .matrix-panel { display: grid; grid-template-columns: repeat(var(--columns), 1fr); width: max-content; margin-inline: auto; }
+  .deck .matrix-panel i { width: var(--cell, 1.45cqw); aspect-ratio: 1; }
+  .deck .matrix-panel .dashed { border-style: dashed; }
+  .deck .expert-active, .deck .new-token { background: var(--gold); border-color: var(--red); font-weight: bold; }
+  .deck td.new-token { border: 1px solid var(--red); }
+  @media print { main.deck > section.divider[hidden] { display: grid; } }
+  .deck .index-chart { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: .25cqw; }
+  .index-chart div { display: grid; grid-template-rows: 5.4cqw auto; justify-items: stretch; align-items: end; text-align: center; }
+  .index-chart i { background: #7b8b99; display: block; height: var(--bar); margin-inline: .65cqw; }
+  .index-chart .selected i { background: var(--red); }
+  .index-chart span { border: 1px solid var(--line); background: var(--gray); }
+  .index-chart .selected span { background: var(--gold); border-color: var(--red); }
+</style>
+<main class="deck" aria-label="LLM 服务基础（一）中文幻灯片">
+  <section class="cover">
+    <h1>现代 AI 系统：Agent 与系统优化<span>LLM 服务基础（一）：LLM 导论</span></h1>
+    <p>Juncheng Yang</p>
+    <p class="affiliation">哈佛大学约翰·保尔森工程与应用科学学院 · 哈佛大学 MaDSys 系统测量与设计实验室</p>
+  </section>
+
+  <section hidden>
+    <h2>课程安排</h2>
+    <ul>
+      <li>作业 3 截止时间为周二晚上 11:59
+        <ul>
+          <li>排行榜提交没有延期额度</li>
+          <li>请在课程网站查看需要提交的内容</li>
+        </ul>
+      </li>
+      <li class="gap">项目海报展示方案 2：<strong>12 月 2 日下午 1–3 点</strong>
+        <ul>
+          <li>仅不能参加 12 月 7 日展示的同学报名</li>
+          <li>报名已于上周日截止，如希望在 12 月 2 日展示，请尽快发邮件联系我们</li>
+        </ul>
+      </li>
+    </ul>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>2</strong></footer>
+  </section>
+
+  <section class="agenda" hidden>
+    <h2>本讲安排</h2>
+    <ul>
+      <li>LLM 导论
+        <ul>
+          <li>LLM 请求的生命周期</li>
+          <li>Transformer 架构<sup>[1]</sup></li>
+          <li>稠密模型、混合专家（MoE）和进阶变体</li>
+        </ul>
+      </li>
+      <li class="gap">面向 LLM 服务的 GPU 导论<sup>[2]</sup>
+        <ul>
+          <li>GPU 基础</li>
+          <li>GPU 架构</li>
+          <li>GPU 编程与近期内核进展</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="footnotes note">[1] 本讲以传统自注意力 Transformer 架构为基础。<br>[2] 本讲旨在建立直觉，细节从略。</div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>3</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>LLM 请求的生命周期</h2>
+    <p>从提示词到流式文本的六个阶段。</p>
+    <figure class="stack">
+      <ol class="along stretch steps">
+        <li class="tile filled">1<br>分词</li><li class="tile filled">2<br>调度</li><li class="tile navy">3<br>预填充</li>
+        <li class="tile navy">4<br>解码</li><li class="tile filled">5<br>反分词</li><li class="tile filled">6<br>流式输出</li>
+      </ol>
+      <figcaption class="center note">第 4 步对每个输出 token 重复执行</figcaption>
+    </figure>
+    <div class="cols" style="margin-top: 3cqw">
+      <div class="callout center"><strong>预填充 → 首 token 延迟</strong><br>整个提示词只做一次前向传播</div>
+      <div class="callout center"><strong>解码 → 每秒生成的 token 数</strong><br>每个输出 token 做一次前向传播</div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>4</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>阶段 1：分词</h2>
+    <div class="cols">
+      <ul>
+        <li>文本按 token 切分，切分粒度不同于单词</li>
+        <li>每个 token 约 3–4 个字符</li>
+        <li>token 数决定成本和内存占用</li>
+        <li>不同模型的分词器各不相同</li>
+      </ul>
+      <figure class="stack center">
+        <div class="tile blue"><q lang="en">Serving is hard</q>（部署推理服务很难）</div>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <div class="along stretch" lang="en"><span class="tile filled">Serv</span><span class="tile filled">ing</span><span class="tile filled">is</span><span class="tile filled">hard</span></div>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <div class="along stretch"><span class="tile">1841</span><span class="tile">288</span><span class="tile">374</span><span class="tile">2653</span></div>
+        <figcaption class="note">3 个单词切成了 4 个 token</figcaption>
+      </figure>
+    </div>
+    <p class="callout"><strong>字节级 BPE</strong> 从 256 个字节值出发，每次将出现最频繁的相邻对合并成一个新 token。这样不会产生未知 token。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>5</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>阶段 2：调度与批处理</h2>
+    <div class="cols">
+      <ul>
+        <li>请求各自到达，GPU 则适合成批处理</li>
+        <li>调度器选择每一步要运行的请求</li>
+        <li>连续批处理允许请求在运行中途加入或退出</li>
+        <li>可接纳的请求数受 KV 缓存容量限制</li>
+      </ul>
+      <figure>
+        <table class="grid" aria-label="批处理中的请求随步次变化">
+          <thead><tr><th scope="col">第 t 步</th><th scope="col">第 t+1 步</th><th scope="col">第 t+2 步</th></tr></thead>
+          <tbody>
+            <tr><td class="filled">R1</td><td class="filled">R1</td><td class="filled">R1</td></tr>
+            <tr><td class="filled">R2</td><td>空闲</td><td class="navy">R5</td></tr>
+            <tr><td class="filled">R3</td><td class="filled">R3</td><td class="filled">R3</td></tr>
+            <tr><td>空闲</td><td class="navy">R4</td><td class="filled">R4</td></tr>
+          </tbody>
+        </table>
+        <figcaption class="center note">已完成的请求退出，新请求立即加入，无需等到凑满一批。</figcaption>
+      </figure>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>9</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>阶段 3：预填充（Prefill）</h2>
+    <div class="cols">
+      <ul>
+        <li>整个提示词在一次前向传播中处理</li>
+        <li>并行计算提示词中所有 token 的注意力</li>
+        <li>受算力限制，开销随提示词长度增加</li>
+        <li>生成 KV 缓存，并产出第一个输出 token</li>
+      </ul>
+      <figure class="stack center">
+        <figcaption>提示词 token</figcaption>
+        <div class="along stretch"><span class="tile filled">t1</span><span class="tile filled">t2</span><span class="tile filled">t3</span><span class="tile filled">t4</span><span class="tile filled">t5</span><span class="tile filled">t6</span></div>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <div class="tile navy">所有 token 一起做一次前向传播</div>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <div class="tile filled">第一个输出 token</div>
+        <p class="note">算力决定首 token 延迟</p>
+      </figure>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>10</strong></footer>
+  </section>
+
+  <section class="detail two-line compact" hidden>
+    <h2>阶段 4：解码生成 logits，<br>再采样选出下一个 token</h2>
+    <div class="cols">
+      <div class="stack">
+        <h3 class="red">阶段 4 · 解码</h3>
+        <figure class="stack note" aria-label="KV 缓存逐步增长示意">
+          <div>第 1 步　<span class="tile filled" style="display:inline-block;width:6cqw">KV</span></div>
+          <div>第 2 步　<span class="tile filled" style="display:inline-block;width:11cqw">KV</span></div>
+          <div>第 3 步　<span class="tile filled" style="display:inline-block;width:16cqw">KV</span></div>
+          <div>第 4 步　<span class="tile filled" style="display:inline-block;width:21cqw">KV</span></div>
+        </figure>
+        <p>每个新 token 做一次前向传播。缓存每步增加一个 token。解码受带宽限制，适合批处理。<strong>缓存满时，抢占或排队。</strong></p>
+      </div>
+      <div class="stack">
+        <h3 class="red">阶段 5 · 采样</h3>
+        <div class="callout gold"><strong>温度</strong>　<code>temperature = 0</code><br>为 0 时总是选概率最高的 token，大于 1 时更多 token 有机会被选中。</div>
+        <div class="callout blue"><strong>Top-k</strong>　<code>top_k = 50</code><br>从概率最高的 k 个 token 中采样，k 固定。</div>
+        <div class="callout"><strong>Top-p（核采样）</strong>　<code>top_p = 0.9</code><br>选取累计概率达到 p 的最小 token 集合，候选数随模型置信度变化。</div>
+      </div>
+    </div>
+    <p class="callout note" style="margin-top: 1cqw"><strong>即使模型和提示词相同，</strong>这些设置也会改变答案和生成耗时。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>11</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>阶段 5：反分词与流式输出</h2>
+    <div class="cols">
+      <ul>
+        <li>每生成一个 token ID，就将其转回文本</li>
+        <li>未完整的字符先放入缓冲区</li>
+        <li>流式输出使交互成为可能</li>
+        <li>提前停止能释放缓存内存</li>
+      </ul>
+      <figure class="stack">
+        <figcaption class="center">用户看到的文本逐 token 增加</figcaption>
+        <table aria-label="按 token 显示逐步生成的文本">
+          <tbody lang="en">
+            <tr><th scope="row">t1</th><td>The</td></tr>
+            <tr><th scope="row">t2</th><td>The model</td></tr>
+            <tr><th scope="row">t3</th><td>The model streams</td></tr>
+            <tr><th scope="row">t4</th><td>The model streams tokens</td></tr>
+          </tbody>
+        </table>
+        <p class="callout center">遇到停止 token、达到长度上限或连接中断时，结束流式输出。</p>
+      </figure>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>12</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>请求生命周期小结</h2>
+    <ol class="stack">
+      <li class="callout"><strong>分词。</strong>将文本转成 token ID。词表越大，文本通常能切成更少的 token，但嵌入表更大。</li>
+      <li class="callout"><strong>调度。</strong>连续批处理允许请求在每一步加入或退出，接纳上限取决于 KV 缓存内存。</li>
+      <li class="callout"><strong>预填充。</strong>整个提示词一次前向传播，受算力限制，期间生成 KV 缓存和第一个 token。</li>
+      <li class="callout"><strong>解码与采样。</strong>每个 token 做一次受内存带宽限制的前向传播，再根据 logits 采样。</li>
+      <li class="callout"><strong>反分词与流式输出。</strong>每生成一个 token ID，就将其转回文本并发出。</li>
+    </ol>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>13</strong></footer>
+  </section>
+
+  <section class="divider" hidden>
+    <h2>深入模型内部</h2>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>14</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>符号约定</h2>
+    <div class="cols">
+      <table class="numbers">
+        <caption><strong>模型结构</strong></caption>
+        <thead><tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">Llama 3 70B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">d</th><td>模型宽度</td><td>8,192</td></tr>
+          <tr><th scope="row">L</th><td>层数</td><td>80</td></tr>
+          <tr><th scope="row">H</th><td>查询头数</td><td>64</td></tr>
+          <tr><th scope="row">H<sub>kv</sub></th><td>键值头数</td><td>8</td></tr>
+          <tr><th scope="row">d<sub>k</sub></th><td>每头维度，d ÷ H</td><td>128</td></tr>
+          <tr><th scope="row">d<sub>ff</sub></th><td>MLP 隐藏层宽度</td><td>28,672</td></tr>
+          <tr><th scope="row">V</th><td>词表大小</td><td>128,256</td></tr>
+        </tbody>
+      </table>
+      <div class="stack">
+        <table class="numbers">
+          <caption><strong>工作负载与内存</strong></caption>
+          <thead><tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">Llama 3 70B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">n</th><td>序列 token 数</td><td>如 20,000</td></tr>
+            <tr><th scope="row">B</th><td>并发请求数</td><td>如 16</td></tr>
+            <tr><th scope="row">N</th><td>参数量</td><td>70.6B</td></tr>
+            <tr><th scope="row">W</th><td>权重字节数（BF16）</td><td>141 GB</td></tr>
+            <tr><th scope="row">KV</th><td>每 token 的 KV 字节数</td><td>320 KB</td></tr>
+          </tbody>
+        </table>
+        <p class="callout note"><span class="formula">KV = 2 × L × H<sub>kv</sub> × d<sub>k</sub> × 2 B</span><br>K<sup>T</sup> 表示 K 的转置。</p>
+      </div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Meta，《The Llama 3 Herd of Models》，2024</span><strong>15</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>LLM 堆叠相同结构的 Transformer 块</h2>
+    <div class="cols wide-right">
+      <figure class="stack center" aria-label="从 token ID 到下一个 token 的概率">
+        <div class="tile">token ID</div>
+        <div class="tile teal">嵌入层</div>
+        <div class="tile blue">
+          <strong>Transformer 块 × L</strong>
+          <div class="tile">自注意力</div>
+          <div class="tile gold">前馈网络（FFN）</div>
+        </div>
+        <div class="tile teal">语言模型输出头</div>
+        <div class="tile">下一个 token 的概率</div>
+      </figure>
+      <div class="stack">
+        <p><strong>输入</strong>　文本以整数 token ID 的形式输入。</p>
+        <p><strong>嵌入</strong>　每个 ID 映射为一个 8,192 维向量。</p>
+        <p><strong>L = 80 个块</strong>　Llama 3 70B 的每个块都包含归一化和残差连接。</p>
+        <p><strong>注意力</strong>　融合不同 token 的信息。</p>
+        <p><strong>FFN</strong>　独立变换每个 token。</p>
+        <p><strong>语言模型输出头</strong>　给词表里的每个 token 打分。</p>
+        <p><strong>Softmax</strong>　将分数转换为概率。</p>
+      </div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Meta，《The Llama 3 Herd of Models》，2024</span><strong>16</strong></footer>
+  </section>
+
+  <section class="detail two-line" hidden>
+    <h2>每个块先对各子层做 RMSNorm，<br>再把注意力和 MLP 的更新加到残差流上</h2>
+    <div class="cols callout blue">
+      <div class="formula">h = x + Attn(RMSNorm(x))<br>y = h + FFN(RMSNorm(h))</div>
+      <math aria-label="RMSNorm 等于 x 除以均方加 epsilon 的平方根，再与 g 逐元素相乘">
+        <mrow><mi mathvariant="normal">RMSNorm</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+          <mfrac><mi>x</mi><msqrt><mrow><mfrac><mn>1</mn><mi>d</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mi>ε</mi></mrow></msqrt></mfrac>
+          <mo>⊙</mo><mi>g</mi></mrow>
+      </math>
+    </div>
+    <div class="cols cols-3" style="margin-top: 2cqw">
+      <div class="callout"><h3>RMSNorm</h3>按均方根重新缩放，每个维度有一个可学习的增益 g。</div>
+      <div class="callout"><h3>前置归一化</h3>先归一化各子层的输入，使深层堆叠也能稳定训练。</div>
+      <div class="callout"><h3>残差流</h3>x 贯穿全部 80 个块，每个子层只把自己的更新加进去。</div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Zhang 与 Sennrich，RMSNorm，NeurIPS 2019；Xiong 等，ICML 2020；Meta，Llama 3，2024</span><strong>17</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>自注意力能读取此前的所有 token</h2>
+    <div class="cols">
+      <div class="stack">
+        <ul>
+          <li>每个 token 生成一个查询、一个键和一个值</li>
+          <li>查询与键的点积得分决定读取各 token 的权重</li>
+          <li>因果掩码遮住未来的 token</li>
+          <li>n 个 token 产生 n² 个分数，开销随上下文增长</li>
+        </ul>
+        <div class="callout note"><strong>为什么除以 √d<sub>k</sub>？</strong><br>q · k 对 d<sub>k</sub> 个乘积求和，量级随维度增大。缩放可避免 softmax 饱和。</div>
+      </div>
+      <figure class="stack note">
+        <div class="callout formula center">softmax(QK<sup>T</sup> / √d<sub>k</sub>) · V</div>
+        <table class="grid" aria-label="因果注意力矩阵，五个 token 的查询对键">
+          <thead><tr><th scope="col">查询 ↓<br>键 →</th><th scope="col">The</th><th scope="col">cat</th><th scope="col">sat</th><th scope="col">on</th><th scope="col">the</th><td></td></tr></thead>
+          <tbody>
+            <tr><th scope="row">The</th><td class="allowed"></td><td class="masked" colspan="4">被遮罩</td><td></td></tr>
+            <tr><th scope="row">cat</th><td class="allowed" colspan="2"></td><td class="masked" colspan="3"></td><td></td></tr>
+            <tr><th scope="row">sat</th><td class="allowed" colspan="3"></td><td class="masked" colspan="2"></td><td></td></tr>
+            <tr><th scope="row">on</th><td class="focus">0.1</td><td class="focus">0.2</td><td class="focus">0.5</td><td class="focus">0.2</td><td class="masked"></td><td>= 1</td></tr>
+            <tr><th scope="row">the</th><td class="allowed" colspan="5"></td><td></td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Vaswani 等，《Attention Is All You Need》，NeurIPS 2017</span><strong>18</strong></footer>
+  </section>
+
+  <section class="detail two-line" hidden>
+    <h2>每个 token 是 X 的一行，<br>经权重矩阵投影得到 Q、K 和 V</h2>
+    <div class="cols wide-left">
+      <div class="stack">
+        <figure class="along note center" aria-label="X 乘以 WQ 得到 Q，示例突出 cat 对应的第二行">
+          <div lang="en">The<br><strong class="red">cat</strong><br>sat<br>on<br>the</div>
+          <div><strong>X</strong><span class="diagram-grid matrix-panel" style="--columns: 6" aria-hidden="true">
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i>
+          <i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i>
+        </span><span class="formula">n × d</span></div><b>×</b>
+          <div><strong>W<sub>Q</sub></strong><span class="diagram-grid matrix-panel" style="--columns: 2" aria-hidden="true">
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+        </span><span class="formula">d × d<sub>k</sub></span></div><b>=</b>
+          <div><strong>Q</strong><span class="diagram-grid matrix-panel" style="--columns: 2" aria-hidden="true">
+          <i></i><i></i>
+          <i class="gold"></i><i class="gold"></i>
+          <i></i><i></i>
+          <i></i><i></i>
+          <i></i><i></i>
+        </span><span class="formula">n × d<sub>k</sub></span></div>
+        </figure>
+        <div class="callout">
+          <strong class="formula">Q = XW<sub>Q</sub></strong>　各 token 要找什么<br>
+          <strong class="formula">K = XW<sub>K</sub></strong>　各 token 能匹配什么<br>
+          <strong class="formula">V = XW<sub>V</sub></strong>　各 token 会传递什么
+        </div>
+      </div>
+      <div class="callout note"><h3>变量</h3>
+        <p><strong>n</strong>　当前 token 数（提示词和已生成的输出）</p>
+        <p><strong>d</strong>　每个 token 向量的维度（8,192）</p>
+        <p><strong>d<sub>k</sub></strong>　每个头的查询或键向量维度（128）</p>
+        <p><strong>W<sub>Q</sub>、W<sub>K</sub>、W<sub>V</sub></strong>　每个头各有三个 d × d<sub>k</sub> 的可学习权重矩阵</p>
+        <p><strong>头</strong>　一个注意力单元，64 个头并行运行</p>
+      </div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Vaswani 等，《Attention Is All You Need》，NeurIPS 2017</span><strong>19</strong></footer>
+  </section>
+
+  <section class="detail two-line compact attention-weights" hidden>
+    <h2>QK<sup>T</sup> 为每对 token 打分，<br>softmax 将每一行的分数转成权重</h2>
+    <div class="cols wide-left">
+      <figure class="stack center note">
+        <div class="along" aria-label="Q 乘以 K 的转置得到分数矩阵 S">
+          <div><b>Q</b><span class="diagram-grid matrix-panel" style="--columns: 2" aria-hidden="true">
+          <i class="blue"></i><i class="blue"></i>
+          <i class="blue"></i><i class="blue"></i>
+          <i class="blue"></i><i class="blue"></i>
+          <i class="gold"></i><i class="gold"></i>
+          <i class="blue"></i><i class="blue"></i>
+        </span><span class="formula">n × d<sub>k</sub></span></div><b>×</b>
+          <div><b>K<sup>T</sup></b><span class="diagram-grid matrix-panel" style="--columns: 5" aria-hidden="true">
+          <i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i>
+        </span><span class="formula">d<sub>k</sub> × n</span></div><b>=</b>
+          <div><b>S</b><span class="diagram-grid matrix-panel" style="--columns: 5" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i>
+          <i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i>
+          <i></i><i></i><i></i><i></i><i></i>
+        </span><span class="formula">n × n</span></div>
+        </div>
+        <div>↓　除以 √d<sub>k</sub>，加上 M，再做 softmax</div>
+        <div class="along" aria-label="注意力权重 A 乘以 V 得到输出 O">
+          <div><b>A</b><span class="diagram-grid matrix-panel" style="--columns: 5" aria-hidden="true">
+          <i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i>
+        </span><span class="formula">n × n</span></div><b>×</b>
+          <div><b>V</b><span class="diagram-grid matrix-panel" style="--columns: 2" aria-hidden="true">
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i>
+        </span><span class="formula">n × d<sub>v</sub></span></div><b>=</b>
+          <div><b>O</b><span class="diagram-grid matrix-panel" style="--columns: 2" aria-hidden="true">
+          <i class="blue"></i><i class="blue"></i>
+          <i class="blue"></i><i class="blue"></i>
+          <i class="blue"></i><i class="blue"></i>
+          <i class="gold"></i><i class="gold"></i>
+          <i class="blue"></i><i class="blue"></i>
+        </span><span class="formula">n × d<sub>v</sub></span></div>
+        </div>
+        <figcaption class="callout"><strong>以 A 的第 4 行为例</strong>　它给出了第 4 个 token 从第 1–4 个 token 读取信息的权重，这一行权重之和为 1。</figcaption>
+      </figure>
+      <div class="callout note"><h3>变量</h3>
+        <p><strong>K<sup>T</sup></strong>　键矩阵的转置，每列对应一个 token</p>
+        <p><strong>S</strong>　分数矩阵，第 i 行第 j 列是查询 i 与键 j 的点积</p>
+        <p><strong>M</strong>　掩码，对角线上方设为 −∞，遮住未来 token</p>
+        <p><strong>A</strong>　权重矩阵，每行之和为 1</p>
+        <p><strong>d<sub>v</sub></strong>　值向量维度（128）</p>
+        <p><strong>O</strong>　输出矩阵，每行都是对 V 各行的加权组合</p>
+      </div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Vaswani 等，《Attention Is All You Need》，NeurIPS 2017</span><strong>20</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>注意力的计算复杂度为 O(n²)</h2>
+    <div class="cols">
+      <table>
+        <thead><tr><th scope="col">步骤</th><th scope="col">公式</th><th scope="col">形状</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">输入</th><td class="formula">X</td><td>n × d</td></tr>
+          <tr><th scope="row">查询</th><td class="formula">Q = XW<sub>Q</sub></td><td>n × d<sub>k</sub></td></tr>
+          <tr class="gold"><th scope="row">分数</th><td class="formula">S = QK<sup>T</sup> / √d<sub>k</sub></td><td>n × n</td></tr>
+          <tr class="gold"><th scope="row">权重</th><td class="formula">A = softmax(S + M)</td><td>n × n</td></tr>
+          <tr><th scope="row">输出</th><td class="formula">O = AV</td><td>n × d<sub>v</sub></td></tr>
+        </tbody>
+      </table>
+      <div class="stack">
+        <div class="callout blue"><h3>每层的浮点运算量</h3><span class="formula">QK<sup>T</sup>：2n²d　AV：2n²d</span><br><strong>合计约 4n²d</strong></div>
+        <div class="callout gold"><h3>若保存 S 所需的内存</h3><span class="formula">n² × 头数 × 层数 × 2 B<br>= 8,192² × 64 × 80 × 2 B ≈ 690 GB</span></div>
+        <p><strong>FlashAttention</strong> 分块计算 softmax，无需保存 S。</p>
+      </div>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Vaswani 等，NeurIPS 2017；Dao 等，FlashAttention，NeurIPS 2022</span><strong>21</strong></footer>
+  </section>
+
+  <section class="detail two-line" hidden>
+    <h2>多头注意力并行计算 64 个小注意力头，<br>再用 W<sub>O</sub> 混合结果</h2>
+    <div class="callout blue formula">
+      <p>head<sub>i</sub> = softmax(Q<sub>i</sub>K<sub>i</sub><sup>T</sup> / √d<sub>k</sub> + M)V<sub>i</sub></p>
+      <p>MHA(X) = Concat(head<sub>1</sub>, …, head<sub>H</sub>)W<sub>O</sub></p>
+    </div>
+    <div class="cols cols-3" style="margin: 1.5cqw 0">
+      <div class="callout"><h3>拆分</h3>将 Q、K、V 拆成 H = 64 个头，每头 d<sub>k</sub> = 8,192 ÷ 64 = 128 维。</div>
+      <div class="callout"><h3>计算注意力</h3>各自在本头的 128 维空间做带掩码的 softmax 注意力。</div>
+      <div class="callout"><h3>混合</h3>W<sub>O</sub> 将各头的结果混合成一个向量。</div>
+    </div>
+    <p class="callout"><strong>浮点运算量与单个宽头相同。</strong>64 × 128 = 8,192。拆分改变头学到的模式，计算量相同。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Vaswani 等，《Attention Is All You Need》，NeurIPS 2017；Meta，Llama 3，2024</span><strong>22</strong></footer>
+  </section>
+
+  <section class="detail two-line compact" hidden>
+    <h2>各头使用各自的 128 维计算注意力，<br>因此能学到不同的模式</h2>
+    <table class="grid note">
+      <thead><tr><th scope="col">输入</th><th scope="col">投影</th><th scope="col">注意力（5 个 token）</th><th scope="col">输出</th><th scope="col">混合</th></tr></thead>
+      <tbody>
+        <tr><td class="allowed" rowspan="5">X<br>n × 8,192</td><td class="teal"><strong>头 1</strong><br>Q₁、K₁、V₁ · 128</td><td><span class="diagram-grid matrix-panel" style="--columns: 5; --cell: .7cqw" aria-hidden="true">
+          <i class="teal"></i><i></i><i></i><i></i><i></i>
+          <i class="teal"></i><i></i><i></i><i></i><i></i>
+          <i></i><i class="teal"></i><i></i><i></i><i></i>
+          <i></i><i></i><i class="teal"></i><i></i><i></i>
+          <i></i><i></i><i></i><i class="teal"></i><i></i>
+        </span><span>前一个 token</span></td><td class="teal">head₁<br>n × 128</td><td class="allowed" rowspan="5">Concat<br>n × 8,192<br>↓<br>× W<sub>O</sub><br>n × 8,192</td></tr>
+        <tr><td class="gold"><strong>头 2</strong><br>Q₂、K₂、V₂ · 128</td><td><span class="diagram-grid matrix-panel" style="--columns: 5; --cell: .7cqw" aria-hidden="true">
+          <i class="gold"></i><i></i><i></i><i></i><i></i>
+          <i class="gold"></i><i></i><i></i><i></i><i></i>
+          <i class="gold"></i><i></i><i></i><i></i><i></i>
+          <i class="gold"></i><i></i><i></i><i></i><i></i>
+          <i class="gold"></i><i></i><i></i><i></i><i></i>
+        </span><span>第一个 token</span></td><td class="gold">head₂<br>n × 128</td></tr>
+        <tr><td class="allowed"><strong>头 3</strong><br>Q₃、K₃、V₃ · 128</td><td><span class="diagram-grid matrix-panel" style="--columns: 5; --cell: .7cqw" aria-hidden="true">
+          <i class="blue"></i><i></i><i></i><i></i><i></i>
+          <i class="blue"></i><i class="blue"></i><i></i><i></i><i></i>
+          <i></i><i class="blue"></i><i class="blue"></i><i></i><i></i>
+          <i></i><i></i><i class="blue"></i><i class="blue"></i><i></i>
+          <i></i><i></i><i></i><i class="blue"></i><i class="blue"></i>
+        </span><span>邻近 token</span></td><td class="allowed">head₃<br>n × 128</td></tr>
+        <tr><td colspan="3">⋮ 另有 60 个头</td></tr>
+        <tr><td class="filled"><strong>头 64</strong><br>Q₆₄、K₆₄、V₆₄ · 128</td><td><span class="diagram-grid matrix-panel" style="--columns: 5; --cell: .7cqw" aria-hidden="true">
+          <i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i>
+        </span><span>整个上下文</span></td><td class="filled">head₆₄<br>n × 128</td></tr>
+      </tbody>
+    </table>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>23</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>共享键值头可以缩小 KV 缓存</h2>
+    <div class="cols cols-3 center" style="margin-bottom: 2cqw">
+      <figure class="stack">
+        <h3>多头注意力（MHA）</h3>
+        <div>8 个查询头</div>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i></span>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true"><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span>
+        <div>8 个 KV 头，各查询头独享</div>
+        <figcaption><strong>1×</strong> KV 缓存大小</figcaption>
+      </figure>
+      <figure class="stack blue">
+        <h3>分组查询注意力（GQA）</h3>
+        <div>8 个查询头</div>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i></span>
+        <div class="arrow" aria-hidden="true">↘　↙　↘　↙</div>
+        <span class="diagram-grid matrix-panel" style="--columns: 2" aria-hidden="true"><i class="gold"></i><i class="gold"></i></span>
+        <div>2 个 KV 头，每组 4 个查询头</div>
+        <figcaption><strong>¼×</strong> KV 缓存大小</figcaption>
+      </figure>
+      <figure class="stack">
+        <h3>多查询注意力（MQA）</h3>
+        <div>8 个查询头</div>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i></span>
+        <div class="arrow" aria-hidden="true">↘　↓　↙</div>
+        <span class="diagram-grid matrix-panel" style="--columns: 1" aria-hidden="true"><i class="gold"></i></span>
+        <div>1 个 KV 头，供所有查询头共享</div>
+        <figcaption><strong>⅛×</strong> KV 缓存大小</figcaption>
+      </figure>
+    </div>
+    <div class="callout blue">
+      <p><strong>每个 token 的 KV 缓存</strong> = 2 × L × H<sub>kv</sub> × d<sub>k</sub> × 每个元素的字节数</p>
+      <p><strong>Llama 3 70B</strong> 的 64 个查询头共享 8 个 KV 头，缓存大小为 MHA 的 1/8。<br>2 × 80 × 8 × 128 × 2 B = 320 KB/token，MHA 则为 2.5 MB/token。</p>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Ainslie 等，GQA，EMNLP 2023；Shazeer，MQA，2019</span><strong>25</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>以 Llama 3 70B 为例</h2>
+    <div class="cols wide-right note">
+      <div class="stack">
+        <p><strong>d = 8,192</strong>　token 向量宽度</p>
+        <p><strong>h = 64，d<sub>h</sub> = 128</strong>　64 个 Q 头 × 128 = 8,192</p>
+        <p><strong>h<sub>kv</sub> = 8</strong>　共享 8 个 KV 头</p>
+        <p><strong>d<sub>ff</sub> = 28,672</strong>　FFN 隐藏层宽度，3.5 × d</p>
+        <p><strong>L = 80</strong>　依次堆叠 80 个 Transformer 块</p>
+        <p><strong>V = 128,256</strong>　词表中的 token 数</p>
+      </div>
+      <figure class="stack center">
+        <div class="tile blue">一个 token 向量包含 8,192 个数</div>
+        <div class="tile blue" aria-label="64 个查询头" style="height: 2cqw; background: repeating-linear-gradient(90deg, #e4edf9 0 calc(100% / 64 - 1px), #6485a4 0 calc(100% / 64))"></div>
+        <div class="along stretch" aria-label="8 个键值头">
+          <span class="tile gold">KV 1</span><span class="tile gold">2</span><span class="tile gold">3</span><span class="tile gold">4</span>
+          <span class="tile gold">5</span><span class="tile gold">6</span><span class="tile gold">7</span><span class="tile gold">KV 8</span>
+        </div>
+        <div class="along stretch"><span class="tile blue">8,192</span> → <span class="tile teal" style="flex:3">28,672 个隐藏单元</span> → <span class="tile blue">8,192</span></div>
+        <div class="along stretch" aria-label="从第 1 个到第 80 个 Transformer 块"><span class="tile">1</span><span class="tile">2</span><span class="tile">3</span><span class="tile">4</span><span class="tile">5</span><span class="tile">6</span><span class="tile">7</span><span class="tile">8</span><strong>… 80</strong></div>
+        <div class="along stretch"><span class="tile blue">8,192</span> → <span class="tile" style="flex:3">128,256 个分数，每个词表 token 一个</span></div>
+      </figure>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Meta，《The Llama 3 Herd of Models》，2024</span><strong>28</strong></footer>
+  </section>
+
+  <section class="detail" hidden>
+    <h2>Llama 3 70B 的参数分布</h2>
+    <table class="numbers">
+      <thead><tr><th scope="col">组件</th><th scope="col">公式</th><th scope="col">参数量</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">每层注意力</th><td class="formula">2d · H · d<sub>k</sub> + 2d · H<sub>kv</sub> · d<sub>k</sub></td><td>151M</td></tr>
+        <tr><th scope="row">每层 FFN</th><td class="formula">3 · d · d<sub>ff</sub></td><td>705M</td></tr>
+        <tr><th scope="row">全部层</th><td class="formula">80 × 856M</td><td>68.5B</td></tr>
+        <tr><th scope="row">嵌入层 + 语言模型输出头</th><td class="formula">2 · V · d</td><td>2.1B</td></tr>
+        <tr class="gold"><th scope="row" colspan="2">合计</th><td><strong>70.6B</strong></td></tr>
+      </tbody>
+    </table>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Meta，《The Llama 3 Herd of Models》，2024</span><strong>29</strong></footer>
+  </section>
+
+  <section class="detail two-line" hidden>
+    <h2>权重、计算量和 KV 缓存<br>决定预填充、解码与显存需求</h2>
+    <div class="cols cols-3" style="margin-bottom: 1.25cqw">
+      <div class="callout filled"><h3>权重</h3>2 B × 参数量<br><strong>141 GB</strong></div>
+      <div class="callout navy"><h3>计算量</h3>约 2 × 参数量<br><strong>141 GFLOPs/token</strong></div>
+      <div class="callout blue"><h3>KV 缓存</h3>2 × L × H<sub>kv</sub> × d<sub>k</sub> × 2 B<br><strong>320 KB/token</strong></div>
+    </div>
+    <p class="note"><strong>Llama 3 70B，BF16，运行于两块 H200</strong>　1,978 TFLOP/s、9.6 TB/s、282 GB。n = 80,000 个 token，B 为请求数。</p>
+    <table class="numbers note">
+      <thead><tr><th scope="col">指标</th><th scope="col">公式</th><th scope="col">1 个请求</th><th scope="col">64 个请求</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">预填充（80K token）</th><td class="formula">B · (2N·n + 2L·d·n²) ÷ FLOP/s</td><td>9.95 s</td><td>637 s</td></tr>
+        <tr><th scope="row">所需显存</th><td class="formula">W + B·n·KV</td><td>167 GB</td><td>1,779 GB</td></tr>
+      </tbody>
+    </table>
+    <p class="center" style="margin-top: 1.4cqw"><strong>怎样支持更长的序列？</strong></p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Meta，《The Llama 3 Herd of Models》，2024；NVIDIA，H200 数据手册，2024</span><strong>30</strong></footer>
+  </section>
+
+  <section class="detail two-line" hidden>
+    <h2>MoE 将每个块的 FFN 替换为<br>路由器和一组较小的专家 FFN</h2>
+    <figure class="along center" aria-label="从稠密 Transformer 块到混合专家块">
+      <div class="stack" style="flex: 3">
+        <h3>稠密块</h3>
+        <div class="tile blue">注意力</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="tile gold" style="padding-block: 3cqw"><strong>FFN</strong><br>一个大型 MLP</div>
+        <p class="note">每个 token 都运行整个 MLP</p>
+      </div>
+      <strong class="red note" style="flex: 1.4">替换 FFN<br>→</strong>
+      <div class="stack" style="flex: 5">
+        <h3>MoE 块</h3>
+        <div class="tile blue">注意力</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="tile navy">路由器选得分最高的两个专家</div>
+        <div class="arrow" aria-hidden="true">↙　↘</div>
+        <div class="along stretch note">
+          <span class="tile">E0</span><span class="tile">E1</span><span class="tile expert-active">E2</span><span class="tile">E3</span>
+          <span class="tile">E4</span><span class="tile expert-active">E5</span><span class="tile">E6</span><span class="tile">E7</span>
+        </div>
+        <div class="tile teal">选中的专家输出加权求和</div>
+        <p class="note">8 个较小的 FFN，每个 token 只运行其中 2 个</p>
+      </div>
+    </figure>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Shazeer 等，MoE，ICLR 2017；Jiang 等，《Mixtral of Experts》，2024</span><strong>35</strong></footer>
+  </section>
+
+  <section class="detail two-line" hidden>
+    <h2>稠密模型与 MoE 的内存和算量<br>分别随总参数量、激活参数量增长</h2>
+    <table class="numbers note">
+      <thead><tr><th scope="col">模型</th><th scope="col">专家</th><th scope="col">总参数量</th><th scope="col">每 token 激活参数量</th><th scope="col">BF16 权重</th><th scope="col">GFLOPs/token</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Llama 2 70B</th><td>全部（稠密）</td><td>69B</td><td>69B</td><td>138 GB</td><td>138</td></tr>
+        <tr class="blue"><th scope="row">Mixtral 8x7B</th><td>8 选 2</td><td>46.7B</td><td>12.9B</td><td>93 GB</td><td>26</td></tr>
+        <tr><th scope="row">Llama 3.1 405B</th><td>全部（稠密）</td><td>405B</td><td>405B</td><td>810 GB</td><td>810</td></tr>
+        <tr class="blue"><th scope="row">DeepSeek-V3</th><td>257 选 9</td><td>671B</td><td>37B</td><td>1,342 GB</td><td>74</td></tr>
+      </tbody>
+    </table>
+    <p class="callout" style="margin-top: 1.6cqw"><strong>相近质量，更少计算。</strong>Mixtral 只用约 1/5 的 FLOPs 就能达到 Llama 2 70B 的水平。DeepSeek-V3 用约 1/11 的 FLOPs 与 Llama 3.1 405B 相当，但需要 1.7 倍内存。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>GFLOPs ≈ 2 × 激活参数量（十亿计）。Jiang 等，2024；DeepSeek-AI，2024；Touvron 等，2023；Llama Team，2024</span><strong>36</strong></footer>
+  </section>
+
+  <section class="divider advanced" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>进阶 LLM 架构</h2>
+    <div class="cols detail" style="margin-inline:auto">
+      <ul><li>滑动窗口</li><li>多头潜在注意力</li><li>线性注意力</li><li>状态空间模型</li></ul>
+      <ul><li>稀疏注意力</li><li>循环 Transformer</li><li>多 token 预测</li><li>扩散语言模型</li></ul>
+    </div>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>37</strong></footer>
+  </section>
+
+  <section class="detail advanced two-line" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>滑动窗口层限制 KV 缓存大小，<br>少量全局层保留远距离信息的检索能力</h2>
+    <div class="cols cols-3 note">
+      <figure class="stack center">
+        <h3>完整因果注意力</h3>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true">
+          <i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i>
+          <i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i>
+        </span>
+        <figcaption>最后一个 token 读取全部 token。KV 缓存随 n 增长。</figcaption>
+      </figure>
+      <figure class="stack center">
+        <h3>滑动窗口，w = 3</h3>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true">
+          <i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="dashed"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="dashed"></i><i class="dashed"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i><i class="dashed"></i>
+          <i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="dashed"></i>
+          <i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="dashed"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i>
+        </span>
+        <figcaption>最后一个 token 只读取 3 个 token。KV 缓存最多保留 w 个 token。</figcaption>
+      </figure>
+      <div class="stack callout">
+        <div><h3>Gemma 3 的层排列</h3>
+          <div class="along stretch" aria-label="五个局部层接一个全局层"><span class="tile blue">L</span><span class="tile blue">L</span><span class="tile blue">L</span><span class="tile blue">L</span><span class="tile blue">L</span><span class="tile gold">G</span></div>
+          5 个局部层（w = 1,024）接 1 个全局层，循环重复。
+        </div>
+        <div><h3>Mistral 7B</h3>所有层均为局部层，w = 4,096。</div>
+        <div><h3>Gemma 2</h3>1 个局部层（w = 4,096）与 1 个全局层交替。</div>
+      </div>
+    </div>
+    <p class="callout" style="margin-top: 1.5cqw"><strong>对推理服务的影响</strong>　在 128K 上下文下，Gemma 3 的 KV 缓存约为全局层方案的 1/6。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Gemma Team，《Gemma 3 Technical Report》，2025</span><strong>38</strong></footer>
+  </section>
+
+  <section class="detail advanced" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>MLA 为每个 token 缓存压缩向量</h2>
+    <div class="callout blue note" style="margin-bottom: 1.5cqw">
+      <div class="along stretch center"><span class="tile">token h</span> → <span class="tile">压缩</span> → <span class="tile filled">缓存潜在向量 c</span> → <span class="tile">展开为 K、V</span></div>
+      <p class="flush"><strong>每个 token 只缓存一个潜在向量。</strong>注意力要用到 K、V 时，从 c 重新计算。</p>
+    </div>
+    <div class="cols cols-3 note">
+      <figure class="stack center">
+        <h3>MHA 缓存每个头的 K 与 V</h3>
+        <div class="along">t1 <span class="diagram-grid matrix-panel" style="--columns: 16; --cell: .9cqw" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span></div>
+        <div class="along">t2 <span class="diagram-grid matrix-panel" style="--columns: 16; --cell: .9cqw" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span></div>
+        <div class="along">t3 <span class="diagram-grid matrix-panel" style="--columns: 16; --cell: .9cqw" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span></div>
+      </figure>
+      <figure class="stack center">
+        <h3>MLA 只缓存一个潜在向量 c</h3>
+        <div class="along">t1 <span class="tile filled">c</span> → <span class="diagram-grid matrix-panel" style="--columns: 16; --cell: .9cqw" aria-hidden="true"><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i></span></div>
+        <div class="along">t2 <span class="tile filled">c</span> → <span class="diagram-grid matrix-panel" style="--columns: 16; --cell: .9cqw" aria-hidden="true"><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i></span></div>
+        <div class="along">t3 <span class="tile filled">c</span> → <span class="diagram-grid matrix-panel" style="--columns: 16; --cell: .9cqw" aria-hidden="true"><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="blue dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i><i class="gold dashed"></i></span></div>
+      </figure>
+      <div class="callout"><h3>计算增加，内存减少</h3>解码时将升维投影合并到查询和输出权重中。</div>
+    </div>
+    <p class="note">蓝色为 K，黄色为 V。图中展示 128 个头中的 8 个，虚线表示从 c 重建的内容，无需缓存。</p>
+    <p class="callout"><strong>对推理服务的影响</strong>　相比 DeepSeek 67B，DeepSeek-V2 将 KV 缓存减少 93%，生成吞吐量达到原来的 5.8 倍。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>DeepSeek-AI，DeepSeek-V2，2024；DeepSeek-AI，DeepSeek-V3，2024</span><strong>39</strong></footer>
+  </section>
+
+  <section class="detail advanced two-line compact" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>线性注意力层只维护固定大小的状态，<br>无需让 KV 缓存随序列增长</h2>
+    <div class="cols cols-3 note center" style="margin-bottom: 1cqw">
+      <figure class="stack">
+        <h3>Softmax 注意力</h3>
+        <span class="diagram-grid matrix-panel" style="--columns: 8" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="gold"></i></span>
+        <figcaption>KV 缓存随每个新 token 增加一条记录。</figcaption>
+      </figure>
+      <figure class="stack">
+        <h3>线性注意力</h3>
+        <span class="diagram-grid matrix-panel" style="--columns: 4; --cell: .65cqw" aria-hidden="true">
+          <i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i>
+          <i class="teal"></i><i class="teal"></i><i class="teal"></i><i class="teal"></i>
+        </span>
+        <figcaption>状态 S<sub>t</sub>：d<sub>k</sub> × d<sub>v</sub>。每步原地更新，大小恒定。</figcaption>
+      </figure>
+      <figure class="stack">
+        <h3>Qwen3-Next：48 层</h3>
+        <div class="along stretch"><span class="tile blue">GDN</span><span class="tile blue">GDN</span><span class="tile blue">GDN</span><span class="tile gold">Attn</span> ×12</div>
+        <figcaption>36 层 Gated DeltaNet + 12 层注意力，只有这 12 层维护 KV 缓存。</figcaption>
+      </figure>
+    </div>
+    <div class="cols note">
+      <div class="callout"><h3>普通线性注意力</h3><p>每个 token 把键与值的外积加到状态中，查询从状态中读取信息。</p><h3>Gated DeltaNet</h3><p>先衰减旧状态，再覆写新键指向的内容。</p></div>
+      <div class="callout"><p><strong>α<sub>t</sub> 衰减门</strong>　控制遗忘多少。</p><p><strong>β<sub>t</sub> 写入门</strong>　控制覆写强度。</p><p><strong>同样采用 3:1 配比</strong>　Kimi Linear、Qwen3.5。</p></div>
+    </div>
+    <p class="callout" style="margin-top: 1.1cqw"><strong>对推理服务的影响</strong>　无论上下文多长，每 4 层中有 3 层为每个请求维持固定大小的状态。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Yang 等，《Gated Delta Networks》，ICLR 2025；Qwen Team，Qwen3-Next，2025</span><strong>40</strong></footer>
+  </section>
+
+  <section class="detail advanced" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>状态空间模型也维护固定大小的状态</h2>
+    <table class="note" style="margin-bottom: 1.2cqw">
+      <thead><tr><td></td><th scope="col">门控线性注意力</th><th scope="col">状态空间模型（Mamba）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">更新</th><td class="formula">S ← α S + β v kᵀ</td><td class="formula gold">h ← Ā h + B̄ x</td></tr>
+        <tr><th scope="row">状态</th><td>一个 d<sub>k</sub> × d<sub>v</sub> 的键值对矩阵 S</td><td class="gold">每个通道有一个小向量 h</td></tr>
+        <tr><th scope="row">每个 token</th><td>将值与键的外积乘以 β，再加到 S 中</td><td class="gold">用 Ā 衰减 h，再加上 B̄ × token x</td></tr>
+        <tr><th scope="row">遗忘</th><td>门 α 由 token 决定 S 衰减多少</td><td class="gold">Ā 由 token 决定 h 衰减多少</td></tr>
+        <tr><th scope="row">渊源</th><td>去掉 softmax 的注意力</td><td class="gold">信号处理和 RNN</td></tr>
+      </tbody>
+    </table>
+    <div class="cols cols-3 note">
+      <div class="callout"><h3>选择性</h3>Ā 和 B̄ 都依赖当前 token，因此该层可以选择保留哪些信息。</div>
+      <div class="callout"><h3>固定状态</h3>每个通道保留一个小状态 h，解码内存不会随 n 增长。</div>
+      <div class="callout"><h3>硬件感知扫描</h3>并行扫描将状态留在 SRAM 中，Mamba-2 则将其转化为矩阵乘法。</div>
+    </div>
+    <p class="callout note" style="margin-top: 1.1cqw"><strong>对推理服务的影响</strong>　没有不断增长的 KV 缓存。Mamba 报告的生成吞吐量最高达 Transformer 的 5 倍。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Gu 与 Dao，Mamba，COLM 2024；Dao 与 Gu，Mamba-2，ICML 2024</span><strong>41</strong></footer>
+  </section>
+
+  <section class="detail advanced two-line" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>稀疏注意力为每个查询只读取<br>得分最高的 2,048 个历史 token</h2>
+    <figure class="stack note">
+      <div class="cols"><strong>索引器为每个历史 token 打分</strong><strong class="red" style="text-align:right">深红色表示选中，供注意力读取</strong></div>
+      <div class="index-chart" role="img" aria-label="16 个 token 的示意分数，选中得分最高的第 2、6、9、16 个 token">
+        <div style="--bar:1.7cqw"><i></i><span>1</span></div>
+        <div class="selected" style="--bar:4.8cqw"><i></i><span>2</span></div>
+        <div style="--bar:1.1cqw"><i></i><span>3</span></div>
+        <div style="--bar:2.2cqw"><i></i><span>4</span></div>
+        <div style="--bar:1cqw"><i></i><span>5</span></div>
+        <div class="selected" style="--bar:3.8cqw"><i></i><span>6</span></div>
+        <div style="--bar:1.5cqw"><i></i><span>7</span></div>
+        <div style="--bar:1.8cqw"><i></i><span>8</span></div>
+        <div class="selected" style="--bar:5.3cqw"><i></i><span>9</span></div>
+        <div style="--bar:1.2cqw"><i></i><span>10</span></div>
+        <div style="--bar:2cqw"><i></i><span>11</span></div>
+        <div style="--bar:.7cqw"><i></i><span>12</span></div>
+        <div style="--bar:2.8cqw"><i></i><span>13</span></div>
+        <div style="--bar:1.8cqw"><i></i><span>14</span></div>
+        <div style="--bar:3.3cqw"><i></i><span>15</span></div>
+        <div class="selected" style="--bar:4.6cqw"><i></i><span>16</span></div>
+      </div>
+      <figcaption>图中从 16 个 token 里选 k = 4 个。DeepSeek-V3.2 保留 k = 2,048 个。</figcaption>
+    </figure>
+    <div class="cols note" style="margin-top: 1.1cqw">
+      <ol class="callout" style="padding-left: 3cqw">
+        <li><strong>打分</strong> <span class="formula">I<sub>t,s</sub> = ∑<sub>j</sub> w<sub>t,j</sub> · ReLU(q<sub>t,j</sub> · k<sub>s</sub>)</span></li>
+        <li><strong>筛选</strong> <span class="formula">S<sub>t</sub> = top-k(I<sub>t,s</sub>)</span></li>
+        <li><strong>计算注意力</strong> <span class="formula">o<sub>t</sub> = Attn(q<sub>t</sub>, {c<sub>s</sub> : s ∈ S<sub>t</sub>})</span></li>
+      </ol>
+      <div class="callout"><p><strong>索引器</strong>　少量注意力头，使用 FP8，每个 token 的键包含 128 个数。</p><p><strong>主注意力</strong>　只读取 2,048 个 token，省去对全部 n 个 token 的读取。</p></div>
+    </div>
+    <p class="callout note" style="margin-top: 1.1cqw"><strong>对推理服务的影响</strong>　每个 token 最多读取 2,048 个历史 token，同时仍缓存全部 token 的 KV。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>DeepSeek-AI，DeepSeek-V3.2-Exp，2025</span><strong>43</strong></footer>
+  </section>
+
+  <section class="detail advanced two-line" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>循环 Transformer 反复使用同一个块，<br>加深网络只增加计算量</h2>
+    <div class="callout blue" style="margin-bottom: 1.5cqw">
+      <div class="along stretch center note">
+        <span class="tile">输入</span> → <span class="tile">前置块 P</span> → <span class="tile filled">块 R × K</span> → <span class="tile">收尾块 C</span> → <span class="tile">输出</span>
+      </div>
+      <p class="flush"><strong>每次循环共用一套权重。</strong>多循环几次会增加计算量和延迟，参数量保持不变。</p>
+    </div>
+    <div class="cols cols-3">
+      <div class="callout"><h3>共享权重</h3>块 R 重复执行 K 次，额外的深度无需额外参数。</div>
+      <div class="callout"><h3>推理时的深度</h3>一个 3.5B 参数的循环深度模型在 K 增大时，推理任务的表现更好。</div>
+      <div class="callout"><h3>系统权衡</h3>权重仍然很小，但各次循环必须顺序执行，延迟随 K 增长。</div>
+    </div>
+    <p class="callout" style="margin-top: 1.5cqw"><strong>参数量固定，计算量增长。</strong>K 次循环需要 K 倍于单块的 FLOPs，无需额外权重内存。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Dehghani 等，《Universal Transformers》，ICLR 2019；Geiping 等，2025</span><strong>45</strong></footer>
+  </section>
+
+  <section class="detail advanced two-line" hidden>
+    <p class="tag">进阶 · 可快速浏览或自行拓展阅读</p>
+    <h2>扩散语言模型通过几轮并行细化<br>逐步填入被掩码的 token</h2>
+    <div class="cols wide-left note">
+      <figure class="stack">
+        <figcaption class="red"><strong>红色边框表示该步新填入的 token</strong></figcaption>
+        <table class="grid" aria-label="四轮并行补全序列">
+          <tbody>
+            <tr><th scope="row">第 0 步</th><td>[M]</td><td>[M]</td><td>[M]</td><td>[M]</td><td>[M]</td><td>[M]</td></tr>
+            <tr><th scope="row">第 1 步</th><td>[M]</td><td class="new-token" lang="en">read</td><td>[M]</td><td class="new-token" lang="en">weight</td><td>[M]</td><td>[M]</td></tr>
+            <tr><th scope="row">第 2 步</th><td class="new-token" lang="en">GPUs</td><td class="teal" lang="en">read</td><td>[M]</td><td class="teal" lang="en">weight</td><td>[M]</td><td class="new-token" lang="en">step</td></tr>
+            <tr><th scope="row">第 3 步</th><td class="teal" lang="en">GPUs</td><td class="teal" lang="en">read</td><td class="new-token" lang="en">every</td><td class="teal" lang="en">weight</td><td class="new-token" lang="en">each</td><td class="teal" lang="en">step</td></tr>
+          </tbody>
+        </table>
+        <p>完整示例：GPU 每一步都读取所有权重。</p>
+      </figure>
+      <div class="stack">
+        <div class="callout"><h3>LLaDA（2025）</h3>8B 参数的掩码扩散模型，用 2.3T 个 token 从头训练，表现可与 Llama 3 8B 相比。</div>
+        <div class="callout"><h3>Dream 7B（2025）</h3>以 Qwen2.5 7B 权重为起点，网络仍是 Transformer。</div>
+      </div>
+    </div>
+    <p class="callout" style="margin-top: 1.5cqw"><strong>对推理服务的影响</strong>　一次前向传播可填入多个 token，但减少细化步数会牺牲质量。</p>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span>Nie 等，LLaDA，2025；Ye 等，Dream 7B，2025</span><strong>47</strong></footer>
+  </section>
+
+  <section hidden>
+    <h2>下次课</h2>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>50</strong></footer>
+  </section>
+
+  <section class="divider" hidden>
+    <h2>选读材料</h2>
+    <footer class="source-footer"><span><strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><strong>51</strong></footer>
+  </section>
+</main>
+<nav aria-label="幻灯片控制">
+  <button id="previous" type="button">上一页</button>
+  <output id="page" aria-live="polite"></output>
+  <button id="next" type="button">下一页</button>
+  <button id="print" type="button">打印 / 导出 PDF</button>
+  <a href="../../origin-doc/slides/9_llm_serving_basics_1.pdf">英文原件</a>
+</nav>
+<script src="../_template/slides.js" defer></script>
+</html>
