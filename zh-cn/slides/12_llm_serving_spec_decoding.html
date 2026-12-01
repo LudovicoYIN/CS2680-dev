@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2680 · LLM 服务：推测解码</title>
+<link rel="stylesheet" href="../_template/course.css">
+<style>
+  main.deck > section { font-size: 2.48cqw; padding: 4cqw 6.4cqw 5.4cqw; }
+  @media print {
+    main.deck > section { height: 539pt; aspect-ratio: auto; font-size: 2.3cqw; }
+    figure svg { max-height: 13.5cqw; }
+  }
+  main.deck > section.cover { background: #98172d; padding-top: 10cqw; text-align: center; }
+  main.deck > section.divider { padding-top: 13cqw; }
+  .divider ul { width: fit-content; margin: auto; }
+  h2 { font-size: 4.05cqw; margin-bottom: 1.5cqw; }
+  h3 { font-size: 1em; color: #800000; margin: .5em 0 .25em; }
+  p, dl, ol, ul, pre { margin: .55em 0; }
+  ol, ul { padding-left: 1.55em; }
+  li + li { margin-top: .25em; }
+  dl { display: grid; grid-template-columns: 4.5em 1fr; gap: .75em 1em; }
+  dt { font-weight: bold; color: #800000; background: #f5eef1; padding: .35em; text-align: center; align-self: start; }
+  dd { margin: 0; padding: .35em 0; }
+  table { border-collapse: collapse; width: 100%; margin: .55em 0; font-size: .9em; overflow-wrap: anywhere; }
+  th, td { border: 1px solid #dbccd2; padding: .24em .48em; text-align: left; }
+  th { background: #f5eef1; }
+  pre, .formula { background: #f5eef1; padding: .35em .6em; }
+  pre { font-size: .85em; line-height: 1.19; }
+  .formula { text-align: center; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+  .columns > div { min-width: 0; }
+  .accepted { color: #17605c; }
+  .rejected { color: #98172d; }
+  .note { font-size: .78em; }
+  .topics { position: absolute; top: 1.05cqw; left: 6.4%; right: 6.4%; display: flex; justify-content: space-between; gap: .4em; font-size: 1.37cqw; color: #5c5057; }
+  .topics [aria-current] { font-weight: bold; color: #800000; }
+  footer { position: absolute; bottom: .85cqw; left: 6.4%; right: 6.4%; font-size: 1.36cqw; }
+  footer a { color: #643747; text-underline-offset: .1em; }
+  .folio { display: flex; justify-content: space-between; margin-top: .2em; }
+  .references { text-align: right; }
+  figure { margin: .3em 0; text-align: center; }
+  figure svg { display: block; width: 100%; height: 16cqw; margin: 0 auto; }
+  figure text { font: 12px Arial, "Noto Sans CJK SC", sans-serif; }
+  figcaption, .legend { font-size: .72em; }
+  .legend { display: flex; justify-content: center; gap: 1em; margin: .15em 0; }
+  .legend span:first-child { color: #98172d; }
+  .legend span:nth-child(2) { color: #17605c; }
+  .legend span:last-child { color: #4c5592; }
+</style>
+<main class="deck" aria-label="LLM 服务：推测解码中文幻灯片">
+  <section class="cover" aria-label="第 1 页">
+    <h1>现代 AI 系统：Agent 与系统优化</h1>
+    <p>LLM 服务：推测解码</p><p>Juncheng Yang</p>
+  </section>
+  <section hidden aria-label="第 2 页">
+    <h2>课程安排</h2>
+    <ul><li>课程概览<ul><li>上一次服务课（11 月 4 日）：批处理、分页和并行</li><li>今天讲推测解码，下次讲 KV 缓存，之后讲量化</li></ul></li><li>日程<ul><li>作业 5（Mads-Stack）今天发布，截止于 11 月 24 日（周二）晚上 11:59</li><li>11 月 18 日（周三）展示作业 4 的推理服务引擎</li><li>11 月 25 日（周三）感恩节假期停课</li></ul></li></ul>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>2</span></div></footer>
+  </section>
+  <section hidden aria-label="第 3 页">
+    <h2>今天的内容</h2>
+    <ul>
+      <li>推测解码基础</li>
+      <li>草稿模型</li>
+      <li>验证</li>
+      <li>系统</li>
+    </ul>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>3</span></div></footer>
+  </section>
+  <section class="divider" hidden aria-label="第 4 页">
+    <h2>基础</h2>
+    <ul>
+      <li>为什么解码慢</li>
+      <li>起草、验证、接受</li>
+      <li>拒绝采样与精确性</li>
+      <li>加速比的计算</li>
+    </ul>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>4</span></div></footer>
+  </section>
+  <section hidden aria-label="第 5 页">
+    <div class="topics" aria-label="基础主题"><span aria-current=true>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>解码受内存带宽限制</h2>
+    <table><tr><th>GPU 显存（HBM）</th><th>内存总线</th><th>计算核心</th><th>输出</th></tr><tr><td>Llama-3-8B FP16 权重：16 GB</td><td>4.8 TB/s<br>每 token ≥3.3 ms</td><td>每加载 1 字节约做 1 FLOP，跑满约需 206 FLOP/字节</td><td>每序列 1 个 token，如 “sat”</td></tr></table>
+    <p>每一步等待上一步，每次重读 16 GB：① “The” → ② “cat” → ③ “sat” → ④ “on”。</p>
+    <p><b>思考：</b>读权重时计算核心闲着，怎样利用这些算力？</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>5</span></div></footer>
+  </section>
+  <section hidden aria-label="第 6 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span aria-current=true>起草、验证、接受</span><span>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>低成本起草，并行验证</h2>
+    <ol><li><b>起草：</b>小模型猜 k 个 token。</li><li><b>验证：</b>大模型一次检查全部 k 个 token。</li><li><b>接受：</b>保留通过验证的前缀，再补 1 个 token。</li></ol>
+    <table><tr><th>方式</th><th>沿时间轴的各轮产出</th><th>合计</th></tr><tr><td>自回归，每次 1 个</td><td>+1 → +1 → +1 → +1</td><td>4</td></tr><tr><td>推测解码，k = 3；每轮 1 至 k+1 个</td><td>全接受 +4 → 首个拒绝 +1 → 第三个拒绝 +3</td><td>8</td></tr></table>
+    <p><b>思考：</b>草稿模型较弱，输出为何仍能与目标模型一致？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a> · <a href="https://arxiv.org/abs/2302.01318">推测采样</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>6</span></div></footer>
+  </section>
+  <section hidden aria-label="第 7 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>拒绝采样让低成本的猜测得到精确分布</h2>
+    <div class="columns"><div><h3>例：区间 [0, 1] 上的 p(x) = 3x²</h3><p>均匀抽取 X 和 U。保留 U ≤ X² 的点，其他点重抽。</p><p>x = 0.2 时接受率为 4%，x = 0.8 时为 64%。接受区域占单位正方形的 ⅓。保留的 X 密度正比于 x²，积分为 ⅓，归一化后得 3x²。</p><figure><svg viewBox="0 0 280 145" role="img" aria-label="单位正方形中，抛物线 U = X² 下方的红色区域为接受区域。">
+      <rect x="72" y="12" width="110" height="110" fill="#eee8eb" stroke="#80767c"/>
+      <path d="M72 122Q127 122 182 12V122Z" fill="#98172d"/>
+      <path d="M94 122V117.6M160 122V51.6" stroke="#161316" stroke-dasharray="2 2"/>
+      <text x="55" y="20">U</text><text x="187" y="130">X</text>
+      <text x="94" y="138" text-anchor="middle">0.2</text><text x="160" y="138" text-anchor="middle">0.8</text>
+      <text x="91" y="65">重抽</text><text x="148" y="100" fill="white">接受</text>
+    </svg></figure></div><div><h3>一般规则</h3><p>选取可采样的提议分布 q 和常数 M，使所有 x 满足 p(x) ≤ Mq(x)。抽取 X ∼ q，以 p(X)/(Mq(X)) 的概率接受，否则重试。</p><h3>原理</h3><p>q(x) × p(x)/(Mq(x)) = p(x)/M。保留样本服从 p，平均每 M 次保留 1 次。q 越接近 p，浪费越少。</p></div></div>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>7</span></div></footer>
+  </section>
+  <section hidden aria-label="第 8 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>对 token 应用拒绝采样</h2>
+    <table><tr><th>token</th><th>提议 2q（蓝）</th><th>目标 p（红）</th><th>接受概率</th></tr><tr><td>cat</td><td>0.6</td><td>0.6</td><td>全部</td></tr><tr><td>dog</td><td>1.2</td><td>0.3</td><td>1/4</td></tr><tr><td>rat</td><td>0.2</td><td>0.1</td><td>1/2</td></tr></table>
+    <ol><li>草稿模型按 q 选一个词。</li><li>按红色与蓝色的比值 p(x)/(2q(x)) 接受。</li><li>若拒绝，则重抽。保留的词服从 p，平均每词抽 2 次。</li></ol>
+    <p>推测解码去掉系数 2，以 min(1, p/q) 接受。拒绝时从目标概率的剩余部分采样，每轮至少生成一个 token。</p>
+    <footer><div class="references"><a href="https://mcnp-green.lanl.gov/pdf_files/InBook_Computing_1961_Neumann_JohnVonNeumannCollectedWorks_VariousTechniquesUsedinConnectionwithRandomDigits.pdf">冯·诺依曼：随机数生成技术</a> · <a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>8</span></div></footer>
+  </section>
+  <section hidden aria-label="第 9 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>每轮起草、验证并接受</h2>
+    <ol><li><b>起草：</b>小模型 q 逐个猜出 k 个 token x̃₁…x̃ₖ，波浪号表示草稿。</li><li><b>验证：</b>目标模型 p 单次前向计算全部 k 个候选位置以及后续一个位置。</li><li><b>接受：</b>从左到右，以 min(1, p(x̃ᵢ)/q(x̃ᵢ)) 的概率逐个接受。p ≥ q 时必定接受。首次拒绝时从 p′ 重采样，随即结束本轮。</li><li><b>额外奖励：</b>若 k 个草稿全通过，直接从最后一个位置的目标分布再抽一个 token，无需额外前向。</li></ol>
+    <p class="formula">p′(x) = max(0, p(x) − q(x)) / Σᵧ max(0, p(y) − q(y))</p>
+    <p>只保留目标模型给的概率超过草稿模型的部分，并归一化为 1。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a> · <a href="https://arxiv.org/abs/2302.01318">推测采样</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>9</span></div></footer>
+  </section>
+  <section hidden aria-label="第 10 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>以 min(1, p/q) 的概率接受</h2>
+    <p>目标模型给候选 token 的概率达到或超过草稿模型时，必定接受。示例词表：</p>
+    <table><tr><th>token</th><th>目标 p</th><th>草稿 q</th><th>接受概率</th><th>原因</th></tr><tr><td>cat</td><td>0.6</td><td>0.3</td><td>1</td><td>q &lt; p</td></tr><tr><td>dog</td><td>0.3</td><td>0.6</td><td>½</td><td>q &gt; p</td></tr><tr><td>rat</td><td>0.1</td><td>0.1</td><td>1</td><td>q = p</td></tr></table>
+    <p>只有草稿模型高估的 token（“dog”）可能被拒绝，拒绝的概率质量恰为 q − p。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>10</span></div></footer>
+  </section>
+  <section hidden aria-label="第 11 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>拒绝后从剩余概率质量中重采样</h2>
+    <p class="formula">p′(x) = max(0, p(x) − q(x)) / Σᵧ max(0, p(y) − q(y))</p>
+    <table><tr><th>token</th><th>① 剩余量 max(0, p − q)</th><th>② 归一化</th></tr><tr><td>cat</td><td>0.3</td><td>1.0</td></tr><tr><td>dog</td><td>0</td><td>0</td></tr><tr><td>rat</td><td>0</td><td>0</td></tr><tr><th>合计</th><td>0.3</td><td>0.3 ÷ 0.3，全部给 cat</td></tr></table>
+    <p><b>③ 为什么刚好补齐：</b>接受率 α = Σ min(p, q) = 0.3 + 0.3 + 0.1 = 0.7。拒绝概率 1 − α = 0.3，正好补回 cat 缺少的 0.3。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>11</span></div></footer>
+  </section>
+  <section hidden aria-label="第 12 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>接受与重采样之和等于 p</h2>
+    <p class="formula">Pr(输出 x) = min(p(x), q(x)) + max(0, p(x) − q(x)) = p(x)</p>
+    <table><tr><th>token</th><th>草稿获接受</th><th>重采样</th><th>合计 = 目标 p</th></tr><tr><td>cat</td><td>0.3</td><td>0.3</td><td>0.6 ✓</td></tr><tr><td>dog</td><td>0.3</td><td>0</td><td>0.3 ✓</td></tr><tr><td>rat</td><td>0.1</td><td>0</td><td>0.1 ✓</td></tr></table>
+    <p>接受路径的总概率 α = 0.3 + 0.3 + 0.1 = 0.7。对每个 token，两条路径合计都等于 p，输出精确服从 p。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>12</span></div></footer>
+  </section>
+  <section hidden aria-label="第 13 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span aria-current=true>拒绝采样与精确性</span><span>加速比的计算</span></div>
+    <h2>推测解码具有精确性</h2>
+    <p>输出 x 有两条路径：猜中 x 并接受，或拒绝后重采样得到 x。</p>
+    <p class="formula">Pr(输出 x) = min(p(x), q(x)) + max(0, p(x) − q(x)) = p(x)</p>
+    <div class="columns"><div><h3>q(x) &lt; p(x)：草稿偏保守</h3><p>q(x) 全部获接受，再由重采样补上 p − q。</p></div><div><h3>q(x) &gt; p(x)：草稿过于激进</h3><p>接受 p(x) 的概率质量，拒绝多出来的 q − p。</p></div></div>
+    <p><b>思考：</b>额外检查 k 个 token 的成本是多少？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a> · <a href="https://arxiv.org/abs/2302.01318">推测采样</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>13</span></div></footer>
+  </section>
+  <section hidden aria-label="第 14 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>验证成本很低</h2>
+    <p class="formula">T(n) ≈ max(W/B, n·W/F)</p>
+    <ul>
+      <li>单张 H200，Llama-3-8B FP16 的理想 Roofline。W = 16 GB（权重），B = 4.8 TB/s（带宽），F = 989 TFLOPS（算力）。</li>
+      <li>每个权重占 2 字节，每 token 需 2 FLOPs。每次验证 n 个 token 共需 n·W FLOPs。</li>
+      <li>拐点 n = F/B ≈ 206，拐点前耗时约 3.3 ms，之后线性增长，n = 1,024 时约 16.6 ms。</li>
+      <li>批大小和 k 共用预算：n = 批大小 × (k + 1) ≤ 206 时无额外验证成本。批大小 32 时 k ≤ 5，64 时 k ≤ 2，128 起无额外余量。</li>
+    </ul>
+    <figure><svg viewBox="0 0 480 160" role="img" aria-label="理想验证耗时：拐点约 206 个 token">
+<path d="M48 16V124H456" fill="none" stroke="#80767c"/>
+<text x="48" y="12">毫秒</text>
+<text x="456" y="157" text-anchor="end">每次前向的 token 数</text>
+<path d="M48.0 124v4" stroke="#80767c"/><text x="48.0" y="140" text-anchor="middle">0</text>
+<path d="M150.0 124v4" stroke="#80767c"/><text x="150.0" y="140" text-anchor="middle">256</text>
+<path d="M252.0 124v4" stroke="#80767c"/><text x="252.0" y="140" text-anchor="middle">512</text>
+<path d="M354.0 124v4" stroke="#80767c"/><text x="354.0" y="140" text-anchor="middle">768</text>
+<path d="M456.0 124v4" stroke="#80767c"/><text x="456.0" y="140" text-anchor="middle">1024</text>
+<path d="M48 124.0H456" stroke="#e8e0e4"/><text x="39" y="128.0" text-anchor="end">0</text>
+<path d="M48 70.0H456" stroke="#e8e0e4"/><text x="39" y="74.0" text-anchor="end">10</text>
+<path d="M48 16.0H456" stroke="#e8e0e4"/><text x="39" y="20.0" text-anchor="end">20</text>
+<polyline points="48.0,106.0 130.1,106.0 456.0,34.5" stroke="#98172d" stroke-width="3" fill="none"/>
+</svg><figcaption>理想验证耗时：拐点约 206 个 token</figcaption></figure>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>15</span></div></footer>
+  </section>
+  <section hidden aria-label="第 15 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>接受率决定加速比</h2>
+    <ul>
+      <li>α：单个草稿 token 的接受概率。k：每轮草稿长度。c：一次草稿前向与一次目标前向的成本比。</li>
+    </ul>
+    <p class="formula">每次目标前向的期望输出 E = 1 + α + … + αᵏ = (1 − αᵏ⁺¹)/(1 − α)<br>相对普通解码的加速比 S = E/(ck + 1)</p>
+    <p>当 α = 0.8、k = 4、c = 0.05 时，E ≈ 3.4，S ≈ 2.8×。</p>
+    <figure><svg viewBox="0 0 480 160" role="img" aria-label="每次目标前向的期望输出">
+<path d="M48 16V124H456" fill="none" stroke="#80767c"/>
+<text x="48" y="12">token 数</text>
+<text x="456" y="157" text-anchor="end">草稿长度 k</text>
+<path d="M99.0 124v4" stroke="#80767c"/><text x="99.0" y="140" text-anchor="middle">1</text>
+<path d="M150.0 124v4" stroke="#80767c"/><text x="150.0" y="140" text-anchor="middle">2</text>
+<path d="M201.0 124v4" stroke="#80767c"/><text x="201.0" y="140" text-anchor="middle">3</text>
+<path d="M252.0 124v4" stroke="#80767c"/><text x="252.0" y="140" text-anchor="middle">4</text>
+<path d="M303.0 124v4" stroke="#80767c"/><text x="303.0" y="140" text-anchor="middle">5</text>
+<path d="M354.0 124v4" stroke="#80767c"/><text x="354.0" y="140" text-anchor="middle">6</text>
+<path d="M405.0 124v4" stroke="#80767c"/><text x="405.0" y="140" text-anchor="middle">7</text>
+<path d="M456.0 124v4" stroke="#80767c"/><text x="456.0" y="140" text-anchor="middle">8</text>
+<path d="M48 124.0H456" stroke="#e8e0e4"/><text x="39" y="128.0" text-anchor="end">0</text>
+<path d="M48 93.1H456" stroke="#e8e0e4"/><text x="39" y="97.1" text-anchor="end">2</text>
+<path d="M48 62.3H456" stroke="#e8e0e4"/><text x="39" y="66.3" text-anchor="end">4</text>
+<path d="M48 31.4H456" stroke="#e8e0e4"/><text x="39" y="35.4" text-anchor="end">6</text>
+<polyline points="99.0,94.7 150.0,82.2 201.0,70.9 252.0,60.8 303.0,51.7 354.0,43.5 405.0,36.1 456.0,29.5" stroke="#98172d" stroke-width="3" fill="none"/>
+<polyline points="99.0,96.2 150.0,86.4 201.0,78.5 252.0,72.1 303.0,67.1 354.0,63.0 405.0,59.8 456.0,57.2" stroke="#17605c" stroke-width="3" fill="none"/>
+<polyline points="99.0,99.3 150.0,93.8 201.0,90.4 252.0,88.4 303.0,87.2 354.0,86.5 405.0,86.1 456.0,85.8" stroke="#4c5592" stroke-width="3" fill="none"/>
+</svg><figcaption>每次目标前向的期望输出</figcaption></figure><p class="legend"><span>α = 0.9</span><span>α = 0.8</span><span>α = 0.6</span></p><p class="note">k = 8 时，三条曲线约为 6.1、4.3、2.5。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>16</span></div></footer>
+  </section>
+  <section hidden aria-label="第 16 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>草稿越长，边际收益越小</h2>
+    <ul>
+      <li>k → ∞ 时，若 α &lt; 1，则 αᵏ⁺¹ → 0，E → 1/(1 − α)。</li>
+      <li>每次起草仍需花费 c，因此 S = E/(ck + 1) 先达峰值，再趋于 0。原图以 c = 0.05 比较 k = 1–30 下 α = 0.9、0.8、0.6 的曲线，α = 0.9 的峰值约 4.7×。</li>
+    </ul>
+    <div class="columns"><figure><svg viewBox="0 0 480 160" role="img" aria-label="期望输出 E">
+<path d="M48 16V124H456" fill="none" stroke="#80767c"/>
+<text x="48" y="12">token 数</text>
+<text x="456" y="157" text-anchor="end">草稿长度 k</text>
+<path d="M61.6 124v4" stroke="#80767c"/><text x="61.6" y="140" text-anchor="middle">1</text>
+<path d="M116.0 124v4" stroke="#80767c"/><text x="116.0" y="140" text-anchor="middle">5</text>
+<path d="M184.0 124v4" stroke="#80767c"/><text x="184.0" y="140" text-anchor="middle">10</text>
+<path d="M252.0 124v4" stroke="#80767c"/><text x="252.0" y="140" text-anchor="middle">15</text>
+<path d="M320.0 124v4" stroke="#80767c"/><text x="320.0" y="140" text-anchor="middle">20</text>
+<path d="M388.0 124v4" stroke="#80767c"/><text x="388.0" y="140" text-anchor="middle">25</text>
+<path d="M456.0 124v4" stroke="#80767c"/><text x="456.0" y="140" text-anchor="middle">30</text>
+<path d="M48 124.0H456" stroke="#e8e0e4"/><text x="39" y="128.0" text-anchor="end">0</text>
+<path d="M48 70.0H456" stroke="#e8e0e4"/><text x="39" y="74.0" text-anchor="end">5</text>
+<path d="M48 16.0H456" stroke="#e8e0e4"/><text x="39" y="20.0" text-anchor="end">10</text>
+<polyline points="61.6,103.5 75.2,94.7 88.8,86.9 102.4,79.8 116.0,73.4 129.6,67.7 143.2,62.5 156.8,57.8 170.4,53.7 184.0,49.9 197.6,46.5 211.2,43.5 224.8,40.7 238.4,38.2 252.0,36.0 265.6,34.0 279.2,32.2 292.8,30.6 306.4,29.1 320.0,27.8 333.6,26.6 347.2,25.6 360.8,24.6 374.4,23.8 388.0,23.0 401.6,22.3 415.2,21.7 428.8,21.1 442.4,20.6 456.0,20.1" stroke="#98172d" stroke-width="3" fill="none"/>
+<polyline points="61.6,104.6 75.2,97.6 88.8,92.1 102.4,87.7 116.0,84.2 129.6,81.3 143.2,79.1 156.8,77.2 170.4,75.8 184.0,74.6 197.6,73.7 211.2,73.0 224.8,72.4 238.4,71.9 252.0,71.5 265.6,71.2 279.2,71.0 292.8,70.8 306.4,70.6 320.0,70.5 333.6,70.4 347.2,70.3 360.8,70.3 374.4,70.2 388.0,70.2 401.6,70.1 415.2,70.1 428.8,70.1 442.4,70.1 456.0,70.1" stroke="#17605c" stroke-width="3" fill="none"/>
+<polyline points="61.6,106.7 75.2,102.8 88.8,100.5 102.4,99.1 116.0,98.3 129.6,97.8 143.2,97.5 156.8,97.3 170.4,97.2 184.0,97.1 197.6,97.1 211.2,97.0 224.8,97.0 238.4,97.0 252.0,97.0 265.6,97.0 279.2,97.0 292.8,97.0 306.4,97.0 320.0,97.0 333.6,97.0 347.2,97.0 360.8,97.0 374.4,97.0 388.0,97.0 401.6,97.0 415.2,97.0 428.8,97.0 442.4,97.0 456.0,97.0" stroke="#4c5592" stroke-width="3" fill="none"/>
+</svg><figcaption>期望输出 E</figcaption></figure><figure><svg viewBox="0 0 480 160" role="img" aria-label="相对普通解码的加速比 S（c = 0.05）">
+<path d="M48 16V124H456" fill="none" stroke="#80767c"/>
+<text x="48" y="12">倍数</text>
+<text x="456" y="157" text-anchor="end">草稿长度 k</text>
+<path d="M61.6 124v4" stroke="#80767c"/><text x="61.6" y="140" text-anchor="middle">1</text>
+<path d="M116.0 124v4" stroke="#80767c"/><text x="116.0" y="140" text-anchor="middle">5</text>
+<path d="M184.0 124v4" stroke="#80767c"/><text x="184.0" y="140" text-anchor="middle">10</text>
+<path d="M252.0 124v4" stroke="#80767c"/><text x="252.0" y="140" text-anchor="middle">15</text>
+<path d="M320.0 124v4" stroke="#80767c"/><text x="320.0" y="140" text-anchor="middle">20</text>
+<path d="M388.0 124v4" stroke="#80767c"/><text x="388.0" y="140" text-anchor="middle">25</text>
+<path d="M456.0 124v4" stroke="#80767c"/><text x="456.0" y="140" text-anchor="middle">30</text>
+<path d="M48 124.0H456" stroke="#e8e0e4"/><text x="39" y="128.0" text-anchor="end">0</text>
+<path d="M48 70.0H456" stroke="#e8e0e4"/><text x="39" y="74.0" text-anchor="end">3</text>
+<path d="M48 16.0H456" stroke="#e8e0e4"/><text x="39" y="20.0" text-anchor="end">6</text>
+<polyline points="61.6,91.4 75.2,79.7 88.8,70.2 102.4,62.6 116.0,56.5 129.6,51.8 143.2,48.1 156.8,45.2 170.4,43.1 184.0,41.7 197.6,40.7 211.2,40.1 224.8,39.9 238.4,39.9 252.0,40.2 265.6,40.7 279.2,41.3 292.8,42.1 306.4,42.9 320.0,43.8 333.6,44.8 347.2,45.9 360.8,47.0 374.4,48.1 388.0,49.2 401.6,50.3 415.2,51.4 428.8,52.5 442.4,53.6 456.0,54.7" stroke="#98172d" stroke-width="3" fill="none"/>
+<polyline points="61.6,93.1 75.2,84.1 88.8,77.8 102.4,73.6 116.0,70.9 129.6,69.3 143.2,68.5 156.8,68.3 170.4,68.6 184.0,69.2 197.6,69.9 211.2,70.8 224.8,71.9 238.4,72.9 252.0,74.0 265.6,75.1 279.2,76.2 292.8,77.3 306.4,78.4 320.0,79.4 333.6,80.4 347.2,81.4 360.8,82.3 374.4,83.2 388.0,84.1 401.6,85.0 415.2,85.8 428.8,86.6 442.4,87.3 456.0,88.0" stroke="#17605c" stroke-width="3" fill="none"/>
+<polyline points="61.6,96.6 75.2,91.9 88.8,89.9 102.4,89.4 116.0,89.7 129.6,90.4 143.2,91.2 156.8,92.2 170.4,93.2 184.0,94.1 197.6,95.0 211.2,95.9 224.8,96.7 238.4,97.5 252.0,98.3 265.6,99.0 279.2,99.7 292.8,100.3 306.4,100.9 320.0,101.5 333.6,102.0 347.2,102.6 360.8,103.1 374.4,103.5 388.0,104.0 401.6,104.4 415.2,104.9 428.8,105.3 442.4,105.6 456.0,106.0" stroke="#4c5592" stroke-width="3" fill="none"/>
+</svg><figcaption>相对普通解码的加速比 S（c = 0.05）</figcaption></figure></div><p class="legend"><span>α = 0.9</span><span>α = 0.8</span><span>α = 0.6</span></p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>17</span></div></footer>
+  </section>
+  <section hidden aria-label="第 17 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>α 衡量 p 与 q 的重叠程度</h2>
+    <p class="formula">α = Σₓ min(p(x), q(x))</p>
+    <table><tr><th>token</th><th>目标 p</th><th>草稿 q</th><th>共享 min(p, q)</th></tr><tr><td>cat</td><td>0.6</td><td>0.3</td><td>0.3</td></tr><tr><td>dog</td><td>0.3</td><td>0.6</td><td>0.3</td></tr><tr><td>rat</td><td>0.1</td><td>0.1</td><td>0.1</td></tr></table>
+    <p>每个 token 取两模型概率的较小值，相加得 α = 0.7。贪心解码（温度 0）时，每个模型将所有概率给一个 token，α 就是两者首选 token 一致的频率。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>18</span></div></footer>
+  </section>
+  <section hidden aria-label="第 18 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>更小的草稿模型带来更高的加速比</h2>
+    <p>英译德、贪心解码，相对于 T5-XXL（11B）。</p>
+    <table><tr><th>草稿模型</th><th>参数量</th><th>α</th><th>加速比</th></tr><tr><td>T5-small</td><td>77M</td><td>0.75</td><td>3.4×</td></tr><tr><td>T5-base</td><td>250M</td><td>0.80</td><td>2.8×</td></tr><tr><td>T5-large</td><td>800M</td><td>0.82</td><td>1.7×</td></tr></table>
+    <p>α 只略有上升，参数量却从 77M 增至 800M。额外的起草成本 ck 抵消了收益，成本低而准确率适中的草稿模型表现更好。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a> · <a href="https://arxiv.org/abs/2302.01318">推测采样</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>19</span></div></footer>
+  </section>
+  <section hidden aria-label="第 19 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>温度更高，加速比更低</h2>
+    <p>英译德，相对于 T5-XXL（11B）。T = 0 时，仅当草稿等于 argmax p 才接受。T = 1 时，两模型整个分布的差异都会降低接受率。</p>
+    <table><tr><th>草稿模型</th><th>α 的变化</th><th>贪心 T = 0</th><th>采样 T = 1</th></tr><tr><td>small</td><td>0.75 → 0.62</td><td>3.4×</td><td>2.6×</td></tr><tr><td>base</td><td>0.80 → 0.68</td><td>2.8×</td><td>2.4×</td></tr><tr><td>large</td><td>0.82 → 0.71</td><td>1.7×</td><td>1.4×</td></tr></table>
+    <p>T = 1 时最佳 k 也从 7 降至 5。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>20</span></div></footer>
+  </section>
+  <section hidden aria-label="第 20 页">
+    <div class="topics" aria-label="基础主题"><span>为什么解码慢</span><span>起草、验证、接受</span><span>拒绝采样与精确性</span><span aria-current=true>加速比的计算</span></div>
+    <h2>提高加速比的三个途径</h2>
+    <p class="formula">S = E/(ck + 1)</p>
+    <ul><li><b>提高 E：</b>α 与 k 决定每次目标前向的输出量。让草稿更贴合 p、用 token 树试多个候选、放宽验证以接受近似候选。</li><li><b>减小 ck：</b>复用目标模型的隐藏状态，复制见过的文本，或一次生成全部 k 个草稿 token。</li><li><b>让验证成本保持为 1：</b>GPU 还有闲置算力时，验证 k + 1 个 token 只需一次普通解码的时间。大批处理和 MoE 会打破这一假设。</li></ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>21</span></div></footer>
+  </section>
+  <section class="divider" hidden aria-label="第 21 页">
+    <h2>草稿模型</h2>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>22</span></div></footer>
+  </section>
+  <section hidden aria-label="第 22 页">
+    <h2>大多数草稿方法复用目标模型</h2>
+    <table>
+      <tr><th>草稿来源</th><th>方法类别</th><th>示例</th></tr>
+      <tr><td>另一个模型</td><td>独立小模型</td><td>T5-small、Llama 3.2 1B</td></tr>
+      <tr><td rowspan="5">目标模型自己的层或隐藏状态</td><td>自推测</td><td>LayerSkip、SWIFT</td></tr>
+      <tr><td>预测头</td><td>Medusa</td></tr>
+      <tr><td>特征级草稿</td><td>EAGLE、EAGLE-2、EAGLE-3</td></tr>
+      <tr><td>原生多 token 预测（MTP）</td><td>DeepSeek-V3 MTP</td></tr>
+      <tr><td>并行与块草稿</td><td>DFlash、DSpark</td></tr>
+      <tr><td>见过的文本</td><td>复制与检索</td><td>N-gram lookup、SuffixDecoding</td></tr>
+    </table>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>23</span></div></footer>
+  </section>
+  <section hidden aria-label="第 23 页">
+    <div class="topics" aria-label="草稿模型主题"><span aria-current=true>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>DistillSpec 让草稿模型更贴近目标模型</h2>
+    <dl>
+      <dt>问题</dt><dd>现成的小模型以输出质量为训练目标，与特定目标模型的一致程度有限，低 α 限制了加速。</dd>
+      <dt>动机</dt><dd>α 反映两个分布共有的概率质量。从目标模型蒸馏草稿模型可提高 α。</dd>
+      <dt>核心思路</dt><dd>在草稿模型自行采样的前缀上做同策略蒸馏，按任务和解码策略选择散度。</dd>
+    </dl>
+    <p><b>思考：</b>能否直接让目标模型起草，省去第二个模型？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2310.08461">DistillSpec</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>24</span></div></footer>
+  </section>
+  <section hidden aria-label="第 24 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span aria-current=true>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>LayerSkip 用前几层起草</h2>
+    <dl>
+      <dt>问题</dt><dd>第二个模型意味着额外权重和 KV 缓存，还须使用相同的分词器。目标模型一变，就要重训草稿模型。</dd>
+      <dt>动机</dt><dd>很多 token 用不到所有层，但常规训练的中间层接入 LM 输出头时，草稿质量较差。</dd>
+      <dt>核心思路</dt><dd>结合层丢弃与提前退出损失训练。用第 1 至 ℓ 层起草、第 ℓ + 1 至 L 层验证，复用草稿的 KV 缓存。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2404.16710">LayerSkip</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>26</span></div></footer>
+  </section>
+  <section hidden aria-label="第 25 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span aria-current=true>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>LayerSkip 仅运行跳过的层来验证</h2>
+    <ul>
+      <li>第 1 至 ℓ 层起草 k 次，第 ℓ + 1 至 L 层验证一次，两部分共用 LM 输出头。</li>
+      <li>成本约 k·ℓ/L + (1 − ℓ/L) 次目标前向，独立模型方案则是 k·c + 1。</li>
+      <li>只用一个模型和一份缓存，验证时复用第 1 至 ℓ 层的 KV。</li>
+      <li>随深度增加层丢弃率，并在共享 LM 输出头上加入提前退出损失。</li>
+      <li>免训练方案 SWIFT 通过贝叶斯优化选择要跳过的中间层。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2404.16710">LayerSkip</a> · <a href="https://arxiv.org/abs/2410.06916">SWIFT</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>27</span></div></footer>
+  </section>
+  <section hidden aria-label="第 26 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span aria-current=true>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>Medusa 用多个输出头向前猜测</h2>
+    <dl>
+      <dt>问题</dt><dd>独立草稿模型难以获取和部署，既要共享分词器并贴近目标分布，又要作为第二个模型运行。</dd>
+      <dt>动机</dt><dd>最后一层隐藏状态也包含下一个 token 之后的信息。即使冻结主干，训练小输出头也很便宜。</dd>
+      <dt>核心思路</dt><dd>在最后一层隐藏状态上加入 K 个输出头，第 k 个头预测 t + k + 1 处的 token。将各头首选候选合成一棵树，用树注意力一次验证。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2401.10774">Medusa</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>28</span></div></footer>
+  </section>
+  <section hidden aria-label="第 27 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span aria-current=true>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>Medusa 的预测越远，准确率越低</h2>
+    <table><tr><th>读取同一个 h 的输出头</th><th>候选</th><th>位置</th></tr><tr><td>LM 输出头</td><td>sat</td><td>t+1</td></tr><tr><td>头 1</td><td>on、down</td><td>t+2</td></tr><tr><td>头 2</td><td>the、a</td><td>t+3</td></tr><tr><td>头 3</td><td>mat、rug</td><td>t+4</td></tr></table>
+    <ul>
+      <li>头 3 看不到头 1、2 的选择，因此预测越远越不准。</li>
+      <li>将各头的首选候选组成树，按校准数据中的接受频率剪枝（如 sat → on → the → mat），单次前向验证。</li>
+      <li>两种训练方式：冻结主干（Medusa-1），或联合微调（Medusa-2）。</li>
+    </ul>
+    <p><b>思考：</b>如果每次预测都能看到前面的选择，会怎样？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2401.10774">Medusa</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>29</span></div></footer>
+  </section>
+  <section hidden aria-label="第 28 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE 根据目标模型的特征起草</h2>
+    <dl>
+      <dt>问题</dt><dd>在 token 层面，小模型常猜不准下一 token，Medusa 的各头也看不到彼此的候选，因此接受率低。</dd>
+      <dt>动机</dt><dd>倒数第二层的特征比 token 更有规律，更容易外推。但采样后，下一个特征取决于究竟选中了哪个 token。</dd>
+      <dt>核心思路</dt><dd>预测目标模型的下一步特征，并把采出的 token 反馈给草稿模型，让它知道文本走向。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2401.15077">EAGLE</a> · <a href="https://arxiv.org/abs/2406.16858">EAGLE-2</a> · <a href="https://arxiv.org/abs/2503.01840">EAGLE-3</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>30</span></div></footer>
+  </section>
+  <section hidden aria-label="第 29 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE 各代解决的问题</h2>
+    <table><tr><th>版本</th><th>局限</th><th>改进</th></tr><tr><td>EAGLE-1（ICML 2024）</td><td>小模型猜 token 不准</td><td>预测特征，反馈采样 token</td></tr><tr><td>EAGLE-2（EMNLP 2024）</td><td>所有上下文共用固定树</td><td>按草稿置信度扩树</td></tr><tr><td>EAGLE-3（NeurIPS 2025）</td><td>训练时看不到自己的输出</td><td>用自身输出训练，融合三层特征</td></tr><tr><td>EAGLE-4（2026 预印本）</td><td>所有负载共用一种树大小</td><td>按实测成本决定树大小</td></tr></table>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>31</span></div></footer>
+  </section>
+  <section hidden aria-label="第 30 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE-1 用单层继续处理自己的预测</h2>
+    <table><tr><th>阶段</th><th>隐藏状态</th><th>经 LM 头得到的下一 token</th></tr><tr><td>目标模型提供上下文</td><td>h(How)、h(can)</td><td>can、I</td></tr><tr><td>第 1 次起草</td><td>预测 h(I)</td><td>do</td></tr><tr><td>第 2 次起草</td><td>预测 h(do)</td><td>it</td></tr></table>
+    <ul>
+      <li>将每个隐藏状态和对应采出的 token 拼成输入。</li>
+      <li>单个解码器层预测下一隐藏状态，再由目标模型冻结的 LM 头转成 token。</li>
+      <li>首次预测后，草稿模型反复使用自己预测的隐藏状态。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2401.15077">EAGLE</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>32</span></div></footer>
+  </section>
+  <section hidden aria-label="第 31 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE-2 依据置信度长出树</h2>
+    <p>节点价值 V = 从根到该节点的草稿置信度乘积。校准后的置信度约等于接受概率。</p>
+    <pre>I
+    ├ am .70 ─┬ going .42 ─┬ to .38
+    │         │           └ home .02
+    │         └ not .14
+    └ will .20 ─ be .16 ─┬ there .08
+                         ├ fine .05
+                         └ go .02</pre>
+    <ul>
+      <li>每层扩展前 k 个节点，再验证全树 V 最高的 m 个。图示 k = 2、m = 6，论文用 k = 10、m = 48–60。“not” (.14) 高于 “there” (.08)。</li>
+      <li>草稿模型无需重训，比 EAGLE-1 快 20–40%。同样预算下，可预测文本适合深树，不确定处适合宽树。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2406.16858">EAGLE-2</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>33</span></div></footer>
+  </section>
+  <section hidden aria-label="第 32 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE-3 融合低、中、高三层特征</h2>
+    <p class="formula">目标模型低层、中层、高层 → 拼接 → 全连接层 → 每 token 一个融合特征 g</p>
+    <ul>
+      <li>EAGLE-1 只读最后一层。EAGLE-3 以信息更丰富的 g 替代草稿模型输入中的 h。</li>
+      <li>直接预测 token，移除特征匹配损失。</li>
+      <li>训练中模拟推理过程，后续步骤从草稿模型自己的输出学习。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2503.01840">EAGLE-3</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>34</span></div></footer>
+  </section>
+  <section hidden aria-label="第 33 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE-3 用草稿模型自身的输出来训练</h2>
+    <table><tr><th>版本</th><th>训练输入序列</th><th>损失</th></tr><tr><td>EAGLE-1</td><td>h(How), can, h(can), I, h(I), do, h(do), it</td><td>隐藏状态 + token</td></tr><tr><td>EAGLE-3</td><td>g(How), can, g(can), I, a(I), do, a(do), it</td><td>仅 token</td></tr></table>
+    <ul>
+      <li>EAGLE-1 训练时使用真实隐藏状态，后续起草步骤从未练习处理自身的预测。</li>
+      <li>EAGLE-3 从第三个位置起读取自身输出 a(·)，与推理一致。去掉隐藏状态匹配后，草稿模型可以使用融合特征 g。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2503.01840">EAGLE-3</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>35</span></div></footer>
+  </section>
+  <section hidden aria-label="第 34 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE-4 用实测成本决定树大小</h2>
+    <ul>
+      <li>同一个草稿模型适配不同负载：批大小为 1 时树更宽更深，长上下文也可用深树。大批处理用短链。</li>
+      <li>一次校准：按批大小、上下文长度和树大小测量验证延迟。</li>
+      <li>按收益 ÷ 成本扩树，持续加宽或加深，直至该比值低于阈值。</li>
+      <li>用低秩 LM 头从隐藏状态生成候选短名单，再只对短名单运行完整 LM 头。保留完整词表，起草成本降低超过 40%。</li>
+    </ul>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>36</span></div></footer>
+  </section>
+  <section hidden aria-label="第 35 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>LM 输出头比草稿层还大</h2>
+    <p>Llama-3-8B 的隐藏维度为 4,096、词表大小为 128,256。每次起草需要读取的权重：</p>
+    <table><tr><th>完整 LM 头</th><th>草稿层</th><th>低秩 LM 头</th></tr><tr><td>525M</td><td>220M</td><td>34M</td></tr></table>
+    <p>两阶段输出头：4,096 维隐藏状态 → 34M 权重的低秩头 → 最靠前的数百个候选 → 读取完整头对应行（约 1M 权重）。</p>
+    <p>无需对 128K 个词逐一做完整乘积，任何 token 仍有机会进入短名单。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>37</span></div></footer>
+  </section>
+  <section hidden aria-label="第 36 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span aria-current=true>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>EAGLE 已广泛用于生产</h2>
+    <p>EAGLE 在冻结目标模型的特征上训练小型草稿模型，服务商可以把它加到已经上线的模型上。</p>
+    <div class="columns"><div><h3>Meta Llama 3 / Llama 4</h3><p>Meta 在 H100 服务栈使用 EAGLE，结合在线蒸馏、树注意力与批处理改进。大批处理下加速 1.4–2.0×。</p></div><div><h3>Baseten 定制 EAGLE-3 头</h3><p>为客户模型训练 EAGLE-3 头，生产环境加速 1.5–2.5×。</p></div></div>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2508.08192">Meta：大规模 Llama 推测解码</a> · <a href="https://www.baseten.co/blog/how-to-train-custom-eagle-3-heads-for-speculative-decoding/">Baseten：定制 EAGLE-3</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>38</span></div></footer>
+  </section>
+  <section hidden aria-label="第 37 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span aria-current=true>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>DeepSeek-V3 联合训练自己的草稿模块</h2>
+    <dl>
+      <dt>问题</dt><dd>后训练的草稿模型必须追随目标分布，每个新版本都要重新训练和部署独立草稿模型。</dd>
+      <dt>动机</dt><dd>预测更远的 token 可增加训练信号，可能有助于规划。联合训练让模块自然与主模型保持一致。</dd>
+      <dt>核心思路</dt><dd>预训练时用一个串行 MTP 模块预测 t + 2。模块共享嵌入和输出头，并有一个 Transformer 块。推理时用作 k = 1 的草稿模型。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 技术报告</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>39</span></div></footer>
+  </section>
+  <section hidden aria-label="第 38 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span aria-current=true>原生 MTP</span><span>并行与块草稿</span><span>检索</span></div>
+    <h2>MTP 只起草一个 token，加速上限接近 2×</h2>
+    <ul>
+      <li>61 层主模型产生 hᵢ，经共享输出头得到 tᵢ₊₁。取真实 tᵢ₊₁ 的共享嵌入，与 hᵢ 归一化、拼接并投影，再经新增的一个 Transformer 块和共享输出头得到 tᵢ₊₂。</li>
+      <li>模块读到真实的下一 token，保留因果链。k = 1 时 E = 1 + α，接受率 85–90% 时约为 1.9，实测 tokens/s 提升 1.8×。</li>
+      <li>联合训练损失 L = L<sub>main</sub> + λ·L<sub>MTP</sub>，λ 先取 0.3，再取 0.1。主模型权重 671B，MTP 另有 14B。</li>
+    </ul>
+    <p><b>思考：</b>能否一次起草一整块 token？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2505.09343">DeepSeek-V3：架构与硬件</a> · <a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 技术报告</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>40</span></div></footer>
+  </section>
+  <section hidden aria-label="第 39 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span aria-current=true>并行与块草稿</span><span>检索</span></div>
+    <h2>DFlash 一次前向起草一整块</h2>
+    <dl>
+      <dt>问题</dt><dd>EAGLE 等自回归草稿模型串行做 k 次前向来生成 k 个 token。延迟随 k 增长，限制了值得猜测的长度。</dd>
+      <dt>动机</dt><dd>扩散语言模型可以并行填多个位置，但独立生成时质量会下降。担任草稿模型时，错误由验证捕获。</dd>
+      <dt>核心思路</dt><dd>轻量块扩散草稿模型以目标模型多层融合特征为条件，单次前向预测一个掩码覆盖的 16-token 块。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2602.06036">DFlash</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>41</span></div></footer>
+  </section>
+  <section hidden aria-label="第 40 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span aria-current=true>并行与块草稿</span><span>检索</span></div>
+    <h2>DFlash 的长草稿块也能带来收益</h2>
+    <table><tr><th>一轮示例（k = 4）</th><th>起草</th><th>之后</th></tr><tr><td>EAGLE 式</td><td>d₁ → d₂ → d₃ → d₄</td><td>验证</td></tr><tr><td>DFlash</td><td>d₁–d₄ 一起生成</td><td>验证，省下串行起草时间</td></tr></table>
+    <ul>
+      <li>一次去噪：输入 t、□、□、□、□，轻量扩散草稿模型关注融合后的目标隐藏状态 h，输出 t、d₁、d₂、d₃、d₄。</li>
+      <li>所有掩码位置一起填补，所以 16-token 块也只需一次草稿前向。</li>
+      <li>训练随机选锚点，掩盖锚点后的块并行预测，与使用方式一致。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2602.06036">DFlash</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>42</span></div></footer>
+  </section>
+  <section hidden aria-label="第 41 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span aria-current=true>并行与块草稿</span><span>检索</span></div>
+    <h2>DSpark 只验证可能被接受的前缀</h2>
+    <dl>
+      <dt>问题</dt><dd>并行草稿模型越往块后面越不准，验证整个块会占用其他请求所需的目标算力。</dd>
+      <dt>动机</dt><dd>验证更多 token 是否划算，取决于请求的接受率和实时负载，因此固定验证长度往往不合适。</dd>
+      <dt>核心思路</dt><dd>在 DFlash 的并行主干上加轻量串行头和置信度头，由后者预测前缀保留概率，调度器按负载设定每个请求的验证长度。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2607.05147">DSpark</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>43</span></div></footer>
+  </section>
+  <section hidden aria-label="第 42 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span aria-current=true>并行与块草稿</span><span>检索</span></div>
+    <h2>生产环境中，块草稿模型胜过 MTP</h2>
+    <p>块草稿模型一次填充整个块。生产部署需要按负载决定每个块值得验证多长。</p>
+    <div class="columns"><div><h3>DeepSeek V4 中的 DSpark</h3><p>随 V4 Flash、Pro 一同部署，置信度头根据实时流量决定每个请求的验证长度。相比 MTP-1，每用户快 60–85%。</p></div><div><h3>DFlash</h3><p>SGLang、vLLM 和 TensorRT-LLM 均支持。在 vLLM 中可通过修改配置将 EAGLE-3 替换为 DFlash 权重。在 Gemma 4 31B 上最高 5.8×。</p></div></div>
+    <p><b>思考：</b>Agent 常重复见过的文本，能否省掉草稿模型？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2607.05147">DSpark</a> · <a href="https://developer.nvidia.com/blog/boost-inference-performance-up-to-15x-on-nvidia-blackwell-using-dflash-speculative-decoding/">NVIDIA：DFlash</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>45</span></div></footer>
+  </section>
+  <section hidden aria-label="第 43 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span aria-current=true>检索</span></div>
+    <h2>基于检索的起草无需模型</h2>
+    <dl>
+      <dt>问题</dt><dd>Agent 任务输出长且重复。模型草稿忽视重复，n-gram 查找只搜索当前提示。</dd>
+      <dt>动机</dt><dd>代码编辑、SQL 和工具调用会跨请求重复文本。缓存此前的提示和输出，几乎零成本地预测很长的后续文本。</dd>
+      <dt>核心思路</dt><dd>在 CPU 上分别为历史输出（全局）和当前请求维护后缀树。匹配末尾 p 个 token，按续写出现频率评分，生成最多 α·p 个 token 的草稿树。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2411.04975">SuffixDecoding</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>46</span></div></footer>
+  </section>
+  <section hidden aria-label="第 44 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span aria-current=true>检索</span></div>
+    <h2>长草稿几乎没有成本</h2>
+    <p>CPU 后缀树存了 “fix the bug in parser”（2 次）、“fix the bug in lexer” 和 “fix the test”。新请求以 “fix the” 结尾，匹配长度 p = 2。</p>
+    <pre>fix the ─┬ bug (3) ─ in (3) ─┬ parser (2)
+             │                   └ lexer (1)
+             └ test (1)</pre>
+    <ul>
+      <li>α = 1.5 时，按频次起草最多 3 个 token：bug → in → parser。</li>
+      <li>CPU 查树代替 GPU 前向，c ≈ 0。匹配越长，草稿可越长。无匹配则正常解码。</li>
+      <li>全局树贡献大部分收益。Agent 任务上最高 5.3×，比 EAGLE-2/3 快 2.8×；开放式聊天可配合 EAGLE-3。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2411.04975">SuffixDecoding</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>47</span></div></footer>
+  </section>
+  <section hidden aria-label="第 45 页">
+    <div class="topics" aria-label="草稿模型主题"><span>小模型</span><span>自推测</span><span>预测头</span><span>特征级草稿</span><span>原生 MTP</span><span>并行与块草稿</span><span aria-current=true>检索</span></div>
+    <h2>基于检索的推测解码常用于生产</h2>
+    <p>编辑通常保留文件的大部分内容。用原文起草，一次验证长片段，仅改动处逐 token 解码。</p>
+    <div class="columns"><div><h3>Cursor 推测式编辑</h3><p>70B 模型重写整个文件，当前文件直接提供草稿。快 13×，约 1,000 tokens/s。</p></div><div><h3>OpenAI Predicted Outputs</h3><p>API 调用者传入预期输出（常是当前文件），吻合的文本返回更快。被拒绝的 token 仍计费。</p></div></div>
+    <p>保留的文件内容越多，收益越大。完全重写时草稿很少被接受，回到普通解码。</p>
+    <footer><div class="references"><a href="https://cursor.com/blog/instant-apply">Cursor：千 token/秒的文件编辑</a> · <a href="https://developers.openai.com/api/docs/guides/predicted-outputs">OpenAI：Predicted Outputs</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>48</span></div></footer>
+  </section>
+  <section hidden aria-label="第 46 页">
+    <h2>大多数草稿方法复用目标模型</h2>
+    <table>
+      <tr><th>草稿来源</th><th>方法类别</th><th>示例</th></tr>
+      <tr><td>另一个模型</td><td>独立小模型</td><td>T5-small、Llama 3.2 1B</td></tr>
+      <tr><td rowspan="5">目标模型自己的层或隐藏状态</td><td>自推测</td><td>LayerSkip、SWIFT</td></tr>
+      <tr><td>预测头</td><td>Medusa</td></tr>
+      <tr><td>特征级草稿</td><td>EAGLE、EAGLE-2、EAGLE-3</td></tr>
+      <tr><td>原生多 token 预测（MTP）</td><td>DeepSeek-V3 MTP</td></tr>
+      <tr><td>并行与块草稿</td><td>DFlash、DSpark</td></tr>
+      <tr><td>见过的文本</td><td>复制与检索</td><td>N-gram lookup、SuffixDecoding</td></tr>
+    </table>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>49</span></div></footer>
+  </section>
+  <section class="divider" hidden aria-label="第 47 页">
+    <h2>验证</h2>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>50</span></div></footer>
+  </section>
+  <section hidden aria-label="第 48 页">
+    <div class="topics" aria-label="验证主题"><span aria-current=true>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>SpecInfer 一次前向验证一棵树</h2>
+    <dl>
+      <dt>问题</dt><dd>单个小模型的单条草稿序列常在开头就出错，第一次拒绝后，后面的草稿全部丢弃。</dd>
+      <dt>动机</dt><dd>小批处理的验证前向留有闲置算力，可以用差不多的成本检查多个续写候选。</dd>
+      <dt>核心思路</dt><dd>将小模型候选合成 token 树，用树掩码在一次前向中验证全部节点。多步推测采样保持输出分布精确。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2305.09781">SpecInfer</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>51</span></div></footer>
+  </section>
+  <section hidden aria-label="第 49 页">
+    <div class="topics" aria-label="验证主题"><span aria-current=true>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>树让连续接受的前缀更长</h2>
+    <table><tr><th>上下文</th><th>草稿与验证结果</th><th>输出</th></tr><tr><td>The cat</td><td>链：is ✗，其后的 on、the 丢弃，由目标补 sat</td><td>+1</td></tr><tr><td>The cat</td><td>树：sat → on → the 通过，目标补 mat。down、is 被拒，is 后的 on 丢弃</td><td>+4，验证 6 个节点</td></tr></table>
+    <ul>
+      <li>只要该层有一个子节点通过，就可继续。批大小为 1 时，6 个树节点与 3 个链式草稿的验证都是 3.3 ms。</li>
+      <li>任意形状的树都可展平后用一次前向验证，掩码只允许看到祖先。</li>
+    </ul>
+    <p><b>思考：</b>各分支历史不同，怎样用一次前向验证全部分支？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2305.09781">SpecInfer</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>52</span></div></footer>
+  </section>
+  <section hidden aria-label="第 50 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span aria-current=true>树注意力</span><span>精确树验证</span><span>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>一次前向检查所有分支</h2>
+    <table><tr><th>上下文</th><th>位置 n+1</th><th>位置 n+2</th><th>位置 n+3</th></tr><tr><td>The cat</td><td>1 sat<br>2 is</td><td>3 on、4 down（接 1）<br>5 on（接 2）</td><td>6 the（接 3）</td></tr></table>
+    <ol><li>展平：追加所有节点，位置为 n + 深度。</li><li>掩码：每个节点只关注上下文、祖先和自身。1 看 1，2 看 2，3 看 1、3，4 看 1、4，5 看 2、5，6 看 1、3、6。</li><li>打分：一次目标前向给出各节点的 p。</li><li>遍历：保留通过的最长路径，例如 1 → 3 → 6。</li><li>紧凑存储：把该路径的 KV 复制到 n+1…n+3 的槽位。</li></ol>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2305.09781">SpecInfer</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>53</span></div></footer>
+  </section>
+  <section hidden aria-label="第 51 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span aria-current=true>树注意力</span><span>精确树验证</span><span>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>不等长请求展平后同批验证</h2>
+    <table><tr><th>请求</th><th>本步输入</th><th>展平偏移区间</th></tr><tr><td>A，k = 4</td><td>t, d₁, d₂, d₃, d₄</td><td>[0, 5)</td></tr><tr><td>B，k = 2</td><td>t, d₁, d₂</td><td>[5, 8)</td></tr><tr><td>C，k = 0</td><td>t（关闭推测）</td><td>[8, 9)</td></tr></table>
+    <ul>
+      <li>请求 i 贡献 1 + kᵢ 个查询 token。变长注意力用按请求划分的偏移索引，每步重建。</li>
+      <li>一次目标前向，9 个 token 共用一次权重读取。</li>
+      <li>按偏移拆分，A、B、C 分别拿到 5、3、1 个位置的输出，再为每个请求单独采样，接受或拒绝各自的草稿。</li>
+    </ul>
+    <footer><div class="references"><a href="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm">vLLM 引擎架构</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>54</span></div></footer>
+  </section>
+  <section hidden aria-label="第 52 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span aria-current=true>精确树验证</span><span>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>推测解码增加算力开销</h2>
+    <p class="formula">每个保留 token 的目标计算成本比 = (k + 1)/E，E = (1 − αᵏ⁺¹)/(1 − α)</p>
+    <table><tr><th>k = 4，接受率 α</th><td>0.5</td><td>0.6</td><td>0.7</td><td>0.8</td><td>0.9</td></tr><tr><th>目标 FLOPs 倍数</th><td>2.6×</td><td>2.2×</td><td>1.8×</td><td>1.5×</td><td>1.2×</td></tr></table>
+    <ul>
+      <li>α = 0.8 时，5 个验证位置平均保留 3.36 个，丢弃 1.64 个。</li>
+      <li>另计草稿 FLOPs，每轮相当于 k·N<sub>d</sub>/N<sub>t</sub> 次目标前向。原图给出 1B → 8B、k = 4 时约 0.6 次。</li>
+      <li>计算受限且 α &lt; 1 时，吞吐量乘上 E/(k + 1) &lt; 1。此时最佳 k = 0，因此 k 要随负载调整。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2211.17192">Transformer 推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>55</span></div></footer>
+  </section>
+  <section hidden aria-label="第 53 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span aria-current=true>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>Sequoia 选择最优的树形</h2>
+    <dl>
+      <dt>问题</dt><dd>固定树形放大后收益趋平。Top-k 采样在某些温度下会漏掉抽中的 token，不同 GPU 也适合不同的树大小。</dd>
+      <dt>动机</dt><dd>可为每对模型预先测量各子节点位置的接受率。给定节点预算，就能把选树形写成优化问题。</dd>
+      <dt>核心思路</dt><dd>用动态规划最大化期望接受 token 数，用无放回采样提高验证稳健性，并通过性能测量为每种 GPU 选树大小和深度。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2402.12374">Sequoia</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>56</span></div></footer>
+  </section>
+  <section hidden aria-label="第 54 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span aria-current=true>Sequoia</span><span>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>按 GPU 调整树大小</h2>
+    <p class="formula">E ≈ Σ<sub>v∈T</sub> ∏<sub>u∈path(v)</sub> c<sub>u</sub>，c 为草稿置信度</p>
+    <pre>The cat ─┬ sat .60 ─┬ on .48 ─ the .43
+             │          └ down .09
+             └ is .30 ─── on .21</pre>
+    <ul>
+      <li>前 4 个节点给出 E ≈ .60 + .48 + .43 + .30 = 1.81。路径价值递减，前 m 个节点自然成树。动态规划最多多得到 33% 的 token。</li>
+      <li>接受量随树大小近似对数增长，过拐点后，验证成本线性增长。</li>
+      <li>SGLang：<code>num-steps</code> 为深度，<code>eagle-topk</code> 为宽度，<code>num-draft-tokens</code> 为 m。</li>
+    </ul>
+    <p><b>思考：</b>精确验证会拒绝正确但不同的 token，能否也接受这些候选？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2402.12374">Sequoia</a> · <a href="https://arxiv.org/abs/2406.16858">EAGLE-2</a> · <a href="https://docs.sglang.io/docs/advanced_features/speculative_decoding">SGLang：推测解码配置</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>57</span></div></footer>
+  </section>
+  <section hidden aria-label="第 55 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span aria-current=true>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>有损推测解码：放宽验证流程</h2>
+    <p>精确推测解码以 token 为草稿，用完整目标模型验证，并应用精确接受规则。</p>
+    <table>
+      <tr><th>① 起草内容</th><th>③ 验证者：目标模型</th><th>④ 接受判据</th><th>⑤ 裁判</th></tr>
+      <tr><td>草稿模型 → the old cat sat</td><td>为草稿打分</td><td>精确检验 → 输出</td><td>学习得到的模型</td></tr>
+    </table>
+    <p class="note">② 目标模型的评分决定怎样算匹配。裁判可参与决定是否保留草稿。</p>
+    <p>图中五个编号各对应一种保留更多草稿的方法，都会改变输出分布。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>58</span></div></footer>
+  </section>
+  <section hidden aria-label="第 56 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span aria-current=true>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>起草完整的推理步骤</h2>
+    <table>
+      <tr><th>① 起草内容</th><th>③ 验证者：目标模型</th><th>④ 接受判据</th><th>⑤ 裁判</th></tr>
+      <tr><td>草稿模型 → so x = 4</td><td>给该步骤打分</td><td>得分够高？ → 输出</td><td>学习得到的模型</td></tr>
+    </table>
+    <p class="note">② 目标模型的评分决定怎样算匹配。裁判可参与决定是否保留草稿。</p>
+    <p>草稿模型先写出一整步推理，由目标模型或裁判打分。只重新生成低分的步骤。</p>
+    <p>方法：SpecReason、Lookahead Reasoning、ConfSpec、SPEC-RL。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>59</span></div></footer>
+  </section>
+  <section hidden aria-label="第 57 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span aria-current=true>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>接受近似的 token</h2>
+    <table>
+      <tr><th>① 起草内容</th><th>③ 验证者：目标模型</th><th>④ 接受判据</th><th>⑤ 裁判</th></tr>
+      <tr><td>草稿模型 → the old cat sat</td><td>更偏好 kitten</td><td>足够接近？ → 输出</td><td>学习得到的模型</td></tr>
+    </table>
+    <p class="note">② 目标模型的评分决定怎样算匹配。裁判可参与决定是否保留草稿。</p>
+    <p>保留与目标选择接近的草稿 token，例如目标偏好 “kitten” 时保留 “cat”，或接受相邻的图像 token。</p>
+    <p>方法：LANTERN、grouped SD、speech SSD、Spec-VLA。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>60</span></div></footer>
+  </section>
+  <section hidden aria-label="第 58 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span aria-current=true>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>用更便宜的目标模型验证</h2>
+    <table>
+      <tr><th>① 起草内容</th><th>③ 验证者：目标模型</th><th>④ 接受判据</th><th>⑤ 裁判</th></tr>
+      <tr><td>草稿模型 → the old cat sat</td><td>低成本副本</td><td>精确检验 → 输出</td><td>学习得到的模型</td></tr>
+    </table>
+    <p class="note">② 目标模型的评分决定怎样算匹配。裁判可参与决定是否保留草稿。</p>
+    <p>用稀疏 KV 缓存或更少的活跃专家降低目标模型副本的验证开销。输出会偏离完整模型。</p>
+    <p>方法：Dustin、MoE-Spec。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>61</span></div></footer>
+  </section>
+  <section hidden aria-label="第 59 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span aria-current=true>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>放宽接受判据</h2>
+    <table>
+      <tr><th>① 起草内容</th><th>③ 验证者：目标模型</th><th>④ 接受判据</th><th>⑤ 裁判</th></tr>
+      <tr><td>草稿模型 → the old cat sat</td><td>为草稿打分</td><td>宽松检验 → 输出</td><td>学习得到的模型</td></tr>
+    </table>
+    <p class="note">② 目标模型的评分决定怎样算匹配。裁判可参与决定是否保留草稿。</p>
+    <p>只要目标模型认为某个草稿 token 足够可能，就将其保留，包括原精确规则会拒绝的 token。</p>
+    <p>方法：Lenience、top-β、typical acceptance。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>62</span></div></footer>
+  </section>
+  <section hidden aria-label="第 60 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span>有损推测解码</span><span aria-current=true>Judge Decoding</span></div>
+    <h2>让裁判保留有价值的被拒草稿</h2>
+    <table>
+      <tr><th>① 起草内容</th><th>③ 验证者：目标模型</th><th>④ 接受判据</th><th>⑤ 裁判</th></tr>
+      <tr><td>草稿模型 → the old cat sat</td><td>为草稿打分</td><td>精确检验 → 输出</td><td>可推翻拒绝</td></tr>
+    </table>
+    <p class="note">② 目标模型的评分决定怎样算匹配。裁判可参与决定是否保留草稿。</p>
+    <p>小分类器读取被拒位置的目标隐藏状态。如果差异不会损害答案，就保留该 token。</p>
+    <p>方法：Judge Decoding、AutoJudge、SelfJudge、FLy。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>63</span></div></footer>
+  </section>
+  <section hidden aria-label="第 61 页">
+    <div class="topics" aria-label="验证主题"><span>SpecInfer</span><span>树注意力</span><span>精确树验证</span><span>Sequoia</span><span aria-current=true>有损推测解码</span><span>Judge Decoding</span></div>
+    <h2>有损推测解码的五个放宽位置</h2>
+    <ol><li><b>起草什么：</b>起草整步推理，由奖励模型或裁判打分。SpecReason、Lookahead Reasoning、ConfSpec、SPEC-RL。</li><li><b>怎样算匹配：</b>接受接近目标选择的近似 token。LANTERN、grouped SD、speech SSD、Spec-VLA。</li><li><b>由谁验证：</b>用稀疏 KV 或较少专家的低成本目标模型。Dustin、MoE-Spec。</li><li><b>接受判据：</b>放宽判据。Lenience、top-β、typical acceptance。</li><li><b>加入裁判：</b>小分类器推翻部分拒绝。Judge Decoding、AutoJudge、SelfJudge、FLy。</li></ol>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>64</span></div></footer>
+  </section>
+  <section class="divider" hidden aria-label="第 62 页">
+    <h2>在系统中优化推测解码</h2>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>67</span></div></footer>
+  </section>
+  <section hidden aria-label="第 63 页">
+    <h2>推测解码可放进引擎的一步</h2>
+    <p>单个请求，k = 4。绿色为接受，红色为拒绝。</p>
+    <table><tr><th>阶段</th><th>已提交</th><th>末尾 token t</th><th>后续位置</th></tr><tr><td>① 草稿模型 q 起草</td><td>The</td><td>cat</td><td>sat　on　the　mat</td></tr><tr><td>② 目标模型 p 验证</td><td>The</td><td>cat</td><td>sat　on　the　mat</td></tr><tr><td>③ 采样器接受</td><td>The</td><td>cat</td><td><span class="accepted">sat ✓　on ✓</span>　<span class="rejected">the ✗　mat ✗</span></td></tr><tr><td>④ 调度器提交</td><td>The</td><td>cat</td><td>sat　on　a</td></tr></table>
+    <footer><div class="references"><a href="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm">vLLM 引擎架构</a> · <a href="https://github.com/vllm-project/vllm/issues/64099">vLLM：草稿、已验证和已接受 token 的语义</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>68</span></div></footer>
+  </section>
+  <section hidden aria-label="第 64 页">
+    <h2>GPU 跑满前，额外验证草稿几乎不增加步耗时</h2>
+    <p>H200 理想 Roofline，Llama-3-8B FP16，仅计权重。每次验证前向的耗时（ms）：</p>
+    <table><tr><th>批大小</th><th>1</th><th>16</th><th>64</th><th>256</th></tr><tr><th>k = 0</th><td>3.3</td><td>3.3</td><td>3.3</td><td>4.2</td></tr><tr><th>k = 4</th><td>3.3</td><td>3.3</td><td>5.2</td><td>20.8</td></tr></table>
+    <ul>
+      <li>约 206 个 token 以前，每次都在等 16 GB 权重读取，验证 80 个与 16 个耗时相近。</li>
+      <li>此后每个额外 token 增加约 0.016 ms。320 个已越过拐点，1,280 个耗时约 20.8 ms。</li>
+    </ul>
+    <p class="note">NVIDIA 2024 H200 规格：4.8 TB/s HBM3e，989 TFLOPS 密集 BF16 算力。</p>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>69</span></div></footer>
+  </section>
+  <section hidden aria-label="第 65 页">
+    <div class="topics" aria-label="系统主题"><span aria-current=true>批大小</span><span>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>大批处理用尽闲置算力</h2>
+    <p>k = 4 时，每次权重读取分别处理 5、80、320 个 token（批大小 1、16、64）。H200 约需 206 个才跑满。过拐点后，每个额外 token 都会增加耗时。</p>
+    <table><tr><th>批大小</th><th>每步耗时</th><th>每用户速率</th><th>总速率</th></tr><tr><td>16</td><td>同为 3.3 ms</td><td>299 → 1,005 tok/s</td><td>—</td></tr><tr><td>64</td><td>5.2 ms</td><td>647 tok/s</td><td>41K tok/s</td></tr><tr><td>256</td><td>20.8 ms</td><td>162 tok/s，低于 k = 0 的 241</td><td>41K，低于 k = 0 的 62K</td></tr></table>
+    <p>理想 H200 Roofline，α = 0.8，仅计权重，起草成本视作零。批处理和推测共用约 206 个计算槽位。批处理提高总吞吐，推测提高单用户速度，按 SLO 分配。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2406.14066">有效吞吐量与推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>70</span></div></footer>
+  </section>
+  <section hidden aria-label="第 66 页">
+    <div class="topics" aria-label="系统主题"><span aria-current=true>批大小</span><span>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>TurboSpec 每步选择 k</h2>
+    <dl>
+      <dt>问题</dt><dd>持续批处理时，若请求率高或接受率低，验证被拒草稿会抢占其他请求的算力并增加延迟。</dd>
+      <dt>动机</dt><dd>最佳 k 由每步变化的批大小和接受率决定，但接受长度和批处理步耗时都可预测。</dd>
+      <dt>核心思路</dt><dd>有效吞吐量（goodput）= 生成 token 数 ÷ 步耗时。用接受历史预测各请求的接受长度，用线性模型预测步耗时，选择使有效吞吐量最大的各 k。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2406.14066">有效吞吐量与推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>71</span></div></footer>
+  </section>
+  <section hidden aria-label="第 67 页">
+    <div class="topics" aria-label="系统主题"><span aria-current=true>批大小</span><span>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>TurboSpec 每步运行一次有效吞吐量优化</h2>
+    <ol><li><b>追踪 α：</b>维护接受率的移动平均。</li><li><b>预测 E：</b>为每个 k（包括 0）计算预期保留 token 数 E(k)。</li><li><b>预测 T：</b>根据批内 token 数按线性模型预测步耗时。</li><li><b>选择 k：</b>挑 E/T 最大的 k，执行该步，再用实际接受结果更新 α。</li></ol>
+    <table><tr><th>α = 0.8</th><th>批大小 ≤ 16</th><th>批大小 64</th><th>批大小 256</th></tr><tr><th>选择</th><td>k ≈ 5</td><td>k ≈ 2</td><td>k = 0</td></tr></table>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2406.14066">有效吞吐量与推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>72</span></div></footer>
+  </section>
+  <section hidden aria-label="第 68 页">
+    <div class="topics" aria-label="系统主题"><span aria-current=true>批大小</span><span>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>批越大，最佳 k 越小</h2>
+    <p>相对普通解码的有效吞吐量。理想 H200 Roofline、Llama-3-8B、1B 草稿模型、α = 0.8，原图的 k 取 0–8。</p>
+    <table><tr><th>批大小</th><th>最佳 k</th><th>图中标注</th></tr><tr><td>≤ 16</td><td>约 5</td><td>2.08×</td></tr><tr><td>64</td><td>约 2</td><td>1.86×</td></tr><tr><td>256</td><td>0</td><td>1.00×，k = 8 时 0.42×</td></tr></table>
+    <ul>
+      <li>优化 Σᵢ Eᵢ(kᵢ)/步耗时；接受历史给出 E，线性模型给出耗时。SmartSpec 小批处理下观察到 k &gt; 4。</li>
+      <li>1B 草稿模型每次起草另花 0.52 ms，小批处理也有峰值。高峰负载关闭推测，低负载时延迟最多降至约 1/3.2。</li>
+    </ul>
+    <p><b>思考：</b>大批处理消除了收益，什么条件下推测解码可以重新奏效？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2406.14066">有效吞吐量与推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>73</span></div></footer>
+  </section>
+  <section hidden aria-label="第 69 页">
+    <div class="topics" aria-label="系统主题"><span>批大小</span><span aria-current=true>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>长上下文让推测解码重新奏效</h2>
+    <dl>
+      <dt>问题</dt><dd>通常认为只有小批处理值得使用推测解码。</dd>
+      <dt>动机</dt><dd>长上下文时 KV 读取主导耗时，大批处理依然受内存带宽限制。</dd>
+      <dt>核心思路</dt><dd>起草时使用定长稀疏 KV 缓存，验证时使用完整缓存。</dd>
+    </dl>
+    <table><tr><th>模型</th><th>注意力锚点（sinks）</th><th>中间上下文</th><th>近期窗口</th></tr><tr><td>目标模型验证</td><td>读取</td><td>读取</td><td>读取</td></tr><tr><td>草稿模型起草</td><td>读取</td><td>跳过</td><td>读取</td></tr></table>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2408.11049">MagicDec</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>74</span></div></footer>
+  </section>
+  <section hidden aria-label="第 70 页">
+    <div class="topics" aria-label="系统主题"><span>批大小</span><span aria-current=true>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>每个请求独立读取自己的 KV</h2>
+    <div class="columns"><div><h3>权重：整批共用一次读取</h3><p>32 个请求，各 5 个 token，共享一次 16 GB 权重读取，达 160 FLOP/字节。增大批大小可接近 H200 跑满所需的 206。</p></div><div><h3>KV 缓存：每请求各自读取</h3><p>8K 上下文下，每个请求 1 GB 的 KV 只供自身 5 个 token 使用。GQA 下每 token 约 4 FLOP/字节，合计 20，任何批大小下都远低于 206。</p></div></div>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2408.11049">MagicDec</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>75</span></div></footer>
+  </section>
+  <section hidden aria-label="第 71 页">
+    <div class="topics" aria-label="系统主题"><span>批大小</span><span aria-current=true>长上下文</span><span>MoE</span><span>运行时 k</span></div>
+    <h2>长上下文下，加速比随批大小增长</h2>
+    <p>Llama-3-8B、批大小 32、单张 H200。每解码步读取量：</p>
+    <table><tr><th>上下文</th><th>权重</th><th>KV 缓存</th><th>总计</th></tr><tr><td>1K</td><td>16 GB</td><td>约 4.4 GB</td><td>20.4 GB</td></tr><tr><td>8K</td><td>16 GB</td><td>约 34 GB</td><td>50.4 GB</td></tr></table>
+    <ul>
+      <li>验证读取全部 8K token 的 KV。起草只读锚点和近期窗口，成本不随上下文增长，甚至可用目标模型自身起草。</li>
+      <li>KV 不跨请求共享。GQA 每个 KV 字节约 4 FLOP，k 个草稿时约 4(k + 1)，仍远低于 206，因此受内存带宽限制。</li>
+      <li>超过约 4K token 后，收益随批大小增长。Llama-3.1-8B 在批大小 32–256 时最高 2.51×。</li>
+    </ul>
+    <p><b>思考：</b>MoE 模型验证 k 个 token 仍然便宜吗？</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2408.11049">MagicDec</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>76</span></div></footer>
+  </section>
+  <section hidden aria-label="第 72 页">
+    <div class="topics" aria-label="系统主题"><span>批大小</span><span>长上下文</span><span aria-current=true>MoE</span><span>运行时 k</span></div>
+    <h2>Cascade 按需关闭 MoE 的推测解码</h2>
+    <dl>
+      <dt>问题</dt><dd>MoE 的每个验证 token 会路由到各自的专家，验证 k 个草稿会读取更多权重。总是开启推测解码曾使请求慢至 1.5 倍耗时。</dd>
+      <dt>动机</dt><dd>收益因模型和任务而异。Mixtral 在 k = 3 时，代码快 39%，数学慢 54%，但单个请求的短时间窗口内相对稳定。</dd>
+      <dt>核心思路</dt><dd>效用 = token 收益 ÷ 验证成本。对每个请求短测几个 k，在更长阶段用最优的 k。效用低于 1 则关闭。</dd>
+    </dl>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2506.20675">MoE 的效用驱动推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>77</span></div></footer>
+  </section>
+  <section hidden aria-label="第 73 页">
+    <div class="topics" aria-label="系统主题"><span>批大小</span><span>长上下文</span><span aria-current=true>MoE</span><span>运行时 k</span></div>
+    <h2>短测限制 MoE 的减速幅度</h2>
+    <ul>
+      <li>Mixtral 单层有 8 个专家，每 token 选 2 个。解码 1 个 token 读 2 个专家，验证 8 个约读 7 个。</li>
+      <li>均匀路由下，N[1 − (1 − k/N)ⁿ] ≈ 7.2（3.6×），实测约 3×，因为相邻 token 共享专家。细粒度专家让代价更高，DeepSeek-V3 的 8 个 token 读取的路由专家数为 7.2×。</li>
+      <li>效用短期平稳，可交替进行短测和较长的固定配置阶段：测试 → k = 2 → 测试 → 关闭 → 测试。效用 &lt; 1 时关闭。</li>
+      <li>关闭仍让草稿模型维护 KV，开销 2–3%。最坏只慢 5%，相比固定 k 吞吐量高 7–14%。</li>
+    </ul>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2506.20675">MoE 的效用驱动推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>78</span></div></footer>
+  </section>
+  <section hidden aria-label="第 74 页">
+    <div class="topics" aria-label="系统主题"><span>批大小</span><span>长上下文</span><span>MoE</span><span aria-current=true>运行时 k</span></div>
+    <h2>运行时决定 k</h2>
+    <p class="formula">有效吞吐量 = Σᵢ Eᵢ(kᵢ) / T(Σᵢ(1 + kᵢ))</p>
+    <p>选择各请求的 kᵢ 以最大化该式。E 为请求 i 预期保留的 token 数，T 为相应批内 token 数的步耗时。</p>
+    <table><tr><th>SmartSpec（批大小）</th><th>Cascade（MoE）</th><th>DSpark（生产调度）</th></tr><tr><td>用接受历史估 E，用线性模型估 T。峰值负载取 k = 0，延迟最多降至约 1/3.2。</td><td>短测 k，效用低于 1 时关闭。草稿模型继续更新 KV（2–3%）。最坏慢 5%。</td><td>置信度头估计前缀保留率，调度器按实测负载设验证长度。每用户快 60–85%。</td></tr></table>
+    <p>三者的共同目标是有效吞吐量，估计 E 的方法分别是接受历史、短测和训练得到的置信度头。</p>
+    <footer><div class="references"><a href="https://arxiv.org/abs/2607.05147">DSpark</a> · <a href="https://arxiv.org/abs/2406.14066">有效吞吐量与推测解码</a> · <a href="https://arxiv.org/abs/2506.20675">MoE 的效用驱动推测解码</a></div><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>79</span></div></footer>
+  </section>
+  <section hidden aria-label="第 75 页">
+    <h2>每种方法都作用于三个量之一</h2>
+    <p class="formula">S = E/(ck + 1)</p>
+    <table><tr><th>提高 E：每步多接受</th><th>减少 ck：降低草稿成本</th><th>让验证成本保持为 1</th></tr><tr><td>让草稿更贴近目标：DistillSpec、EAGLE-3</td><td>复用目标：LayerSkip、Medusa、EAGLE、MTP</td><td>按负载选 k：SmartSpec、EAGLE-4</td></tr><tr><td>尝试候选树：SpecInfer、EAGLE-2、Sequoia</td><td>一次起草 k 个：DFlash、DSpark</td><td>长上下文启用：MagicDec</td></tr><tr><td>接受近似候选：Judge Decoding</td><td>复制见过的文本：N-gram lookup、SuffixDecoding</td><td>为 MoE 按需关闭：Cascade<br>验证可能通过的前缀：DSpark</td></tr></table>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>80</span></div></footer>
+  </section>
+  <section hidden aria-label="第 76 页">
+    <h2>下次课</h2>
+    <ul>
+      <li>11 月 16 日（周一）：高效 LLM 服务，KV 缓存优化与模型架构（学生主讲）。</li>
+      <li>11 月 18 日（周三）：学生分享 III，展示你的推理服务引擎（作业 4）。</li>
+      <li>作业 5（Mads-Stack：优化全栈）今天发布，截止于 11 月 24 日（周二）晚上 11:59。</li>
+    </ul>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>81</span></div></footer>
+  </section>
+  <section class="divider" hidden aria-label="第 77 页">
+    <h2>选讲主题</h2>
+    <p class="formula">S = E/(ck + 1)</p>
+    <ul>
+      <li>有损推测解码</li>
+    </ul>
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>82</span></div></footer>
+  </section>
+  <section hidden aria-label="第 78 页">
+    <footer><div class="folio"><span>Harvard MaDSys · <a href="https://course.agentic-system.org">course.agentic-system.org</a></span><span>83</span></div></footer>
+  </section>
+</main>
+<nav aria-label="幻灯片控制">
+  <button id="previous" type="button">上一页</button>
+  <output id="page" aria-live="polite"></output>
+  <button id="next" type="button">下一页</button>
+  <button id="print" type="button">打印 / 导出 PDF</button>
+  <a href="../../origin-doc/slides/12_llm_serving_spec_decoding.pdf">英文原件</a>
+</nav>
+<script src="../_template/slides.js" defer></script>
+</html>
