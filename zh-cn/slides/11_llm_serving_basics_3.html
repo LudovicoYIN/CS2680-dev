@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2680 · LLM 服务基础（三）：调度、分页与并行</title>
+<link rel="stylesheet" href="../_template/course.css">
+<style>
+main.deck > section { height: 56.25cqw; font-size: 2.12cqw; padding: 4cqw 6.8cqw 4.8cqw; }
+main.deck > section.cover { background: #98172d; border-bottom: 0; }
+.deck .cover, .deck .divider { align-content: center; text-align: center; }
+.deck .divider ul { display: inline-block; text-align: left; }
+.deck h2 { font-size: 3.6cqw; margin: 0 0 2.1cqw; }
+.deck h3 { font-size: 1em; color: #800000; margin: 0.6em 0 0.15em; }
+.deck p, .deck table, .deck ol, .deck ul { margin: 0.6em 0; }
+.deck li p { margin: 0.18em 0 0.65em; }
+.deck ol { padding-left: 3.2cqw; }
+.deck ul ul { margin: 0.25em 0; }
+.deck table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+.deck td, .deck th { border: 1px solid #dbcbd0; padding: 0.26em 0.48em; text-align: left; vertical-align: top; }
+.deck th { background: #f3e7ea; color: #610014; }
+.deck caption { font-weight: bold; margin-bottom: 0.25em; text-align: left; }
+.deck svg { display: block; height: 23cqw; max-width: 100%; margin: 0 auto; }
+.deck small { display: block; margin-top: 0.6em; color: #53474a; font-size: 0.75em; }
+.deck footer { position: absolute; bottom: 1.15cqw; inset-inline: 6.8cqw; display: flex; justify-content: space-between; font-size: 1.2cqw; }
+.deck footer a { color: #800000; }
+.deck .topic { position: absolute; top: 1.15cqw; color: #800000; font-size: 1.28cqw; font-weight: bold; }
+.deck .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3cqw; }
+.deck .columns { font-size: 0.9em; }
+.deck .pipeline td { text-align: center; background: #f3e7ea; }
+.deck .pipeline td:empty { background: #eee; }
+.deck .formula { text-align: center; }
+.deck code { overflow-wrap: anywhere; }
+</style>
+<main class="deck" aria-label="LLM 服务基础（三）：调度、分页与并行">
+  <section class="cover">
+    <h1>现代 AI 系统：Agent 与系统优化</h1>
+    <p>LLM 服务基础（三）：调度、分页与并行</p><p>Juncheng Yang</p>
+  </section>
+  <section hidden>
+    <h2>今天的安排</h2>
+    <ul><li>评估 LLM 服务性能</li><li>调度与资源管理</li><li>并行</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 2 页">2</span></footer>
+  </section>
+  <section hidden>
+    <h2>课程事务</h2>
+    <ul><li>作业 4 下周二午夜截止<ul><li>阅读资料并调优推理引擎参数</li><li>推测解码</li><li>Agent 与引擎协同设计</li><li>在报告和视频中展示测量或观察结果，并解释原因<ul><li>看到了什么、做了什么、结果有何变化、为什么，以及有什么取舍</li><li>测量时使用多个计数器和指标</li></ul></li></ul></li><li>项目提案已于上周三截止</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 3 页">3</span></footer>
+  </section>
+  <section hidden>
+    <h2>为什么要用几节课讲 LLM 服务？</h2>
+    <table><thead><tr><th>算力需求大</th><th>每个 token 都有成本</th><th>GPU 昂贵</th></tr></thead><tbody><tr><td>LLM 需要 GPU 等加速器</td><td>每次用户请求都要重新运行模型</td><td>服务效率决定成本和速度</td></tr></tbody></table>
+    <p>LLM 服务与 Web 服务、批处理等计算任务不同。</p>
+    <table><tbody><tr><th>Web 请求</th><td>约 5–50 ms 内执行完毕</td></tr><tr><th>LLM 请求</th><td>预填充 → 解码，每生成一个 token 就执行一次批量前向传播</td></tr></tbody></table>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 4 页">4</span></footer>
+  </section>
+  <section hidden>
+    <h2>LLM 服务的独特之处：单个请求</h2>
+    <table><tbody><tr><th>两个阶段、两种瓶颈</th><td>Web 请求是一次短暂的无状态调用。LLM 请求的预填充受算力限制，解码受显存带宽限制。</td></tr><tr><th>跨 GPU、跨服务器</th><td>一次前向传播可以涉及多张 GPU，既要计算也要通信。<br>GPU 1 → GPU 2 → GPU 3 → GPU 4</td></tr><tr><th>可重建、持续增长的状态</th><td>路由到 GPU 1 时已有 KV 缓存。改路由到 GPU 2 时必须重建，已处理的 token 就是重建所需的检查点。</td></tr></tbody></table>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 6 页">6</span></footer>
+  </section>
+  <section hidden>
+    <h2>LLM 服务的独特之处：多个请求</h2>
+    <table><tbody><tr><th>输出长度未知</th><td>提示词长度已知，输出长度要到停止 token 出现时才知道。</td></tr><tr><th>以 token 为工作单位</th><td>准入、调度、路由和自动扩缩容都受 token 数影响。限流、计费与 SLO 按 token 衡量。成本可相差 10⁴–10⁶ 倍。</td></tr><tr><th>瓶颈会转移</th><td>批量大小、上下文长度、预填充与解码所占比例都会改变瓶颈。</td></tr><tr><th>Agent 与推理放大差异</th><td>第 1 轮为新内容，第 2 轮开始复用前缀，第 3 轮在更长的复用前缀上追加内容。约 90% 的前缀可复用，KV 缓存管理成了存储问题。</td></tr></tbody></table>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 7 页">7</span></footer>
+  </section>
+  <section hidden class="divider">
+    <h2>LLM 推理指标与评估</h2>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 8 页">8</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>LLM 服务的两个阶段：预填充与解码</h2>
+    <table><thead><tr><th>维度</th><th>预填充（Prefill）</th><th>解码（Decode）</th></tr></thead><tbody><tr><th>粒度</th><td>一次处理提示词的全部 S 个 token</td><td>每步 1 个 token</td></tr><tr><th>主要操作</th><td>矩阵乘矩阵（GEMM）</td><td>GEMV 或窄矩阵 GEMM</td></tr><tr><th>瓶颈</th><td>算力（FLOPs）</td><td>显存带宽</td></tr><tr><th>延迟由什么决定</th><td>首 token 延迟（TTFT）</td><td>每输出 token 平均耗时（TPOT）× 输出长度</td></tr></tbody></table>
+    <p>一个请求先经历受算力限制的阶段，再经历受显存带宽限制的阶段。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 9 页">9</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>单个请求时间线上的服务指标</h2>
+    <table><tbody><tr><th>TTFT（到达至首 token）</th><th colspan="5">解码（每次前向传播生成一个 token）</th></tr><tr><td>到达 → 排队 → 预填充 → t₁</td><td>→ t₂</td><td>→ t₃</td><td>→ t₄</td><td>→ t₅</td><td>→ t₆</td></tr></tbody></table>
+    <ul><li>TBT 是相邻 token 之间的一次间隔。逐 token 测量，P99 能反映卡顿。</li><li>TPOT = (E2E − TTFT) ÷ (n − 1)，即所有间隔的均值（示例中为 t₂ 至 t₆ 的 5 个间隔）。少数长卡顿对均值影响很小。</li><li>端到端延迟 E2E = TTFT + TPOT × (n − 1)，从到达计至最后一个 token。</li><li>吞吐量：每张 GPU 每秒为所有请求生成的 token 数。大批量能提高吞吐。</li><li>有效吞吐量（goodput）只计入 TTFT 和 TPOT 都满足 SLO 的请求。</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 11 页">11</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>GPU 吞吐量与用户吞吐量</h2>
+    <p>GPU 吞吐量是服务器每秒输出的 token 总数。用户吞吐量为 1 ÷ TPOT，反映单个读者感受到的速度。</p>
+    <svg viewBox="0 0 660 190" role="img" aria-label="GPU 吞吐量随单用户交互速度增加而降低，坐标轴范围分别为每 GPU 0 到 6000 TPS、每用户 0 到 100 TPS">
+    <path d="M90 18V145H620" fill="none" stroke="currentColor"/><path d="M102 28L134 82L195 121L263 133L410 139L444 139L470 142L520 144L610 144" fill="none" stroke="#98172d" stroke-width="4"/>
+    <g font-size="15" text-anchor="end"><text x="80" y="30">6K</text><text x="80" y="69">4K</text><text x="80" y="108">2K</text><text x="80" y="147">0</text></g>
+    <g font-size="15" text-anchor="middle"><text x="90" y="166">0</text><text x="220" y="166">25</text><text x="350" y="166">50</text><text x="480" y="166">75</text><text x="610" y="166">100</text><text x="350" y="187">交互速度（TPS/用户）</text></g><g fill="#98172d" font-size="15" font-weight="bold"><circle cx="102" cy="28" r="4"/><text x="117" y="26">6K TPS/GPU</text><circle cx="610" cy="144" r="4"/><text x="610" y="125" text-anchor="end">100 TPS/用户</text></g><text x="5" y="16" font-size="15">TPS/GPU</text></svg>
+    <p>批量从 1 增至 64，GPU 吞吐量可达原来的 20 倍，单用户速度却降至约三分之一。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 12 页">12</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>误区 1：运行太短，测到的是瞬态</h2>
+    <p>示例：同时发送 500 个请求。早期请求要等内核编译、延迟加载和 GPU 升频，且前缀缓存尚未预热。尾部请求所在的批次逐渐变小。整段运行的均值混入了这两段。</p>
+    <svg viewBox="0 0 660 176" role="img" aria-label="单次运行吞吐量示意：约 0 至 15 秒预热，约 15 至 45 秒间取稳态测量，之后进入收尾，至 60 秒吞吐量接近零">
+    <path d="M108 32H605M108 68H605M108 104H605M108 140H605" stroke="#d8cbce" fill="none"/>
+    <path d="M126 140L162 118L198 78L234 53L270 50H406L443 56L480 83L516 112L552 131L587 138" stroke="#98172d" stroke-width="3" fill="none"/>
+    <g font-size="15"><text x="108" y="19">吞吐量示意（千 token/s）</text><text x="67" y="36">6K</text><text x="67" y="72">4K</text><text x="67" y="108">2K</text><text x="67" y="144">0K</text></g>
+    <g font-size="15" text-anchor="middle"><text x="126" y="164">0</text><text x="241" y="164">15</text><text x="357" y="164">30</text><text x="472" y="164">45</text><text x="587" y="164">60 秒</text><text x="250" y="131">预热</text><text x="466" y="131">收尾</text><text x="334" y="87" fill="#800000">在稳态测量</text><text x="334" y="44" fill="#800000">5.0K</text></g>
+    </svg>
+    <p>应报告稳态性能。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 13 页">13</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>误区 2：报告会误导读者或含义不透明的指标</h2>
+    <p>请求的输入长度、输出长度和延迟敏感度各异。一个平均值可能掩盖用户的实际体验。</p>
+    <table><caption>两个响应各有 100 个 token，均在 5 秒内流式输出</caption><thead><tr><th>输出</th><th>0–5 秒期间</th><th>平均 TPOT</th><th>最大 TBT</th></tr></thead><tbody><tr><td>平稳</td><td>均匀输出</td><td>50 ms</td><td>50 ms</td></tr><tr><td>卡顿</td><td>连续 4.5 秒无新 token</td><td>50 ms</td><td>4,500 ms</td></tr></tbody></table>
+    <p>两者 TPOT 都是 50 ms，但后者的输出冻结了 4.5 秒。应展示完整分布，并报告 TTFT、TPOT 和吞吐量。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 14 页">14</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>误区 3：工作负载不真实</h2>
+    <table><thead><tr><th>维度</th><th>基准与真实负载的差异</th><th>影响</th></tr></thead><tbody><tr><th>token 内容</th><td>随机串 <code>kq 7z ##vl 3x</code> / 总结这封邮件</td><td>随机输入很难让草稿 token 被接纳</td></tr><tr><th>长度分布</th><td>基准缺少真实负载中的长尾</td><td>一个 320K token 的提示词就能拖住整个批次</td></tr><tr><th>请求到达</th><td>基准较均匀，真实请求会突发</td><td>P99 TTFT 大幅上升</td></tr><tr><th>前缀缓存命中</th><td>真实请求可能共享提示词</td><td>共享前缀可以跳过预填充</td></tr></tbody></table>
+    <p>回放实际请求轨迹，保留真实长度和到达时间。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 15 页">15</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">评估</div>
+    <h2>误区 4：比较不公平</h2>
+    <table><thead><tr><th>资源或调优条件不同</th><th>基线未经调优</th><th>未单独衡量算法贡献</th></tr></thead><tbody><tr><td>本方案 8 张 GPU，基线 4 张。两倍 GPU 就可能解释 2 倍提速。</td><td>默认基线 1.0×，调优基线 1.6×，本方案调优后 1.8×。相对调优基线只有 1.8 ÷ 1.6 ≈ 1.1×。</td><td>示例中 70% 的提速来自实现，算法只贡献 30%。</td></tr></tbody></table>
+    <p>在相同硬件上调优每条基线，再逐项关闭技术来测量各自的影响。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 16 页">16</span></footer>
+  </section>
+  <section hidden class="divider">
+    <h2>批处理、调度、分页与缓存</h2>
+    <ul><li>批处理</li><li>请求调度</li><li>显存管理</li><li>前缀缓存</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 22 页">22</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">批处理</div>
+    <h2>连续批处理与迭代级调度</h2>
+    <table><thead><tr><th>静态批处理</th><th>动态批处理</th><th>连续批处理</th></tr></thead><tbody><tr><td>客户端组批。</td><td>客户端有请求就发送。</td><td>客户端有请求就发送。</td></tr><tr><td>服务器将整批运行至完成，较早完成的槽位闲置。</td><td>服务器先等待并组批，再运行整批。等待组批和尾部空闲均会产生开销。</td><td>服务器每轮 token 生成都重新组批。序列结束腾出的槽位可以立即接纳新请求。</td></tr></tbody></table>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 23 页">23</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">批处理</div>
+    <h2>输入长度和 KV 历史不同时，普通批处理会失效</h2>
+    <table><thead><tr><th>请求</th><th>阶段</th><th>本步 token 数</th><th>KV 缓存长度</th><th>每个输入补齐至 128</th></tr></thead><tbody><tr><td>A</td><td>预填充</td><td>128</td><td>0</td><td>128 个有效 token</td></tr><tr><td>B</td><td>解码</td><td>1</td><td>500</td><td>127 个填充 token</td></tr><tr><td>C</td><td>解码</td><td>1</td><td>1,000</td><td>127 个填充 token</td></tr></tbody></table>
+    <small>Yu 等，Orca，OSDI 2022</small>
+  </section>
+  <section hidden>
+    <div class="topic">批处理</div>
+    <h2>每个请求读取各自的 KV 缓存，注意力无法共用一次 GEMM</h2>
+    <table><thead><tr><th>线性层：批量执行</th><th>注意力：逐请求执行</th></tr></thead><tbody><tr><td>[A、B、C] × 共享 W → [A、B、C] 的输出。所有 token 乘的是同一个 W，一次 GEMM 即可。</td><td>A、B、C 的查询分别与长度为 300、40、120 个 token 的 KV 缓存做运算。操作数各异，长度也不齐。</td></tr></tbody></table>
+    <p>Orca 的观察：Transformer 中各种操作所需的组批策略有差别。</p><small>Yu 等，Orca，OSDI 2022</small>
+  </section>
+  <section hidden>
+    <div class="topic">批处理</div>
+    <h2>选择性批处理：线性层统一组批，注意力按请求拆分</h2>
+    <ol><li>展平所有请求的输入 token，按 token 排成一个矩阵。</li><li>对全部 token 用一次 GEMM 计算 QKV 投影。</li><li>A、B、C 各自用自己的 KV 缓存计算注意力。</li><li>合并注意力结果，用一次 GEMM 做输出投影。</li><li>对全部 token 批量执行 MLP、LayerNorm 和残差连接。</li></ol>
+    <p>线性层以同样方式处理每个 token，只有注意力依赖各请求自己的 KV 缓存。</p><small>Yu 等，Orca，OSDI 2022</small>
+  </section>
+  <section hidden class="divider">
+    <h2>请求调度</h2>
+    <p>FCFS / SJF · 分块预填充 · 预填充与解码分离</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 27 页">27</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>请求调度：先来先服务（FCFS）</h2>
+    <ul><li>vLLM 和 SGLang 默认使用 FCFS<ul><li>KV 缓存腾出空间时，按到达顺序接纳排队请求。</li><li>简单且不会饥饿，但队首长请求会拖住其后的所有请求。</li></ul></li></ul>
+    <p>新请求的预填充如何与正在运行的解码混合？</p>
+    <table><thead><tr><th>立刻预填充</th><th>等解码结束再预填充</th></tr></thead><tbody><tr><td>解码 → 预填充 → 解码<br>批量更大，但会阻塞所有解码请求。</td><td>解码 → … → 解码 → 预填充<br>对 TPOT 影响小，但新请求排队时间长。</td></tr></tbody></table>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 28 页">28</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>预填充优先保护 TTFT，解码优先保护 TPOT</h2>
+    <table><thead><tr><th>预填充优先（SGLang）</th><th>解码优先（FasterTransformer）</th></tr></thead><tbody><tr><td>解码 → 预填充 → 解码</td><td>解码 → … → 解码 → 预填充</td></tr><tr><td>+ TTFT：新提示词立刻开始<br>+ 吞吐量：每步都补入新请求<br>− TPOT：新请求会阻塞所有解码</td><td>+ TPOT：token 流平稳<br>− TTFT：新请求等待解码清空<br>− 吞吐量：请求结束时批次逐渐缩小</td></tr></tbody></table>
+    <p>两种折中办法：把提示词小块混入解码批次（分块预填充），或让预填充、解码在不同 GPU 上运行（分离部署）。</p>
+    <small>比较框架来自 Agrawal 等，Sarathi-Serve，OSDI 2024</small>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>分块预填充如何平衡两种延迟？</h2>
+    <table><thead><tr><th>方案</th><th>迭代安排</th><th>进行中的 4 个解码请求</th></tr></thead><tbody><tr><th>不分块</th><td>解码 → 2,048 个预填充 token + 4 个解码 → 解码</td><td>要等 92 ms 才有下一个 token</td></tr><tr><th>每块 512</th><td>解码 → 第 1 至 4 块各自与 4 个解码混合 → 解码</td><td>约每 23 ms 产生一个 token</td></tr></tbody></table>
+    <p>每步设定 token 预算可限制迭代延迟，前提是混合批处理内核和纯预填充或纯解码内核一样高效。分块的代价是什么？</p>
+    <ul><li>SGLang：预填充优先，用 <code>--prefill-decode-interval N</code> 保护解码。</li><li>vLLM：解码优先，搭配分块预填充。</li></ul><small>Agrawal 等，Sarathi-Serve，OSDI 2024；SGLang 和 vLLM 调度器文档</small>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>分块预填充需要更多显存读取</h2>
+    <table><caption>2,048 个提示词 token，每块 512 个</caption><thead><tr><th>迭代</th><th>块 1</th><th>块 2</th><th>块 3</th><th>块 4</th></tr></thead><tbody><tr><th>1</th><td>本步计算</td><td>未计算</td><td>未计算</td><td>未计算</td></tr><tr><th>2</th><td>读缓存</td><td>本步计算</td><td>未计算</td><td>未计算</td></tr><tr><th>3</th><td>读缓存</td><td>读缓存</td><td>本步计算</td><td>未计算</td></tr><tr><th>4</th><td>读缓存</td><td>读缓存</td><td>读缓存</td><td>本步计算</td></tr></tbody></table>
+    <p>第 k 块要重读 (k − 1) × 512 个 token 的 KV。预填充的总 FLOPs 不变，分散到 4 个更短的步骤。块大小决定解码延迟与预填充效率的取舍。</p>
+    <small>Agrawal 等，Sarathi（2023）及 Sarathi-Serve（OSDI 2024）；vLLM：<code>enable_chunked_prefill</code></small>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>PD 分离：预填充和解码各用一组资源</h2>
+    <p>提示词到达 → 预填充池处理提示词，产生第 1 个 token → 传输该请求的 KV 缓存 → 解码池加载 KV，大批量生成第 2 至 n 个 token。</p>
+    <table><thead><tr><th>预填充池</th><th>KV 传输</th><th>解码池</th></tr></thead><tbody><tr><td>受算力限制，按 TTFT 配置规模和并行度。</td><td>通过 NVLink 或 RDMA 逐层发送提示词的 KV。</td><td>受显存带宽限制，使用大批次，按 TPOT 配置规模。</td></tr></tbody></table>
+    <small>Zhong 等，DistServe，OSDI 2024；Patel 等，Splitwise，ISCA 2024；Qin 等，Mooncake，FAST 2025</small>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>各池按自身 SLO 配置并行方式和批量大小</h2>
+    <table><thead><tr><th>配置</th><th>预填充池</th><th>解码池</th></tr></thead><tbody><tr><th>目标</th><td>TTFT SLO</td><td>TPOT SLO</td></tr><tr><th>批量</th><td>一条或少量提示词</td><td>数百条序列</td></tr><tr><th>并行</th><td>提高张量并行度，降低延迟</td><td>更多副本</td></tr><tr><th>GPU 优先指标</th><td>高 FLOPS</td><td>高 HBM 带宽</td></tr></tbody></table>
+    <p>代价：每次请求都要传输 KV，需要调节预填充与解码的资源比（P:D），并运行至少两个实例。</p><small>Zhong 等，DistServe，OSDI 2024；Patel 等，Splitwise，ISCA 2024</small>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>PD 分离需要跨节点传输 KV 缓存</h2>
+    <div class="columns">
+    <table><caption>传输 20 GB 的耗时</caption><thead><tr><th>链路</th><th>带宽</th><th>耗时</th></tr></thead><tbody><tr><td>H100 NVLink</td><td>450 GB/s</td><td>44 ms</td></tr><tr><td>A100 NVLink</td><td>300 GB/s</td><td>67 ms</td></tr><tr><td>InfiniBand 400 Gb/s</td><td>50 GB/s</td><td>400 ms</td></tr><tr><td>PCIe 4.0 x16</td><td>32 GB/s</td><td>625 ms</td></tr><tr><td>以太网 100 Gb/s</td><td>12.5 GB/s</td><td>1.6 s</td></tr></tbody></table>
+    <div><p>Llama-3.1-70B（GQA，FP16）：KV 每 token 为 2（K、V）× 80 层 × 8 个 KV 头 × 128 维 × 2 字节 = 320 KB。65,536 个 token 约 20 GB。</p>
+    <p>预填充约 11.5 s：2 × 70B × 65,536 ÷ (4 × 200 TFLOPS)。400 ms 不到其 4%。计算第 i + 1 层时传输第 i 层的 KV，可隐藏大部分开销。</p></div>
+    </div>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 34 页">34</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>从 FCFS 到 SJF：短请求不必排在长请求后面</h2>
+    <p>队首阻塞：GPU 批次已满，按 R0 → R4 到达。R0 输出 1,000 个 token，R1–R4 各需 20 个，都要等 R0 结束。</p>
+    <table><thead><tr><th>先来先服务（FCFS）</th><th>最短作业优先（SJF）</th></tr></thead><tbody><tr><td>按到达顺序服务。vLLM 和 SGLang 默认采用此策略，长作业会拖住后面的请求。</td><td>先服务最短作业，平均等待时间最小，但必须提前知道作业大小。</td></tr></tbody></table>
+    <p>LLM 作业大小取决于输出长度，要到解码结束才知道。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 35 页">35</span></footer>
+  </section>
+  <section hidden>
+    <h2>最短作业优先需要输出长度，可以学习相对排序</h2>
+    <p>进阶 · 可略读或自行深入。三个请求同时到达，GPU 每秒输出 1 个 token。</p>
+    <table><tbody><tr><th>FCFS</th><td>R0（10）→ R1（2）→ R2（1）</td><td>平均 6.7 s/token</td></tr><tr><th>SJF</th><td>R2（1）→ R1（2）→ R0（10）</td><td>平均 1.3 s/token</td></tr></tbody></table>
+    <p>两个队列均从 0 秒运行至 13 秒。输出长度只能在解码结束后获知，因此需要预测。</p>
+    <p>待处理提示词 → OPT-125M 排序模型打分 → 按预测名次排队 → vLLM 每步从队首取请求组批。</p>
+    <ul><li>用排序损失训练，只关心相对顺序。</li><li>防止饥饿：等待过久的请求提高优先级。</li></ul><small>Fu 等，Efficient LLM Scheduling by Learning to Rank，NeurIPS 2024</small>
+  </section>
+  <section hidden>
+    <h2>FastServe：用可跳级入队的多级队列实现 token 级抢占</h2>
+    <p>进阶 · 可略读或自行深入。</p>
+    <table><thead><tr><th>队列</th><th>每轮时间片</th><th>入队示例</th></tr></thead><tbody><tr><td>Q1（最高优先级）</td><td>q</td><td>短提示词，预填充 ≤ q</td></tr><tr><td>Q2</td><td>2q</td><td></td></tr><tr><td>Q3</td><td>4q</td><td>长提示词，预填充略超 2q</td></tr><tr><td>Q4（最低优先级）</td><td>8q</td><td></td></tr></tbody></table>
+    <ul><li>新作业选择时间片足以覆盖预填充时间的最高优先级队列。</li><li>用完时间片就降一级，等待过久则升级以避免饥饿。</li><li>长作业下沉、短作业先完成，无须知道作业大小即可近似最短剩余处理时间优先（SRPT）。</li></ul><small>Wu 等，FastServe，NSDI 2026（arXiv 2305.05920）</small>
+  </section>
+  <section hidden>
+    <div class="topic">调度</div>
+    <h2>自测：请求调度</h2>
+    <ol><li>每次有长提示词到达时，P99 TBT 就飙升。有哪些办法？<p>分块预填充限制每步的提示词 token 数，PD 分离则让解码步骤避开预填充。</p></li><li>何时不值得部署 PD 分离？<p>提示词短或集群小时，KV 传输、P:D 调优和额外实例的成本可能超过卡顿的代价。</p></li><li>SJF 需要作业大小，Agent 工作负载可用什么替代？<p>用未命中缓存、需要预填充的 token 数作为作业大小。</p></li></ol>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 40 页">40</span></footer>
+  </section>
+  <section hidden class="divider">
+    <h2>显存管理</h2>
+    <p>PagedAttention</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 41 页">41</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">PagedAttention</div>
+    <h2>输出长度未知，预留 KV 显存会造成三类浪费</h2>
+    <p>两张 H200 运行 Llama-3.1-70B，共 282 GB。权重占 141 GB（50%），KV 缓存约 130 GB（45%），其余用于激活值等。每个 token 需 320 KB，128K token 的单个请求需 40 GB，约 3 个此类请求就会占满 KV 预算。</p>
+    <table><thead><tr><th>已用</th><th>预留</th><th>内部碎片</th><th>外部碎片</th></tr></thead><tbody><tr><td>A 已生成 <code>The cat sat on</code>，B 已生成 <code>Hi all</code>。</td><td>为尚未生成的 token 保留、暂时闲置的槽位。</td><td>响应在达到上限前遇到 EOS，实际结尾之后的槽位闲置。</td><td>请求之间的空隙无法拼成足够大的连续区域。</td></tr></tbody></table>
+    <p>在 Orca 式连续分配器中，仅有 20–38% 的 KV 显存存放实际 token。</p><small>Kwon 等，SOSP 2023，图 2–3；Meta Llama 3.1 70B 配置（2024）；NVIDIA H200 规格表</small>
+  </section>
+  <section hidden>
+    <div class="topic">PagedAttention</div>
+    <h2>连续缓存无法共享，n 个样本会存储 n 份提示词</h2>
+    <table><caption>并行采样，n = 3，连续分配</caption><tbody><tr><th>样本 1</th><td>提示词 KV 副本 1</td><td>输出 1</td></tr><tr><th>样本 2</th><td>提示词 KV 副本 2</td><td>输出 2</td></tr><tr><th>样本 3</th><td>提示词 KV 副本 3</td><td>输出 3</td></tr></tbody></table>
+    <ul><li>并行采样：同一提示词生成 n 个响应，复制提示词 n 次。</li><li>束搜索：各候选共享提示词和逐步变化的前缀，一次分叉会复制整块连续区域。</li><li>共享系统提示词：每个用户请求都重复相同的指令。</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 44 页">44</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">PagedAttention</div>
+    <h2>PagedAttention 像操作系统一样分页管理 KV 缓存</h2>
+    <table><caption>请求 A：每个槽位存一个 token（操作系统的对应单位为字节）</caption><thead><tr><th>逻辑块</th><th>内容</th><th>GPU 物理块号</th><th>已填槽位</th></tr></thead><tbody><tr><td>0</td><td>The · cat · sat · on</td><td>4</td><td>4</td></tr><tr><td>1</td><td>the · mat · and · then</td><td>1</td><td>4</td></tr><tr><td>2</td><td>it · slept</td><td>3</td><td>2</td></tr></tbody></table>
+    <p>物理块 0 存 <code>Hi · all</code>，块 2、5 空闲。块表把请求的逻辑块映射到物理块，无须连续显存。</p>
+    <ul><li>按需分页：只在最后一块写满时分配新块。</li><li>共享页与写时复制：以引用计数共享提示词块。</li><li>换出：将块换到 CPU 内存。</li></ul><small>Kwon 等，PagedAttention 与 vLLM，SOSP 2023，图 6。每块实际容纳 16 个 token，图中示意 4 个。</small>
+  </section>
+  <section hidden class="divider">
+    <h2>前缀缓存</h2>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 46 页">46</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">前缀缓存</div>
+    <h2>前缀缓存复用服务端已计算的前缀 KV</h2>
+    <table><caption>三个聊天请求共享系统提示词</caption><tbody><tr><th>请求 1</th><td>预填充系统提示词</td><td>问题 1</td></tr><tr><th>请求 2</th><td>系统提示词命中缓存</td><td>问题 2</td></tr><tr><th>请求 3</th><td>系统提示词命中缓存</td><td>问题 3</td></tr></tbody></table>
+    <p>每次有 1,000 个提示词 token 和 50 个问题 token。无缓存需预填充 3 × 1,050 = 3,150 个，有前缀缓存时只需 1,050 + 50 + 50 = 1,150 个。</p>
+    <ul><li>共享前缀来自重复的系统指令、多轮聊天的历史记录，以及 Agent 每步重发的工具定义与执行轨迹。</li><li>只支持精确匹配，因为一个 token 的 KV 依赖此前所有 token。</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 47 页">47</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">前缀缓存</div>
+    <h2>用整个前缀的块哈希查找缓存的 KV</h2>
+    <table><caption>示意每块 4 个 token（vLLM 示例中为 16 个）</caption><thead><tr><th>B₀</th><th>B₁</th><th>B₂</th></tr></thead><tbody><tr><td>You are a helpful</td><td>assistant who</td><td>answers in French</td></tr><tr><td>h₀ = H(∅, B₀)</td><td>h₁ = H(h₀, B₁)</td><td>h₂ = H(h₁, B₂)</td></tr><tr><td>命中块 7</td><td>命中块 2</td><td>未命中，计算</td></tr></tbody></table>
+    <ul><li>查找：逐个计算新提示词完整块的哈希，第一次未命中时停止。h₂ 纳入前缀的全部 12 个 token。</li><li>共享：命中时只增加引用计数。末尾未填满的块不会共享。</li><li>驱逐：无人引用的块留在缓存，缺空间时按最近最少使用（LRU）顺序移除。</li></ul>
+    <p>在 PagedAttention 上加一张哈希表，共享块就能用作缓存。</p><small>vLLM 文档，Automatic Prefix Caching 设计，2024</small>
+  </section>
+  <section hidden>
+    <div class="topic">前缀缓存</div>
+    <h2>SGLang RadixAttention：在基数树中保存 KV 并共享前缀</h2>
+    <table><thead><tr><th>根节点下的共享前缀</th><th>子分支示例</th></tr></thead><tbody><tr><td>系统提示词</td><td>对话 A 第 1 轮 → 第 2 轮；对话 B 第 1 轮</td></tr><tr><td>少样本示例集</td><td>查询 1、2、3（查询 3 由 LRU 驱逐）</td></tr></tbody></table>
+    <ul><li>到达：匹配树中最长前缀，只预填充其余 token。</li><li>完成：将新 token 插为分支，KV 留在 GPU 上。</li><li>驱逐：移除当前请求未使用且最久未使用的叶子。</li></ul>
+    <p>分支共享父节点的 KV，公共前缀只存一份。</p><small>Zheng 等，SGLang，NeurIPS 2024，第 3 节与图 3</small>
+  </section>
+  <section hidden>
+    <div class="topic">前缀缓存</div>
+    <h2>自测：前缀缓存</h2>
+    <ol><li>两个 1,000 token 的提示词仅第 3 个 token 不同，能共享多少 KV？<p>至多前两个 token。以 16 个 token 为一块做哈希时，一个块都不能复用。每个 token 的 KV 都依赖其之前的全部 token。</p></li><li>为什么最大化前缀缓存命中率与公平调度冲突？<p>总是优先服务缓存最热的客户端，可能使其他客户端长期得不到服务。</p></li><li>缓存前缀在块中间结束，块哈希和基数树哪个还能复用？<p>基数树能逐 token 匹配，块哈希只复用完整块。</p></li></ol>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 51 页">51</span></footer>
+  </section>
+  <section hidden class="divider">
+    <h2>并行：一个模型，多张 GPU</h2>
+    <ul><li>数据并行（DP）</li><li>张量并行（TP）</li><li>流水线并行（PP）</li><li>专家并行（EP）</li><li>序列并行（SP）</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 53 页">53</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>为什么一张 GPU 不够？</h2>
+    <ul><li>仅权重就可能超出单卡容量，KV 缓存还要争用相同的 HBM。</li><li>单卡显存带宽限制解码速度。</li><li>并行可增加容量并加快推理。</li></ul>
+    <p>70B bf16 模型权重约 140 GB，一张 H200 容量为 141 GB。分到四张 GPU 上，每张约 35 GB，能给 KV 缓存留出空间。</p>
+    <p><strong>粗略估算</strong>　t<sub>token</sub> ≥ 2N ÷ BW<sub>HBM</sub>。70B bf16 在 H200 上为 140 GB ÷ 4.8 TB/s ≈ 29 ms。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 54 页">54</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>通信操作：发送／接收、广播、全收集</h2>
+    <table><thead><tr><th>操作</th><th>四张 GPU 上的数据变化</th><th>每卡通信量</th><th>用途</th></tr></thead><tbody><tr><th>发送／接收（send/recv）</th><td>G0 持有 A → G0 和 G1 各有 A</td><td>M</td><td>PP 阶段间传输、SP 环传输</td></tr><tr><th>广播（broadcast）</th><td>G0 持有 W → 所有 GPU 持有 W</td><td>M</td><td>向各 TP rank 广播批次输入</td></tr><tr><th>全收集（all-gather）</th><td>G0 至 G3 各持有分片 0、1、2、3 中的一片 → 每张卡都有 0–3</td><td>0.75 M</td><td>TP 输出、SP 的 K/V</td></tr></tbody></table>
+    <p>M 为 A、W 或全部 0–3 分片的大小。G0–G3 表示数据来源，数字表示分片编号。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 55 页">55</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>集合通信：归约散播、全归约、全互换</h2>
+    <table><thead><tr><th>操作</th><th>四卡数据变化</th><th>每卡通信量</th><th>用途</th></tr></thead><tbody><tr><th>归约散播（reduce-scatter）</th><td>每张卡都有分片 0–3，对同编号分片求和，第 i 张卡保留 Σᵢ</td><td>0.75 M</td><td>结合序列并行的 TP</td></tr><tr><th>全归约（all-reduce）</th><td>每张卡都得到 Σ₀ 至 Σ₃，等价于归约散播后全收集</td><td>1.5 M</td><td>TP 行并行层之后</td></tr><tr><th>全互换（all-to-all）</th><td>GPU i 将分片 j 发给 GPU j，接收端得到所有来源的分片 j</td><td>0.75 M</td><td>EP 分发与合并 token</td></tr></tbody></table>
+    <p>数字表示分片编号，Σ 表示跨 GPU 求和。M 是 4 个分片的总大小。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 56 页">56</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>数据并行：增加模型副本</h2>
+    <ul><li>每张 GPU 持有整个模型，路由器把请求分发给各副本。</li><li>每个副本有独立调度器和 KV 缓存。</li><li>两个副本可使吞吐量翻倍，可容纳的最大模型不变。</li></ul>
+    <p>从矩阵看，所有 GPU 共用同一权重 W，沿批次行拆分输入。GPU i 计算 Xᵢ × W = Yᵢ（i = 0、1、2、3）。</p>
+    <p><strong>粗略估算</strong>　G 个副本的吞吐量约为 G × Θ₁。每卡显存仍为 2N + KV。副本之间的通信量为 0。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 57 页">57</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>张量并行：切分层内矩阵</h2>
+    <ul><li>每层矩阵分布到多张 GPU 上，每张 GPU 计算各层的一部分。</li><li>例如，四张 GPU 各持有同一层的一个分片。每个块通过一次 all-reduce 合并分片，L 层都重复这一过程。</li><li>GPU 越多，通信越多。TP 需要 NVLink 级带宽，宜放在单节点内。</li></ul>
+    <p><strong>粗略估算</strong>　每卡权重 = 2N ÷ G。70B 模型分到 4 张 GPU 上后每卡 35 GB。每层每卡通信量 = 2 × 1.5 × 2bh 字节。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 59 页">59</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>列并行线性层：沿列切分 W，每卡拥有完整的输出列</h2>
+    <p>每张 GPU 持有 W 的一个竖向分片和一份完整的 X，可自行算出对应的输出列。</p>
+    <p class="formula">X × [W₀ W₁ W₂ W₃] = [Y₀ Y₁ Y₂ Y₃]，GPU i 计算 Yᵢ = X · Wᵢ（i = 0、1、2、3）。</p>
+    <table><tbody><tr><th>每卡 X</th><th>每个 Wᵢ</th><th>每个 Yᵢ</th></tr><tr><td>b × h</td><td>h × f/G</td><td>b × f/G</td></tr></tbody></table>
+    <p>b 为 token 数，h 为隐藏维度，f 为输出宽度。层内没有通信。下一步需要完整 Y 时才做 all-gather。</p>
+    <small>Shoeybi 等，Megatron-LM，arXiv 1909.08053，2019</small>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>行并行线性层：沿行切分 W，对各卡部分和做全归约</h2>
+    <p>每张 GPU 持有 W 的一个横向分片及 X 中对应的列，计算出的部分和与最终输出同样大。</p>
+    <table><thead><tr><th>每个 Xᵢ</th><th>每个 Wᵢ</th><th>每个部分和 Zᵢ</th><th>全归约</th></tr></thead><tbody><tr><td>b × h/G</td><td>h/G × h</td><td>Zᵢ = Xᵢ · Wᵢ，形状 b × h</td><td>Z = Σ Zᵢ</td></tr></tbody></table>
+    <p>b 为 token 数，h 为隐藏维度。对 b × h 输出做一次 all-reduce（bf16 为 2bh 字节）。G = 4 时，每卡发送 2(G − 1)/G × 2bh = 3bh 字节。</p>
+    <small>Shoeybi 等，Megatron-LM，arXiv 1909.08053，2019</small>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>Megatron TP 块：先列并行，再行并行，每块一次全归约</h2>
+    <p>列并行层的输出分片恰好是行并行层所需的输入，GPU 只在末尾通信。</p>
+    <table><thead><tr><th>路径</th><th>列并行</th><th>本地计算</th><th>行并行</th><th>全归约</th></tr></thead><tbody><tr><th>MLP</th><td>输入 X → 升维与门控投影</td><td>激活，无通信</td><td>降维投影</td><td>对部分和求和</td></tr><tr><th>注意力</th><td>输入 X → Q、K、V 投影，每卡 1/G 的头</td><td>按头计算注意力</td><td>输出投影</td><td>对部分和求和</td></tr></tbody></table>
+    <small>Shoeybi 等，Megatron-LM，arXiv 1909.08053，2019</small>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>流水线并行：按层切分</h2>
+    <ul><li>每张 GPU 负责连续的一段层。80 层可拆为 L1–20、L21–40、L41–60、L61–80。</li><li>微批让各阶段持续工作。PP 可容忍较慢链路，因此可以跨节点部署。</li></ul>
+    <table class="pipeline"><caption>4 个微批与 4 个阶段的前向传播</caption><thead><tr><th>时间步</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><th>G0</th><td>1</td><td>2</td><td>3</td><td>4</td><td></td><td></td><td></td></tr><tr><th>G1</th><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td></td><td></td></tr><tr><th>G2</th><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td></td></tr><tr><th>G3</th><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr></tbody></table>
+    <p>气泡比例 = (G − 1) ÷ (m + G − 1)，G 为 GPU／阶段数，m 为微批数。G = 4 时，m = 4 有 12/28 ≈ 43% 的槽位闲置，m = 16 降至约 16%。阶段间每跳发送一次 2bh 字节。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 64 页">64</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>专家并行：切分专家</h2>
+    <ul><li>MoE 层有多个专家，每个 token 只用其中少数。专家分散在 GPU 上，all-to-all 将 token 发到各自的专家。路由不均会使部分 GPU 闲置。</li><li>8 个专家分到 4 张卡：G0 持有 E0、E1，G1 持有 E2、E3，G2 持有 E4、E5，G3 持有 E6、E7。</li></ul>
+    <ol><li>分发：将 token t 发送到选中的 k 个专家，例如 k = 2，选 E3 和 E7。</li><li>计算：各专家在本地执行。</li><li>合并：发回结果并求和。所有 GPU 同时交换数据，即 all-to-all。</li></ol>
+    <p>每卡负载约 k × b ÷ G。top-2、1,024 个 token、4 张 GPU 时约为每卡 512。每层每卡通信量为 2 × 0.75 × 2kbh 字节。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 66 页">66</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>上下文并行：切分 token</h2>
+    <ul><li>长提示词会超出单卡容量。每张 GPU 持有一段 token。</li><li>环形注意力让每张卡把 K/V 块传给下一张卡，保证每个查询仍可访问所有键，并把传输与注意力计算重叠。</li><li>可加速预填充，对解码无帮助。</li></ul>
+    <table><caption>将 128K token 的提示词分到 4 张 GPU</caption><tbody><tr><th>GPU 0</th><th>GPU 1</th><th>GPU 2</th><th>GPU 3</th></tr><tr><td>0–32K</td><td>32–64K</td><td>64–96K</td><td>96–128K</td></tr></tbody></table>
+    <p>每卡 token 数 = s ÷ G，示例中为 32K；每层传递 K/V 块 G − 1 次。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 68 页">68</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>TP 和 EP 的每 token 通信量约为 PP 的 240 倍</h2>
+    <table><thead><tr><th>策略</th><th>通信操作</th><th>频率</th><th>字节数 / token / GPU</th></tr></thead><tbody><tr><td>数据并行</td><td>无</td><td>从不</td><td>0</td></tr><tr><td>张量并行（G = 4）</td><td>all-reduce</td><td>每层 2 次</td><td>3.9 MB</td></tr><tr><td>流水线并行（G = 4）</td><td>send/recv</td><td>阶段间每跳 1 次</td><td>16 KB</td></tr><tr><td>专家并行（G = 4，top-2）</td><td>all-to-all</td><td>每 MoE 层 2 次</td><td>≈ 3.9 MB</td></tr></tbody></table>
+    <p>以 70B 规格模型为例：h = 8,192，80 层，bf16，解码一个 token。环形全归约传输数据量的 2(G − 1)/G，每层都有 MoE，4 个专家中有 3 个在远端。</p>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 70 页">70</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>TP 和 EP 需要 NVLink</h2>
+    <table><caption>每张 GPU 的单向链路带宽</caption><tbody><tr><th>NVLink 4</th><td>450 GB/s</td></tr><tr><th>PCIe Gen5 x16</th><td>64 GB/s</td></tr><tr><th>InfiniBand NDR</th><td>50 GB/s</td></tr></tbody></table>
+    <p>单次传输耗时 t = 字节数 ÷ 带宽 + 跳数 × 延迟。张量并行流量为每 token 每卡 3.9 MB，NVLink 约 9 µs，InfiniBand 约 78 µs，另有额外开销。</p>
+    <p>经验做法：节点内用 TP，跨节点用 PP。</p>
+    <small>H100 SXM：NVLink 4 双向 900 GB/s，PCIe Gen5 x16，InfiniBand NDR 400 Gb/s。</small>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>自测：并行</h2>
+    <ol><li>一个节点有 4 张 H200（每张 140 GB），运行 70B bf16 模型应先如何切分？<p>通过 NVLink 使用 TP = 4，或用 DP2 + TP2，具体取决于上下文大小。</p></li><li>再加一个节点应采用什么并行方式？<p>节点间用 PP，每个 token 跨一跳传输 2h 字节。TP 每层都做全归约，流量约为 PP 的 240 倍。</p></li><li>为什么 DP 注意力 + EP 在长上下文可能胜过 TP，在短上下文可能更慢？<p>长上下文中，TP 的 KV 头数少于 rank 数时会复制 KV，DP 支持更大的批量。短上下文中则由 all-to-all 的开销主导。</p></li></ol>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 73 页">73</span></footer>
+  </section>
+  <section hidden>
+    <div class="topic">并行</div>
+    <h2>并行：要点回顾</h2>
+    <table><tbody><tr><th>数据并行提升吞吐量</th><td>G 个副本服务 G 倍的请求，各副本都须装下完整模型。</td></tr><tr><th>张量并行降低单 token 延迟</th><td>每卡读 1/G 的权重，每层需要全归约，适合在同一个 NVLink 节点内部使用。</td></tr><tr><th>流水线与序列并行增加容量</th><td>流水线跨节点时通信量小，但会产生气泡。序列并行可切分很长的提示词。</td></tr><tr><th>专家并行用于 MoE</th><td>专家分散到各卡，代价是 all-to-all 流量与专家负载不均衡。</td></tr></tbody></table>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 74 页">74</span></footer>
+  </section>
+  <section hidden>
+    <h2>下节课：推测解码</h2>
+    <p><strong>今天回顾</strong></p>
+    <ul><li>测量：TTFT 和 TBT 的百分位数、有效吞吐量</li><li>批处理：连续批处理、选择性批处理</li><li>调度：请求调度、分块预填充、预填充与解码分离</li><li>显存管理：分页和共享 KV 缓存</li><li>并行：DP、TP、PP、EP、SP</li></ul>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 75 页">75</span></footer>
+  </section>
+  <section hidden class="divider">
+    <h2>选读</h2>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 76 页">76</span></footer>
+  </section>
+  <section hidden>
+    <h2>选读：各部分对应论文</h2>
+    <div class="columns"><div>
+    <h3>评估</h3><ul><li>Agrawal 等，《论 LLM 推理系统的性能评估》（On Evaluating Performance of LLM Inference Systems），arXiv 2025</li></ul>
+    <h3>批处理与调度</h3><ul><li>Yu 等，Orca，OSDI 2022</li><li>Agrawal 等，Sarathi-Serve，OSDI 2024</li><li>Sheng 等，《LLM 服务的公平性》（Fairness in Serving LLMs），OSDI 2024</li></ul>
+    <h3>PD 分离</h3><ul><li>Zhong 等，DistServe，OSDI 2024</li></ul></div>
+    <div><h3>KV 缓存显存</h3><ul><li>Kwon 等，PagedAttention 与 vLLM，SOSP 2023</li><li>Zheng 等，SGLang，NeurIPS 2024</li></ul>
+    <h3>并行</h3><ul><li>Shoeybi 等，Megatron-LM，arXiv 2019</li><li>Korthikanti 等，《减少激活值重计算》（Reducing Activation Recomputation），MLSys 2023</li><li>Thakur、Rabenseifner 与 Gropp，《MPICH 的集合通信操作》（Collective Operations in MPICH），IJHPCA 2005</li></ul></div></div>
+    <footer><span>Harvard MaDSys · <a href="https://course.agentic-system.org/">course.agentic-system.org</a></span><span aria-label="原讲义第 77 页">77</span></footer>
+  </section>
+</main>
+<nav aria-label="幻灯片控制">
+  <button id="previous" type="button">上一页</button>
+  <output id="page" aria-live="polite"></output>
+  <button id="next" type="button">下一页</button>
+  <button id="print" type="button">打印 / 导出 PDF</button>
+  <a href="../../origin-doc/slides/11_llm_serving_basics_3.pdf">英文原件</a>
+</nav>
+<script src="../_template/slides.js" defer></script>
+</html>
