@@ -1,63 +1,87 @@
 <!doctype html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CS2680 作业 2：构建智能体运行框架</title>
-  <meta name="description" content="构建最小化的编程智能体运行框架 madsLoop，并使用 SWE-bench Pro 测试。">
-  <link rel="stylesheet" href="../_template/course.css">
-  <style>
-    main.article { overflow-wrap: anywhere; }
-    .article h1 span { font-size: .75em; white-space: nowrap; }
-    .article pre { overflow-wrap: normal; }
-    .article .table-responsive { overflow-x: auto; }
-    .article th { text-align: left; }
-    .article td { vertical-align: top; }
-    #grading + .table-responsive :is(th, td):nth-child(-n+2) { white-space: nowrap; }
-    .article li + li { margin-top: .35em; }
-    .article .tip { margin-block: 1.25em; padding: .1em 1em; border-inline-start: .25rem solid #98172d; background: #f5f3f3; }
-    .article .note-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
-    .article footer { margin-top: 2em; padding-top: .5em; border-top: 1px solid #ccc; font-size: .9em; }
-    @page { size: auto; margin: 14mm; }
-    @media print {
-      body.article { background: white; }
-      .article h2, .article h3 { break-after: avoid; }
-      .article pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .article .table-responsive { overflow: visible; }
-      .article tr { break-inside: avoid; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <meta name="description" content="CS2680 作业 2：构建智能体运行框架，在课程任务集上评测并提交结果。">
+  <meta name="author" content="Yunjia Zheng">
+
+  <link rel="icon" href="../../origin-doc/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="CS2680 现代 AI 系统：智能体与系统优化 · 作业 2：构建智能体运行框架">
+  <meta property="og:description" content="CS2680 作业 2：构建智能体运行框架，在课程任务集上评测并提交结果。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CS2680 现代 AI 系统：智能体与系统优化">
+  <meta name="twitter:card" content="summary">
+
+  <link href="../../origin-doc/css/main.css" rel="stylesheet">
+
+  <title>CS2680 现代 AI 系统：智能体与系统优化 · 作业 2：构建智能体运行框架</title>
 </head>
-<body class="article">
-<main class="article" id="assignment-2">
-  <header>
-    <p>CS2680 现代 AI 系统：智能体与系统优化</p>
-    <h1>作业 2：构建智能体运行框架 <span>（占课程成绩 10%）</span></h1>
-    <p><strong>发布</strong>：9 月 21 日（周一）&middot; <strong>截止</strong>：10 月 4 日（周日）23:59 &middot; <a href="../../origin-doc/assignments/index.html">全部五份作业</a></p>
-    <p><a href="../../origin-doc/assignments/assignment2.html">英文原作业说明</a></p>
-  </header>
 
-  <p>你将构建一个最小化的编程智能体运行框架 <code>madsLoop</code>，并用 SWE-bench Pro 测试它。智能体就是一个在循环中运行的模型。模型提出工具调用，你的框架执行调用，再把结果反馈给模型。本作业要求你搭建模型 API 之外所需的全部组件。</p>
+<body>
+  <div class="container site-header">
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-  <div class="tip">
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav">
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="header-spacer"></div>
+  </div>
+
+  <div class="container page">
+    <div class="row">
+      <div class="col-12">
+        <div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+      </div>
+      <div class="col-12 title2">作业 2：构建智能体运行框架</div>
+
+      <div class="col-12 section" id="assignment-2">
+        <h1>作业 2：构建智能体运行框架 <span class="para-heading-inline">（10%）</span></h1>
+        <p><strong>发布</strong>：9 月 21 日（周一）· <strong>截止</strong>：10 月 4 日（周日）23:59 · <a href="../../origin-doc/assignments/index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment2.html" hreflang="en">英文原文</a></p>
+        <p class="lead">你将构建一个最小化的编程智能体运行框架 <code>madsLoop</code>，并用 SWE-bench Pro 测试它。智能体就是一个在循环中运行的模型。模型提出工具调用，你的框架执行调用，再把结果反馈给模型。本作业要求你搭建模型 API 之外所需的全部组件。</p>
+
+        <div class="tip">
     <p><strong>⚠️ 第 0 部分和第 1 部分介绍智能体的基本构成。切勿照搬。</strong></p>
     <p>这两部分给出的是一种<strong>设计方案</strong>。请沿用总体结构，仔细检验背后的逻辑。以接口、工具、工作流程和提示词为起点，在实际任务上测试，再按需调整。报告需要说明你做了哪些不同的选择，为什么这样做。即使完全照做，智能体也可能失败。必须满足三项要求：1）使用 qwen3.6-35b-a3b 模型。2）我们能够调用 <code>run_task.sh</code> 生成可由 <code>run_all.sh</code> 评测的补丁及智能体日志。3）所有日志都符合规定的格式。</p>
   </div>
-  <div class="tip">
+        <div class="tip">
     <p><strong>⚠️ 给出的任务中，有些可能无法解决。</strong></p>
     <p>我们会提供 10 个任务。其中有些任务即使运行框架无可挑剔也可能无法完成。凡是通过调整第 0、1 部分的设计就能完成的任务，都算作可解任务。</p>
   </div>
-
-  <section>
-    <h2 id="the-model-api">模型 API</h2>
-    <p>我们通过课程代理 <code>api.cs2680.com</code> 处理请求。该端点兼容 OpenAI API。</p>
-    <p>在运行程序的 shell 中导出你的密钥。</p>
-    <pre><code>export CS2680_API_KEY="hyi-..."     # your key</code></pre>
-    <pre><code>import os
+        <h2 id="the-model-api">模型 API</h2>
+        <p>我们通过课程代理 <code>api.cs2680.com</code> 处理请求。该端点兼容 OpenAI API。</p>
+        <p>在运行程序的 shell 中导出你的密钥。</p>
+        <pre><code>export CS2680_API_KEY="hyi-..."     # your key</code></pre>
+        <pre><code>import os
 from openai import OpenAI
 
 # Read the key from the environment. Never hardcode it and never commit it.
-# Your agent runs inside the task container, so you have to pass it&#32;
+# Your agent runs inside the task container, so you have to pass it
 # (e.g. `docker run -e CS2680_API_KEY=...`, see 2.3).
 CS2680_API_KEY = os.environ["CS2680_API_KEY"]
 
@@ -68,42 +92,35 @@ client = OpenAI(
 resp = client.chat.completions.create(
     model="qwen3.6-35b-a3b",
     messages=[{"role": "user", "content": "hello"}],
-    tools=[...],&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+    tools=[...],
 )</code></pre>
-    <p>本作业以 qwen3.6-35b-a3b 为核心模型。所有评测均应使用它。</p>
-  </section>
-
-  <section>
-    <h2 id="setup">搭建环境</h2>
-    <p>你设计的智能体将在 <strong>Docker 容器</strong>中运行。每个任务都提供一个预构建镜像，内含仓库及其依赖。智能体在对应容器中运行，官方评测则在另一个容器中运行。请确认已安装 Docker，且无需 <code>sudo</code> 即可运行。提供的 10 个任务镜像每个约 1.6–1.8 GB。</p>
-    <ul>
+        <p>本作业以 qwen3.6-35b-a3b 为核心模型。所有评测均应使用它。</p>
+        <h2 id="setup">搭建环境</h2>
+        <p>你设计的智能体将在 <strong>Docker 容器</strong>中运行。每个任务都提供一个预构建镜像，内含仓库及其依赖。智能体在对应容器中运行，官方评测则在另一个容器中运行。请确认已安装 Docker，且无需 <code>sudo</code> 即可运行。提供的 10 个任务镜像每个约 1.6–1.8 GB。</p>
+        <ul>
       <li><strong>使用 x86-64 Linux 主机最省事。</strong> 镜像面向 <code>linux/amd64</code> 构建，可以原生运行。</li>
       <li><strong>Apple Silicon（M1–M4）</strong>主机通过模拟运行镜像。在运行脚本的 shell 中设置 <code>PLATFORM_FLAG="--platform linux/amd64"</code>。<code>run_task.sh</code> 会将这个参数传给 <code>docker pull</code> 和 <code>docker run</code>。运行速度会较慢。</li>
       <li><strong>Windows</strong> 用户请使用 WSL 2 和 Docker Desktop 的 WSL 集成，并在 Linux 环境中运行所有操作。</li>
       <li>想用 Linux 主机的话，可以使用课程集群。参见<a href="../../origin-doc/computing/cluster.html">集群使用说明</a>。</li>
     </ul>
-    <p>如果搭建环境遇到困难，请联系课程助教。</p>
-  </section>
-
-  <section>
-    <h2 id="part-0">第 0 部分：接口与日志</h2>
-    <p>将<a href="../../origin-doc/assignments/assignment2.tar.gz" download>作业 2 起始文件压缩包</a>下载到作业 1 所用的同一个 GitHub 私有仓库的根目录。解压后会生成 <code>assignment2/</code>。将作业 2 的所有文件保存在该目录，并在该目录下运行后续命令。</p>
-    <pre><code># From your shared course repository:
+        <p>如果搭建环境遇到困难，请联系课程助教。</p>
+        <h2 id="part-0">第 0 部分：接口与日志</h2>
+        <p>将<a href="../../origin-doc/assignments/assignment2.tar.gz" download>作业 2 起始文件压缩包</a>下载到作业 1 所用的同一个 GitHub 私有仓库的根目录。解压后会生成 <code>assignment2/</code>。将作业 2 的所有文件保存在该目录，并在该目录下运行后续命令。</p>
+        <pre><code># From your shared course repository:
 tar -xzf assignment2.tar.gz
 cd assignment2</code></pre>
-    <h3 id="0-1-the-interface">0.1 接口</h3>
-    <pre><code>python madsLoop.py -p "&lt;problem statement&gt;" [--log] &lt;workdir&gt;</code></pre>
-    <ul>
+        <h3 id="0-1-the-interface">0.1 接口</h3>
+        <pre><code>python madsLoop.py -p "&lt;problem statement&gt;" [--log] &lt;workdir&gt;</code></pre>
+        <ul>
       <li><code>-p</code> 接收待解决问题的文字描述，取自 <code>evaluation_scripts/agent_task_input.json</code> 中该任务条目的 <code>problem_statement</code> 字段。这就是智能体收到的任务说明。</li>
       <li><code>&lt;workdir&gt;</code> 是仓库检出目录的路径。智能体只能在此目录内读取、搜索和编辑文件，以及运行命令。下文以 <code>/app</code> 为例。</li>
       <li><code>--log</code> 启用运行轨迹日志，默认关闭。启用后，智能体将本次运行轨迹写入当前工作目录下的 <code>madsLoop_logs/</code>，目录不存在时须创建。格式见 0.3 节。我们在评测你的智能体时会传入 <code>--log</code>。</li>
       <li>智能体结束运行后，修复内容应以未暂存更改的形式留在 <code>&lt;workdir&gt;</code> 中，以便之后用 <code>git diff</code> 生成补丁。</li>
     </ul>
-    <h3 id="0-2-developer-logs-developer-logs">0.2 开发日志（<code>developer_logs/</code>）</h3>
-    <p>提交内容应包含 <code>assignment2/developer_logs/</code> 目录，用于记录<strong>你如何使用编程智能体构建 <code>madsLoop</code></strong>。日志应使用 <code>.jsonl</code> 格式。如果你通过终端或 IDE 使用编程智能体，通常可以按下表的方式获取会话日志。</p>
-    <div class="table-responsive">
-      <table>
-        <thead>
+        <h3 id="0-2-developer-logs-developer-logs">0.2 开发日志（<code>developer_logs/</code>）</h3>
+        <p>提交内容应包含 <code>assignment2/developer_logs/</code> 目录，用于记录<strong>你如何使用编程智能体构建 <code>madsLoop</code></strong>。日志应使用 <code>.jsonl</code> 格式。如果你通过终端或 IDE 使用编程智能体，通常可以按下表的方式获取会话日志。</p>
+        <div class="table-responsive"><table class="table table-bordered">
+        <thead class="table-light">
           <tr>
             <th scope="col">工具</th>
             <th scope="col">导出方式</th>
@@ -129,11 +146,10 @@ cd assignment2</code></pre>
         </tbody>
       </table>
     </div>
-    <h3 id="0-3-agent-logs-madsloop-logs">0.3 智能体日志（<code>madsLoop_logs/</code>）</h3>
-    <p>使用 <code>--log</code> 运行时，智能体应将轨迹以 JSONL 格式写入 <code>./madsLoop_logs/</code>。每次运行写入一个文件，例如 <code>madsLoop_logs/run1.jsonl</code>。按事件发生顺序记录，每个事件一行，每行一个 JSON 对象。日志应足以重建整次运行。每行都包含 <code>timestamp</code>（ISO-8601 格式）和 <code>event</code>，其余字段取决于事件类型。</p>
-    <div class="table-responsive">
-      <table>
-        <thead>
+        <h3 id="0-3-agent-logs-madsloop-logs">0.3 智能体日志（<code>madsLoop_logs/</code>）</h3>
+        <p>使用 <code>--log</code> 运行时，智能体应将轨迹以 JSONL 格式写入 <code>./madsLoop_logs/</code>。每次运行写入一个文件，例如 <code>madsLoop_logs/run1.jsonl</code>。按事件发生顺序记录，每个事件一行，每行一个 JSON 对象。日志应足以重建整次运行。每行都包含 <code>timestamp</code>（ISO-8601 格式）和 <code>event</code>，其余字段取决于事件类型。</p>
+        <div class="table-responsive"><table class="table table-bordered">
+        <thead class="table-light">
           <tr>
             <th scope="col"><code>event</code></th>
             <th scope="col">必填字段</th>
@@ -167,23 +183,19 @@ cd assignment2</code></pre>
         </tbody>
       </table>
     </div>
-    <p>以下是几行日志示例。</p>
-    <pre><code>{"timestamp": "2026-09-12T14:03:07+00:00", "event": "run_start", "model_id": "qwen3.6-35b-a3b", "workdir": "/app"}
+        <p>以下是几行日志示例。</p>
+        <pre><code>{"timestamp": "2026-09-12T14:03:07+00:00", "event": "run_start", "model_id": "qwen3.6-35b-a3b", "workdir": "/app"}
 {"timestamp": "2026-09-12T14:03:11+00:00", "event": "api_request", "iteration": 1, "prompt_tokens": 1834, "completion_tokens": 96, "total_tokens": 1930}
 {"timestamp": "2026-09-12T14:03:11+00:00", "event": "tool_call", "iteration": 1, "tool_name": "bash", "arguments": {"command": "grep -rn 'version_check' qutebrowser/utils/"}}
 {"timestamp": "2026-09-12T14:03:12+00:00", "event": "tool_result", "iteration": 1, "tool_name": "bash", "result": "qutebrowser/utils/qtutils.py:91: ...", "is_error": false}
 {"timestamp": "2026-09-12T14:12:40+00:00", "event": "run_end", "reason": "done", "num_iterations": 14}</code></pre>
-    <p>请严格使用上述字段。开发时可按需向 stderr 打印调试信息。启用 <code>--log</code> 时，输出必须遵循此格式。</p>
-  </section>
-
-  <section>
-    <h2 id="part-1">第 1 部分：运行框架的必备组件</h2>
-    <h3 id="1-1-tool-definitions">1.1 工具定义</h3>
-    <p>用工具列表告诉模型有哪些工具可用。每个工具都有名称、自然语言描述，以及声明参数的 JSON Schema。</p>
-    <p>下面是一组可用的最小工具集，你也可以自行设计。</p>
-    <div class="table-responsive">
-      <table>
-        <thead>
+        <p>请严格使用上述字段。开发时可按需向 stderr 打印调试信息。启用 <code>--log</code> 时，输出必须遵循此格式。</p>
+        <h2 id="part-1">第 1 部分：运行框架的必备组件</h2>
+        <h3 id="1-1-tool-definitions">1.1 工具定义</h3>
+        <p>用工具列表告诉模型有哪些工具可用。每个工具都有名称、自然语言描述，以及声明参数的 JSON Schema。</p>
+        <p>下面是一组可用的最小工具集，你也可以自行设计。</p>
+        <div class="table-responsive"><table class="table table-bordered">
+        <thead class="table-light">
           <tr>
             <th scope="col">工具</th>
             <th scope="col">用途</th>
@@ -209,9 +221,9 @@ cd assignment2</code></pre>
         </tbody>
       </table>
     </div>
-    <h3 id="1-2-the-agentic-loop">1.2 智能体循环</h3>
-    <p>下面的 while 循环让模型在聊天之外也能调用工具并采取行动，从而成为智能体。</p>
-    <pre><code>messages = [system prompt, user message containing the problem statement]
+        <h3 id="1-2-the-agentic-loop">1.2 智能体循环</h3>
+        <p>下面的 while 循环让模型在聊天之外也能调用工具并采取行动，从而成为智能体。</p>
+        <pre><code>messages = [system prompt, user message containing the problem statement]
 loop:
     response = model(messages, tools)
     if response contains tool calls:
@@ -220,37 +232,34 @@ loop:
         continue
     else:
         break   # model produced a final answer</code></pre>
-    <p>务必修复由你的改动引起的问题。可以忽略与改动无关的既有问题。拿不准时，可以和未改动的代码对照。</p>
-    <h3 id="1-3-conversation-state-management">1.3 对话状态管理</h3>
-    <p>模型是无状态的，每次请求都必须重新发送完整的历史记录。运行框架负责维护这份历史。</p>
-    <ul>
+        <p>务必修复由你的改动引起的问题。可以忽略与改动无关的既有问题。拿不准时，可以和未改动的代码对照。</p>
+        <h3 id="1-3-conversation-state-management">1.3 对话状态管理</h3>
+        <p>模型是无状态的，每次请求都必须重新发送完整的历史记录。运行框架负责维护这份历史。</p>
+        <ul>
       <li>维护 <code>messages</code> 数组。先放系统提示词和用户的初始消息，再依次追加模型回复（包括工具调用）及工具结果消息。模型发起的每个工具调用都必须恰好对应一条引用该调用 ID 的结果消息。缺少配对的结果会导致 API 报错。</li>
       <li>编写系统提示词，说明模型的角色、操作要求（“你正在修复位于……的仓库中的一个问题。尽量少改动。不要修改测试。”）和问题复现流程（“编辑前，根据需求在 <code>/tmp</code> 下编写复现检查，并用 <code>repro_check</code> 逐项注册。”）。</li>
       <li>工具输出会不断累积，导致上下文变长。至少应先截断过长的输出，再将其加入历史记录。</li>
     </ul>
-    <p>最小运行框架由三部分组成：工具定义决定模型能请求什么，循环和工具执行器负责执行这些请求，对话状态负责衔接各轮交互。</p>
-  </section>
-
-  <section>
-    <h2 id="part-2">第 2 部分：在容器中运行</h2>
-    <div class="tip">
+        <p>最小运行框架由三部分组成：工具定义决定模型能请求什么，循环和工具执行器负责执行这些请求，对话状态负责衔接各轮交互。</p>
+        <h2 id="part-2">第 2 部分：在容器中运行</h2>
+        <div class="tip">
       <p><strong>⚠️ 第 2 部分可以照做。 :&gt;</strong></p>
       <p>可以修改 <code>run_task.sh</code>。请确保它能适配你对第 0 部分和第 1 部分所做的修改。</p>
     </div>
-    <p><code>agent_task_input.json</code> 中的每个任务条目都用 <code>docker_image</code> 指定一个预构建的 Docker 镜像，其中包含目标仓库。仓库已在 <code>/app</code> 检出到指定的 <code>base_commit</code>，所需依赖也已预装。请先启动对应容器，再以容器内的 <code>/app</code> 作为工作仓库运行智能体。</p>
-    <h3 id="2-1-pull-the-image-once-per-task">2.1 拉取镜像（每个任务一次）</h3>
-    <p>其他任务的镜像名称可在 <code>evaluation_scripts/agent_task_input.json</code> 相应条目的 <code>docker_image</code> 字段中找到。镜像在 x86-64 主机上原生运行。</p>
-    <pre><code># the first task's image (jefzda/sweap-images:qutebrowser.qutebrowser-…)
+        <p><code>agent_task_input.json</code> 中的每个任务条目都用 <code>docker_image</code> 指定一个预构建的 Docker 镜像，其中包含目标仓库。仓库已在 <code>/app</code> 检出到指定的 <code>base_commit</code>，所需依赖也已预装。请先启动对应容器，再以容器内的 <code>/app</code> 作为工作仓库运行智能体。</p>
+        <h3 id="2-1-pull-the-image-once-per-task">2.1 拉取镜像（每个任务一次）</h3>
+        <p>其他任务的镜像名称可在 <code>evaluation_scripts/agent_task_input.json</code> 相应条目的 <code>docker_image</code> 字段中找到。镜像在 x86-64 主机上原生运行。</p>
+        <pre><code># the first task's image (jefzda/sweap-images:qutebrowser.qutebrowser-…)
 IMG=$(python -c "import json; print(list(json.load(open('evaluation_scripts/agent_task_input.json')).values())[0]['docker_image'])")
 docker pull "$IMG"</code></pre>
-    <h3 id="2-2-set-up-the-container-environment-docker">2.2 配置容器环境（<code>docker_env.sh</code>）</h3>
-    <p>任务镜像没有预装 <code>openai</code> 包。请提供 <code>assignment2/docker_env.sh</code> 来安装智能体所需的依赖。此脚本会在容器内先于智能体运行。下面是最简版本。</p>
-    <pre><code>#!/bin/bash
+        <h3 id="2-2-set-up-the-container-environment-docker">2.2 配置容器环境（<code>docker_env.sh</code>）</h3>
+        <p>任务镜像没有预装 <code>openai</code> 包。请提供 <code>assignment2/docker_env.sh</code> 来安装智能体所需的依赖。此脚本会在容器内先于智能体运行。下面是最简版本。</p>
+        <pre><code>#!/bin/bash
 # docker_env.sh — container setup, runs before madsLoop.py
 pip install -q openai</code></pre>
-    <p>如果智能体还有其他依赖要求（如固定 <code>openai</code> 的版本），请在 docker_env.sh 中配置容器环境。确保智能体能在 Python 3.10 或更高版本下使用 <code>openai</code> 和标准库运行。</p>
-    <h3 id="2-3-run-your-agent-inside-it-run-task-sh">2.3 在容器内运行智能体（<code>run_task.sh</code>）</h3>
-    <pre><code># the first task: its instance_id, and its problem statement (the -p payload) as a file
+        <p>如果智能体还有其他依赖要求（如固定 <code>openai</code> 的版本），请在 docker_env.sh 中配置容器环境。确保智能体能在 Python 3.10 或更高版本下使用 <code>openai</code> 和标准库运行。</p>
+        <h3 id="2-3-run-your-agent-inside-it-run-task-sh">2.3 在容器内运行智能体（<code>run_task.sh</code>）</h3>
+        <pre><code># the first task: its instance_id, and its problem statement (the -p payload) as a file
 IID=$(python -c "import json; print(list(json.load(open('evaluation_scripts/agent_task_input.json')))[0])")
 python -c "import json; print(list(json.load(open('evaluation_scripts/agent_task_input.json')).values())[0]['problem_statement'])" &gt; problem.txt
 
@@ -265,10 +274,10 @@ docker run --rm \
       cp -r madsLoop_logs /madsLoop/ &amp;&amp; \
       git -C /app diff' \
   &gt; "model_patch_$IID.diff"</code></pre>
-    <p>上面的脚本取得每个任务的 ID 和问题描述，将相应代码库挂载到容器中，传入你的 <code>CS2680_API_KEY</code> 并配置环境，随后运行 madsLoop。智能体修改完仓库后，脚本会导出 madsLoop 日志并生成 diff 补丁。你可以修改 run_task.sh，但请确保 run_all.sh 仍能调用它。</p>
-    <h3 id="2-4-evaluate-your-patch">2.4 评测补丁</h3>
-    <p>使用<strong>官方 SWE-bench Pro 评测脚本</strong>（<a href="https://github.com/scaleapi/SWE-bench_Pro-os">scaleapi/SWE-bench_Pro-os</a>）实际评测补丁。评分时也使用同一工具。它会将 diff 应用到全新的仓库检出副本，恢复留作评测的测试文件，再运行实际测试。参照 <code>make_patches.py</code>，将补丁汇总到 <code>patches.json</code>。</p>
-    <pre><code>python - &lt;&lt;'EOF'
+        <p>上面的脚本取得每个任务的 ID 和问题描述，将相应代码库挂载到容器中，传入你的 <code>CS2680_API_KEY</code> 并配置环境，随后运行 madsLoop。智能体修改完仓库后，脚本会导出 madsLoop 日志并生成 diff 补丁。你可以修改 run_task.sh，但请确保 run_all.sh 仍能调用它。</p>
+        <h3 id="2-4-evaluate-your-patch">2.4 评测补丁</h3>
+        <p>使用<strong>官方 SWE-bench Pro 评测脚本</strong>（<a href="https://github.com/scaleapi/SWE-bench_Pro-os">scaleapi/SWE-bench_Pro-os</a>）实际评测补丁。评分时也使用同一工具。它会将 diff 应用到全新的仓库检出副本，恢复留作评测的测试文件，再运行实际测试。参照 <code>make_patches.py</code>，将补丁汇总到 <code>patches.json</code>。</p>
+        <pre><code>python - &lt;&lt;'EOF'
 import json, pathlib
 tasks = json.load(open("evaluation_scripts/agent_task_input.json"))
 predictions = [{"instance_id": iid,
@@ -277,14 +286,13 @@ predictions = [{"instance_id": iid,
                for iid in tasks]
 json.dump(predictions, open("patches.json", "w"), indent=2)
 EOF</code></pre>
-    <p>然后运行评测。</p>
-    <pre><code>bash evaluation_scripts/evaluate.sh</code></pre>
-    <p>脚本会写出 <code>pro_eval/eval_results.json</code>，将每个 <code>instance_id</code> 映射到 true 或 false，表示任务是否已解决。各任务的测试日志位于 <code>pro_eval/&lt;instance_id&gt;/</code>。可以据此判断任务是否真正解决，并继续改进智能体。评分时会将补丁应用到全新的检出副本，恢复留作评测的测试文件，再运行隐藏测试。智能体对已有测试文件的任何修改都会被覆盖，因此修改测试无法提高得分。</p>
-    <h3 id="2-5-provided-evaluation-scripts-evaluation-s">2.5 提供的评测脚本（<code>evaluation_scripts/</code>）</h3>
-    <p>起始文件压缩包中的 <code>assignment2/evaluation_scripts/</code> 是评测入口，包含以下文件。</p>
-    <div class="table-responsive">
-      <table>
-        <thead>
+        <p>然后运行评测。</p>
+        <pre><code>bash evaluation_scripts/evaluate.sh</code></pre>
+        <p>脚本会写出 <code>pro_eval/eval_results.json</code>，将每个 <code>instance_id</code> 映射到 true 或 false，表示任务是否已解决。各任务的测试日志位于 <code>pro_eval/&lt;instance_id&gt;/</code>。可以据此判断任务是否真正解决，并继续改进智能体。评分时会将补丁应用到全新的检出副本，恢复留作评测的测试文件，再运行隐藏测试。智能体对已有测试文件的任何修改都会被覆盖，因此修改测试无法提高得分。</p>
+        <h3 id="2-5-provided-evaluation-scripts-evaluation-s">2.5 提供的评测脚本（<code>evaluation_scripts/</code>）</h3>
+        <p>起始文件压缩包中的 <code>assignment2/evaluation_scripts/</code> 是评测入口，包含以下文件。</p>
+        <div class="table-responsive"><table class="table table-bordered">
+        <thead class="table-light">
           <tr>
             <th scope="col">文件</th>
             <th scope="col">用途</th>
@@ -314,43 +322,42 @@ EOF</code></pre>
         </tbody>
       </table>
     </div>
-    <p>在 <code>assignment2/</code> 下运行以下命令，并将 <code>MADSLOOP_REPO</code> 设置为该目录的绝对路径。任务 JSON 一律从 <code>evaluation_scripts/</code> 目录读取，所有输出（补丁、<code>patches.json</code>、<code>madsLoop_logs/</code> 和 <code>pro_eval/</code>）都保存在 <code>assignment2/</code> 下。</p>
-    <pre><code># Run from assignment2/:
+        <p>在 <code>assignment2/</code> 下运行以下命令，并将 <code>MADSLOOP_REPO</code> 设置为该目录的绝对路径。任务 JSON 一律从 <code>evaluation_scripts/</code> 目录读取，所有输出（补丁、<code>patches.json</code>、<code>madsLoop_logs/</code> 和 <code>pro_eval/</code>）都保存在 <code>assignment2/</code> 下。</p>
+        <pre><code># Run from assignment2/:
 export MADSLOOP_REPO="$PWD"
 bash evaluation_scripts/run_task.sh 0     # one task, or run_all.sh for all four
 python3 evaluation_scripts/make_patches.py
 bash evaluation_scripts/evaluate.sh       # -&gt; pro_eval/eval_results.json</code></pre>
-    <p><strong><code>evaluation_scripts/</code> 中允许修改的文件。</strong> 本地测试时可以修改 <code>run_task.sh</code>、<code>agent_task_input.json</code> 和 <code>task_test.json</code>，例如切换到你自己的任务、添加调试信息或调整容器配置。评测时，我们会使用自己的原版 <code>run_all.sh</code>、<code>evaluate.sh</code> 和 <code>make_patches.py</code>。</p>
-    <h3 id="2-6-build-your-own-tasks-mytest">2.6 自行构建任务（<code>mytest/</code>）</h3>
-    <p>除了我们提供的任务，你还要<strong>自行构建四个任务</strong>。不得从 SWE-bench Pro 或任何其他智能体基准中取用任务。目的是检验运行框架在从未用于调优的任务上能否胜任。每个任务都应来自以下两种来源之一。</p>
-    <ul>
+        <p><strong><code>evaluation_scripts/</code> 中允许修改的文件。</strong> 本地测试时可以修改 <code>run_task.sh</code>、<code>agent_task_input.json</code> 和 <code>task_test.json</code>，例如切换到你自己的任务、添加调试信息或调整容器配置。评测时，我们会使用自己的原版 <code>run_all.sh</code>、<code>evaluate.sh</code> 和 <code>make_patches.py</code>。</p>
+        <h3 id="2-6-build-your-own-tasks-mytest">2.6 自行构建任务（<code>mytest/</code>）</h3>
+        <p>除了我们提供的任务，你还要<strong>自行构建四个任务</strong>。不得从 SWE-bench Pro 或任何其他智能体基准中取用任务。目的是检验运行框架在从未用于调优的任务上能否胜任。每个任务都应来自以下两种来源之一。</p>
+        <ul>
       <li><strong>开源仓库</strong>中的一个真实问题，附上关闭该问题的提交或拉取请求。</li>
       <li><strong>你过去做过的项目</strong>中，你实际修过的一个缺陷或实际添加过的一项功能。</li>
     </ul>
-    <p>每个任务都需要准备以下三项内容。</p>
-    <p><strong>1. 一段任务描述。</strong> 这就是智能体能看到的全部信息。将原有任务中 <code>problem_statement</code>、<code>requirements</code> 和 <code>interface</code> 三个字段所承载的信息合并为一段，写入 <code>problem_statement</code>。说明哪里出错或缺少什么、问题如何表现，以及怎样才算完成。保留 <code>requirements</code> 和 <code>interface</code> 两个键，值均设为 <code>""</code>，使条目结构与 <code>agent_task_input.json</code> 一致，智能体无需修改即可读取。</p>
-    <p><strong>2. 验证修复的测试。</strong> 将测试记录在 <code>mytest/task_test.json</code> 中，以 <code>instance_id</code> 为键，使用和 <code>evaluation_scripts/task_test.json</code> 相同的四个字段：<code>before_repo_set_cmd</code>、<code>selected_test_files_to_run</code>、<code>fail_to_pass</code>、<code>pass_to_pass</code>。<code>fail_to_pass</code> 至少包含一个在 <code>base_commit</code> 上失败、完成任务后通过的测试。<code>pass_to_pass</code> 包含修复前后都通过的测试，避免把破坏仓库原有行为的补丁判为修复。</p>
-    <p><strong>3. 一个容器。</strong> 通过 <code>mytest/tasks/&lt;instance_id&gt;/Dockerfile</code> 构建镜像。镜像中的仓库应检出到 <code>base_commit</code>，并预装所有依赖，确保测试可以离线运行。给镜像打标签，并把标签填入任务的 <code>docker_image</code> 字段，供 <code>run_task.sh</code> 使用。无需将镜像推送到任何地方。拉取失败时，<code>run_task.sh</code> 会改用本地 Docker 守护进程中的同名镜像。</p>
-    <p>在 Dockerfile 同目录放入 <code>mytest/tasks/&lt;instance_id&gt;/gold.diff</code>，即实际修复补丁，可以是上游提交或你当时所做的改动。用它验证测试是否可靠。应用补丁后，所有 <code>fail_to_pass</code> 测试必须通过。</p>
-    <p>将四个任务分到两个文件中。</p>
-    <ul>
+        <p>每个任务都需要准备以下三项内容。</p>
+        <p><strong>1. 一段任务描述。</strong> 这就是智能体能看到的全部信息。将原有任务中 <code>problem_statement</code>、<code>requirements</code> 和 <code>interface</code> 三个字段所承载的信息合并为一段，写入 <code>problem_statement</code>。说明哪里出错或缺少什么、问题如何表现，以及怎样才算完成。保留 <code>requirements</code> 和 <code>interface</code> 两个键，值均设为 <code>""</code>，使条目结构与 <code>agent_task_input.json</code> 一致，智能体无需修改即可读取。</p>
+        <p><strong>2. 验证修复的测试。</strong> 将测试记录在 <code>mytest/task_test.json</code> 中，以 <code>instance_id</code> 为键，使用和 <code>evaluation_scripts/task_test.json</code> 相同的四个字段：<code>before_repo_set_cmd</code>、<code>selected_test_files_to_run</code>、<code>fail_to_pass</code>、<code>pass_to_pass</code>。<code>fail_to_pass</code> 至少包含一个在 <code>base_commit</code> 上失败、完成任务后通过的测试。<code>pass_to_pass</code> 包含修复前后都通过的测试，避免把破坏仓库原有行为的补丁判为修复。</p>
+        <p><strong>3. 一个容器。</strong> 通过 <code>mytest/tasks/&lt;instance_id&gt;/Dockerfile</code> 构建镜像。镜像中的仓库应检出到 <code>base_commit</code>，并预装所有依赖，确保测试可以离线运行。给镜像打标签，并把标签填入任务的 <code>docker_image</code> 字段，供 <code>run_task.sh</code> 使用。无需将镜像推送到任何地方。拉取失败时，<code>run_task.sh</code> 会改用本地 Docker 守护进程中的同名镜像。</p>
+        <p>在 Dockerfile 同目录放入 <code>mytest/tasks/&lt;instance_id&gt;/gold.diff</code>，即实际修复补丁，可以是上游提交或你当时所做的改动。用它验证测试是否可靠。应用补丁后，所有 <code>fail_to_pass</code> 测试必须通过。</p>
+        <p>将四个任务分到两个文件中。</p>
+        <ul>
       <li><code>mytest/solved_after_change.json</code> 包含<strong>两个</strong>任务。能够解决所给任务的智能体起初<strong>无法</strong>完成这两个任务，经你修改智能体之后<strong>能够</strong>完成。提交的代码必须包含这项改动，报告和视频都要解释它。</li>
       <li><code>mytest/unsolved.json</code> 包含<strong>两个</strong>在提交时智能体仍无法完成的任务。各自的 <code>gold.diff</code> 仍须使测试通过。</li>
     </ul>
-    <p><strong>运行这些任务。</strong> 沿用 2.1–2.4 节的流程，只替换评测环节。<code>evaluate.sh</code> 中的官方评测只识别 SWE-bench Pro 的任务，无法给你自建镜像中的任务评分。请编写 <code>mytest/verify.sh</code> 来完成评测。</p>
-    <pre><code>IID=...                                                # one of your four instance_ids
+        <p><strong>运行这些任务。</strong> 沿用 2.1–2.4 节的流程，只替换评测环节。<code>evaluate.sh</code> 中的官方评测只识别 SWE-bench Pro 的任务，无法给你自建镜像中的任务评分。请编写 <code>mytest/verify.sh</code> 来完成评测。</p>
+        <pre><code>IID=...                                                # one of your four instance_ids
 IMG=...                                                # that task's docker_image tag
 
 docker build -t "$IMG" "mytest/tasks/$IID/"            # 1. build the image
 TASKS_JSON=mytest/solved_after_change.json \
   bash evaluation_scripts/run_task.sh 0                # 2. agent -&gt; model_patch_$IID.diff
 bash mytest/verify.sh "$IID" "model_patch_$IID.diff"   # 3. apply, run tests, report</code></pre>
-    <p><code>verify.sh</code> 接收 <code>instance_id</code> 和一个 diff，从该任务的 <code>docker_image</code> 启动新容器，用 <code>before_repo_set_cmd</code> 重置检出副本，应用 diff，再运行 <code>selected_test_files_to_run</code> 指定的测试。按官方评测的同一规则，仅当<strong>所有</strong> <code>fail_to_pass</code> 测试都通过、<strong>没有任何</strong> <code>pass_to_pass</code> 测试出现回归时，才打印 <code>RESOLVED</code>。不传入 diff 即可得到 <code>base_commit</code> 上的基线结果。</p>
-    <p>将四个任务各自的输出保存到 <code>mytest/results/</code>。<code>&lt;instance_id&gt;.before.log</code> 记录 <code>base_commit</code> 上的结果，须显示 <code>fail_to_pass</code> 测试失败。<code>&lt;instance_id&gt;.after.log</code> 则记录应用补丁后的结果，其中 <code>solved_after_change.json</code> 中的两个任务使用智能体生成的补丁，<code>unsolved.json</code> 中的两个任务使用 <code>gold.diff</code>。</p>
-    <p><strong><code>mytest/</code> 下的最低提交要求</strong></p>
-    <div class="table-responsive">
-      <table>
-        <thead>
+        <p><code>verify.sh</code> 接收 <code>instance_id</code> 和一个 diff，从该任务的 <code>docker_image</code> 启动新容器，用 <code>before_repo_set_cmd</code> 重置检出副本，应用 diff，再运行 <code>selected_test_files_to_run</code> 指定的测试。按官方评测的同一规则，仅当<strong>所有</strong> <code>fail_to_pass</code> 测试都通过、<strong>没有任何</strong> <code>pass_to_pass</code> 测试出现回归时，才打印 <code>RESOLVED</code>。不传入 diff 即可得到 <code>base_commit</code> 上的基线结果。</p>
+        <p>将四个任务各自的输出保存到 <code>mytest/results/</code>。<code>&lt;instance_id&gt;.before.log</code> 记录 <code>base_commit</code> 上的结果，须显示 <code>fail_to_pass</code> 测试失败。<code>&lt;instance_id&gt;.after.log</code> 则记录应用补丁后的结果，其中 <code>solved_after_change.json</code> 中的两个任务使用智能体生成的补丁，<code>unsolved.json</code> 中的两个任务使用 <code>gold.diff</code>。</p>
+        <p><strong><code>mytest/</code> 下的最低提交要求</strong></p>
+        <div class="table-responsive"><table class="table table-bordered">
+        <thead class="table-light">
           <tr>
             <th scope="col">路径</th>
             <th scope="col">数量</th>
@@ -396,15 +403,12 @@ bash mytest/verify.sh "$IID" "model_patch_$IID.diff"   # 3. apply, run tests, re
         </tbody>
       </table>
     </div>
-  </section>
-
-  <section>
-    <h2 id="deliverables">提交内容</h2>
-    <p>提交内容分为三部分：<strong>代码</strong>（GitHub 仓库）、<strong>书面报告</strong>和<strong>视频</strong>。沿用作业 1 的<strong>私有 GitHub 仓库</strong>，将代码和书面报告放在 <code>assignment2/</code> 下。请将视频上传到 Canvas。</p>
-    <h3 id="code">代码</h3>
-    <p>评分时，我们会克隆你共享的仓库，并在 <code>assignment2/</code> 下运行 <code>bash evaluation_scripts/run_all.sh</code>。请按下方目录结构，将智能体入口、容器环境配置、评测脚本、书面报告和日志放在此作业目录中。</p>
-    <p>共享仓库须采用以下目录结构。</p>
-    <pre><code>assignment2/
+        <h2 id="deliverables">提交内容</h2>
+        <p>提交内容分为三部分：<strong>代码</strong>（GitHub 仓库）、<strong>书面报告</strong>和<strong>视频</strong>。沿用作业 1 的<strong>私有 GitHub 仓库</strong>，将代码和书面报告放在 <code>assignment2/</code> 下。请将视频上传到 Canvas。</p>
+        <h3 id="code">代码</h3>
+        <p>评分时，我们会克隆你共享的仓库，并在 <code>assignment2/</code> 下运行 <code>bash evaluation_scripts/run_all.sh</code>。请按下方目录结构，将智能体入口、容器环境配置、评测脚本、书面报告和日志放在此作业目录中。</p>
+        <p>共享仓库须采用以下目录结构。</p>
+        <pre><code>assignment2/
 ├── madsLoop.py                             # the agent entry point
 ├── docker_env.sh                           # container setup (see 2.2)
 ├── writeup.pdf                             # the one-page write-up
@@ -415,39 +419,35 @@ bash mytest/verify.sh "$IID" "model_patch_$IID.diff"   # 3. apply, run tests, re
 ├── developer_logs/                         # how you built madsLoop (see 0.2)
 │   └── claude_code_session.jsonl           #   logs in jsonl
 ├── evaluation_scripts/                     # provided by us (see 2.5)
-│   ├── agent_task_input.json               #&#32;&#32;&#32;
-│   ├── task_test.json                      #&#32;&#32;
-│   ├── run_task.sh                         #&#32;&#32;
+│   ├── agent_task_input.json               #
+│   ├── task_test.json                      #
+│   ├── run_task.sh                         #
 │   ├── run_all.sh                          #   entry point for our grading evaluation, do not change it
-│   ├── make_patches.py                     #&#32;&#32;&#32;
-│   └── evaluate.sh                         #&#32;&#32;&#32;
+│   ├── make_patches.py                     #
+│   └── evaluate.sh                         #
 ├── mytest/                                 #  four tasks you build yourself (see 2.6)
 │   ├── solved_after_change.json            #   2 tasks: unsolved at first, solved after a change to your agent
 │   ├── unsolved.json                       #   2 tasks: still unsolved at the end
-│   ├── task_test.json                      #&#32;&#32;
+│   ├── task_test.json                      #
 │   ├── tasks/&lt;instance_id&gt;/Dockerfile      #   one per task: builds the image named in docker_image
 │   ├── tasks/&lt;instance_id&gt;/gold.diff       #   one per task: the real fix, never shown to your agent
 │   ├── verify.sh                           #   applies a patch in the container and runs the tests
 │   └── results/                            #   &lt;instance_id&gt;.before.log and .after.log per task
 └── README.md                               # optional: design notes, tool-set rationale</code></pre>
-    <p>评测时，我们会运行 <code>run_all.sh</code>，它会为每个任务调用 <code>run_task.sh</code>。你的 <code>run_task.sh</code> 须使用 <code>--log</code> 运行智能体，为每个任务生成一个补丁。随后，<code>run_all.sh</code> 会汇总这些补丁并进行评测。</p>
-    <h3 id="write-up">书面报告</h3>
-    <p>将 PDF 保存为 <code>assignment2/writeup.pdf</code>，严格限一页，包含以下三部分。</p>
-    <ol>
+        <p>评测时，我们会运行 <code>run_all.sh</code>，它会为每个任务调用 <code>run_task.sh</code>。你的 <code>run_task.sh</code> 须使用 <code>--log</code> 运行智能体，为每个任务生成一个补丁。随后，<code>run_all.sh</code> 会汇总这些补丁并进行评测。</p>
+        <h3 id="write-up">书面报告</h3>
+        <p>将 PDF 保存为 <code>assignment2/writeup.pdf</code>，严格限一页，包含以下三部分。</p>
+        <ol>
       <li><strong>你判断 <code>agent_task_input.json</code> 中哪些任务无法解决，原因是什么？</strong> 请由你自己作出判断。列出相应的 <code>instance_id</code>，并给出运行证据：智能体尝试了什么、卡在哪里，以及任务本身的哪些问题使它无法解决。你可以按需要修改第 0 部分和第 1 部分的做法。由这些做法造成的失败不能作为任务无解的依据。</li>
       <li><strong>你做了哪些与讲义不同的选择？</strong> 用项目符号逐条说明运行框架在哪些方面偏离了第 0、1 部分描述的设计，以及原因。</li>
       <li><strong>你是如何让 <code>solved_after_change.json</code> 里的两个任务通过的？</strong> 分别说明每个任务起初为何失败、你修改了智能体的哪一部分，以及这项修改如何使测试通过。</li>
     </ol>
-    <p>书面报告必须完全由你独立撰写。不得使用 AI 生成的文字。</p>
-    <h3 id="video">视频</h3>
-    <p>录制一段 <strong>3 分钟</strong>的视频。先讲解代码，包括入口、工具、智能体循环和对话状态的维护方式。再展示你改了哪部分代码，让智能体能够完成此前未能解决的两个 <code>solved_after_change.json</code> 任务，并说明这项改动为何有效。请将视频上传到 Canvas。</p>
-  </section>
-
-  <section>
-    <h2 id="grading">评分</h2>
-    <div class="table-responsive">
-      <table>
-        <thead>
+        <p>书面报告必须完全由你独立撰写。不得使用 AI 生成的文字。</p>
+        <h3 id="video">视频</h3>
+        <p>录制一段 <strong>3 分钟</strong>的视频。先讲解代码，包括入口、工具、智能体循环和对话状态的维护方式。再展示你改了哪部分代码，让智能体能够完成此前未能解决的两个 <code>solved_after_change.json</code> 任务，并说明这项改动为何有效。请将视频上传到 Canvas。</p>
+        <h2 id="grading">评分</h2>
+        <div class="table-responsive"><table class="table table-bordered">
+        <thead class="table-light">
           <tr>
             <th scope="col">项目</th>
             <th scope="col">权重</th>
@@ -473,23 +473,27 @@ bash mytest/verify.sh "$IID" "model_patch_$IID.diff"   # 3. apply, run tests, re
         </tbody>
       </table>
     </div>
-  </section>
 
-  <section>
-    <h2 id="get-started">开始动手</h2>
-    <p>祝你和你的智能体玩得开心！下载起始文件 <a href="../../origin-doc/assignments/assignment2.tar.gz" download><code>assignment2.tar.gz</code></a>，并按照<a href="#part-0">第 0 部分</a>的说明解压。</p>
+        <h2 id="get-started">开始动手</h2>
+        <p>祝你和你的智能体玩得开心！下载起始文件 <a href="../../origin-doc/assignments/assignment2.tar.gz" download><code>assignment2.tar.gz</code></a>，并按照<a href="#part-0">第 0 部分</a>的说明解压。</p>
 
-    <div class="note-nav">
-      <a href="../../origin-doc/assignments/assignment1.html">&larr; 作业 1：体验编程智能体</a>
-      <a href="../../origin-doc/assignments/assignment3.html">作业 3：智能体运行框架竞赛 &rarr;</a>
+        <div class="note-nav">
+      <a href="../../origin-doc/assignments/assignment1.html">← 作业 1：体验编程智能体</a>
+      <a href="assignment3.html">作业 3：智能体运行框架竞赛 →</a>
     </div>
-  </section>
+      </div>
+    </div>
+  </div>
 
-  <footer>
-    <p><a href="https://madsys.seas.harvard.edu/" target="_blank" rel="noopener">MadSys 研究组</a> &middot; <a href="https://seas.harvard.edu/" target="_blank" rel="noopener">哈佛大学约翰·保尔森工程与应用科学学院</a></p>
-    <p><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">商标声明</a> &middot; <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">无障碍访问</a> &middot; <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">数字无障碍政策</a> &middot; <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">隐私声明</a></p>
-    <p>&copy; 2026 Juncheng Yang</p>
-  </footer>
-</main>
+<footer class="site-footer">
+  <div class="container">
+
+    <p><a href="https://madsys.seas.harvard.edu/" target="_blank" rel="noopener">MadSys 研究组</a> · <a href="https://seas.harvard.edu/" target="_blank" rel="noopener">哈佛大学约翰·保尔森工程与应用科学学院</a></p>
+    <p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">商标声明</a> · <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">数字无障碍政策</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">隐私声明</a></p>
+    <p class="footer-copyright">© 2026 Juncheng Yang</p>
+  </div>
+</footer>
+
 </body>
+
 </html>
