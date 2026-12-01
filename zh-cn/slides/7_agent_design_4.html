@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CS2680 · Agent 设计 IV：评测</title>
+  <link rel="stylesheet" href="../_template/course.css">
+  <style>
+    main.deck > .cover {
+      background: #98172d;
+      display: grid;
+      align-content: center;
+      text-align: center;
+    }
+    main.deck > .cover p { margin: 2.5cqw 0 0; }
+    .cover .affiliation { font-size: 1.65cqw; }
+    .deck h2 { margin-bottom: 2.5cqw; }
+    .deck h2.long { font-size: 4.05cqw; text-wrap: balance; }
+    .deck h3 { font-size: 1.15em; margin: .55em 0 .24em; }
+    .deck p { margin: .4em 0; }
+    .deck section li + li { margin-top: .22em; }
+    .deck section li li + li { margin-top: .12em; }
+    .deck section li ul { margin-top: .14em; }
+    .deck section.dense {
+      padding: 3.25cqw 6cqw;
+      font-size: 1.95cqw;
+      line-height: 1.23;
+    }
+    .deck .dense h2 { font-size: 4.3cqw; line-height: 1.16; margin-bottom: 2.05cqw; }
+    .deck .dense h2.long { font-size: 3.55cqw; }
+    .deck .small { font-size: .83em; }
+    .deck .center { text-align: center; }
+    .deck .section-title { padding-top: 12cqw; }
+    .deck .section-title ul { width: max-content; margin: 0 auto; }
+    .deck .grid { display: grid; gap: .65em; align-items: start; }
+    .deck .halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck .thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .deck .wide-left { grid-template-columns: 3fr 2fr; }
+    .deck .box { padding: .42em .55em; background: #eef1f5; }
+    .deck .blue { background: #e0eaf7; }
+    .deck .teal { background: #d2efef; }
+    .deck .yellow { background: #fff0cb; }
+    .deck .pink { background: #fae2e7; }
+    .deck .navy { background: #112c43; color: white; }
+    .deck .accent { background: #98172d; color: white; }
+    .deck .stack > * + * { margin-top: .38em; }
+    .deck .compact-heading { margin-top: 0; }
+    .deck .flow {
+      display: flex;
+      align-items: stretch;
+      gap: .65em;
+      list-style: none;
+      padding: 0;
+      margin: .35em 0 .65em;
+    }
+    .deck section .flow li {
+      position: relative;
+      flex: 1 1 0;
+      align-content: center;
+      min-width: 0;
+      padding: .4em .24em;
+      margin: 0;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .deck .flow li + li::before {
+      content: "→";
+      position: absolute;
+      left: -.68em;
+      top: 50%;
+      color: #4b4b4b;
+      transform: translateY(-50%);
+    }
+    .deck .outcomes {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: .4em;
+      margin: .45em 0 0;
+    }
+    .deck .outcomes div { padding: .42em; }
+    .deck dl { margin: .55em 0; }
+    .deck dd { margin: .12em 0 0; }
+    .deck dt { font-weight: bold; }
+    .deck table { border-collapse: collapse; width: 100%; text-align: left; }
+    .deck th, .deck td { padding: .38em .45em; vertical-align: top; }
+    .deck thead { border-bottom: 1px solid #800000; }
+    .deck .history th { width: 31%; }
+    .deck .compact-table :is(th, td) { padding-block: .23em; }
+    .deck tbody tr + tr { border-top: 1px solid #d9d6d8; }
+    .deck pre {
+      background: #eef1f5;
+      font: 1.73cqw/1.42 ui-monospace, Menlo, Consolas, monospace;
+      padding: .65em .85em;
+      margin: .45em 0;
+      tab-size: 4;
+    }
+    .deck .windows { white-space: nowrap; }
+    .deck .formula { white-space: nowrap; }
+    .deck figure { margin: 0; }
+    .deck svg { display: block; width: 100%; height: auto; }
+    .deck .slide-footer {
+      position: absolute;
+      inset: auto 6.8cqw 1.0cqw;
+      display: flex;
+      align-items: baseline;
+      gap: .7em;
+      color: #4a4750;
+      font-size: 1.05cqw;
+      line-height: 1.2;
+    }
+    .deck .slide-footer a { color: inherit; }
+    .deck .slide-footer .source { margin-left: auto; text-align: right; }
+    .deck .slide-footer .folio { margin-left: auto; color: #800000; font-weight: bold; }
+    .deck .slide-footer .source + .folio { margin-left: .6em; }
+    .deck .chart-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55em; }
+    .deck .mini-chart { padding: .3em; background: #f3f6f9; }
+    .deck .mini-chart figcaption { font-size: .86em; min-height: 2.8em; }
+    .deck .bars { display: grid; gap: .3em; }
+    .deck .bars div {
+      display: grid;
+      grid-template-columns: 6em minmax(0, 1fr) 2em;
+      gap: .45em;
+      align-items: center;
+    }
+    .deck .bar { margin: 0; }
+    .deck .bar span { display: block; height: .78em; background: #3b72c8; }
+    .deck .bars .count { margin: 0; text-align: right; }
+    .deck .timeline svg { height: 34cqw; }
+    .deck .trade-offs svg { max-height: 29cqw; }
+    @media print {
+      main.deck { width: 13.333in; }
+      main.deck > section { height: 7.499in; }
+    }
+  </style>
+</head>
+<body>
+<main class="deck" aria-label="Agent 设计 IV：评测中文幻灯片">
+  <section class="cover">
+    <h1>现代 AI 系统：Agent 与系统优化</h1>
+    <p>Agent 设计 IV：评测</p>
+    <p>Juncheng Yang</p>
+    <p class="affiliation">哈佛大学约翰·保尔森工程与应用科学学院<br>系统测量与设计实验室（MaDSys）</p>
+  </section>
+  <section hidden>
+    <h2>课程安排</h2>
+    <ul>
+      <li>本周四下午 3:30 答疑，地点为 SEC 4.308。</li>
+      <li>期末项目海报展示：12 月 7 日上午 9 点至下午 1 点。
+        <ul><li>如果这个时段不方便，请在本周结束前联系我。</li></ul>
+      </li>
+      <li>作业 2 本周日截止，请尽早开始！</li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 2">2</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>课程安排：Claude Code 会话日志</h2>
+    <ul>
+      <li>打包所有相关内容。从作业 2 开始，缺少部分会话日志会扣分。
+        <ul>
+          <li><code>~/.claude/projects/</code>（macOS 和 Linux）、<code class="windows">C:\Users\&lt;YourUsername&gt;\.claude\projects\</code>（Windows）</li>
+          <li>多上传一些也可以。</li>
+        </ul>
+      </li>
+      <li>使用 AI 不会扣分，但作业中的某些部分应由你自己完成。
+        <ul>
+          <li>有 17 位同学用 Claude 辅助撰写报告。
+            <ul>
+              <li>6 位用它润色文字 ☺</li>
+              <li>有几位先列出要点，再请 Claude 撰写 ☺</li>
+              <li>7 位写好初稿后用它修改（不鼓励这样做），有几位从别处粘贴内容（ChatGPT？）</li>
+              <li>4 位报告的内容几乎与 Claude 的输出完全一致，2 位的报告中留有 Claude Code 的 TODO。</li>
+            </ul>
+          </li>
+          <li>短报告是留给你自己反思的机会。</li>
+        </ul>
+      </li>
+      <li><strong>严禁篡改会话日志！此举将按违反学术诚信处理。</strong>
+        <ul>
+          <li>有 3 位同学试图删除历史记录。</li>
+          <li>即使没有历史记录，也很容易识别 AI 生成的文字。</li>
+          <li>把所有历史记录藏得天衣无缝，比完成作业还难。☹</li>
+        </ul>
+      </li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 3">3</span>
+    </footer>
+  </section>
+  <section hidden>
+    <h2>今天的安排</h2>
+    <ul>
+      <li>Agent 评测</li>
+      <li>具备成本效益的 Agent</li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 4">4</span>
+    </footer>
+  </section>
+  <section class="section-title" hidden>
+    <h2>如何评估 Agent 的能力？</h2>
+    <ul>
+      <li>发展历史与趋势</li>
+      <li>指标</li>
+      <li>代表性基准</li>
+      <li>挑战</li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 5">5</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>评测 Agent 的不同方式</h2>
+    <div class="grid wide-left">
+      <div>
+        <h3>组件级评测</h3>
+        <div class="box">
+          <p>Agent 内部</p>
+          <dl class="grid halves">
+            <div class="box blue"><dt>规划</dt><dd>任务分解</dd></div>
+            <div class="box blue"><dt>工具使用</dt><dd>发现、选择与参数设置</dd></div>
+            <div class="box blue"><dt>记忆</dt><dd>提取、整合与检索</dd></div>
+            <div class="box blue"><dt>错误恢复</dt></div>
+          </dl>
+        </div>
+      </div>
+      <div class="stack">
+        <h3>端到端评测</h3>
+        <dl class="stack">
+          <div class="box teal"><dt>成功率</dt><dd>任务完成了吗？</dd></div>
+          <div class="box teal"><dt>成本</dt><dd>每项任务的开销</dd></div>
+          <div class="box teal"><dt>延迟</dt><dd>完成任务所需的时间</dd></div>
+        </dl>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 6">6</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>简要回顾评测历史</h2>
+    <table aria-label="各时期的评测重点与基准" class="small history">
+      <tbody>
+        <tr><th scope="row">2018 年以前<br>语言建模、范围狭窄的任务</th><td>Penn Treebank、WikiText、LAMBADA、SQuAD</td></tr>
+        <tr><th scope="row">2018–2019<br>迁移学习、通用自然语言理解</th><td>GLUE、SuperGLUE、ARC、HellaSwag、WinoGrande</td></tr>
+        <tr><th scope="row">2020–2022<br>基础模型能力</th><td>MMLU、BIG-bench、GSM8K、MATH、HumanEval、TruthfulQA、HELM</td></tr>
+        <tr><th scope="row">2023–2024<br>Agent 与工具使用、上下文、模态</th><td>MT-Bench、Chatbot Arena、AlpacaEval、IFEval、LongBench、MMMU、GPQA、AgentBench、WebArena、GAIA、SWE-bench、OSWorld、τ-bench</td></tr>
+        <tr><th scope="row">2024–2025<br>难度、稳健性、时效性</th><td>MMLU-Pro、LiveBench、LiveCodeBench、MMMU-Pro、FrontierMath、Humanity’s Last Exam</td></tr>
+        <tr class="pink"><th scope="row">2025–2026<br>范围更广、指令更少限定、用例更真实、问题更新</th><td>GDPval、BrowseComp、Terminal-Bench、ARC-AGI-3……</td></tr>
+      </tbody>
+    </table>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source"><a href="https://cs2680.com/notes/agent-evaluation">课程讲义：Agent 评测</a></span>
+      <span class="folio" aria-label="原页码 7">7</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>评测目标</h2>
+    <!-- 原 PDF 第 8 页只显示表头，表内内容在下一页揭晓。 -->
+    <table aria-label="评测目标对照表">
+      <thead><tr><th scope="col">评测目标</th><th scope="col">代表性基准</th><th scope="col">成功标准</th></tr></thead>
+    </table>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 8">8</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>评测目标</h2>
+    <table aria-label="评测目标对照表">
+      <thead><tr><th scope="col">评测目标</th><th scope="col">代表性基准</th><th scope="col">成功标准</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">预测文本</th><td>PTB、WikiText</td><td>为实际观测到的文本分配高概率</td></tr>
+        <tr><th scope="row">给出正确答案</th><td>MMLU、GSM8K、GPQA、HLE</td><td>与已知答案一致</td></tr>
+        <tr><th scope="row">给出更受偏好的回复</th><td>Arena、AlpacaEval、MT-Bench</td><td>获得人类或模型的正面评价</td></tr>
+        <tr><th scope="row">生成可运行的代码</th><td>HumanEval、LiveCodeBench、SWE-bench</td><td>通过可执行测试</td></tr>
+        <tr><th scope="row">完成交互式任务</th><td>WebArena、OSWorld、τ-bench、Terminal-Bench</td><td>使环境达到要求的状态</td></tr>
+      </tbody>
+    </table>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 9">9</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>评测指标</h2>
+    <ul>
+      <li>早期基准
+        <ul>
+          <li>困惑度：留出文本上的平均负对数似然取指数（越低越好）</li>
+          <li>准确率或 F1 分数</li>
+          <li>偏好度或胜率</li>
+        </ul>
+      </li>
+      <li>能力
+        <ul>
+          <li>Pass@k：<var>k</var> 个解答中至少有一个通过</li>
+          <li>Pass<sup><var>k</var></sup>：<var>k</var> 个解答全部通过（由 τ-bench 引入）</li>
+        </ul>
+      </li>
+      <li>成本
+        <ul><li>主要是 LLM 成本</li><li>容易忽视的开销：工具调用等（例如 LLM 缓存未命中）</li></ul>
+      </li>
+      <li>延迟／耗时
+        <ul><li>涵盖 LLM 以及系统其他部分的耗时</li></ul>
+      </li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 10">10</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>基准评测循环</h2>
+    <pre><code>for task in benchmark:
+    environment = reset_to_task_initial_state(task)
+    while not terminated and within_budget:
+        observation = environment.observe()
+        action = agent(task_instruction, observation, history, tools)
+        environment.execute(action)
+
+    score = task_evaluator(
+        agent_final_answer,
+        final_environment_state,
+        trajectory
+    )</code></pre>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 11">11</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>GAIA：通用 AI 助手</h2>
+    <div class="grid wide-left">
+      <ul>
+        <li>466 道人工编写的问题
+          <ul><li>浏览网页、电子表格、PDF、图像、音频、计算</li></ul>
+        </li>
+        <li>简短答案：数字、字符串或列表
+          <ul><li>例如 17.4 或 4,381</li></ul>
+        </li>
+        <li>没有固定的工具 API
+          <ul><li>各 Agent 自带搜索、浏览器、Python 和 shell 等工具</li></ul>
+        </li>
+        <li>测试整个 Agent 系统，包括 LLM 和它所使用的工具</li>
+      </ul>
+      <div class="stack">
+        <h3 class="compact-heading">难度等级</h3>
+        <div class="box blue"><strong>第 1 级</strong><br>最多 5 步，0 或 1 个工具</div>
+        <div class="box teal"><strong>第 2 级</strong><br>5–10 步，多个工具</div>
+        <div class="box navy"><strong>第 3 级</strong><br>步骤数无上限，使用许多工具</div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Mialon 等，GAIA，arXiv 2023</span>
+      <span class="folio" aria-label="原页码 12">12</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">GAIA：助手能查找资料并给出正确答案吗？</h2>
+    <p class="box blue"><strong>示例任务</strong>　附件中的电子表格列出了一批电影。找出符合两个条件的电影，查到它的导演，然后给出该导演的出生地。</p>
+    <h3>Agent 的操作</h3>
+    <ol class="flow">
+      <li class="box">搜索</li><li class="box">打开网页</li><li class="box">下载 PDF</li><li class="box">提取表格</li><li class="box">运行 Python</li><li class="box navy"><strong>答案 4,381</strong></li>
+    </ol>
+    <p>评测器忽略中间步骤，只给最终答案评分。</p>
+    <p class="formula"><code>score = (1/N) Σᵢ 𝟙[normalize(ŷ) = normalize(y)]</code></p>
+    <div class="grid halves">
+      <p class="box teal"><strong>衡量的能力</strong><br>推理、检索、工具选择和信息综合，评分标准明确。</p>
+      <p class="box yellow"><strong>未考察的操作</strong><br>发邮件、订机票、修改数据库、提交表单、更新事项。</p>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 13">13</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">BFCL：模型调用工具的接口可靠吗？</h2>
+    <div class="grid wide-left small">
+      <div>
+        <h3>提示内容</h3>
+        <p class="box blue"><strong>用户</strong><br>请预订下周一从波士顿飞往芝加哥的最便宜航班。</p>
+        <div class="box">
+          <strong>可用工具</strong><br>
+          <code>search_flights(...)</code><br>
+          <code>book_flight(flight_id,<br>&nbsp; passenger_id)</code><br>
+          <code>get_weather(...)</code>
+        </div>
+      </div>
+      <div>
+        <h3>模型会发起哪些调用？</h3>
+        <p class="box teal"><strong>正确做法：先搜索，再选最便宜的航班并预订</strong><br><code>search_flights(origin="BOS",<br>&nbsp; destination="CHI", date=...)<br>book_flight(flight_id=...,<br>&nbsp; passenger_id=...)</code></p>
+        <div class="grid halves">
+          <div class="box yellow"><strong>编造 ID</strong><br>应向用户索取 <code>passenger_id</code>。</div>
+          <div class="box yellow"><strong>无关调用</strong><br>订票无需调用 <code>get_weather(...)</code>。</div>
+        </div>
+      </div>
+    </div>
+    <p class="box blue small"><strong>评分</strong>　检查抽象语法树（AST）或执行结果。多轮任务每轮都检查状态和回复。<br><strong>V4</strong>　加入网页搜索和记忆。应查看分类分数，综合分数会掩盖类别差异。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Patil 等，Berkeley Function Calling Leaderboard，ICML 2025</span>
+      <span class="folio" aria-label="原页码 14">14</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">WebArena：Agent 能完成网页工作流吗？</h2>
+    <p class="box blue"><strong>示例任务</strong>　在 GitLab 中创建名为“Update onboarding documentation”（更新入门文档）的事项，将它指派给 Alex，并添加 <code>documentation</code> 标签。</p>
+    <h3>Agent 的操作 <span class="small">（灰色：无障碍树观察；青色：点击、输入或停止）</span></h3>
+    <ol class="flow small">
+      <li class="box">无障碍树</li><li class="box teal">点击［Projects］</li><li class="box">无障碍树</li><li class="box teal">点击［项目］</li><li class="box teal">输入事项标题</li><li class="box">…</li><li class="box teal">点击［Create issue］后停止</li>
+    </ol>
+    <h3>任务如何评分</h3>
+    <ol class="flow small">
+      <li class="box">重置快照</li><li class="box teal">操作轨迹 <var>τ</var></li><li class="box navy">检查最终状态 <var>s</var><sub>T</sub></li><li class="box">功能检查</li><li class="box navy">成功 1／0</li>
+    </ol>
+    <dl class="outcomes small">
+      <div class="yellow"><dt>812 项任务</dt><dd>自托管的购物、管理、Reddit、GitLab、地图和维基百科站点。</dd></div>
+      <div class="yellow"><dt>文本观察</dt><dd>读取无障碍树，按元素 ID 点击或输入。</dd></div>
+      <div class="teal"><dt>事项任务检查</dt><dd>事项存在，指派对象与标签正确。</dd></div>
+      <div class="teal"><dt>其他任务检查</dt><dd>最终 URL、页面内容、后端状态、文本答案。</dd></div>
+      <div class="blue"><dt>WebArena-Verified</dt><dd>结构化输出，去掉 LLM 裁判，对 HTTP 轨迹做确定性检查。</dd></div>
+    </dl>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Zhou 等，WebArena，ICLR 2024；WebArena-Verified，ServiceNow，2025</span>
+      <span class="folio" aria-label="原页码 15">15</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">OSWorld：Agent 能操作一台真实的计算机吗？</h2>
+    <p class="box blue"><strong>示例任务</strong>　添加一列计算结果，排序，再另存为 <code>result.xlsx</code>。</p>
+    <h3>Agent 的操作 <span class="small">（灰色：像素观察；青色：鼠标或键盘操作）</span></h3>
+    <ol class="flow small">
+      <li class="box">截图</li><li class="box teal">点击 LibreOffice</li><li class="box">截图</li><li class="box teal">点击单元格</li><li class="box teal">输入公式</li><li class="box">…</li><li class="box teal">保存文件</li>
+    </ol>
+    <h3>任务如何评分</h3>
+    <ol class="flow small">
+      <li class="box">初始化逻辑</li><li class="box teal">轨迹 <var>τ</var><br>不评分</li><li class="box navy">检查最终状态 <var>s</var><sub>T</sub></li><li class="box">评测器 <var>f</var></li><li class="box navy">奖励 <var>R</var></li>
+    </ol>
+    <dl class="outcomes small">
+      <div class="yellow"><dt>369 项任务</dt><dd>浏览器、办公、文件和系统应用。</dd></div>
+      <div class="yellow"><dt>跨应用</dt><dd>工作流涉及多个应用。</dd></div>
+      <div class="yellow"><dt>像素观察</dt><dd>通过截图观测。</dd></div>
+      <div class="teal"><dt>电子表格</dt><dd>检查单元格、公式和文件位置。</dd></div>
+      <div class="teal"><dt>其他检查</dt><dd>设置、文件和应用配置。</dd></div>
+    </dl>
+    <p class="box blue small"><strong>OSWorld 2.0（2026）</strong>　108 个长工作流（常超过 1 小时），包含数百步操作，约 27 个检查点用于计部分分。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Xie 等，OSWorld，NeurIPS 2024；<a href="https://os-world.github.io/">os-world.github.io</a></span>
+      <span class="folio" aria-label="原页码 16">16</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">SWE-bench：Agent 能修复真实仓库中的问题吗？</h2>
+    <p class="box blue"><strong>示例任务</strong>　用空索引调用库函数时，函数会错误地抛出异常。让函数在这种情况下返回空结果，并保留现有行为。</p>
+    <h3>Agent 的操作</h3>
+    <ol class="flow small">
+      <li class="box"><code>grep</code> 搜索仓库</li><li class="box">检查实现</li><li class="box">查看测试</li><li class="box teal">运行测试</li><li class="box teal">修改文件</li><li class="box teal">运行测试</li><li class="box teal">调试</li><li class="box navy">生成补丁</li>
+    </ol>
+    <h3>补丁如何评分</h3>
+    <ol class="flow small">
+      <li class="box">Agent 的补丁</li><li class="box">应用至仓库</li><li class="box teal">运行测试</li><li class="box navy">判断问题是否已解决</li>
+    </ol>
+    <dl class="outcomes small">
+      <div class="box"><dt>Verified</dt><dd>人工核验</dd></div>
+      <div class="box"><dt>Lite</dt><dd>含 300 项任务的子集</dd></div>
+      <div class="box"><dt>Multilingual</dt><dd>9 种语言</dd></div>
+      <div class="box"><dt>Multimodal</dt><dd>含图像的事项</dd></div>
+      <div class="box"><dt>Pro</dt><dd>更难，涉及多个文件</dd></div>
+    </dl>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Jimenez 等，2024；OpenAI，2024；Deng 等，2025；<a href="https://www.swebench.com/">swebench.com</a></span>
+      <span class="folio" aria-label="原页码 17">17</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">τ-bench：Agent 能与用户交流、遵守政策并改变后端状态吗？</h2>
+    <h3>在政策约束下互动的双方</h3>
+    <ol class="flow">
+      <li class="box blue"><strong>模拟用户</strong><br>由 LLM 扮演的顾客</li><li class="box navy"><strong>Agent</strong><br>受航空公司政策约束</li><li class="box teal"><strong>工具与航司数据库</strong><br>API 调用会改变真实状态</li>
+    </ol>
+    <p>示例任务：“我想把明天的航班改签成晚上的航班。”</p>
+    <ol class="flow small">
+      <li class="box">询问身份</li><li class="box teal">查询预订</li><li class="box teal">搜索航班</li><li class="box">解释票价差额</li>
+    </ol>
+    <ol class="flow small" start="5">
+      <li class="box">获取确认</li><li class="box teal"><code>change_booking(...)</code></li><li class="box navy">预订已更新</li><li class="box">评估最终数据库状态</li>
+    </ol>
+    <p class="small">灰色：与用户交流或评估环节。青色：调用工具。</p>
+    <p class="box yellow"><strong>航空公司政策</strong>　基础经济舱机票不可改签。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Yao 等，τ-bench，arXiv 2024</span>
+      <span class="folio" aria-label="原页码 18">18</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>τ-bench 评估最终状态和一致性</h2>
+    <div class="grid halves">
+      <div class="stack">
+        <h3>评分</h3>
+        <div class="box">原始奖励为<br><span class="formula"><var>r</var> = <var>r</var><sub>action</sub> × <var>r</var><sub>output</sub></span></div>
+        <div class="box teal"><var>r</var><sub>action</sub> = 1，仅当最终数据库与标注的目标状态一致。</div>
+        <div class="box blue"><var>r</var><sub>output</sub> = 1，仅当给用户的回复包含所需信息。</div>
+        <div class="box yellow">只读调用可以不同。意外写入会导致失败。</div>
+      </div>
+      <div class="stack">
+        <h3>该基准还引入了 pass<sup>k</sup></h3>
+        <div class="box navy"><strong>pass<sup>k</sup></strong><br>同一场景中 <var>k</var> 次独立运行全部成功的概率。<br>例如：4 次运行都得成功。</div>
+        <div class="box"><strong>pass@k</strong><br>只需要一次运行成功。</div>
+        <div class="box yellow">pass<sup>k</sup> 的标准比 pass@k 更严格。</div>
+      </div>
+    </div>
+    <p class="box small">τ³-bench 的实现已包含修正过的任务、更多领域、知识检索和语音评测。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Yao 等，τ-bench，arXiv 2024</span>
+      <span class="folio" aria-label="原页码 19">19</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">Terminal-Bench：Agent 能用 shell 完成真实任务吗？</h2>
+    <h3>任务领域：从头到尾完成工作，涵盖仓库缺陷修复等任务</h3>
+    <div class="grid thirds center small">
+      <div class="box blue">编程</div><div class="box blue">系统管理与服务器配置</div><div class="box blue">数据处理</div>
+      <div class="box blue">模型训练</div><div class="box blue">安全</div><div class="box blue">科研工作流</div>
+    </div>
+    <h3>如何打包任务和评分</h3>
+    <ol class="flow small">
+      <li class="box">任务说明<br><code>instruction.md</code></li><li class="box">Docker 容器<br><code>Dockerfile</code></li><li class="box teal">Agent 的 shell 轨迹<br>不评分</li><li class="box navy">最终系统状态<br>由测试检查</li><li class="box navy">测试套件判定通过或失败<br><code>tests/test.sh</code></li>
+    </ol>
+    <div class="grid halves">
+      <p class="box teal"><strong>TB 2.0 的 89 项任务 → TB 4.0 的 66 项</strong><br>隐藏人工解法。v4.0 移除已经饱和的任务，超时为 8 小时。</p>
+      <p class="box blue"><strong>代表性任务</strong><br>在运行中的键值（KV）服务上启用新协议，连接不能中断，延迟需维持原有水平。</p>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 20">20</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">Terminal-Bench 介于 SWE-bench 与 OSWorld 之间</h2>
+    <table>
+      <thead><tr><th scope="col">维度</th><th scope="col">SWE-bench</th><th scope="col" class="teal">Terminal-Bench</th><th scope="col">OSWorld</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">操作方式</th><td>编辑单个仓库中的文件</td><td class="teal">在容器里运行 shell 命令</td><td>鼠标点击和键盘输入</td></tr>
+        <tr><th scope="row">观察内容</th><td>代码和测试输出</td><td class="teal">终端输出</td><td>截图</td></tr>
+        <tr><th scope="row">任务范围</th><td>修复一项 GitHub 事项</td><td class="teal">配置、调试、修复、构建</td><td>操作任意桌面应用</td></tr>
+        <tr><th scope="row">评分依据</th><td>仓库的测试</td><td class="teal">针对最终系统状态运行的测试</td><td>最终状态检查</td></tr>
+      </tbody>
+    </table>
+    <p class="box blue"><strong>无需将操作定位到 GUI 上</strong>　测的是长程推理与系统交互，无需预测鼠标坐标。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Merrill 等，Terminal-Bench 2.0，arXiv 2026</span>
+      <span class="folio" aria-label="原页码 21">21</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>TheAgentCompany：模拟一家公司</h2>
+    <h3>公司环境</h3>
+    <div class="outcomes small center">
+      <div class="blue"><strong>GitLab</strong><br>代码</div><div class="blue"><strong>Plane</strong><br>工单</div><div class="blue"><strong>ownCloud</strong><br>文档</div><div class="blue"><strong>RocketChat</strong><br>团队聊天</div><div class="yellow"><strong>同事</strong><br>由 LLM 模拟</div>
+    </div>
+    <h3>从头到尾完成一项工作</h3>
+    <ol class="flow small">
+      <li class="box">读工单<br>Plane</li><li class="box yellow">问同事<br>RocketChat</li><li class="box">检查仓库<br>GitLab</li><li class="box">写代码<br>工作区</li><li class="box">运行测试<br>终端</li><li class="box">更新事项<br>Plane</li><li class="box yellow">汇报结果<br>RocketChat</li>
+    </ol>
+    <div class="grid halves small">
+      <div class="stack">
+        <div class="box teal"><strong>175 项任务</strong><br>软件开发、管理（PM）、数据科学、人力资源、财务。</div>
+        <div class="box yellow"><strong>部分得分</strong><br>按检查点为工作中的每一步计分。</div>
+      </div>
+      <div class="box">
+        <p class="formula"><var>S</var><sub>partial</sub> = 0.5 × 已达成数／总数 + 0.5 × <var>S</var><sub>full</sub></p>
+        <table aria-label="按进度计分">
+          <thead><tr><th scope="col">进度</th><th scope="col">得分</th></tr></thead>
+          <tbody>
+            <tr><td>4／8，未完成</td><td>0.25</td></tr>
+            <tr><td>7／8，未完成</td><td>0.44</td></tr>
+            <tr><td>8／8，已完成</td><td>1.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="source">Xu 等，TheAgentCompany，arXiv 2024；<a href="https://the-agent-company.com/">the-agent-company.com</a></span>
+      <span class="folio" aria-label="原页码 22">22</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>Agent 评测基准</h2>
+    <table class="small">
+      <thead><tr><th scope="col">基准</th><th scope="col">Agent 的运行环境</th><th scope="col">典型操作</th><th scope="col">评分内容</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GAIA</th><td>网络、文件与代码工具</td><td>搜索、查阅文件、计算</td><td>简短的最终答案</td></tr>
+        <tr><th scope="row">WebArena</th><td>自托管网站</td><td>点击、输入、导航</td><td>网站或后端状态</td></tr>
+        <tr><th scope="row">OSWorld</th><td>完整的桌面虚拟机</td><td>使用鼠标和键盘，与应用交互</td><td>文件、应用状态、系统状态</td></tr>
+        <tr><th scope="row">SWE-bench</th><td>软件仓库</td><td>检查、编辑、运行测试</td><td>补丁能否通过测试</td></tr>
+        <tr><th scope="row">BFCL</th><td>函数／API 接口</td><td>结构化函数调用</td><td>调用、参数与结果状态</td></tr>
+        <tr><th scope="row">τ-bench</th><td>客服 API 和对话</td><td>与用户交谈、调用 API</td><td>数据库状态与回复</td></tr>
+        <tr><th scope="row">Terminal-Bench</th><td>隔离的终端容器</td><td>任意 shell 命令</td><td>针对任务的验证测试</td></tr>
+        <tr><th scope="row">TheAgentCompany</th><td>模拟的软件公司</td><td>使用网页应用、代码、文件，与同事交流</td><td>工作流检查点和最终系统状态</td></tr>
+      </tbody>
+    </table>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 23">23</span>
+    </footer>
+  </section>
+  <section class="section-title" hidden>
+    <h2>Agent 评测面临挑战，也在不断演变</h2>
+    <ul><li>挑战</li><li>演变</li></ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 24">24</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>数据泄漏可能发生在四个层面</h2>
+    <dl class="stack">
+      <div class="box teal"><dt>训练泄漏</dt><dd>任务本身或人工修复方案已经包含在训练数据中。</dd></div>
+      <div class="box yellow"><dt>评测时泄漏</dt><dd>Agent 搜索网页，复制后来才出现的修复方案。</dd></div>
+      <div class="box blue"><dt>环境泄漏</dt><dd>沙箱暴露了后续提交或隐藏测试。</dd></div>
+      <div class="box pink"><dt>对基准过拟合</dt><dd>在公开测试集上调优提示词和执行框架。</dd></div>
+    </dl>
+    <p class="center">真实工具（评测 Agent 所必需）　⟺　泄漏面更广（可能搜索到基准内容）</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 25">25</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>泄漏可能发生在 Agent 的整个技术栈中</h2>
+    <p class="box blue small">现代 Agent 的表现大致可写成<br><span class="formula"><var>P</var> = <var>f</var>(LLM, prompt, scaffold, tools, retriever, memory, environment)</span></p>
+    <table class="small compact-table">
+      <thead><tr><th scope="col">组件</th><th scope="col">可能的泄漏</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">基础模型</th><td>预训练数据中包含基准样例</td></tr>
+        <tr><th scope="row">微调</th><td>基准解法被用作 Agent 训练轨迹</td></tr>
+        <tr><th scope="row">提示词</th><td>从测试任务衍生出少样本示例</td></tr>
+        <tr><th scope="row">检索</th><td>RAG 语料库索引了基准答案</td></tr>
+        <tr><th scope="row">记忆</th><td>保存了此前尝试基准任务的记录</td></tr>
+        <tr><th scope="row">网页搜索</th><td>检索到已发表的任务解法</td></tr>
+        <tr><th scope="row">环境</th><td>暴露后续 Git 提交或隐藏产物</td></tr>
+        <tr><th scope="row">执行框架</th><td>手写的启发式规则针对基准调优</td></tr>
+        <tr><th scope="row">Agent 开发过程</th><td>研究人员反复查看测试失败并调整系统</td></tr>
+      </tbody>
+    </table>
+    <p class="box pink small">其中任何一处都可能包含基准信息。仅凭“模型没有在测试集上训练过”远不足以保证 Agent 评测的有效性。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 26">26</span>
+    </footer>
+  </section>
+  <section hidden>
+    <h2 class="long">Agent 评测的挑战：用户只交互一轮</h2>
+    <ul>
+      <li>多数基准只给 Agent 一条完整明确的指令。
+        <ul><li>输入提示词，输出最终状态，过程中没有用户参与。</li></ul>
+      </li>
+      <li>现实任务含有歧义，期间还会修订或中断。
+        <ul><li>可能缺少约束，用户可能在中途纠正，目标也可能改变。</li></ul>
+      </li>
+      <li>单轮评分会鼓励自信地猜测。
+        <ul><li>提出澄清问题会花费步骤，却没有分数。</li></ul>
+      </li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 27">27</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">Agent 评测的挑战：用户只交互一轮</h2>
+    <figure>
+      <figcaption><strong>提示词长度</strong></figcaption>
+      <p class="small">每根柱子统计字数落在相应区间内的手动输入提示词。作为长度参考，原图中的这句英文约有 90 个字符。</p>
+      <svg viewBox="0 0 770 193" role="img" aria-labelledby="prompt-length">
+        <title id="prompt-length">按字符数划分的提示词分布。21–100 字符最多，其次是 101–500 字符。原图只有纵轴刻度，柱顶未标具体计数。</title>
+        <path d="M52 20H755 M52 54H755 M52 88H755 M52 122H755 M52 156H755" stroke="#cbd4e1" fill="none"/>
+        <g font-size="13" fill="#31435a" text-anchor="end">
+          <text x="45" y="24">1,000</text><text x="45" y="58">750</text><text x="45" y="92">500</text><text x="45" y="126">250</text><text x="45" y="160">0</text>
+        </g>
+        <g fill="#3b72c8">
+          <rect x="91" y="126" width="39" height="30"/><rect x="208" y="35" width="39" height="121"/><rect x="325" y="54" width="39" height="102"/>
+          <rect x="442" y="123" width="39" height="33"/><rect x="559" y="141" width="39" height="15"/><rect x="676" y="153" width="39" height="3"/>
+        </g>
+        <g font-size="13" fill="#31435a" text-anchor="middle">
+          <text x="110.5" y="174">≤20</text><text x="227.5" y="174">21–100</text><text x="344.5" y="174">101–500</text>
+          <text x="461.5" y="174">501–2,000</text><text x="578.5" y="174">2,000–10,000</text><text x="695.5" y="174">&gt;10,000</text>
+          <text x="403" y="191">字符数</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="center">这是大家在作业 1 中使用 Claude Code 的情况。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 28">28</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">Agent 评测的挑战：用户只交互一轮</h2>
+    <div class="grid halves">
+      <figure>
+        <figcaption><strong>每次会话输入的提示词数</strong></figcaption>
+        <p class="small">按手动输入的提示词数量对会话分组。</p>
+        <dl class="bars small">
+          <div><dt>1</dt><dd class="bar" aria-hidden="true"><span style="width:78.43%"></span></dd><dd class="count">40</dd></div>
+          <div><dt>2–5</dt><dd class="bar" aria-hidden="true"><span style="width:96.08%"></span></dd><dd class="count">49</dd></div>
+          <div><dt>6–10</dt><dd class="bar" aria-hidden="true"><span style="width:25.49%"></span></dd><dd class="count">13</dd></div>
+          <div><dt>11–25</dt><dd class="bar" aria-hidden="true"><span style="width:62.75%"></span></dd><dd class="count">32</dd></div>
+          <div><dt>26–50</dt><dd class="bar" aria-hidden="true"><span style="width:47.06%"></span></dd><dd class="count">24</dd></div>
+          <div><dt>51 及以上</dt><dd class="bar" aria-hidden="true"><span style="width:15.69%"></span></dd><dd class="count">8</dd></div>
+        </dl>
+      </figure>
+      <figure>
+        <figcaption><strong>每次会话的活跃时长</strong></figcaption>
+        <p class="small">按活跃时长对会话分组。事件间隔超过 15 分钟则不计入时长，因此会话即使开了一整夜，也只统计实际工作的时段。</p>
+        <dl class="bars small">
+          <div><dt>不足 10 分钟</dt><dd class="bar" aria-hidden="true"><span style="width:100%"></span></dd><dd class="count">51</dd></div>
+          <div><dt>10–30 分钟</dt><dd class="bar" aria-hidden="true"><span style="width:58.82%"></span></dd><dd class="count">30</dd></div>
+          <div><dt>30–60 分钟</dt><dd class="bar" aria-hidden="true"><span style="width:29.41%"></span></dd><dd class="count">15</dd></div>
+          <div><dt>1–2 小时</dt><dd class="bar" aria-hidden="true"><span style="width:27.45%"></span></dd><dd class="count">14</dd></div>
+          <div><dt>2–4 小时</dt><dd class="bar" aria-hidden="true"><span style="width:64.71%"></span></dd><dd class="count">33</dd></div>
+          <div><dt>4 小时及以上</dt><dd class="bar" aria-hidden="true"><span style="width:45.10%"></span></dd><dd class="count">23</dd></div>
+        </dl>
+      </figure>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 29">29</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2 class="long">Agent 评测的挑战：用户只交互一轮</h2>
+    <ul>
+      <li>多数基准只给 Agent 一条完整明确的指令。
+        <ul><li>输入提示词，输出最终状态，过程中没有用户参与。</li></ul>
+      </li>
+      <li>现实任务含有歧义，期间还会修订或中断。
+        <ul><li>可能缺少约束，用户可能在中途纠正，目标也可能改变。</li></ul>
+      </li>
+      <li>单轮评分会鼓励自信地猜测。
+        <ul><li>提出澄清问题会花费步骤，却没有分数。</li></ul>
+      </li>
+    </ul>
+    <dl class="outcomes center">
+      <div class="accent"><dt>澄清</dt><dd>目标不明确时会提问吗？</dd></div>
+      <div class="blue"><dt>恢复</dt><dd>收到中途纠正后会重新规划吗？</dd></div>
+      <div class="teal"><dt>记忆</dt><dd>能跨轮次记住约束吗？</dd></div>
+    </dl>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 30">30</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>Agent 评测面临的其他挑战</h2>
+    <dl class="stack">
+      <div class="box teal"><dt>成本与延迟</dt><dd>只看成功率还不够。如何比较一次耗费 40 美元的 200 步运行和一次耗费 0.30 美元的 12 步运行？</dd></div>
+      <div class="box yellow"><dt>非确定性</dt><dd>同一个 Agent 做同一项任务也可能得到不同结果，单次运行的评分会受到随机波动影响。</dd></div>
+      <div class="box blue"><dt>安全与副作用</dt><dd>任务通过前发生的文件删除、邮件发送或支出都没有受到惩罚。</dd></div>
+      <div class="box pink"><dt>指标</dt><dd>只评结果会让侥幸成功或不安全的运行通过，严格匹配操作轨迹又会误判有效的做法。</dd></div>
+    </dl>
+    <p class="small"><strong>欢迎参与</strong>　MaDSys 正在构建一个采用真实流量的 Agent 评测研究平台。如果你感兴趣且每周能投入至少 20 小时，请联系我。</p>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 31">31</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>前沿模型追赶得有多快？</h2>
+    <div class="grid" style="grid-template-columns: 1fr 5.6fr">
+      <div class="stack small center" aria-label="发展阶段">
+        <div class="box teal">2018 年以前</div>
+        <div class="box yellow">2018–2019</div>
+        <div class="box blue">2020–2022</div>
+        <div class="box pink">2023–2024</div>
+        <div class="box yellow">2024–2025</div>
+        <div class="box accent">2025–2026</div>
+      </div>
+      <div class="grid chart-grid">
+        <figure class="mini-chart">
+          <figcaption><strong>GLUE</strong> · 2018<br>14 个月达到人类水平（87.1）</figcaption>
+          <svg viewBox="0 0 210 101" role="img" aria-labelledby="frontier-1">
+            <title id="frontier-1">GLUE 的成绩随时间提升，原图最后一个数据点为 91.1</title>
+            <path d="M26 16H203 M26 49H203 M26 82H203" stroke="#ccd1d6" fill="none"/>
+            <g fill="#424852" font-size="11" text-anchor="end">
+              <text x="21" y="20">100</text><text x="21" y="53">50</text><text x="21" y="86">0</text>
+            </g>
+            <g fill="#424852" font-size="11" text-anchor="middle">
+              <text x="26" y="98">0 年</text><text x="65" y="98">1 年</text><text x="104" y="98">2 年</text><text x="144" y="98">3 年</text><text x="183" y="98">4 年</text>
+            </g>
+            <path d="M26 24.5H203" stroke="#5a6066" stroke-dasharray="4 4"/>
+            <polyline points="26.0,35.4 32.2,34.0 45.3,28.9 55.0,27.5 71.6,23.2 81.3,23.9 84.8,22.4 133.8,22.4 153.2,21.7" fill="none" stroke="#d28a00" stroke-width="2.4"/>
+            <circle cx="71.3" cy="22.8" r="3.6" fill="none" stroke="#d28a00" stroke-width="1.7"/>
+            <circle cx="153.2" cy="21.7" r="3.6" fill="#d28a00" stroke="white"/>
+            <text x="161.2" y="24.7" font-size="12" font-weight="bold">91.1</text>
+          </svg>
+        </figure>
+        <figure class="mini-chart">
+          <figcaption><strong>MMLU</strong> · 2020<br>39 个月达到专家水平（89.8）</figcaption>
+          <svg viewBox="0 0 210 101" role="img" aria-labelledby="frontier-2">
+            <title id="frontier-2">MMLU 的成绩随时间提升，原图最后一个数据点为 92.3</title>
+            <path d="M26 16H203 M26 49H203 M26 82H203" stroke="#ccd1d6" fill="none"/>
+            <g fill="#424852" font-size="11" text-anchor="end">
+              <text x="21" y="20">100</text><text x="21" y="53">50</text><text x="21" y="86">0</text>
+            </g>
+            <g fill="#424852" font-size="11" text-anchor="middle">
+              <text x="26" y="98">0 年</text><text x="65" y="98">1 年</text><text x="104" y="98">2 年</text><text x="144" y="98">3 年</text><text x="183" y="98">4 年</text>
+            </g>
+            <path d="M26 22.7H203" stroke="#5a6066" stroke-dasharray="4 4"/>
+            <polyline points="26.0,52.7 75.2,42.6 84.8,37.6 88.2,36.1 107.6,32.5 124.2,24.6 153.9,22.4 183.0,21.0" fill="none" stroke="#4e88c7" stroke-width="2.4"/>
+            <circle cx="153.6" cy="22.1" r="3.6" fill="none" stroke="#4e88c7" stroke-width="1.7"/>
+            <circle cx="183.0" cy="21.0" r="3.6" fill="#4e88c7" stroke="white"/>
+            <text x="191.0" y="24.0" font-size="12" font-weight="bold">92.3</text>
+          </svg>
+        </figure>
+        <figure class="mini-chart">
+          <figcaption><strong>GPQA Diamond</strong> · 2023<br>10 个月达到博士专家水平（69.7）</figcaption>
+          <svg viewBox="0 0 210 101" role="img" aria-labelledby="frontier-3">
+            <title id="frontier-3">GPQA Diamond 的成绩随时间提升，原图最后一个数据点为 96.0</title>
+            <path d="M26 16H203 M26 49H203 M26 82H203" stroke="#ccd1d6" fill="none"/>
+            <g fill="#424852" font-size="11" text-anchor="end">
+              <text x="21" y="20">100</text><text x="21" y="53">50</text><text x="21" y="86">0</text>
+            </g>
+            <g fill="#424852" font-size="11" text-anchor="middle">
+              <text x="26" y="98">0 年</text><text x="65" y="98">1 年</text><text x="104" y="98">2 年</text><text x="144" y="98">3 年</text><text x="183" y="98">4 年</text>
+            </g>
+            <path d="M26 36.0H203" stroke="#5a6066" stroke-dasharray="4 4"/>
+            <polyline points="26.0,56.3 39.2,48.4 48.8,42.6 58.5,30.4 68.1,23.9 104.1,20.3 120.8,19.6 137.3,18.1" fill="none" stroke="#4e88c7" stroke-width="2.4"/>
+            <circle cx="58.2" cy="30.0" r="3.6" fill="none" stroke="#4e88c7" stroke-width="1.7"/>
+            <circle cx="137.3" cy="18.1" r="3.6" fill="#4e88c7" stroke="white"/>
+            <text x="145.3" y="21.1" font-size="12" font-weight="bold">96.0</text>
+          </svg>
+        </figure>
+        <figure class="mini-chart">
+          <figcaption><strong>SWE-bench Verified</strong> · 2024<br>22 个月从 33% 升至 95%</figcaption>
+          <svg viewBox="0 0 210 101" role="img" aria-labelledby="frontier-4">
+            <title id="frontier-4">SWE-bench Verified 的成绩随时间提升，原图最后一个数据点为 95.0</title>
+            <path d="M26 16H203 M26 49H203 M26 82H203" stroke="#ccd1d6" fill="none"/>
+            <g fill="#424852" font-size="11" text-anchor="end">
+              <text x="21" y="20">100</text><text x="21" y="53">50</text><text x="21" y="86">0</text>
+            </g>
+            <g fill="#424852" font-size="11" text-anchor="middle">
+              <text x="26" y="98">0 年</text><text x="65" y="98">1 年</text><text x="104" y="98">2 年</text><text x="144" y="98">3 年</text><text x="183" y="98">4 年</text>
+            </g>
+            <polyline points="26.0,60.0 32.2,49.9 39.2,34.8 55.0,34.0 68.1,31.2 75.1,29.0 91.0,20.3 97.9,19.6" fill="none" stroke="#a51c30" stroke-width="2.4"/>
+            <circle cx="97.9" cy="19.6" r="3.6" fill="#a51c30" stroke="white"/>
+            <text x="105.9" y="22.6" font-size="12" font-weight="bold">95.0</text>
+          </svg>
+        </figure>
+        <figure class="mini-chart">
+          <figcaption><strong>ARC-AGI-2</strong> · 2025<br>11 个月达到人类平均水平（60）</figcaption>
+          <svg viewBox="0 0 210 101" role="img" aria-labelledby="frontier-5">
+            <title id="frontier-5">ARC-AGI-2 的成绩随时间提升，原图最后一个数据点为 95.0</title>
+            <path d="M26 16H203 M26 49H203 M26 82H203" stroke="#ccd1d6" fill="none"/>
+            <g fill="#424852" font-size="11" text-anchor="end">
+              <text x="21" y="20">100</text><text x="21" y="53">50</text><text x="21" y="86">0</text>
+            </g>
+            <g fill="#424852" font-size="11" text-anchor="middle">
+              <text x="26" y="98">0 年</text><text x="65" y="98">1 年</text><text x="104" y="98">2 年</text><text x="144" y="98">3 年</text><text x="183" y="98">4 年</text>
+            </g>
+            <path d="M26 42.4H203" stroke="#5a6066" stroke-dasharray="4 4"/>
+            <polyline points="26.0,79.4 39.2,71.5 52.3,52.8 55.8,46.3 62.0,26.1 84.8,19.6" fill="none" stroke="#4e88c7" stroke-width="2.4"/>
+            <circle cx="60.9" cy="25.8" r="3.6" fill="none" stroke="#4e88c7" stroke-width="1.7"/>
+            <circle cx="84.8" cy="19.6" r="3.6" fill="#4e88c7" stroke="white"/>
+            <text x="92.8" y="22.6" font-size="12" font-weight="bold">95.0</text>
+          </svg>
+        </figure>
+        <figure class="mini-chart">
+          <figcaption><strong>ARC-AGI-3</strong> · 2026<br>6 个月从 0.5% 升至 62.7%*</figcaption>
+          <svg viewBox="0 0 210 101" role="img" aria-labelledby="frontier-6">
+            <title id="frontier-6">ARC-AGI-3 的成绩随时间提升，原图最后一个数据点为 62.7</title>
+            <path d="M26 16H203 M26 49H203 M26 82H203" stroke="#ccd1d6" fill="none"/>
+            <g fill="#424852" font-size="11" text-anchor="end">
+              <text x="21" y="20">100</text><text x="21" y="53">50</text><text x="21" y="86">0</text>
+            </g>
+            <g fill="#424852" font-size="11" text-anchor="middle">
+              <text x="26" y="98">0 年</text><text x="65" y="98">1 年</text><text x="104" y="98">2 年</text><text x="144" y="98">3 年</text><text x="183" y="98">4 年</text>
+            </g>
+            <path d="M26 16.0H203" stroke="#5a6066" stroke-dasharray="4 4"/>
+            <polyline points="26.0,82.3 39.2,62.1 45.4,40.5" fill="none" stroke="#a51c30" stroke-width="2.4"/>
+            <circle cx="45.4" cy="40.5" r="3.6" fill="#a51c30" stroke="white"/>
+            <text x="53.4" y="43.5" font-size="12" font-weight="bold">62.7</text>
+          </svg>
+        </figure>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 32">32</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>基准很快就会饱和</h2>
+    <figure class="timeline">
+      <svg viewBox="60 122 840 367" role="img" aria-labelledby="benchmark-timeline">
+        <title id="benchmark-timeline">2016 年至 2026 年 9 月各基准的推出时间与饱和情况。圆点表示已饱和，延伸到右侧的箭头表示尚未饱和。</title>
+        <path d="M112 141V458" stroke="#ddd"/>
+        <text x="112" y="136" text-anchor="middle" font-size="11">2016</text>
+        <path d="M182 141V458" stroke="#ddd"/>
+        <text x="182" y="136" text-anchor="middle" font-size="11">2017</text>
+        <path d="M252 141V458" stroke="#ddd"/>
+        <text x="252" y="136" text-anchor="middle" font-size="11">2018</text>
+        <path d="M323 141V458" stroke="#ddd"/>
+        <text x="323" y="136" text-anchor="middle" font-size="11">2019</text>
+        <path d="M393 141V458" stroke="#ddd"/>
+        <text x="393" y="136" text-anchor="middle" font-size="11">2020</text>
+        <path d="M463 141V458" stroke="#ddd"/>
+        <text x="463" y="136" text-anchor="middle" font-size="11">2021</text>
+        <path d="M534 141V458" stroke="#ddd"/>
+        <text x="534" y="136" text-anchor="middle" font-size="11">2022</text>
+        <path d="M604 141V458" stroke="#ddd"/>
+        <text x="604" y="136" text-anchor="middle" font-size="11">2023</text>
+        <path d="M674 141V458" stroke="#ddd"/>
+        <text x="674" y="136" text-anchor="middle" font-size="11">2024</text>
+        <path d="M744 141V458" stroke="#ddd"/>
+        <text x="744" y="136" text-anchor="middle" font-size="11">2025</text>
+        <path d="M815 141V458" stroke="#ddd"/>
+        <path d="M867 141V458" stroke="#444"/>
+        <text x="867" y="136" text-anchor="middle" font-size="11">2026 年 9 月</text>
+        <g fill="#008486">
+          <rect x="144.0" y="145.5" width="110.9" height="7.9"/>
+          <circle cx="255.2" cy="149.4" r="5.1" stroke="white"/>
+          <text x="139.0" y="153.1" text-anchor="end" fill="#171717" font-size="11">SQuAD 1.1</text>
+        </g>
+        <g fill="#b97700">
+          <rect x="272.9" y="159.2" width="82.1" height="7.9"/>
+          <circle cx="354.6" cy="163.1" r="5.1" stroke="white"/>
+          <text x="267.9" y="166.8" text-anchor="end" fill="#171717" font-size="11">GLUE</text>
+        </g>
+        <g fill="#b97700">
+          <rect x="349.2" y="172.8" width="117.4" height="7.9"/>
+          <circle cx="466.2" cy="176.8" r="5.1" stroke="white"/>
+          <text x="344.2" y="180.5" text-anchor="end" fill="#171717" font-size="11">SuperGLUE</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="384.5" y="186.5" width="357.1" height="7.9"/>
+          <circle cx="742.0" cy="190.5" r="5.1" stroke="white"/>
+          <text x="379.5" y="194.2" text-anchor="end" fill="#171717" font-size="11">ARC-AGI-1</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="442.8" y="200.2" width="281.5" height="7.9"/>
+          <circle cx="724.0" cy="204.2" r="5.1" stroke="white"/>
+          <text x="437.8" y="207.9" text-anchor="end" fill="#171717" font-size="11">MMLU</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="478.1" y="213.9" width="246.2" height="7.9"/>
+          <circle cx="724.0" cy="217.9" r="5.1" stroke="white"/>
+          <text x="473.1" y="221.6" text-anchor="end" fill="#171717" font-size="11">MATH</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="501.1" y="227.6" width="205.2" height="7.9"/>
+          <circle cx="706.7" cy="231.5" r="5.1" stroke="white"/>
+          <text x="496.1" y="235.2" text-anchor="end" fill="#171717" font-size="11">HumanEval</text>
+        </g>
+        <g fill="#c45973">
+          <rect x="630.7" y="241.3" width="235.4" height="7.9"/>
+          <path d="M865.4 239.1L874.8 245.2 865.4 251.3Z"/>
+          <text x="625.7" y="248.9" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">Chatbot Arena</text>
+        </g>
+        <g fill="#c45973">
+          <rect x="636.5" y="254.9" width="52.6" height="7.9"/>
+          <circle cx="688.7" cy="258.9" r="5.1" stroke="white"/>
+          <text x="631.5" y="262.6" text-anchor="end" fill="#171717" font-size="11">MT-Bench</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="642.2" y="268.6" width="223.9" height="7.9"/>
+          <path d="M865.4 266.5L874.8 272.6 865.4 278.7Z"/>
+          <text x="637.2" y="276.3" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">WebArena</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="659.5" y="282.3" width="175.7" height="7.9"/>
+          <circle cx="835.6" cy="286.3" r="5.1" stroke="white"/>
+          <text x="654.5" y="290.0" text-anchor="end" fill="#171717" font-size="11">SWE-bench → Verified</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="665.3" y="296.0" width="141.1" height="7.9"/>
+          <circle cx="806.0" cy="300.0" r="5.1" stroke="white"/>
+          <text x="660.3" y="303.7" text-anchor="end" fill="#171717" font-size="11">GPQA Diamond</text>
+        </g>
+        <g fill="#c45973">
+          <rect x="665.3" y="309.7" width="158.4" height="7.9"/>
+          <circle cx="824.0" cy="313.6" r="5.1" stroke="white"/>
+          <text x="660.3" y="317.3" text-anchor="end" fill="#171717" font-size="11">MMMU</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="694.8" y="323.4" width="128.9" height="7.9"/>
+          <circle cx="824.0" cy="327.3" r="5.1" stroke="white"/>
+          <text x="689.8" y="331.0" text-anchor="end" fill="#171717" font-size="11">OSWorld</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="735.8" y="337.0" width="128.9" height="7.9"/>
+          <circle cx="865.1" cy="341.0" r="5.1" stroke="white"/>
+          <text x="730.8" y="344.7" text-anchor="end" fill="#171717" font-size="11">FrontierMath</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="747.4" y="350.7" width="118.8" height="7.9"/>
+          <path d="M865.4 348.6L874.8 354.7 865.4 360.8Z"/>
+          <text x="742.4" y="358.4" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">Humanity’s Last Exam</text>
+        </g>
+        <g fill="#3a70ae">
+          <rect x="759.6" y="364.4" width="64.1" height="7.9"/>
+          <circle cx="824.0" cy="368.4" r="5.1" stroke="white"/>
+          <text x="754.6" y="372.1" text-anchor="end" fill="#171717" font-size="11">ARC-AGI-2</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="771.1" y="378.1" width="95.0" height="7.9"/>
+          <path d="M865.4 375.9L874.8 382.1 865.4 388.2Z"/>
+          <text x="766.1" y="385.8" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">Terminal-Bench</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="794.2" y="391.8" width="72.0" height="7.9"/>
+          <path d="M865.4 389.6L874.8 395.7 865.4 401.9Z"/>
+          <text x="789.2" y="399.4" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">GDPval</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="794.2" y="405.5" width="72.0" height="7.9"/>
+          <path d="M865.4 403.3L874.8 409.4 865.4 415.5Z"/>
+          <text x="789.2" y="413.1" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">SWE-bench Pro</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="800.6" y="419.1" width="65.5" height="7.9"/>
+          <path d="M865.4 417.0L874.8 423.1 865.4 429.2Z"/>
+          <text x="795.6" y="426.8" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">Remote Labor Index</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="829.4" y="432.8" width="36.7" height="7.9"/>
+          <path d="M865.4 430.7L874.8 436.8 865.4 442.9Z"/>
+          <text x="824.4" y="440.5" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">ARC-AGI-3</text>
+        </g>
+        <g fill="#a51c30">
+          <rect x="847.4" y="446.5" width="18.7" height="7.9"/>
+          <path d="M865.4 444.4L874.8 450.5 865.4 456.6Z"/>
+          <text x="842.4" y="454.2" text-anchor="end" fill="#171717" font-size="11" font-weight="bold">OSWorld 2.0</text>
+        </g>
+        <rect x="78" y="471" width="9" height="9" fill="#008486"/><text x="92" y="479" font-size="11">范围狭窄的任务</text>
+        <rect x="205" y="471" width="9" height="9" fill="#b97700"/><text x="219" y="479" font-size="11">自然语言理解套件</text>
+        <rect x="331" y="471" width="9" height="9" fill="#3a70ae"/><text x="345" y="479" font-size="11">知识与推理</text>
+        <rect x="504" y="471" width="9" height="9" fill="#c45973"/><text x="518" y="479" font-size="11">助手</text>
+        <rect x="602" y="471" width="9" height="9" fill="#a51c30"/><text x="616" y="479" font-size="11">Agent</text>
+        <circle cx="727" cy="476" r="4.5" fill="#555"/><text x="736" y="479" font-size="11">已饱和</text>
+        <path d="M813 470 823 476 813 482Z" fill="#555"/><text x="827" y="479" font-size="11">尚未饱和</text>
+      </svg>
+      <figcaption class="small">判断饱和的标准：前沿模型达到了人类基准，或顶尖模型之间已拉不开差距。</figcaption>
+    </figure>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 33">33</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>Agent 评测仍在演变</h2>
+    <!-- 原 PDF 第 34 页以遮罩盖住“当前前沿”列的单元格；这里保留文本层中的内容。 -->
+    <table>
+      <thead><tr><th scope="col">维度</th><th scope="col">早期评测</th><th scope="col" class="blue">当前前沿</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">评测对象</th><td>基础模型</td><td>模型 + 提示词 + 工具 + Agent 运行框架</td></tr>
+        <tr><th scope="row">交互</th><td>静态、单轮</td><td>有状态、长程交互</td></tr>
+        <tr><th scope="row">评分方式</th><td>精确匹配或似然</td><td>测试、环境状态、人类或裁判模型</td></tr>
+        <tr><th scope="row">数据集</th><td>固定且公开</td><td>使用近期样本、隐藏样本、动态更新，或考虑数据污染</td></tr>
+        <tr><th scope="row">主要指标</th><td>平均准确率</td><td>除任务成功率外，还考察系统效率、可靠性、质量、成本和延迟</td></tr>
+        <tr><th scope="row">首要关注点</th><td>在不同样例上的泛化能力</td><td>在现实约束下稳健完成任务、满足安全要求</td></tr>
+      </tbody>
+    </table>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 34">34</span>
+    </footer>
+  </section>
+  <section class="dense" hidden>
+    <h2>作业 3：三项指标都会纳入评测</h2>
+    <div class="grid halves trade-offs">
+      <figure>
+        <svg viewBox="0 0 350 250" role="img" aria-labelledby="usability">
+          <title id="usability">Agent 可用性三角形，三个顶点分别是能力、成本和速度</title>
+          <path d="M175 38 32 208H318Z" fill="#a51c30"/>
+          <g font-size="22" font-weight="bold" text-anchor="middle">
+            <text x="175" y="27">能力</text><text x="175" y="186" fill="#fff">Agent 可用性</text>
+            <text x="61" y="237">成本</text><text x="286" y="237">速度</text>
+          </g>
+        </svg>
+        <figcaption class="small center">实际使用中的 Agent 还需考虑更多维度。</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 350 250" role="img" aria-labelledby="pareto">
+          <title id="pareto">能力-成本图。越靠左上越好，第 1 层为帕累托前沿，第 2、3 层位于其右下方。</title>
+          <path d="M42 12V215H328" fill="none" stroke="#414141"/>
+          <text x="19" y="190" transform="rotate(-90 19 190)" font-size="15">能力（越高越好）</text>
+          <text x="326" y="238" text-anchor="end" font-size="15">成本（越低越好）</text>
+          <path d="M99 59 53 22m0 0 4 12m-4-12 12 4" fill="none" stroke="#414141"/>
+          <text x="103" y="62" font-size="15">更优</text>
+          <g stroke="#a51c30" fill="#a51c30">
+            <polyline points="64,145 104,79 164,44 251,29" fill="none" stroke-width="2"/>
+            <circle cx="64" cy="145" r="5"/><circle cx="104" cy="79" r="5"/><circle cx="164" cy="44" r="5"/><circle cx="251" cy="29" r="5"/>
+          </g>
+          <g stroke="#414141" fill="#414141">
+            <polyline points="98,169 151,115 224,79 284,64" fill="none" stroke-dasharray="4 3"/>
+            <circle cx="98" cy="169" r="5"/><circle cx="151" cy="115" r="5"/><circle cx="224" cy="79" r="5"/><circle cx="284" cy="64" r="5"/>
+          </g>
+          <g stroke="#777" fill="#777">
+            <polyline points="138,199 211,161 277,130" fill="none" stroke-dasharray="4 3"/>
+            <circle cx="138" cy="199" r="5"/><circle cx="211" cy="161" r="5"/><circle cx="277" cy="130" r="5"/>
+          </g>
+          <g font-size="15" font-weight="bold">
+            <text x="261" y="34" fill="#a51c30">第 1 层</text><text x="294" y="69" fill="#414141">第 2 层</text><text x="287" y="135" fill="#666">第 3 层</text>
+          </g>
+        </svg>
+        <figcaption class="small">
+          <p>如果 A 的所有指标都至少与 B 持平，且至少一项优于 B，则称 A 支配 B。</p>
+          <p>第 1 层是帕累托前沿。图中省略了速度维度。</p>
+        </figcaption>
+      </figure>
+    </div>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 36">36</span>
+    </footer>
+  </section>
+  <section hidden>
+    <h2>下节课</h2>
+    <ul>
+      <li>具备成本效益的 Agent</li>
+      <li>案例研究</li>
+      <li>不同类型的 Agent</li>
+      <li>Agent 开发框架</li>
+    </ul>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 37">37</span>
+    </footer>
+  </section>
+  <section aria-label="原 PDF 末页（仅页脚）" hidden>
+    <footer class="slide-footer">
+      <strong>Harvard MaDSys</strong> · <a href="https://course.agentic-system.org/">course.agentic-system.org</a>
+      <span class="folio" aria-label="原页码 38">38</span>
+    </footer>
+  </section>
+</main>
+<nav aria-label="幻灯片控制">
+  <button id="previous" type="button">上一页</button>
+  <output id="page" aria-live="polite"></output>
+  <button id="next" type="button">下一页</button>
+  <button id="print" type="button">打印 / 导出 PDF</button>
+  <a href="../../origin-doc/slides/7_agent_design_4.pdf">英文原件</a>
+</nav>
+<script src="../_template/slides.js" defer></script>
+</body>
+</html>
