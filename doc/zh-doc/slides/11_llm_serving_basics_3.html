@@ -20571,16 +20571,10 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="492.21" y="367.35" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">未命中：计算</text>
 <text class="translation" x="66.04" y="413.21" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每个哈希都包含父块的哈希，所以 h2 覆盖全部 12 个 token，</text>
 <text class="translation" x="66.04" y="434.86" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">包括最后一块之前的 token。</text>
-<text class="translation" x="620.32" y="174.84" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">查找：计算新提示中每个完整块的</text>
-<text class="translation" x="620.32" y="196.46" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">哈希，首次未命中就停止。</text>
-<text class="translation" x="620.32" y="228.19" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享：命中后给块的引用计数</text>
-<text class="translation" x="620.32" y="249.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">加一，无须</text>
-<text class="translation" x="620.32" y="271.46" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">复制。</text>
-<text class="translation" x="620.32" y="303.19" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">淘汰：无引用块继续缓存，</text>
-<text class="translation" x="620.32" y="324.82" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">等内存有需求时再按最近</text>
-<text class="translation" x="620.32" y="346.47" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">最少使用顺序回收。</text>
-<text class="translation" x="620.32" y="378.20" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">粒度：最后一块如果没填满，</text>
-<text class="translation" x="620.32" y="399.82" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">就不能共享。</text>
+<text class="translation" x="620.32" y="174.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">查找：</tspan>计算新提示中完整块的<tspan x="620.32" dy="21.62">哈希，遇到未命中即停止。</tspan></text>
+<text class="translation" x="620.32" y="237.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">共享：</tspan>命中时引用计数加一，<tspan x="620.32" dy="21.62">无须复制该块。</tspan></text>
+<text class="translation" x="620.32" y="300.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">淘汰：</tspan>无引用块保留在缓存，<tspan x="620.32" dy="21.62">需要内存时按 LRU 顺序回收。</tspan></text>
+<text class="translation" x="620.32" y="363.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">粒度：</tspan>未填满的最后一块<tspan x="620.32" dy="21.62">不参与共享。</tspan></text>
 <text class="translation" x="66.04" y="488.48" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">在 PagedAttention 之上加一张哈希表，就能把共享块组织成缓存。</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">前缀缓存</text>
 </svg>
