@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 课程集群：首次配置、使用 Slurm 运行 CPU 和 GPU 作业、保持会话活跃、在 GPU 节点上部署并提供模型推理服务并通过 SSH 隧道访问" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — HPC" property="og:title"/>
+<meta content="CS2680 课程集群：首次配置、使用 Slurm 运行 CPU 和 GPU 作业、保持会话活跃、在 GPU 节点上部署并提供模型推理服务并通过 SSH 隧道访问" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — HPC</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a aria-current="page" class="nav-link mx-0 mx-xl-2 active" data-role="computing" href="index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/computing/cluster.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        HPC：课程集群上的 CPU 和 GPU 作业
+      </div>
+<div class="col-12 section" id="hpc">
+<h1>课程计算集群</h1>
+<p>哈佛 FAS ATG 为本课程运行了一个<a href="https://slurm.schedmd.com/" rel="noopener noreferrer" target="_blank">Slurm</a>集群，其中包含作业 4 和作业 5 用到的 GPU 节点。已在 Canvas 上注册的学生已经拥有账户。有两种登录方式：</p>
+<ul>
+<li><strong><a href="https://ood.huit.harvard.edu" rel="noopener" target="_blank">Open OnDemand 门户</a></strong>，可从任意位置访问。它的<em>集群</em>菜单可以在浏览器标签页中打开登录节点的终端，其文件浏览器支持移动单个文件。ATG 的<a href="https://harvard-atg.github.io/huit-ondemand-user-docs" rel="noopener" target="_blank">OnDemand 文档</a>对该门户进行了详细说明。</li>
+<li><strong>SSH</strong>，仅可从哈佛校内网络或<a href="https://www.huit.harvard.edu/vpn" rel="noopener" target="_blank">哈佛大学 VPN</a> 访问，因为登录主机的地址仅对哈佛内部开放。SSH 还支持<code>rsync</code>、VS Code 和端口隧道。</li>
+</ul>
+<p>如果门户无法让你登录，请发送邮件联系课程工作人员。<strong>针对作业 4：</strong>完成<a href="cluster.html#first-time">首次设置</a>，按照<a href="cluster.html#serving">部署并提供模型推理服务</a>中的说明在<a href="cluster.html#gpu">GPU 节点</a>上启动会话，并通过<a href="cluster.html#tunnel">隧道</a>连接到服务器；如果你的智能体运行在<a href="cluster.html#cloudlab-aws">CloudLab 或 AWS</a> 上，也可以通过你的笔记本电脑连接。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="model">
+<h1>集群如何运行</h1>
+<p>集群上的终端首先会进入<strong>登录节点</strong>，该节点由整个课程共享。你实际用于计算的硬件是<strong>计算节点</strong>，由 Slurm 决定节点的使用分配。你向 Slurm 请求一个<strong>作业</strong>（例如，4 核 16 GB，运行 2 小时）；当硬件空闲时，Slurm 会在计算节点上启动你的作业，作业会在运行时间耗尽或你退出时结束。<code>hostname</code> 命令可以告诉你当前提示符所属的机器。</p>
+<p>你的主目录是<strong>共享的</strong>：登录节点和所有计算节点都能看到相同的文件，因此你只需安装一次的任何工具（例如<code>claude</code>），在所有作业中都可以使用。</p>
+<div class="tip">
+<strong>请勿在登录节点上运行智能体或模型。</strong>登录节点上的所有进程在累计使用 15 分钟 CPU 时间后都会被终止，并显示消息<code>CPU time limit exceeded</code>。请使用登录节点编辑文件、安装工具、移动数据和启动作业。
+        </div>
+<hr/>
+</div>
+<div class="col-12 section" id="first-time">
+<h1>首次配置</h1>
+<ol>
+<li><strong>在登录节点上打开终端：</strong>在 OnDemand 门户中，通过<em>集群</em>菜单下的 Shell 入口操作。运行<code>whoami</code>并记下你的集群用户名。</li>
+<li id="ssh-key"><strong>注册 SSH 密钥</strong>，以便从你的笔记本电脑终端（macOS 上的终端，Windows 上的 PowerShell）连接。在你的笔记本电脑上，如果没有 SSH 密钥，请创建一个，然后输出它的公钥内容：
+            <div class="formula" translate="no">ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 # skip if the file exists; a passphrase is optional
+cat ~/.ssh/id_ed25519.pub</div>
+            复制它输出的整行内容。（不带<code>.pub</code>的文件是你的私钥，绝对不能离开你的笔记本电脑。）在 OnDemand 终端中，将该行内容添加到<code>~/.ssh/authorized_keys</code>，用你自己的公钥替换示例中的内容：
+            <div class="formula" translate="no">mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... you@laptop' &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys</div>
+            在浏览器终端中，使用<code>Ctrl+Shift+V</code>（Mac 上使用<code>Cmd+V</code>）粘贴内容，并确保密钥保持为单独一行。
+          </li>
+<li id="ssh-config"><strong>添加 SSH 配置。</strong>在你的笔记本电脑上，将以下内容添加到<code>~/.ssh/config</code>（Windows 上为<code>C:\Users\you\.ssh\config</code>），替换为你自己的用户名：
+            <div class="formula" translate="no">Host cs2680
+    Hostname academ-acade-iL73aitWT6xF-c83014867702e61e.elb.us-east-1.amazonaws.com
+    User YOUR_USERNAME
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 30</div>
+            然后，从哈佛校内网络或 VPN 运行<code>ssh cs2680</code>。首次连接时，对主机密钥提示回答<code>yes</code>。如果出现登录节点的提示符，说明密钥配置成功；如果失败，请参考<a href="cluster.html#troubleshooting">故障排除</a>。
+          </li>
+<li><strong>安装 Claude Code</strong>，如果你打算在集群上运行它：
+            <div class="formula" translate="no">curl -fsSL https://claude.ai/install.sh | bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc &amp;&amp; source ~/.bashrc
+claude # sign in, then /exit</div>
+            通过 SSH 或在浏览器终端中，登录流程会给你一个需要粘贴回去的验证码；<a href="claude-code.html#login">Claude Code 页面</a>会逐步引导你完成操作。当你<a href="claude-code.html#export">归档会话文件</a>时，请包含集群上的<code>~/.claude/projects/</code>目录。
+          </li>
+</ol>
+<hr/>
+</div>
+<div class="col-12 section" id="interactive">
+<h1>交互式作业</h1>
+<p>在登录节点的终端中执行以下操作：</p>
+<div class="formula" translate="no">srun -p general -c 4 --mem=16G -t 2:00:00 --pty bash</div>
+<p>当提示符重新出现时，你就已经进入计算节点：在那里进行工作（例如运行<code>claude</code>），完成后执行<code>exit</code>退出。Slurm 会在节点空闲 10 分钟后将其关闭，因此作业在节点启动时可能需要等待约 4 分钟；在此期间<code>squeue -u $USER</code>会将作业状态显示为<code>CF</code>。如果你的连接断开，作业会终止；你可以启动一个新作业，然后使用<code>claude --continue</code>恢复之前的对话。如果你想在离开时让工作继续运行，请使用<a href="cluster.html#tmux">断开连接后仍可保留的会话</a>。</p>
+<div class="table-responsive"><table class="table table-bordered rubric-table">
+<tr>
+<th>参数标志</th>
+<th>含义</th>
+</tr>
+<tr>
+<td><code>-p general</code></td>
+<td>分区，即节点池：<code>general</code> 用于 CPU 工作，或使用<a href="cluster.html#gpu">GPU 分区</a>。</td>
+</tr>
+<tr>
+<td><code>-c 4</code></td>
+<td>CPU 核心数。4 核对于智能体来说已经足够；在 GPU 节点上可以申请 8 核。</td>
+</tr>
+<tr>
+<td><code>--mem=16G</code></td>
+<td>Slurm 为作业预留的内存。此处 Slurm 不会强制限制内存使用，因此请保持内存使用低于该值：超出限制可能会导致你的进程或相邻用户的进程在节点内存耗尽时被终止。</td>
+</tr>
+<tr>
+<td><code>-t 2:00:00</code></td>
+<td>时间限制，格式为<code>HH:MM:SS</code>，或使用<code>D-HH:MM:SS</code>表示一天或更长时间。作业在达到该时间限制时会结束。请务必设置该参数。</td>
+</tr>
+<tr>
+<td><code>--gres=gpu:&lt;type&gt;:1</code></td>
+<td>在 GPU 分区上申请一个 GPU。<a href="cluster.html#gpu">下方的表格</a>给出了每个分区的 GPU 类型。</td>
+</tr>
+<tr>
+<td><code>--pty bash</code></td>
+<td>为你在作业中提供一个 Shell。</td>
+</tr>
+</table></div>
+<hr/>
+</div>
+<div class="col-12 section" id="gpu">
+<h1>GPU（作业 4、作业 5 和期末项目）</h1>
+<p>学生可以使用这些分区。每个 GPU 节点配备一个 GPU。</p>
+<div class="table-responsive"><table class="table table-bordered rubric-table">
+<tr>
+<th>分区</th>
+<th>GPU</th>
+<th>节点</th>
+<th>最长作业时长</th>
+<th>申请参数</th>
+</tr>
+<tr>
+<td><code>gpu-g7-reserved</code></td>
+<td>RTX PRO 4500 Blackwell，32 GB</td>
+<td>8 核，约 30 GB 内存</td>
+<td>14 天</td>
+<td><code>srun -p gpu-g7-reserved --gres=gpu:rtxpro4500:1 -c 8 --mem=28G -t 4:00:00 --pty bash</code></td>
+</tr>
+<tr>
+<td><code>general</code></td>
+<td>无</td>
+<td>48 核，约 90 GB 内存</td>
+<td>3 天</td>
+<td><code>srun -p general -c 4 --mem=16G -t 2:00:00 --pty bash</code></td>
+</tr>
+</table></div>
+<p>申请参数列给出的是数小时的申请时长。作业最多可以申请对应分区的最长作业时长，例如在<code>gpu-g7-reserved</code> 分区上使用<code>-t 14-00:00:00</code>（14 天）。</p>
+<p><a href="../assignments/index.html#assignment-4">作业 4</a> 使用 RTX PRO 4500。集群上的其他 GPU 分区需要经过助教批准后，才能用于课程相关工作。</p>
+<p>在 GPU 作业中，<code>echo $CUDA_VISIBLE_DEVICES</code> 应该输出一个设备编号。如果没有任何输出，说明该作业没有分配 GPU：你忘记添加<code>--gres</code> 参数了。（<code>nvidia-smi</code> 无论是否分配 GPU 都会列出显卡信息，因此它无法帮你确认是否分配到了 GPU。）</p>
+<div class="subsection" id="serving">
+<h2>在 GPU 节点部署模型推理服务</h2>
+<p>模型服务器启动需要数分钟，并且会一直运行直到你手动停止，因此请在<a href="cluster.html#tmux">断开连接后仍可保留的会话</a>中后台运行它，并将输出保存到日志文件中。从登录节点执行以下操作：</p>
+<div class="formula" translate="no">sbatch -p gpu-g7-reserved --gres=gpu:rtxpro4500:1 -c 8 --mem=28G -t 4:00:00 -J work -o /dev/null --wrap 'screen -dmS work; while screen -ls work | grep -q "\.work"; do sleep 30; done'
+squeue -u $USER --name=work # wait for state R, and note the JOBID and the NODELIST
+srun --jobid=&lt;JOBID&gt; --overlap --pty screen -r work</div>
+<p>然后，在 GPU 节点的 screen 会话中，使用 API 密钥启动服务器（你的作业会提供对应命令），例如：</p>
+<div class="formula" translate="no">(umask 077; [ -f ~/serve.key ] || openssl rand -hex 16 &gt; ~/serve.key) # a password for your server, once
+python -m sglang.launch_server ... --host 0.0.0.0 --port 30000 --api-key $(cat ~/serve.key) &gt; server.log 2&gt;&amp;1 &amp;
+tail -f server.log # Ctrl-c stops watching; the server keeps running</div>
+<ul>
+<li><strong>务必设置 API 密钥。</strong><code>--host 0.0.0.0</code> 会让集群上的所有人都能访问你的服务器，而 API 密钥可以防止其他人占用你的 GPU。</li>
+<li><strong>不要将模型权重存放在你的主目录中。</strong>使用作业提供的副本，或将权重存放在<code>/scratch/$USER</code>（设置<code>export HF_HOME=/scratch/$USER/hf</code>），并在加载前将它们复制到节点的本地磁盘<code>/local_scratch/$USER</code>，这比从<code>/scratch</code> 加载要快得多。</li>
+<li><strong>使用你的作业提供的环境。</strong>否则，请在你的主目录的虚拟环境中安装推理引擎，该虚拟环境对所有节点都可见。</li>
+</ul>
+</div>
+<div class="subsection" id="tunnel">
+<h2>从其他机器访问服务</h2>
+<p>计算节点无法从集群外部直接访问，因此你需要通过登录节点使用<strong>SSH 隧道</strong>转发本地端口。在需要访问服务器的机器上（该机器必须连接哈佛校内网络或 VPN，并且配置了<a href="cluster.html#ssh-config"><code>cs2680</code> 配置</a>；如果是 CloudLab 或 AWS 机器，请参考<a href="cluster.html#cloudlab-aws">下文</a>），使用从<code>squeue</code> 获取的节点名运行以下命令，并保持终端打开：</p>
+<div class="formula" translate="no">ssh -N -L 30000:&lt;node-name&gt;:30000 cs2680</div>
+<p>在第二个终端中，运行<code>curl -s -H "Authorization: Bearer $(ssh cs2680 cat serve.key)" localhost:30000/v1/models</code>，该命令应该会列出模型。隧道会在作业结束时停止工作，因此你需要为每个新作业打开新的隧道。</p>
+</div>
+<div class="subsection" id="cloudlab-aws">
+<h2>从 CloudLab 或 AWS 访问集群</h2>
+<p>登录节点仅能通过哈佛校内网络和<a href="https://www.huit.harvard.edu/vpn" rel="noopener" target="_blank">哈佛大学 VPN</a> 访问，因此 CloudLab 或 AWS 机器无法自行运行<code>ssh cs2680</code> 或打开上述隧道。如果你的智能体运行在这类机器上（作业 4 中可能会遇到这种情况），可以通过以下两种方式之一访问你的服务器：</p>
+<ol>
+<li><strong>让该机器连接 VPN。</strong>在该机器上安装 HUIT VPN 页面指定的 VPN 客户端（Cisco AnyConnect），并按照 HUIT 的说明进行连接。然后在该机器上创建 SSH 密钥，按照<a href="cluster.html#ssh-key">密钥配置步骤</a>注册密钥，并添加<a href="cluster.html#ssh-config"><code>cs2680</code> 配置</a>。之后本页面和作业页面上的命令都可以在该机器上直接运行。但是，如果 VPN 客户端将该机器的所有流量都通过哈佛网络转发，你自己到该机器的 SSH 连接可能会在 VPN 连接建立后断开；第二种方法可以避免这个问题。</li>
+<li><strong>由连接 VPN 的机器维护隧道</strong>，通常使用你的笔记本电脑。笔记本电脑通过登录节点将端口转发到 GPU 节点（如上文所述），然后通过第二条 SSH 连接将该端口从笔记本电脑转发到 CloudLab 或 AWS 机器。该方法不需要在 CloudLab 或 AWS 机器上安装任何东西，但所有模型调用都会经过笔记本电脑，因此在整个运行过程中笔记本电脑必须保持唤醒状态并连接 VPN。</li>
+</ol>
+<p>第二种方法需要三个步骤。首先，在 CloudLab 或 AWS 机器上，允许其 SSH 服务器将转发的端口绑定到 Docker 网桥地址。默认情况下，SSH 服务器会将客户端转发的所有端口绑定到<code>127.0.0.1</code>，而容器无法访问该地址：</p>
+<div class="formula" translate="no">echo 'GatewayPorts clientspecified' | sudo tee /etc/ssh/sshd_config.d/cs2680-tunnel.conf
+sudo systemctl reload ssh || sudo systemctl reload sshd
+sudo sshd -T | grep -i gatewayports # should print: gatewayports clientspecified
+docker network inspect bridge -f '{{(index .IPAM.Config 0).Gateway}}' # the bridge address, usually 172.17.0.1; use yours in place of it below</div>
+<p><code>clientspecified</code> 会让转发的端口仅绑定到客户端指定的地址。（如果设置为<code>yes</code>，端口会绑定到所有地址，这会将你的服务器端口暴露在公网上。）</p>
+<p>其次，在你的笔记本电脑上，使用从<code>squeue</code> 获取的节点名，以及你 SSH 配置中 CloudLab 或 AWS 机器的名称替换<code>agentbox</code>，在各自独立的终端中运行每一行命令，并保持两个终端都打开：</p>
+<div class="formula" translate="no">ssh -N -o ExitOnForwardFailure=yes -L 30000:&lt;node-name&gt;:30000 cs2680
+ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -R 172.17.0.1:30000:127.0.0.1:30000 agentbox</div>
+<p>第一行命令就是上文提到的隧道。第二行命令让 CloudLab 或 AWS 机器的 Docker 网桥地址上的 30000 端口指向笔记本电脑的 30000 端口，进而连接到你的服务器。当你的服务器作业结束后，重新运行第一条命令连接到下一个作业的节点即可；第二条命令可以保持打开状态。</p>
+<p>第三，在 CloudLab 或 AWS 机器上，你的服务器现在位于 <code>http://172.17.0.1:30000</code>，也就是作业 4 页面指向运行框架的地址，所以跳过该页面自带的 <code>ssh -L</code> 行。那台机器同样无法通过 <code>ssh cs2680</code> 读取你的服务器密钥，所以从笔记本电脑把密钥复制过去（<code>scp -3</code> 会通过笔记本电脑在两台远程机器之间传输文件），用该文件替换页面中的 <code>ssh cs2680 cat a4/serve.key</code>：</p>
+<div class="formula" translate="no">scp -3 cs2680:a4/serve.key agentbox:a4-serve.key # on the laptop
+export CS2680_API_KEY=$(cat ~/a4-serve.key) # on the CloudLab or AWS machine
+curl -s -H "Authorization: Bearer $CS2680_API_KEY" 172.17.0.1:30000/v1/models # should list the model</div>
+<p>两台机器之间的所有其他复制操作也遵循相同规则。入门代码的 <code>README.md</code> 会将你提交内容里的 <code>engine/</code> 文件复制到集群上的 <code>~/a4/engine</code>，并在你打包提交前复制回来；这些复制操作也要在笔记本电脑上执行，用 CloudLab 或 AWS 机器上你的课程仓库路径替换 <code>&lt;repo&gt;</code>：</p>
+<div class="formula" translate="no">scp -3 agentbox:&lt;repo&gt;/assignment4/starter_code/engine/engine.json agentbox:&lt;repo&gt;/assignment4/starter_code/engine/launch.sh cs2680:a4/engine/ # to the cluster
+scp -3 -r 'cs2680:a4/engine/*' agentbox:&lt;repo&gt;/assignment4/starter_code/engine/ # back to the repository</div>
+</div>
+<hr/>
+</div>
+<div class="col-12 section" id="tmux">
+<h1>断开连接后保持会话运行</h1>
+<p>当你的连接断开时，<code>srun --pty</code> 启动的 shell 会随其所属作业一同终止。为了让工作持续运行，启动一个持有 <code>screen</code> 会话的作业并接入它。（计算节点上装有 <code>screen</code> 但没有 <code>tmux</code>。）从登录节点执行：</p>
+<div class="formula" translate="no">sbatch -p general -c 4 --mem=16G -t 4:00:00 -J work -o /dev/null --wrap 'screen -dmS work; while screen -ls work | grep -q "\.work"; do sleep 30; done'
+squeue -u $USER --name=work # wait for state R, and note the JOBID
+srun --jobid=&lt;JOBID&gt; --overlap --pty screen -r work</div>
+<p>如果使用 GPU，请从第一行的 <a href="cluster.html#gpu">GPU 表格</a> 中选取分区和 <code>--gres</code> 参数。在该会话中：</p>
+<ul>
+<li><code>Ctrl-a d</code> 可以断开会话连接。你启动的所有进程都会继续运行，而上面的第三行命令可以从任意登录 shell 重新接入该会话。</li>
+<li><code>Ctrl-a c</code> 会在会话中打开另一个窗口，例如用来查看日志；<code>Ctrl-a n</code> 可以在多个窗口之间切换。</li>
+<li>在最后一个窗口中执行 <code>exit</code> 会终止会话，同时终止对应的作业。作业到达时间限制时也会结束，无论当时正在运行什么。</li>
+</ul>
+<hr/>
+</div>
+<div class="col-12 section" id="compute-ssh">
+<h1>可选：直接通过 SSH 连接计算节点</h1>
+<p>要直接从你的笔记本电脑接入 CPU 作业，例如在 VS Code 的 Remote-SSH 中运行该作业而不是在登录节点上运行，请在 <code>~/.ssh/config</code> 的 <code>cs2680</code> 条目下方添加以下内容：</p>
+<div class="formula" translate="no">Host cs2680-cpu
+    Hostname academ-acade-iL73aitWT6xF-c83014867702e61e.elb.us-east-1.amazonaws.com
+    User YOUR_USERNAME
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    HostKeyAlias cs2680-cpu
+    ProxyCommand ssh -q cs2680 exec /shared/courseSharedFolders/176914outer/176914/cpu-tunnel.sh cpu</div>
+<p>之后执行 <code>ssh cs2680-cpu</code> 就会在 <code>general</code> 分区启动一个作业（4 核、16 GB 内存、4 小时时长）并连接到它。对于 VS Code，请在其设置中配置 <code>"remote.SSH.connectTimeout": 600</code>，因为节点启动可能需要数分钟。每一次连接都会创建一个新作业，所以请检查 <code>squeue -u $USER</code>，并用 <code>scancel</code> 取消你不再使用的作业。</p>
+<!-- TODO: a cs2680-gpu alias once cpu-tunnel.sh's gpu mode asks for a partition students can use (it names gpu-cs2680, which admits only admins since 2026-10) -->
+<hr/>
+</div>
+<div class="col-12 section" id="batch">
+<h1>无人值守运行</h1>
+<p>对于不需要你实时监控的工作，编写一个批处理脚本，例如 <code>run.sh</code>：</p>
+<div class="formula" translate="no">#!/bin/bash
+#SBATCH -p general
+#SBATCH -c 4
+#SBATCH --mem=16G
+#SBATCH -t 2:00:00
+#SBATCH -J analysis
+#SBATCH -o logs/%x-%j.out
+
+source ~/venv/bin/activate
+python3 analyze.py --in /scratch/$USER/data --out /scratch/$USER/results</div>
+<p>然后在同一目录下执行 <code>mkdir -p logs</code> 和 <code>sbatch run.sh</code>。<code>sbatch</code> 会打印作业 ID 并立即返回；输出内容会写入 <code>logs/analysis-&lt;jobid&gt;.out</code>。Slurm 不会自动创建 <code>logs/</code> 目录，无法打开日志文件的作业会立刻失败。任何需要 Docker 的程序，比如作业 3 和作业 4 的运行框架，都不能在该集群上运行。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="files">
+<h1>文件与存储</h1>
+<div class="table-responsive"><table class="table table-bordered rubric-table">
+<tr>
+<th>位置</th>
+<th>可存放的内容</th>
+</tr>
+<tr>
+<td><code>~</code>（你的主目录）</td>
+<td>代码、配置文件和已安装的工具。所有节点都能访问该目录。</td>
+</tr>
+<tr>
+<td><code>/scratch/$USER</code></td>
+<td>大文件：模型权重、数据集、结果。仅你本人可访问，所有节点都能看到该目录。</td>
+</tr>
+<tr>
+<td><code>~/176914</code></td>
+<td>课程文件夹，包含课程提供的所有内容。只读权限。</td>
+</tr>
+<tr>
+<td>计算节点上的 <code>/local_scratch/$USER</code></td>
+<td>运行中作业的高速存储空间，位于节点自身的 NVMe 磁盘上（约 400 GB 可用空间）。2026 年 10 月 29 日集群变更后启动的节点才有该目录。只有当 <code>ls -ld /local_scratch/$USER</code> 显示你是所有者时才能使用它。之后执行 <code>chmod 700 /local_scratch/$USER</code>，确保只有你本人可以读取该目录。如果该文件夹不存在或所有者是其他人，请使用 <code>/var/tmp</code> 并告知课程工作人员。该目录下的文件不会在作业结束时被删除，它们会保留到节点关机为止，并且会占用该节点上其他用户作业也在使用的磁盘空间，所以请在结束作业前删除这些文件。</td>
+</tr>
+<tr>
+<td>计算节点上的 <code>/tmp</code> 和 <code>/var/tmp</code></td>
+<td>运行中作业的临时存储空间，位于节点容量较小的根磁盘上（约 66 GB 可用空间），该节点上的所有作业共享该磁盘。如果节点有 <code>/local_scratch/$USER</code>，请将大文件存放在那里。该目录下的文件不会在作业结束时被删除，它们会保留到节点关机为止，并且会占用该节点下一位用户的磁盘空间，所以请在结束作业前删除这些文件。</td>
+</tr>
+</table></div>
+<p>使用 git 传输代码。其他文件可以从你的笔记本电脑通过 <code>rsync</code> 传输（请先创建目标目录），在没有 <code>rsync</code> 的 Windows 系统上可以使用 <code>scp</code>：</p>
+<div class="formula" translate="no">ssh cs2680 mkdir -p /scratch/YOUR_USERNAME/data
+rsync -av ./data/ cs2680:/scratch/YOUR_USERNAME/data/ # upload
+rsync -av cs2680:/scratch/YOUR_USERNAME/results/ ./results/ # download</div>
+<hr/>
+</div>
+<div class="col-12 section" id="etiquette">
+<h1>共享集群</h1>
+<p>整个班级共享这些节点，课程会为每一个 GPU 小时付费，并且没有设置单学生使用上限。我们可能会取消占用资源远超其合理份额的作业，尤其是在截止日期之前。</p>
+<ul>
+<li>请根据你的实际需求申请资源，并通过 <code>-t</code> 参数为每个作业设置时间限制。</li>
+<li>当你停止工作时请结束作业（执行 <code>exit</code>，或运行 <code>scancel &lt;jobid&gt;</code>）。处于空闲状态的作业仍然会占用节点资源。请先删除你存放在 <code>/local_scratch/$USER</code> 和 <code>/var/tmp</code> 中的文件。对于作业 4，请运行 <code>bash $A4/bin/cleanup.sh</code>。</li>
+<li>仅将登录节点用于轻量工作。</li>
+</ul>
+<hr/>
+</div>
+<div class="col-12 section" id="commands">
+<h1>命令参考</h1>
+<div class="table-responsive"><table class="table table-bordered rubric-table">
+<tr>
+<th>命令</th>
+<th>功能说明</th>
+</tr>
+<tr>
+<td><code>squeue -u $USER</code></td>
+<td>列出你的所有作业，包含作业 ID、状态（<code>PD</code> 表示等待中，<code>CF</code> 表示节点正在启动，<code>R</code> 表示运行中）、已使用时长、所在节点，以及作业等待的原因。</td>
+</tr>
+<tr>
+<td><code>sinfo -p &lt;partition&gt;</code></td>
+<td>列出分区中的节点状态：<code>idle</code> 表示空闲可用，<code>idle~</code> 表示已关机，<code>alloc</code> 或 <code>mix</code> 表示正在使用，<code>#</code> 表示正在启动，<code>down</code> 或 <code>drain</code> 表示不可用。</td>
+</tr>
+<tr>
+<td><code>scancel &lt;jobid&gt;</code></td>
+<td>终止一个作业。</td>
+</tr>
+<tr>
+<td><code>sacct -j &lt;jobid&gt; --format=JobID,State,Elapsed,ExitCode</code></td>
+<td>查看已完成作业的运行情况；<code>TIMEOUT</code> 表示该作业达到了时间限制。</td>
+</tr>
+<tr>
+<td><code>hostname</code></td>
+<td>查看你当前处于登录节点还是计算节点。</td>
+</tr>
+</table></div>
+<hr/>
+</div>
+<div class="col-12 section" id="troubleshooting">
+<h1>故障排查</h1>
+<div class="table-responsive"><table class="table table-bordered rubric-table">
+<tr>
+<th>故障现象</th>
+<th>原因与修复方案</th>
+</tr>
+<tr>
+<td><code>ssh cs2680</code> 挂起或超时。</td>
+<td>你没有连接到哈佛校园网络。请连接哈佛大学 VPN，或使用 OnDemand 门户。如果从 CloudLab 或 AWS 机器访问，请参阅 <a href="cluster.html#cloudlab-aws">从 CloudLab 或 AWS 访问集群</a>。</td>
+</tr>
+<tr>
+<td>出现 <code>Permission denied (publickey)</code> 错误，或 SSH 要求输入密码。</td>
+<td>集群没有你的公钥，或者公钥被拆分成了多行。在 OnDemand 终端中，将 <code>cat ~/.ssh/authorized_keys</code> 的输出与你笔记本电脑上的 <code>~/.ssh/id_ed25519.pub</code> 文件内容进行对比，然后重新执行 <a href="cluster.html#ssh-key">密钥配置步骤</a>，包括那两行 <code>chmod</code> 命令。</td>
+</tr>
+<tr>
+<td>作业等待数分钟，或始终无法启动。</td>
+<td>等待数分钟（状态为 <code>CF</code>）属于节点正常启动过程。如果等待时间更长，执行 <code>squeue -u $USER</code> 可以查看原因：通常是你申请的资源超过了单个节点的可用上限。请将你使用的参数与 <a href="cluster.html#gpu">分区表格</a> 进行对比。</td>
+</tr>
+<tr>
+<td>出现 <code>Invalid partition</code> 错误，或提示 <code>not permitted to use this partition</code>。</td>
+<td>你输入了拼写错误的分区名，或者该分区是学生无法使用的分区。请使用 <a href="cluster.html#gpu">分区表格</a> 中列出的分区。</td>
+</tr>
+<tr>
+<td>出现 <code>CPU time limit exceeded</code> 错误，或程序在登录节点上被终止。</td>
+<td>触发了登录节点的 15 分钟 CPU 时长限制。请在作业中运行该程序。</td>
+</tr>
+<tr>
+<td>作业中的程序被终止且没有任何提示信息。</td>
+<td>执行 <code>sacct -j &lt;jobid&gt;</code>：如果结果显示 <code>TIMEOUT</code>，说明作业达到了时间限制。否则大概率是节点内存耗尽；请申请更多 <code>--mem</code> 内存，同时优化程序减少内存占用。</td>
+</tr>
+<tr>
+<td><code>claude: command not found</code>.</td>
+<td><a href="cluster.html#first-time">首次配置</a> 中的 <code>export PATH</code> 行没有写入 <code>~/.bashrc</code> 文件。</td>
+</tr>
+<tr>
+<td>VS Code Remote-SSH 持续断开连接。</td>
+<td>它运行在登录节点上并触发了 CPU 时长限制。请改为连接 <a href="cluster.html#compute-ssh"><code>cs2680-cpu</code></a>。</td>
+</tr>
+<tr>
+<td><code>ssh cs2680-cpu</code> 挂起。</td>
+<td>请先确认 <code>ssh cs2680</code> 可以正常工作，然后执行 <code>ssh cs2680 /shared/courseSharedFolders/176914outer/176914/cpu-tunnel.sh cpu</code> 查看 <code>ProxyCommand</code> 隐藏的错误信息。节点启动过程中等待数分钟属于正常情况。</td>
+</tr>
+<tr>
+<td>下载模型时提示磁盘空间不足。</td>
+<td>你的主目录已满，通常是因为 <code>~/.cache/huggingface</code> 占用了大量空间。请将模型权重存放在 <code>/scratch/$USER</code> 目录下。</td>
+</tr>
+<tr>
+<td>其他问题。</td>
+<td>请将对应的命令、作业 ID 和错误信息带到答疑时间或课程论坛中反馈。</td>
+</tr>
+</table></div>
+<hr/>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

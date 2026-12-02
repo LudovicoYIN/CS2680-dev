@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统“高效智能体系统：调度与前缀缓存”会议阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：高效智能体系统：调度与前缀缓存" property="og:title"/>
+<meta content="CS2680 现代 AI 系统“高效智能体系统：调度与前缀缓存”会议阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：高效智能体系统：调度与前缀缓存</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/nov-30.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" id="nov-30">
+<h2><span class="reading-date">11 月 30 日</span> 高效智能体系统：调度与前缀缓存</h2>
+<p>本次会议探讨当推理服务的处理单元是智能体程序而非独立请求时会发生哪些变化：首先对工作负载进行测量与重放，之后暴露工作流结构，对完整程序进行调度，并跨其执行图做优化。</p>
+<p>前缀缓存复用是本次会议的另一部分内容：识别共享词元片段，存放其 KV 状态，并选择需要保留的内容。调度与缓存共同为作业 4 中的推理服务工作做准备。</p>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">工作负载、轨迹与评估</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.26297" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体 AI 工作负载</strong></a><span class="reading-subtitle">智能体 AI 工作负载特征</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 面向智能体的系统设计一直基于一项关于工作负载的假设：长提示词、不断增长的上下文、预填充密集型执行。该假设来自对智能体运行逻辑的推导，而非来自智能体实际运行的轨迹。</p>
+<p><strong>问题。</strong> 针对错误的工作负载形态设计调度器或缓存策略会浪费大量精力。智能体推理服务是预填充受限还是解码受限，以及状态是按请求隔离还是按会话隔离，会直接决定哪种机制能带来收益，而这两个问题都无法通过直观检查得出结论。</p>
+<p><strong>核心思路。</strong> 对 ReAct 风格的智能体进行端到端插桩，覆盖五个基准测试，从模型推理服务侧和工具执行侧同时收集轨迹，而非仅测量孤立的模型调用。</p>
+<p><strong>研究发现。</strong> 在有效的上下文缓存支持下，大部分输入词元会在多轮交互中被复用，这使得执行过程以解码为主，并依赖长期留存的 KV 缓存状态。工具使用也遵循时间模式：在行动轨迹早期以读取和探索操作为主，后期转向执行和写入操作。</p>
+<p><strong>重要原因。</strong> 每一项发现都会重新定向设计决策。以解码为主的执行会将瓶颈转移到内存带宽，长期留存的会话状态让缓存保留成为调度的核心考量，而工具使用的阶段结构是调度器可以提前预判的特征。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.15127" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体工作负载特征分析</strong></a><span class="reading-subtitle">从大语言模型推理到智能体工作负载：特征分析及其对推理服务系统的启示</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 推理服务研究通常每次只测量一次模型调用：预填充提示词、解码响应，报告首词元延迟和吞吐量。智能体应用会将这些调用与工具、沙箱和检索操作交错执行。</p>
+<p><strong>问题。</strong> 适用于单次推理的假设在这种交错执行场景下不再成立，除非对智能体做端到端插桩，否则你无法判断哪些假设被打破，以及打破的程度。</p>
+<p><strong>核心思路。</strong> AgentSysBench 整合了十个具有代表性的智能体应用，搭配统一的端到端插桩和生产环境轨迹，随后针对每个测量得到的瓶颈，在推理服务系统中实施对应的优化干预。</p>
+<p><strong>研究发现。</strong> 在 10 个应用中有 5 个的延迟由非大语言模型组件主导，沙箱工作集的峰值达到每个会话 28 GB，组件延迟的差异最高可达 32 倍。四项设计探索分别将任务延迟降低了 29%-40%，将通信感知放置的性能提升最高达 4.5 倍，将状态内存占用降低 4.6 倍，并消除了 35.2% 的冗余搜索调用。</p>
+<p><strong>重要原因。</strong> 每一项特性都推翻了你原本会从普通请求推理服务中沿用的假设，因此它能告诉你系统栈中哪些部分值得重新设计。请重点阅读文末的四项设计探索，它们正是本次会议要讨论的核心议程。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.30560" rel="noopener noreferrer" target="_blank"><strong class="reading-name">TraceLab</strong></a><span class="reading-subtitle">面向大语言模型推理服务的编码智能体工作负载特征分析</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 推理服务研究大多测量对话流量：短提示词、长输出，且请求之间相互独立。生产环境栈中的缓存和调度策略都是针对这种形态调优的。</p>
+<p><strong>问题。</strong> 编码智能体的运行特征完全不符合上述形态。它会运行长时间的自主循环，发送长上下文以生成短输出，并发出重尾分布的工具调用，因此针对对话流量调优的策略适配的是完全错误的分布。</p>
+<p><strong>核心思路。</strong> 发布包含约 4300 个 Claude Code 和 Codex 会话的轨迹，涵盖约 350000 次模型步骤和 430000 次工具调用，同时配套提供轨迹收集流水线和分析代码。</p>
+<p><strong>研究发现。</strong> 编码智能体会话具有长时间自主循环、长上下文搭配短输出、多样的重尾工具调用，以及高但非完美的前缀缓存命中率。</p>
+<p><strong>重要原因。</strong> 它是一份可复用的实际产物而非空泛的论述。你可以基于真实的智能体会话自行开展仿真和缓存策略实验，而命中率中未达完美的部分，正是缓存策略仍有优化空间的地方。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.16824" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CacheWise</strong></a><span class="reading-subtitle">理解工作负载并优化 KV 缓存管理以高效部署并提供大语言模型编码智能体服务</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 推理引擎按前缀缓存 KV 块，并在内存压力下将其驱逐。vLLM 的自动前缀缓存采用最近最少使用顺序进行驱逐，该策略假设一旦请求进入空闲状态，其对应的缓存块就不再有用。</p>
+<p><strong>问题。</strong> 编码智能体会话在每次工具调用时都会进入空闲状态，恢复运行后又需要相同的前缀，因此按访问时间排序的驱逐策略会丢弃即将被复用的块。长时间运行的会话会持续产生 KV 内存压力，而传统策略无法妥善处理这种情况。</p>
+<p><strong>核心思路。</strong> 先测量编码智能体的 KV 复用模式，再基于测量结果进行设计：结合前缀感知调度和复用感知驱逐，由工具调用元数据的轻量预测驱动，在 vLLM 中实现。</p>
+<p><strong>研究发现。</strong> 在收集到的编码智能体轨迹上，与传统缓存管理相比，CacheWise 将 KV 缓存驱逐次数降低了 2-2.6 倍，智能体会话的总完成时间最高提升了 3.5 倍。</p>
+<p><strong>重要原因。</strong> 它是驱逐顺序应当遵循预测复用性而非访问时间的具体实证案例，同时证明这类预测可以来自请求附带的已有元数据，无需依赖模型本身。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.04458" rel="noopener noreferrer" target="_blank"><strong class="reading-name">架构启示</strong></a><span class="reading-subtitle">智能体 AI 工作流的架构启示</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> GPU 服务器被配置为统一单元，CPU 与加速器的比例固定，针对能让加速器保持高负载的工作负载设计。以往的推理部署分析都是基于该假设开展的。</p>
+<p><strong>问题。</strong> 智能体请求会被拆分为大语言模型调用、工具和编排逻辑，这些组件会反复跨 CPU-GPU 边界交互。这使得 CPU 处于关键路径上，并且在突发负载下会同时造成 CPU 和 GPU 容量的闲置。</p>
+<p><strong>核心思路。</strong> 基于微软 Azure 生产数据和开源框架对智能体工作流进行特征分析，将耗时和闲置容量归因到工作流的各个片段，而非仅归因于模型调用本身。</p>
+<p><strong>研究发现。</strong> 该研究发现主机侧的编排和工具会让 CPU 处于关键路径，突发执行会同时造成 CPU 和 GPU 容量闲置，同构的 CPU 配置与异构的软件角色不匹配，核心共享会降低局部性。Agora 在保留智能体尾部延迟的同时提升了利用率和服务器吞吐量。</p>
+<p><strong>重要原因。</strong> 它为你提供了一套术语体系，用来区分调度器可以修复的低效问题，和内嵌在统一服务器架构中的固有低效问题。后者属于资源配置层面的问题，再多的批处理调优都无法解决。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.20370" rel="noopener noreferrer" target="_blank"><strong class="reading-name">XPerf</strong></a><span class="reading-subtitle">使用 XPerf 对面向智能体 AI 工作负载的大语言模型推理服务系统进行基准测试</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体应用是非确定性程序，其后续模型调用依赖于之前的生成结果和工具返回结果。传统的推理服务基准测试可以重放固定的提示词列表，但该列表已经无法描述生成它的原始应用的实际特征。</p>
+<p><strong>问题。</strong> 对比不同推理服务系统需要可复现的工作负载，同时不能抹去让智能体流量区别于对话流量的依赖关系、分支逻辑和时序特征。重新运行真实应用会改变轨迹，而独立重放各个请求又会改变工作负载的原有形态。</p>
+<p><strong>核心思路。</strong> XPerf 收集、合成并重放非确定性智能体应用的轨迹，同时保留用于测试推理服务栈所需的全部结构。该工具发布版本包含八个应用，支持基于已记录执行过程开展受控实验。</p>
+<p><strong>研究发现。</strong> 评估结果表明其重放的准确性足以支持对比性能分析，同时证明该框架可作为调试推理服务行为、研究智能体工作负载下缩放规律的工具。</p>
+<p><strong>重要原因。</strong> 它将工作负载特征分析与实际实验关联起来。本组中的轨迹向你展示了类生产智能体流量的实际形态；XPerf 提供了一种方式，可以足够精确地复现这类流量，从而对比不同系统的性能并解释它们的性能差异来源。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.03741" rel="noopener noreferrer" target="_blank"><strong class="reading-name">何时拆分部署能带来收益</strong></a><span class="reading-subtitle">拆分部署何时能带来收益？面向智能体大语言模型推理的预填充-解码-注意力-前馈网络专业化仿真</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 拆分部署并提供服务将预填充和解码放在不同的机器上，让每个阶段都获得与其瓶颈（预填充的计算能力、解码的内存带宽）匹配的硬件。基于相同的逻辑，业界还提出了进一步拆分，将注意力操作与前馈网络分离的方案。</p>
+<p><strong>问题。</strong> 拆分部署能否带来收益取决于流量特征，而通常要验证这一点需要搭建每种配置并实际测量。智能体请求与对话请求不同：上下文会在多轮交互中不断累积，因此预填充工作量与解码工作量的比例会发生动态变化。</p>
+<p><strong>核心思路。</strong> 在量化、并行化与异构加速器选择的全范围内模拟预填充-解码以及四向预填充-解码-注意力-前馈网络的专业化分工，再将其与统一执行模式进行对比。</p>
+<p><strong>研究发现。</strong> 模拟结果显示，在当前GPU上，预填充-解码解耦相比统一部署并提供服务的模式，吞吐量最高可提升75%。在定制NPU上，四向拆分是所有评估模型中表现最稳定、收益最高的配置。</p>
+<p><strong>研究意义。</strong> 该结果表明硬件专业化的选择同时取决于工作负载与设备假设。它解释了为什么不能脱离流量特征评估架构，同时也说明针对定制NPU的性能预测不能等同于实测的生产环境性能。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">将工作流暴露给模型推理服务层</th>
+</tr>
+<tr>
+<td><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">复合AI系统</strong></a><span class="reading-subtitle">从模型到复合AI系统的转变</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 截至2024年，许多任务上的最优结果不再来自单次模型调用，而是来自一套组合系统：检索器、多次模型调用、工具调用以及将它们整合在一起的控制逻辑。相关实践的发展已经领先于对应的术语体系。</p>
+<p><strong>问题。</strong> 如果将模型本身视为整个系统，关键的工程细节就会被掩盖。如果你测量和调优的唯一单元是单次前向传播，就无法对流水线的质量、延迟和成本进行推理——这些指标由调用的组合方式决定。</p>
+<p><strong>核心思路。</strong> 明确定义设计单元。复合AI系统将模型作为组件，同时包含检索、工具和控制流；核心论点是近期的性能提升来自这种组合，因此设计、优化和运维工作应当在系统层面而非模型层面开展。</p>
+<p><strong>研究意义。</strong> 它划定了系统边界，Parrot和SGLang正是在此边界上实现了显式定义与可优化性。一旦设计单元从单次调用变为完整程序，调度器就可以获知调用之间的依赖关系，而DSPy、LangChain和LangGraph都是构建在该边界之上的框架。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/osdi24/presentation/lin-chaofan" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Parrot</strong></a><span class="reading-subtitle">基于语义变量的LLM应用高效部署并提供服务</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> LLM应用几乎不会只发起一次调用。聊天智能体、Map-Reduce摘要生成器和多智能体流水线都会发起大量调用，这些调用的输入依赖于之前的输出，而每个调用都会作为独立请求发送到推理服务系统。</p>
+<p><strong>问题。</strong> 公开的补全API隐藏了这种依赖结构。只能看到孤立请求的调度器只能针对单请求延迟进行优化，而这是错误的优化目标：它会快速完成中间调用，但应用程序实际在等待一条调度器完全无法感知的调用链。</p>
+<p><strong>核心思路。</strong> 语义变量对请求的输入和输出进行标注，这样运行时就可以重建单个应用所有调用之间的依赖图，并基于该图进行调度，优化端到端延迟而非单请求延迟。</p>
+<p><strong>研究发现。</strong> 在所有评估的应用模式下，Parrot相比请求级推理服务基线，端到端性能最高可提升一个数量级。</p>
+<p><strong>研究意义。</strong> 它点明了整个智能体推理服务模块的核心接口问题：应用程序需要声明多少结构，推理服务系统才能基于这些信息开展有效的优化？一旦依赖图可见，前缀共享、批处理和优先级调度就不再只能以单个请求为目标。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.25899" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Pythia</strong></a><span class="reading-subtitle">利用工作流可预测性实现面向智能体的高效LLM推理服务</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 为聊天场景构建的推理引擎将每个请求视为独立请求，并尝试通过前缀缓存事后实现复用——前缀缓存的逻辑是期望下一个到达的请求与仍驻留内存的内容共享前缀。</p>
+<p><strong>问题。</strong> 将结构化的智能体流量当作通用请求处理，会导致引擎无法预判复用机会、长上下文竞争，或是工作流不同阶段的需求变化。</p>
+<p><strong>核心思路。</strong> 智能体工作流是可预测的，因此允许应用程序声明它接下来要执行的操作。应用程序通过推理服务层的小型接口暴露工作流语义，调度器直接利用该声明信息，而非从请求流中推断结构。</p>
+<p><strong>研究发现。</strong> 来自智能体推理服务平台和内部编程助手的生产轨迹显示，前缀缓存命中率很低，长上下文请求引发严重竞争，且缩放策略不合理导致大量排队。Pythia相比所有评估的推理服务基线，在吞吐量和作业完成时间上都有提升。</p>
+<p><strong>研究意义。</strong> 可以将它与Parrot对照阅读，了解声明接口可以做到多薄仍能带来收益。它也提供了本模块后续内容所基于的实测数据：聊天时代前缀缓存所依赖的跨调用复用，在智能体轨迹中并不存在。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.02942" rel="noopener noreferrer" target="_blank"><strong class="reading-name">工作流感知型推理服务</strong></a><span class="reading-subtitle">面向智能体应用的工作流感知推理服务层</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体应用运行在两个它无法控制的层之间：上层是表达工作流的框架，下层是执行单次调用的一个或多个推理引擎。每个步骤由哪个模型、哪个后端处理，通常由静态配置决定。</p>
+<p><strong>问题。</strong> 这些选择会在整个工作流中相互影响，且在运行过程中发生变化。一个节点的最优模型取决于后续节点的需求，最优后端取决于步骤之间不断变化的负载，而在每次调用时重新求解分配问题会让优化逻辑进入请求关键路径。</p>
+<p><strong>核心思路。</strong> Dyserve在框架和引擎之间插入一个中间层，为每个工作流求解一个整数线性规划问题，在异构资源池中为有向无环图的每个节点选择模型、验证器和后端。该程序会在请求准入阶段针对多个负载压力等级预先求解，因此当负载发生变化时，系统可以重定向工作流中尚未执行的后缀部分，而无需重新运行求解器。</p>
+<p><strong>研究发现。</strong> 在LiveCodeBench、GAIA、ComplexFuncBench和SWE-bench数据集上，Dyserve的准确率比最优对比基线高出3-10个百分点，同时延迟降低1.1-6.8倍。其准入阶段的编译操作在p95分位下每个请求耗时不到60毫秒。</p>
+<p><strong>研究意义。</strong> 阅读本文可以了解应用程序需要暴露多少结构才能让上述求解成为可能。它也展示了预计算的价值：昂贵的决策在准入阶段只执行一次，运行时只需要在已经预先计算好的方案中做选择。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.03197" rel="noopener noreferrer" target="_blank"><strong class="reading-name">软件定义智能体推理服务</strong></a><span class="reading-subtitle">软件定义智能体推理服务</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 软件定义网络将网络的控制平面与数据平面分离，使得路由策略变成基于全局视图运行的程序，而非每个交换机上的配置文件。智能体推理服务的当前架构则相反，所有参数在部署并提供服务时就被静态固定。</p>
+<p><strong>问题。</strong> 静态配置无法应对答案持续变化的问题：该把这个请求发往哪里、哪个实例已经持有它需要的状态、它的传输应该占用多少互联带宽。系统拥有做出这些决策的运行时状态，但没有地方放置对应的策略。</p>
+<p><strong>核心思路。</strong> 本文提出智能体推理服务应当支持可编程且具备系统全局感知能力，而非仅通过静态参数配置。这篇短篇立场论文勾勒了一个受SDN启发的框架，其通信属性根据运行时状态动态调整，而非在部署时就固定。</p>
+<p><strong>研究意义。</strong> 值得阅读本文，思考当“数据包”携带数GB的KV状态时，SDN的类比是否仍然成立。请将它视为关于推理服务策略应当归属何处的论点，而非一个需要评估的完整系统。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.24051" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Pie</strong></a><span class="reading-subtitle">Pie：面向新兴LLM应用的可编程推理服务系统</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 新兴LLM应用需要自定义控制流、状态处理以及推理过程中的协同等能力。固定的补全接口将这些行为排除在推理引擎之外，导致它们无法参与引擎的调度和批处理决策。</p>
+<p><strong>问题。</strong> 直接在推理服务系统中添加每一种新的应用模式是不可扩展的，但将引擎的内部细节暴露给应用代码又会破坏隔离性和可移植性。接口需要具备可编程能力，同时不能让每个新特性都衍生出一个独立的引擎分支。</p>
+<p><strong>核心思路。</strong> Pie暴露由WebAssembly inferlet控制的细粒度事件处理器。应用特定的推理服务逻辑通过这些处理器运行，同时引擎仍然保留对执行过程和资源的控制权。</p>
+<p><strong>研究发现。</strong> 测试结果显示，Pie对普通补全请求仅带来3-12%的延迟开销，在所有评估的智能体工作流上吞吐量提升1.3-3.4倍。</p>
+<p><strong>研究意义。</strong> 它针对推理服务层应当暴露多少可编程性给出了具体的答案。可以将它与声明式工作流接口对照阅读：Pie允许应用将自定义行为带入引擎内部，而WebAssembly就是用来保证这些行为可控的边界。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.05109" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Nalar</strong></a><span class="reading-subtitle">Nalar：智能体推理服务框架</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> Python编写的智能体代码通过将一个步骤的结果赋值并传递给下一步，自然地表达依赖关系。但推理服务运行时如果要对工作流进行全局调度，就需要在值实际存在之前获知这些依赖关系。</p>
+<p><strong>问题。</strong> 要求开发者将应用重写为独立的有向无环图会重复编写控制逻辑，而拦截孤立的模型调用又会太晚才发现依赖关系。上下文和可变状态也需要在运行时重排的多个调用之间保持存活。</p>
+<p><strong>核心思路。</strong> Nalar使用Python存根返回携带依赖关系和上下文的future对象，让看起来普通的应用代码可以在工作完成之前就暴露待执行的任务。运行时管理状态，并随着工作流的展开将全局控制与本地决策结合起来。</p>
+<p><strong>研究发现。</strong> 在所有测试的请求速率下，Nalar的尾部延迟降低了34-74%，在评估的工作流上最高实现2.9倍的加速比。</p>
+<p><strong>为什么重要。</strong> 这是一种用于部分信息披露的接口设计：程序暴露足够的结构以支持提前调度，同时不会退化为静态图。这使得它成为声明式工作流系统与更低层级可编程运行框架钩子两者的有效参照点。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/osdi26/presentation/chaudhry" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Murakkab</strong></a><span class="reading-subtitle">Murakkab：云平台中资源高效的智能体工作流编排</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 云智能体工作流结合了模型调用、工具与其他服务，其资源需求随阶段变化并随负载波动。应用代码通常会将工作流的逻辑结构与部署和资源配置混杂在一起。</p>
+<p><strong>问题。</strong> 在部署前选定的配置无法在阶段开销与排队情况发生变化时保持高效，而纯反应式运行时又缺少选择合理放置方案所需的特征信息。将配置与代码耦合也会导致重新调优工作流的过程侵入性极强。</p>
+<p><strong>核心思路。</strong> Murakkab将声明式工作流规约与其配置分离，随后将特征引导的优化器与自适应运行时相结合。优化器生成高效计划，运行时则在条件变化时调整执行过程。</p>
+<p><strong>研究结果。</strong> 在所有评估的工作流中，Murakkab在满足测试SLO的前提下，实现了最高2.8倍的GPU使用量降低、3.7倍的能耗降低以及4.3倍的成本降低。</p>
+<p><strong>为什么重要。</strong> 它跨越了离线规划与在线控制的边界。规约与配置的分离使得工作流成为平台可以优化的对象，而自适应机制则承认一旦系统开始运行，没有任何特征信息能够保持完全准确。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">调度程序而非请求</th>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/nsdi26/presentation/luo" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Agentix</strong></a><span class="reading-subtitle">Agentix：将LLM智能体作为通用程序的高效推理引擎</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 推理引擎会对单个请求进行排队。而智能体程序并非单个请求：它是一系列LLM调用与工具调用交错组成的序列，引擎只能逐个看到这些调用，完全没有记录表明它们属于同一个程序。</p>
+<p><strong>问题。</strong> 在每个调用到达时单独调度，会让新提交的请求排在已经运行了数分钟的程序的下一个调用之前。该程序会排在更晚启动的工作之后等待，行首阻塞的代价会以程序为粒度产生，这比以请求为粒度的情况要昂贵得多。</p>
+<p><strong>核心思路。</strong> 将智能体程序而非请求作为调度单元。跟踪每个程序已经完成的工作量，并根据该程序剩余的需求对调用排序，这样队列反映的是程序的进度而非请求的到达顺序。</p>
+<p><strong>研究结果。</strong> 在所有评估的模型与智能体工作负载下，在相同的端到端延迟下，Agentix完成的程序数量比vLLM高出4-15倍。</p>
+<p><strong>为什么重要。</strong> 它改变了推理引擎优化的目标。一旦调度单元变为程序，单请求延迟就不再是合适的优化目标，取而代之的是程序完成时间，这才是智能体用户实际体验到的指标。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.00528" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SAGA</strong></a><span class="reading-subtitle">GPU集群上AI智能体推理的工作流原子调度</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体工作流包含大量LLM调用，在GPU集群上这些调用会被路由到任意被选中的实例。集群调度器负责放置调用，上层没有任何组件知道这些调用属于同一个工作流。</p>
+<p><strong>问题。</strong> 独立放置调用会将单个工作流分散到多个实例中，并与其他工作流的调用交错执行，导致缓存状态分散，工作流只能在其最慢的片段完成后才能结束。局部优化每个放置决策无法优化整个工作流。</p>
+<p><strong>核心思路。</strong> 工作流原子调度：将整个智能体工作流作为一个单元在集群上准入并放置，这样调度器会为工作流而非其单个调用分配资源。</p>
+<p><strong>研究结果。</strong> 在运行SWE-bench与WebArena智能体的64块GPU上，相比启用前缀缓存与亲和路由的vLLM，SAGA将任务完成时间降低了1.64倍，GPU内存利用率提升了1.22倍，SLO达标率达到99.2%。其延迟收益相比吞吐量最优的批处理，会损失约30%的峰值吞吐量。</p>
+<p><strong>为什么重要。</strong> 它将“程序作为调度单元”的论点从单引擎扩展到了集群场景，在集群中稀缺资源是实例与KV容量，而非单块GPU的批处理槽位。正是在这个场景下，组调度与准入控制的权衡才会显现出来。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.08565" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SMetric</strong></a><span class="reading-subtitle">面向服务智能体的平衡会话中心调度：重新思考LLM调度</span><span class="reading-also">同时发布于 <a href="dec-02.html">12 月 2 日</a></span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 现有服务指标是为阅读流式输出的人类定义的，因此首词延迟与词元间延迟主导了调度器的设计。智能体以编程方式消费响应，并且每个会话会发出大量请求。</p>
+<p><strong>问题。</strong> 在原有目标下，缓存感知路由的表现并不合理：将会话的请求发送到持有其前缀的实例会导致少数实例过载，而其他实例处于空闲状态。负载均衡与KV复用相互冲突，单词元延迟无法决定哪一方应该优先。</p>
+<p><strong>核心思路。</strong> 以集群吞吐量为优化目标，仅对每个会话的第一个请求做负载均衡，后续请求则采用缓存感知路由。这里管理的权衡是复用与负载均衡之间的权衡，而非延迟与公平性之间的权衡。</p>
+<p><strong>研究结果。</strong> 相比最先进的调度器，在全局缓存下预填充与解码共置的场景中，SMetric将集群吞吐量提升了10-16%；在解耦部署场景下，SMetric将预填充吞吐量提升了2-34%，同时还降低了单词元延迟。</p>
+<p><strong>为什么重要。</strong> 它表明为一类消费者设计的指标会错误地评估另一类消费者的机制成本。一旦响应的接收方是智能体，刻意的负载不均衡就是正确的选择，这是关于调度器被允许优化何种目标的通用经验。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.01839" rel="noopener noreferrer" target="_blank"><strong class="reading-name">基于观测而非预测</strong></a><span class="reading-subtitle">观测而非预测：面向智能体服务的会话级解耦调度</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 大多数面向智能体服务的调度方案都需要预知未来的信息：响应将生成多少词元、剩余多少轮次、会话是否结束。它们通过预测来获取这些信息。</p>
+<p><strong>问题。</strong> 错误的预测带来的代价比完全不做预测更高，因为调度器会基于预测结果提交放置决策与内存分配。智能体的行为依赖工具输出与模型自身的选择，因此被预测的量恰恰是难以预测的。</p>
+<p><strong>核心思路。</strong> 拒绝预测。转而基于观测到的会话状态进行调度，在跨解耦实例的会话粒度上执行，这样调度决策基于已经发生的事实，而非对后续情况的估计。</p>
+<p><strong>研究结果。</strong> 与基于每轮预测的基线相比，ConServe将p95有效首词延迟降低了51.08%，能效提升了7.51%，同时保持了最后一轮的词元间延迟与SLO达标率。异构GPU层级可将能效进一步提升22.75%。</p>
+<p><strong>为什么重要。</strong> 它提出了鲁棒性层面的论点，对抗本节中占主导地位的基于预测的方案，并明确了预测错误的代价。将它与各类预测调度器一同阅读，你就能理解每个方案实际押注的前提假设是什么。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.06948" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Kairos</strong></a><span class="reading-subtitle">公有云中负载过高场景下基于共享LLM的低延迟多智能体服务</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 多智能体应用会将每个智能体的调用发送到一个共享模型端点。底层的服务栈逐个准入并批处理这些请求，而公有云部署的规模是按平均负载而非峰值负载配置的。</p>
+<p><strong>问题。</strong> 在过载场景下，队列决定了端到端延迟，而单请求调度无法感知发出请求的工作流。一个排队的调用会阻塞整个工作流，因为下游的智能体必须等该调用返回后才能启动。</p>
+<p><strong>核心思路。</strong> 在调度时考虑工作流信息。Kairos根据每个智能体的延迟特征对请求排序，并按照内存需求分发请求，这样工作流正在等待的调用就不会被排在没有任何依赖的调用之后。</p>
+<p><strong>研究结果。</strong> 在论文的实验中，相比所有评估的多智能体服务基线，Kairos将端到端延迟降低了17.8-28.4%。</p>
+<p><strong>为什么重要。</strong> 它主张调度单元应该是工作流而非请求。一旦单个模型在负载下为大量智能体提供服务，队列规则就会成为主导延迟的因素，而选择合理队列规则所需的信息位于服务层之上。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.12950" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Maestro</strong></a><span class="reading-subtitle">面向基于LLM的多智能体系统的负载感知跨集群调度</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 多智能体工作流由一系列阶段组成，这些阶段会调用分布在多个集群上的不同模型。调度器在准入时只能看到每个调用，完全不知道该调用即将执行的操作。</p>
+<p><strong>问题。</strong> 如果不知道阶段的输出长度与内存占用，就无法合理放置该阶段。这会带来两类开销：按需加载模型权重会引入冷启动开销，而长阶段排在短阶段之前会阻塞其后的交互式任务。</p>
+<p><strong>核心思路。</strong> 预测每个阶段的输出长度与内存占用，随后在三个层面使用这些预测结果：通过缓存权重在单个节点上共置多个模型、跨集群路由以避开冷启动、基于工作流全局优先级排序以限制行首阻塞。</p>
+<p><strong>研究结果。</strong> 在原型实验与轨迹驱动的仿真中，Maestro将预留的KV缓存HBM用量降低了67.2%，相比最早截止时间优先调度，将高冲突场景下的SLO达标率提升了23.6个百分点。</p>
+<p><strong>为什么重要。</strong> 事实证明，有用的调度输入是对阶段的预测，而非对请求的测量。请同时阅读关于工作负载感知的开销部分，因为全部三个层级都会继承预测器产生的所有错误。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">跨工作流优化</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.02121" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体批处理查询优化</strong></a><span class="reading-subtitle">面向智能体工作流的批查询处理与优化</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 数据库不会按照查询的编写顺序逐个执行。它会将每个查询编译为执行计划，再跨并发计划做优化，让共享的工作只运行一次。智能体工作流同样是一个操作图，但智能体框架会逐个调用执行其中的操作。</p>
+<p><strong>问题。</strong> 并发工作流高度重叠，会共享提示词、检索到的上下文乃至整个子图，而只能看到独立调用的技术栈会在每个工作流中重复执行这些共享计算。</p>
+<p><strong>核心思路。</strong> Halo 将每个智能体工作流编译为查询计划有向无环图，再将并发工作流合并为一张图，让共享计算只运行一次。基于预填充与解码开销、缓存复用、GPU 放置的成本模型，在计划层面而非单个调用层面驱动优化。</p>
+<p><strong>研究发现。</strong> 在六个基准测试中，Halo 可将批处理推理速度最高提升 3.6 倍，在线推理服务吞吐量最高提升 2.6 倍，同时保持输出质量，可支持包含数千个查询和复杂图的工作负载。</p>
+<p><strong>为什么重要。</strong> 它最清晰地阐述了智能体模型推理服务的数据库视角。如果一个工作流是一个查询，那么同时服务大量工作流就属于多查询优化，计划、成本模型与共享子表达式的整套术语体系，就能被引入此前推理服务领域在没有这套体系的情况下自行解决的问题中。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3676641.3716278" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Ayo（曾用名 Teola）</strong></a><span class="reading-subtitle">基于 Ayo 实现大语言模型应用的端到端优化</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 大语言模型应用是一条流水线：对查询做向量化嵌入、搜索索引、重排序、向模型发送提示词、解析输出、调用工具、再次发送提示词。每个阶段由其所有者调优，而推理引擎只能看到模型调用。</p>
+<p><strong>问题。</strong> 仅优化模型调用几乎无法降低端到端延迟。引擎看不到自身前后运行的逻辑，编排层也看不到引擎内部的情况，因此本可以并行的阶段只能顺序执行，本可以跨请求共享的工作也无法复用。</p>
+<p><strong>核心思路。</strong> 将整个应用表达为原始操作组成的数据流图，而非不透明的服务调用，再跨整张图做优化：并行运行互不依赖的分支，将不同请求中等价的原语合并批处理，让下游阶段可以在上游阶段输出部分结果后就开始执行。</p>
+<p><strong>研究发现。</strong> 在多个代表性大语言模型应用中，Ayo 相比现有编排系统最高可实现 2.09 倍的端到端加速。</p>
+<p><strong>为什么重要。</strong> 它定义了本组其余工作所操作的对象。一旦应用被表示为图，模型推理服务就变成了查询规划，问题也从单个调用能跑多快，转变为规划器被允许调整哪些部分。它还重新定位了优化目标：用户等待的是整个应用的完成，而非单个模型调用，而剩余的最大延迟往往根本不在模型部分。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.16104" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Helium</strong></a><span class="reading-subtitle">面向智能体工作流的高效大语言模型推理服务：数据系统视角</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体工作流以独立调用流的形式抵达推理引擎。数据系统长期以来一直在处理一类形态相似的任务：在执行前完成编译与规划的声明式程序。</p>
+<p><strong>问题。</strong> 推理引擎一次只能为一个调用做规划，因此它无法跨工作流复用中间结果，无法重排阶段顺序，也无法根据工作流的结构选择执行策略。规划器所需的信息永远无法传递到它手中。</p>
+<p><strong>核心思路。</strong> 将智能体推理服务视为一个数据系统问题：描述工作流，然后像查询引擎那样对其做规划和执行，以工作流而非单个调用作为优化单元。</p>
+<p><strong>研究发现。</strong> 在所有评估的工作负载中，Helium 的主动缓存与缓存感知调度，相比对比的智能体推理服务系统最高可实现 1.56 倍的加速。</p>
+<p><strong>为什么重要。</strong> 这一框架将数十年积累的规划、缓存与成本模型技术引入了推理服务领域，同时清晰揭示了现有引擎基于到达顺序做贪心调度所放弃的优化空间。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.16637" rel="noopener noreferrer" target="_blank"><strong class="reading-name">HexAGenT</strong></a><span class="reading-subtitle">基于工作流与异构感知调度的高效智能体大语言模型推理服务</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 生产集群现在会将预填充和解码拆分到不同的、往往异构的硬件上运行，并在两者之间传输 KV 缓存。智能体工作流是一个有向无环图，其下一个节点只有在当前调用返回后才会被揭示。</p>
+<p><strong>问题。</strong> 一次只能看到一个调用的调度器，无法判断哪个就绪调用处于其所属工作流的关键路径上；在预填充-解码分离的异构硬件上，它还必须在 KV 容量限制和跨阶段传输成本的约束下，为每个调用的两个阶段选择运行位置。局部决策会错过工作流的截止时间要求。</p>
+<p><strong>核心思路。</strong> 直接调度在线逐步揭示的有向无环图：根据错过工作流完成时限的预估风险对就绪调用排序，再联合选择预填充放置位置、解码放置位置与队列优先级。优化目标是工作流级延迟，而非单调用延迟。</p>
+<p><strong>研究发现。</strong> 在由 A100、H100、H200 组成的异构集群上运行智能体工作负载时，HexAGenT 在 95% 达标率下可将满足及时完成要求的 SLO 规模平均降低 20.1%，在 99% 达标率下可降低 33.0%。</p>
+<p><strong>为什么重要。</strong> 它将该领域通常分开处理的两个决策——接下来运行什么、在哪里运行——结合在一起，证明异构性与工作流结构必须协同处理，而非按顺序分别解决。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/b7971d31a7d5eb0f1eed2f8f6f368195-Abstract-Conference.html" rel="noopener noreferrer" target="_blank"><strong class="reading-name">KVFlow</strong></a><span class="reading-subtitle">用于加速基于大语言模型的多智能体工作流的高效前缀缓存</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 多智能体工作流会反复调用专用智能体，这些智能体的固定角色提示词会生成可复用的前缀。前缀缓存可以保留对应的 KV 张量，而无需在每次调用时重新计算。</p>
+<p><strong>问题。</strong> 最近最少使用（LRU）淘汰策略只能看到过去的访问记录。它可能在工作流再次调用某个智能体之前就丢弃该智能体的缓存前缀，导致即使工作流已经暴露了未来的执行顺序，仍需要重新计算或从主机重载到设备。</p>
+<p><strong>核心思路。</strong> 将工作流表示为智能体步骤图，为每个智能体分配一个距下次执行的步数值，预估它何时会再次运行。使用该值实现细粒度的 KV 节点淘汰，并在当前步骤执行时，从 CPU 内存预取下一步的张量。</p>
+<p><strong>研究发现。</strong> 与启用分层基数树缓存的 SGLang 相比，KVFlow 可将带有大提示词的单工作流速度最高提升 1.83 倍，将包含大量并发工作流的工作负载速度最高提升 2.19 倍。</p>
+<p><strong>为什么重要。</strong> KVFlow 证明了为什么智能体结构既应该被纳入调度器，也应该被纳入缓存管理器。当工作流暴露了近期的复用机会时，基于访问时间的近似策略是完全可以避免的，预取可以将同样的结构信号转化为并行执行，而非生成过程中的停顿。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">推理缩放与智能体强化学习</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.01415" rel="noopener noreferrer" target="_blank"><strong class="reading-name">轨迹运行基础设施开销税</strong></a><span class="reading-subtitle">代码智能体强化学习中的轨迹运行基础设施开销税</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 代码智能体的强化学习需要执行轨迹，每条轨迹都会在隔离的执行环境中针对真实代码仓库运行智能体。实践中这类环境基于四种底层载体实现：独立容器、托管沙箱、Kubernetes 和云虚拟机。</p>
+<p><strong>问题。</strong> 人们通常出于方便选择底层载体，假设它的开销远小于 GPU 的开销。此前没有人在相同的轨迹运行工作负载下测量过这四种载体的实际成本。</p>
+<p><strong>核心思路。</strong> 在相同的代码智能体轨迹运行工作负载上，对比独立容器、托管沙箱、Kubernetes 编排的容器与云虚拟机，再推算大规模训练下每种载体的开销。</p>
+<p><strong>研究发现。</strong> 四种载体的冷启动延迟差异最高可达 110 倍，对于一百万条 150 步的行动轨迹，预估的工作器小时数差异可达 1.8 倍。该预估仅覆盖轨迹运行工作器，不包含 GPU 推理和优化器步骤。</p>
+<p><strong>为什么重要。</strong> 它为相邻的智能体强化学习论文中被视为零成本的基础设施给出了量化数值。工作器小时数 1.8 倍的差距，使得底层载体不再是部署细节，而是强化学习训练预算中的首要影响项。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.10402" rel="noopener noreferrer" target="_blank"><strong class="reading-name">TideRL</strong></a><span class="reading-subtitle">基于就绪感知调度提升智能体强化学习的有效吞吐</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体强化学习的每一步都会生成一批轨迹，然后基于这批轨迹训练。每条轨迹都会驱动智能体完成工具调用与环境步骤，因此整批轨迹只有在最慢的那条行动轨迹完成后才算结束。</p>
+<p><strong>问题。</strong> 行动轨迹的长度由数据决定，且服从长尾分布，因此训练器的利用率由尾部轨迹而非平均轨迹决定。等待拖后腿的轨迹会让训练器空闲；训练器本可以处理其他工作，只是无法处理当前批次正在等待的那部分。</p>
+<p><strong>核心思路。</strong> 基于就绪状态调度轨迹运行，让训练器在行动轨迹就绪后就立即消费，而无需等待批次边界。策略同策略陈旧度是约束边界：重排顺序的程度不能超过训练数据与生成它的策略之间允许的最大漂移。</p>
+<p><strong>研究发现。</strong> 在纯文本与多模态智能体工作负载中，TideRL 相比同步基线系统最高可将训练有效吞吐提升 5.6 倍，在相近任务性能下相比异步基线系统提升超过 33%。它还可将单步训练时间最高缩短 44.3%，等待时间最高缩短 77.6%。</p>
+<p><strong>重要意义。</strong> 这是应用于训练场景的智能体服务的 stall 隐藏逻辑，其权衡关系十分明确。允许的重排序越多，训练器的负载就越饱满，但它用于训练的数据也会越陈旧。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.03077" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Libra</strong></a><span class="reading-subtitle">面向智能体强化学习后训练的高效资源管理</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体强化学习后训练会在同一个集群上交替执行两类不同的任务：生成任务，即对大量并发行动轨迹执行推理；训练任务，即执行同步梯度步。传统框架会在两类任务之间划分GPU资源。</p>
+<p><strong>问题。</strong> 这种资源划分在任务启动时就固定了，但两类任务的资源需求并非固定不变。智能体行动轨迹的长度服从长尾分布，因此生成任务占用分配资源的时长在不同步之间差异很大，静态资源划分会导致其中一方出现资源空闲。</p>
+<p><strong>核心思路。</strong> 在回合生成和训练之间动态重新分配弹性GPU资源，同时采用因果驱动的调度器，根据工具返回信号而非预测的序列长度，将行动轨迹分配到异构的回合生成桶中。</p>
+<p><strong>实验结果。</strong> 在48张A800 GPU上，Libra的吞吐量比所有参与评估的资源管理基线高出最多3.0倍，并且达到指定奖励值的速度快最多2.5倍。</p>
+<p><strong>重要意义。</strong> 它明确指出了隐藏在每一个强化学习后训练栈中的资源管理问题，并且证明了静态资源划分方案的开销来源于工作负载的形态，而非模型大小。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.11152" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MISA-T</strong></a><span class="reading-subtitle">超越前缀局部性的混合强化学习回合生成调度</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 强化学习训练器会生成指定比例的混合回合生成工作负载，不同会话在模型行为、上下文增长和工具调用间隔上存在差异。要高效地为这些负载提供服务，需要在不改变训练器预期数据混合比例的前提下复用KV状态。</p>
+<p><strong>问题。</strong> 仅依靠前缀局部性调度虽然可以将相似的提示词分到一组，但可能会接纳过多长生命周期会话，耗尽KV容量并延迟其他回合生成类别的执行。为了效率进行的重排序也可能打乱训练器要求的混合比例。</p>
+<p><strong>核心思路。</strong> MISA-T根据当前系统压力调整会话接纳策略，并按工作负载分配KV容量，在追踪每个会话的KV驻留情况的同时，保证训练器要求的回合生成混合比例不被破坏。</p>
+<p><strong>实验结果。</strong> 在匹配的50次迭代Step3.7运行中，MISA-T的回合生成吞吐量提升了35.6%，平均迭代时间降低了22.8%。</p>
+<p><strong>重要意义。</strong> 它证明了回合生成调度不能止步于前缀复用。调度器必须控制进入系统的有状态会话数量，以及它们的KV占用如何竞争资源，同时遵守与训练过程的统计约定，而非针对无约束的请求流做优化。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">共享前缀索引</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2312.07104" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SGLang / RadixAttention</strong></a><span class="reading-subtitle">SGLang：结构化语言模型程序的高效执行</span><span class="reading-also">另见 <a href="nov-04.html">11 月 4 日</a></span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 实际的大语言模型使用场景很少是单提示词单补全的形式。少样本提示词、多轮对话、智能体循环和树搜索都会重复发送重叠的词元序列，而当时的服务系统会在请求结束后立即释放其KV缓存。</p>
+<p><strong>问题。</strong> 每一个共享前缀的请求都需要重新计算该前缀，普通的补全API没有任何信息可以告知运行时哪些序列片段会被再次访问。运行时必须自行发现共享关系，然后在固定的内存预算下决定保留哪些内容。</p>
+<p><strong>核心思路。</strong> 用词元序列上的基数树为KV缓存建立索引，将每个到达的请求与它最长的已缓存前缀进行匹配，并使用LRU策略进行驱逐。前端语言可以显式表达程序结构，因此调度器还可以对请求排序，让请求命中缓存而非产生缓存缺失。</p>
+<p><strong>实验结果。</strong> 在智能体、推理、少样本、结构化输出、检索和对话等工作负载下，SGLang的吞吐量比所有被评估的当前最先进推理系统最高高出6.4倍。</p>
+<p><strong>重要意义。</strong> 它将前缀复用转化为常规的缓存管理问题，关联了命中率、驱逐策略和调度决策，这正是本次后续讨论采用的框架。</p>
+<p><strong>应用情况。</strong> xAI和LinkedIn都在使用SGLang，RadixAttention的自动前缀复用能力已经在外部生产环境得到落地验证。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.19708" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CachedAttention</strong></a><span class="reading-subtitle">基于CachedAttention的多轮对话大语言模型高效服务，成本可控</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 上文提到的基数树在单个推理引擎的GPU内存中为前缀建立索引。对话部署场景正是这些前缀的来源，因为对话的每一轮都会将全部历史内容作为下一个请求的前缀重新发送。</p>
+<p><strong>问题。</strong> GPU内存无法容纳所有活跃对话，因此被驱逐的状态会在下一轮被重新计算。更低层级的存储介质只有在数据获取速度快于预填充时才能带来收益，而上下文截断可能会使依赖位置信息的缓存状态失效。</p>
+<p><strong>核心思路。</strong> 将KV状态存储在分层存储架构中。按层预加载并异步保存，让数据传输与计算重叠执行，利用调度器提示指导数据放置，并将位置编码与存储的状态分离，这样截断操作就不会使缓存状态失效。</p>
+<p><strong>实验结果。</strong> 与每一轮都重新计算历史KV的方案相比，多轮对话场景下首词生成时间最多降低87%，提示词预填充吞吐量最多提升7.8倍，端到端推理成本最多降低70%。</p>
+<p><strong>重要意义。</strong> 多轮对话状态将前缀缓存从一个GPU内的表转化为分层存储架构。复用还要求缓存的字节在新位置下仍然有效，这是后续系统必须解决的约束。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">混合注意力的前缀缓存</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2411.19379" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Marconi</strong></a><span class="reading-subtitle">混合大语言模型时代的前缀缓存</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 前缀缓存假设缓存状态以词元为索引：位置i的键和值存放在槽i中，因此共享前缀就是共享的块范围。混合模型将注意力层与状态空间层交错排列。</p>
+<p><strong>问题。</strong> 状态空间层维护一个循环状态，该状态已经吸收了它见过的所有词元，不存在可以寻址或拆分的逐词元条目。没有可查找的前缀，因此块级别的复用和驱逐没有操作对象。</p>
+<p><strong>核心思路。</strong> 决定序列中哪些位置的循环状态值得做检查点保存，然后在接纳和驱逐缓存条目时，考虑混合模型条目在大小和可节省的重新计算量上的差异。前缀缓存从词元块的查找问题转变为状态层面的策略问题。</p>
+<p><strong>实验结果。</strong> 在所有参与评估的混合模型和工作负载下，Marconi的词元命中率比现有前缀缓存方案最多高出34.4倍，首词生成时间最多降低71.1%，即617毫秒。</p>
+<p><strong>重要意义。</strong> 它证明了此前大部分前缀缓存方案都是注意力数据布局的产物。一旦缓存状态无法通过词元寻址，你就需要根据每字节存储内容所能节省的重新计算量来做权衡，而非统计块命中率，这是所有非注意力架构都需要采用的分析框架。</p>
+<p><strong>应用情况。</strong> vLLM直接将其面向混合缓存的选择性保留策略定义为Marconi风格缓存，并在其Kimi K3服务路径中使用了该策略。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://openreview.net/forum?id=Vj48eXaQDM" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LPC</strong></a><span class="reading-subtitle">面向高效大语言模型推理的学习型前缀缓存</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 对话部署场景的前缀缓存为每个对话维护一个条目，该条目只有在用户停止回复前才有保留价值。所有引擎都使用LRU策略来决定保留哪些条目，也就是SGLang基数树采用的策略。</p>
+<p><strong>问题。</strong> LRU根据对话最后一轮请求的到达时间对条目排序，这只能粗略反映该对话是否会有下一轮请求，与离线最优策略的差距很大。能够缩小这一差距的信号——即特定对话是否会继续——根本不存在于访问时间戳中。</p>
+<p><strong>核心思路。</strong> 从对话内容本身预测对话是否会继续。基于对话内容训练一个预测器，估计哪些对话会收到下一轮请求，然后将该估计值与最后访问时间结合起来做驱逐决策。驱逐问题转化为一个以缓存文本为特征、而非仅以访问历史为特征的预测问题。</p>
+<p><strong>实验结果。</strong> 在三个真实世界数据集上，LPC使用比LRU小18%-47%的缓存就能达到相同的命中率，并且在模拟环境中将大语言模型预填充吞吐量提升了11%。</p>
+<p><strong>重要意义。</strong> 这是前缀缓存领域的学习型驱逐方案，它使用的特征正是其价值所在。CDN策略只能从请求流中学习，而大语言模型缓存可以读取它存储的对象内容，因此内容本身可以作为未来访问的预测依据。你可以将它与下文驱逐策略组中的LRB对照阅读，LRB采用了相同的驱逐分析框架，但需要在关键路径上执行特征收集和推理。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">内存池</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.00079" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Mooncake</strong></a><span class="reading-subtitle">以KV缓存为中心的大语言模型服务解耦架构</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 预填充和解码有不同的瓶颈，这就是服务栈开始将它们拆分到独立实例上的原因，预填充生成的KV缓存值得为后续请求保留。在真实流量下，同时兼顾两者的部署方案实际表现如何，是一个尚未被充分研究的问题。</p>
+<p><strong>问题。</strong> 在生产规模下，稀缺资源是KV缓存容量和移动KV缓存的带宽，而非模型权重或浮点运算量。过载是常态而非例外，因此假设所有到达请求都能被接纳的设计，是针对错误的工作负载做规划。</p>
+<p><strong>核心思路。</strong> 将缓存置于架构的中心位置。将预填充与解码解耦，在集群未充分利用的CPU内存和存储上池化KV资源，让KV复用范围从单节点扩展到整个集群，并且在过载时提前拒绝请求，而非接纳所有请求后无法满足延迟目标。</p>
+<p><strong>实验结果。</strong> 在模拟基线对比中，Mooncake符合SLO的吞吐量最多提升525%。在Moonshot的真实流量下，该部署架构让Kimi可以多处理75%的请求。</p>
+<p><strong>重要意义。</strong> 它报告了以KV为中心的设计在大规模部署下的实际成本，包括原型系统通常忽略的两个部分：传输带宽和接纳控制。你可以将它视为本次讨论中索引和调度机制的部署端对应方案。</p>
+<p><strong>应用情况。</strong> Mooncake的传输引擎作为连接器集成在vLLM的KV传输接口中。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.17565" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MemServe</strong></a><span class="reading-subtitle">面向异构LLM模型推理服务的弹性内存池上下文缓存机制</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 部署并提供服务的环境中，有两类场景会导致KV缓存发生迁移。非聚合式推理服务将预填充与解码拆分到独立的实例上运行，因此KV缓存必须跨网络传输；而上下文缓存需要在多个请求之间保留KV缓存，因此它的生命周期必须长于生成该KV缓存的请求本身。</p>
+<p><strong>问题。</strong> 当每个实例独占自身的KV缓存内存时，已分配的容量会被闲置，缓存的上下文既无法共享也无法迁移。原本可以复用相邻实例上已预热缓存的请求，只能从头开始执行预填充。</p>
+<p><strong>核心思路。</strong> 在跨实例的弹性内存池之上，暴露统一的放置与查找接口。缓存的上下文将成为可共享资源，而非计算出它的实例内部的私有状态。</p>
+<p><strong>重要意义。</strong> 它将两个通常被混淆的概念分离开来：计算发生的位置，以及计算生成的缓存状态存储的位置。一旦缓存成为共享池，非聚合部署与跨请求复用就不再是两个独立的功能，而是统一的一套机制。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.09665" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LMCache</strong></a><span class="reading-subtitle">面向企业级LLM推理的高效KV缓存层</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 推理引擎将自身的KV缓存存储在专属的GPU内存中。该缓存会随引擎进程终止而消失，vLLM与SGLang之间、同一模型的不同副本之间，甚至间隔数分钟到达的查询之间，都无法共享任何缓存内容。</p>
+<p><strong>问题。</strong> 企业级部署中可复用的状态总量远超过单块GPU的容量上限，同时运行的引擎数量也超出了单引擎本地缓存的服务能力。这一矛盾最终转化为GPU、CPU、存储与网络之间的数据传输开销，而预填充-解码非聚合架构本身就需要这类传输操作。</p>
+<p><strong>核心思路。</strong> 将KV缓存实现为推理引擎下方的独立层。LMCache可同时接入vLLM与SGLang的底层，覆盖GPU、CPU、存储与网络，通过流水线化数据传输让传输过程与计算过程重叠，并在预填充-解码拆分的架构下完成KV缓存的跨端传递。</p>
+<p><strong>重要意义。</strong> 它清晰揭示了企业级部署场景下的痛点：尤其是上下文截断会导致前缀缓存命中率直接减半。该方案将缓存容量问题视为内存层次结构问题，而非推理引擎的内置功能，从而将设计重心放在两层之间的接口定义上。</p>
+<p><strong>落地情况。</strong> LMCache已作为KV缓存连接器集成到vLLM的生产栈中，在Kubernetes部署中负责支撑CPU、磁盘、Redis与Mooncake多级卸载层。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.17219" rel="noopener noreferrer" target="_blank"><strong class="reading-name">TokenLake</strong></a><span class="reading-subtitle">面向细粒度弹性长上下文LLM推理服务的统一分段级前缀缓存池</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 每个推理服务副本都持有独立的前缀缓存，因此路由器会将请求路由到已经存储了对应前缀的实例上。这类缓存感知路由正是当前生产环境路由器的标准实现方式。</p>
+<p><strong>问题。</strong> 实例粒度的缓存机制将请求放置与缓存绑定在一起。热门前缀会将请求固定到单个副本上，导致负载跟随缓存分布而非跟随计算资源分布；存储在饱和实例上的长上下文缓存，对空闲实例而言完全无法使用。</p>
+<p><strong>核心思路。</strong> 将前缀缓存的粒度从实例级下沉到分段级，通过声明式缓存接口对外提供服务，并结合热门分段的分布信息实现负载均衡。任意实例都可以访问任意分段，从而消除热门前缀对请求的绑定效应。</p>
+<p><strong>实验结果。</strong> 在真实工作负载下，TokenLake的吞吐量相比缓存感知路由最高提升2.6倍，相比以缓存为中心的预填充-解码非聚合架构最高提升2.0倍；对应的缓存命中率分别最高提升2.0倍与2.1倍。</p>
+<p><strong>重要意义。</strong> 该方案的两个基线正是当前广泛使用的缓存感知路由与以缓存为中心的预填充-解码非聚合架构。它将缓存状态的存储位置与计算发生的位置完全解耦，正是这种解耦让缓存容量具备弹性，而非局限于单个实例的上限。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">非前缀片段的近似复用</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2311.04934" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Prompt Cache</strong></a><span class="reading-subtitle">面向低延迟推理的模块化注意力复用机制</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 前缀缓存仅能复用从第0个词元开始且完全匹配的片段，这只能覆盖每个请求开头的系统提示词等极少数场景，其余大部分内容都无法复用。</p>
+<p><strong>问题。</strong> 实际场景中重复出现的文本往往并非前缀：比如提示词中间的文档、多个工具描述中的某一个、在不同调用中位置发生偏移的代码片段。由于注意力键与值依赖于位置信息，在某个偏移量下缓存的状态，在其他偏移量下会完全失效。</p>
+<p><strong>核心思路。</strong> 通过预定义的模式将可复用片段声明为提示词模块，预先固定它们的位置ID。每个模块的注意力状态只需计算一次，无论该模块在组装后的提示词中处于哪个位置都保持有效，这样复用就不再要求内容必须从提示词开头连续延伸。</p>
+<p><strong>实验结果。</strong> 在长提示词工作负载下，该原型在GPU上将首词元生成时间最高降低8倍，在CPU上最高降低60倍，同时完全保证输出精度不受影响。</p>
+<p><strong>重要意义。</strong> 它将复用机制从运行时自动推断的逻辑，转变为由应用主动声明的机制，同时明确指出位置依赖性是复用非前缀内容的核心障碍。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.07240" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CacheGen</strong></a><span class="reading-subtitle">面向快速大语言模型推理服务的KV缓存压缩与流式传输机制</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 前缀缓存可以让服务器跳过已处理上下文的预填充步骤，但这种优化收益只有在需要该缓存的GPU能够直接访问到缓存内容时才能实现。在多节点部署中，长上下文对应的KV缓存往往存储在其他机器或者磁盘上。</p>
+<p><strong>问题。</strong> KV缓存的数据量非常庞大。跨链路拉取KV缓存的耗时可能超过从头重新执行预填充的耗时，这让缓存复用从内存问题转化为带宽问题，最终的性能指标不再是存储的字节数，而是首词元生成时间。同时可用带宽还会随负载动态波动。</p>
+<p><strong>核心思路。</strong> 将缓存张量视为需要编码的对象，而非仅仅是需要存储的对象。利用KV缓存本身的结构特性将其压缩为紧凑的比特流，在模型可容忍较大误差的位置分配更少的比特位，根据当前可用带宽选择合适的压缩等级进行流式传输；如果即使这样传输完成的时间仍然晚于重新计算的耗时，则直接选择重新计算。</p>
+<p><strong>实验结果。</strong> 在4个数据集与3个模型的测试中，CacheGen相比从文本重新执行预填充的方案，将首词元生成时间降低3.1-4.7倍；相比均匀KV量化方案，将首词元生成时间降低3.2-3.7倍。</p>
+<p><strong>重要意义。</strong> 它为缓存命中引入了时间成本的考量：跨节点或磁盘传输的缓存，如果在重新计算完成之后才到达，本质上就等同于缓存未命中。</p>
+<p><strong>落地情况。</strong> LMCache已集成了CacheGen风格的KV缓存编码与流式传输机制，用于其磁盘与远程缓存层，这也是vLLM生产栈在节点之间传输复用KV缓存的标准实现方式。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.16444" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CacheBlend</strong></a><span class="reading-subtitle">面向检索增强生成场景的融合缓存知识的快速大语言模型推理服务</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 前缀缓存只有在提示词以已缓存前缀开头时才能命中。检索增强生成的提示词由多个检索到的文档片段拼接而成，同一个片段在不同查询中出现的位置不同，前后相邻的片段也各不相同。</p>
+<p><strong>问题。</strong> 检索增强生成的文档片段之间没有公共前缀，因此只有第一个片段可能命中缓存。预计算的单片段KV缓存也无法直接复用，因为它的计算过程没有考虑前置片段的注意力影响，直接拼接这些片段会导致输出质量下降。</p>
+<p><strong>核心思路。</strong> 复用于所有片段的预计算KV缓存，然后选择性地重新计算仅一小部分词元——这些词元的KV缓存与完整预填充生成的结果偏差最大，让融合后的缓存结果足够接近完整计算的正确值。</p>
+<p><strong>实验结果。</strong> 在3个模型与4个数据集的测试中，CacheBlend相比完全重新计算的方案，将首词元生成时间降低2.2-3.3倍，吞吐量提升2.8-5倍，全程没有观测到输出质量损失，也不需要额外的存储空间。</p>
+<p><strong>重要意义。</strong> 它将缓存复用从非是即否的正确性问题，转变为一个可以调节的旋钮，让你可以在重新计算开销与输出保真度之间做权衡。该领域后续的相关工作都基于这个可调旋钮展开，这也是非前缀复用能够实际落地的核心原因。</p>
+<p><strong>落地情况。</strong> LMCache已集成CacheBlend作为其非前缀复用路径，当前vLLM用户已经可以直接使用融合后的检索增强生成片段缓存功能。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2411.02820" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DroidSpeak</strong></a><span class="reading-subtitle">面向跨大语言模型通信与多LLM推理服务的KV缓存共享机制</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 上述所有方案都只复用同一个模型计算生成的KV缓存。在复合部署或智能体系统部署中，会运行多个面向不同用户、任务或角色的专用模型，这些模型之间会传递相同的上下文，导致同一个前缀被每个模型分别执行一次预填充。</p>
+<p><strong>问题。</strong> 一个模型计算出的KV缓存，对另一个模型而言是无效的。即使两个模型共享相同的架构，每一层的权重也存在差异，因此一个模型的缓存在另一个模型中会出错，此前这类错误对输出质量的影响从未被量化测量。</p>
+<p><strong>核心思路。</strong> 复用大部分层的KV缓存，仅重新计算剩余部分。研究两个模型之间KV缓存实际出现偏差的层，只重新计算这些层，其余层的缓存直接原样复用；同时将逐层重新计算的过程与复用层的加载过程流水线化，让两者的执行时间重叠。只要模型共享相同的架构，这种复用策略就可以生效。</p>
+<p><strong>实验结果。</strong> 相比模型间完全不共享缓存的基线方案，该方案的吞吐量最高提升4倍，首词元生成速度提升约3.1倍；在多个数据集与多组模型对的测试中，F1值、Rouge-L指标与代码相似度的损失都可以忽略不计。</p>
+<p><strong>重要意义。</strong> 它将选择性重新计算的可调旋钮拓展到了第二个维度。CacheBlend重新计算位置变动导致失效的词元，而DroidSpeak重新计算模型变动导致失效的层，后者正是多模型智能体部署场景对应的优化维度。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.01299" rel="noopener noreferrer" target="_blank"><strong class="reading-name">HYPIC</strong></a><span class="reading-subtitle">基于位置无关缓存的混合注意力LLM推理服务加速机制</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong>前缀缓存仅在精确匹配的共享前缀上命中。位置无关缓存放宽了这一限制，可以复用不属于共享前缀的分段的KV缓存，而检索和智能体提示词的实际结构正是如此。混合注意力模型将全注意力层与携带每个请求循环状态的线性注意力层交错排列。</p>
+<p><strong>问题。</strong>位置无关复用时在混合注意力模型上会失效，因为单词元KV原语在单请求循环状态中没有对应项。你可以拼接两个分段的缓存KV，但无法拼接两个循环状态来得到完整提示词本应生成的状态。</p>
+<p><strong>核心思路。</strong>缓存每个分段的累积转移算子及其从零开始的结束状态，这样就能在常数时间内组合独立缓存的分段，之后用一个小的接缝窗口修复剩余全注意力层中的跨分段注意力。</p>
+<p><strong>研究发现。</strong>在四个混合注意力模型和五种工作负载下，与前缀缓存相比，首词元平均耗时降低3.25倍，QPS提升1.66倍，且任务质量与完全重新计算的结果差距不超过1.71分。</p>
+<p><strong>重要意义。</strong>它阐明了可组合复用的缓存条目必须具备的形式：一个可应用的算子，而不只是可拼接的字节。这与上文Marconi提出的检查点问题本质相同，只是场景变为分段需要组合而非仅被查询。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">驱逐策略</th>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3600006.3613147" rel="noopener noreferrer" target="_blank"><strong class="reading-name">S3-FIFO</strong></a><span class="reading-subtitle">FIFO 队列是缓存驱逐所需的全部</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong>LRU数十年来一直是默认的缓存驱逐策略，那些在命中率上超越它的策略通常需要为每个对象跟踪更多元数据，并在每次访问时重排数据结构。</p>
+<p><strong>问题。</strong>这类簿记工作会降低吞吐量并加剧锁竞争，而且大部分开销都花在了永远不会再次访问的对象上。真实缓存工作负载以“一次性对象”为主，也就是仅被请求一次的对象，但LRU仍会将这类对象纳入完整缓存并将其提升到最近使用的位置。</p>
+<p><strong>核心思路。</strong>使用三个FIFO队列。小型试用队列快速移除一次性对象，主队列保存被访问过两次的对象，幽灵队列记录已被驱逐的对象。命中操作不会重排队列。</p>
+<p><strong>重要意义。</strong>它同时在命中率和吞吐量上超越了LRU，而这两个指标在常规策略中通常是相互权衡的。这也是证明一次性对象主导真实工作负载的最清晰演示。在设计任何前缀缓存驱逐策略前请先阅读这篇论文。</p>
+<p><strong>应用情况。</strong>S3-FIFO已在Google、VMware和Redpanda的生产环境中运行，同时也是多个开源缓存的内置驱逐策略，包括Rust的foyer和Go的otter。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/nsdi24/presentation/zhang-yazhuo" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SIEVE</strong></a><span class="reading-subtitle">比 LRU 更简单：一种高效的 Web 缓存交钥匙驱逐算法</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>对LRU做出改进的策略通常以新数据结构的形式出现：额外队列、频率草图、学习型预测器。采用这类策略意味着重写整个缓存，这也是许多生产缓存至今仍在运行LRU的原因之一。</p>
+<p><strong>问题。</strong>每次命中都执行提升操作是LRU开销高昂的原因，因为它会在读取路径上修改共享链表状态。如果取消提升操作，通常会损失提升操作带来的命中率优势，因此简洁性和高性能看似是互斥的选择。</p>
+<p><strong>核心思路。</strong>保留FIFO队列并采用惰性提升机制。一个指针遍历队列，驱逐自上次遍历后未被访问的对象，并清除已访问对象的访问标记，因此保留的对象不会移动。这只需要在FIFO基础上修改大约十行代码。</p>
+<p><strong>重要意义。</strong>它清晰展示了具备竞争力的缓存策略可以有多简洁，也阐明了即时提升和惰性提升之间的区别。评估一个策略的成本不能只看它的缺失率，还要看采用它对读取路径和代码复杂度的影响。</p>
+<p><strong>应用情况。</strong>SIEVE仅用不到二十行的修改就被合并进了五个生产缓存库，目前已成为Go、Rust和JavaScript生态缓存中的可选策略。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/nsdi20/presentation/song" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LRB</strong></a><span class="reading-subtitle">学习用于内容分发网络缓存的 Relaxed Belady</span></td>
+<td>2020</td>
+<td>
+<p><strong>背景。</strong>Belady算法会驱逐下一次请求时间最远的对象。它是最优的离线算法，因为需要预先知道未来的请求序列，因此所有已部署的策略都是它的启发式替代方案。</p>
+<p><strong>问题。</strong>启发式策略编码了关于复用模式的一个固定假设，当工作负载违反该假设时，命中率就会下降。更严重的是，这类策略本身完全无法告诉你，你与离线最优性能之间存在多大的差距。</p>
+<p><strong>核心思路。</strong>放宽Belady算法的约束。无需预测精确的下次访问时间，而是基于在线收集的特征训练模型，预测哪些采样候选对象的下一次请求超出某个时间边界，然后从这些候选中执行驱逐。驱逐问题由此转化为一个监督预测问题。</p>
+<p><strong>重要意义。</strong>阅读这篇论文可以了解将驱逐建模为预测问题的思路，以及这种建模方式需要付出多少架构开销。特征收集、训练和推理全部落在缓存的关键路径上，这就是追求最优性能需要付出的代价。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1512.00727" rel="noopener noreferrer" target="_blank"><strong class="reading-name">TinyLFU</strong></a><span class="reading-subtitle">高效的缓存准入策略</span></td>
+<td>2015</td>
+<td>
+<p><strong>背景。</strong>缓存策略的讨论通常围绕驱逐展开：给定已满的缓存，哪个对象应该被移出。而准入策略，也就是决定新请求的对象是否应该进入缓存的决策，是另一半核心问题，却通常被默认忽略。</p>
+<p><strong>问题。</strong>频率是准入判断的正确信号，但基于长历史的精确频率计数消耗的内存比它们要保护的对象本身还多。把空间浪费在计数器上的缓存，留给实际数据的空间就会变少。</p>
+<p><strong>核心思路。</strong>用草图近似历史记录。每个条目用少量比特保存每个键近期频率的老化估计值，只有当候选对象的估计频率高于被驱逐受害者的频率时，才允许其进入缓存。窗口化TinyLFU在前端放置一个小型LRU窗口，让突发的新键也有机会被缓存。</p>
+<p><strong>重要意义。</strong>很多时候准入策略才是优化的关键杠杆，而草图结构足以做出合格的准入决策。这也是用有界精度换取元数据大幅缩减的典型案例，与按块前缀缓存需要做出的权衡完全一致。</p>
+<p><strong>应用情况。</strong>W-TinyLFU是Caffeine的准入过滤器，为Cassandra、Solr和Druid的缓存提供支持，该设计随后被移植到Go的Ristretto和Rust的moka缓存库中。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">缓存引擎与模拟器</th>
+</tr>
+<tr>
+<td><a href="https://libcachesim.com" rel="noopener noreferrer" target="_blank"><strong class="reading-name">libCacheSim</strong></a><span class="reading-subtitle">a高性能缓存模拟器和库</span></td>
+<td>—</td>
+<td>
+<p><strong>背景。</strong>缓存研究是对比性的。一个新策略的价值只有在同一追踪数据上与LRU、FIFO和离线最优结果对比后才能体现，而从零开始进行这类对比意味着要重新实现所有基线策略和所有追踪格式。</p>
+<p><strong>问题。</strong>重新实现的基线策略是命中率声明出错的常见原因。两篇在同一追踪数据上测试LRU的论文可能因为对象大小处理、准入逻辑、预热方式或追踪解析的差异得到不同结果，而这些差异完全不会在它们发布的数值中体现出来。</p>
+<p><strong>核心思路。</strong>将标准基线策略打包到一个带库接口的模拟器中，这样新策略只需在共享运行框架上做少量添加，而无需实现独立程序。所有策略都使用同一个追踪读取器。</p>
+<p><strong>重要意义。</strong>它是这类研究的标准缓存模拟器，因此在你编写新策略前请先阅读它的文档。上文提到的S3-FIFO和SIEVE的评估都基于它完成，它还支持重放公开的Twitter、Meta和Wikimedia追踪数据，目前大多数已发表的缺失率对比都使用这些数据集。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/osdi20/presentation/berg" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CacheLib</strong></a><span class="reading-subtitle">CacheLib 缓存引擎：大规模设计和体验</span></td>
+<td>2020</td>
+<td>
+<p><strong>背景。</strong>大型Web服务会运行多个独立缓存，分别部署在CDN前端、社交图服务、键值存储等位置。每个缓存都有自己的工作负载和对象类型，历史上每个团队都自行构建自己的缓存。</p>
+<p><strong>问题。</strong>生产缓存的大部分功能与驱逐策略无关。它需要跨内存池调整内存大小、选择性地将数据写入闪存以避免设备过度磨损，并且在部署后能快速恢复热状态。如果每个团队都重新实现所有这些功能，其中一部分必然实现得很差。</p>
+<p><strong>核心思路。</strong>提供一个可嵌入的库，通过统一API支持DRAM和闪存分层、闪存准入、按池大小调整、结构化条目类型，以及进程重启后缓存内容不丢失的能力。</p>
+<p><strong>研究发现。</strong>该生产研究报告指出，单台CacheLib服务器可以替代数十台后端数据库服务器，在指定工作负载下吞吐量提升20倍，命中率高于80%。</p>
+<p><strong>重要意义。</strong>它清晰阐述了生产缓存除驱逐策略外还必须处理的所有问题：容量调整、准入控制、闪存适配和热重启。你可以把它当作一份清单，研究型缓存策略必须能应对所有这些实际条件才能落地。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

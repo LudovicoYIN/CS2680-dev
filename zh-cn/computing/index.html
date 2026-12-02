@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="为每一项 CS2680 作业选择并搭建计算环境：Claude Code、模型 API 访问权限、课程 HPC、AWS 和 CloudLab" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 计算环境配置" property="og:title"/>
+<meta content="为每一项 CS2680 作业选择并搭建计算环境：Claude Code、模型 API 访问权限、课程 HPC、AWS 和 CloudLab" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 计算环境配置</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a aria-current="page" class="nav-link mx-0 mx-xl-2 active" data-role="computing" href="index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/computing/index.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        计算环境配置
+      </div>
+<div class="col-12 section" id="computing">
+<h1>课程使用的计算资源</h1>
+<p class="lead">你将在作业 1 中使用 Claude Code（课程后续阶段也可能用到）。作业 2 和作业 3 需要访问大语言模型推理 API。作业 4 和作业 5 需要使用 GPU。AWS 会提供额外的计算资源，所有学生都需要在第一周注册一个账号。
+        </p>
+<div class="tip">
+<strong>在第一周申请所需资源</strong>：<a href="claude-code.html">Claude Code</a>、<a href="cluster.html">HPC GPU</a> 和 <a href="aws.html">AWS</a> 账号。
+        </div>
+<br/>
+<div class="notes-list notes-grid notes-grid-plain">
+<a class="note-card" href="claude-code.html" id="claude-code"> <div class="note-card-label">必修 · 作业 1</div> <div class="note-card-title">Claude Code</div> <p class="note-card-summary">从这里开始。哈佛文理学院（FAS）提供 Claude Code 许可证，请提交申请以获取访问权限。</p> </a> <a class="note-card" href="api.html" id="api"> <div class="note-card-label">必修 · 作业 2 和 3</div> <div class="note-card-title">模型 API 访问</div> <p class="note-card-summary">访问 OpenAI、Anthropic 和 Google 的模型，这些资源由哈佛文理学院 ATG 提供，通过 MaDSys hybridInference 代理路由。我们会为所有注册学生创建账号，并在 Canvas 上发布凭证，你无需自行注册。请节约使用这些资源，因为相关成本会快速累积。</p> </a> <a class="note-card" href="cluster.html" id="hpc"> <div class="note-card-label">必修 · 作业 4 和 5</div> <div class="note-card-title">哈佛 ATG 课程高性能计算集群</div> <p class="note-card-summary">当作业时长超出你笔记本电脑的承受范围时，请使用交互式 Slurm 作业，作业 4 和作业 5 请使用课程专属的 GPU 分区。</p> </a> <a class="note-card" href="aws.html" id="aws"> <div class="note-card-label">第一周注册 · 可选使用</div> <div class="note-card-title">AWS</div> <p class="note-card-summary">所有学生都必须完成注册，注册表单将在第一周后关闭。该账号的使用是可选的：如果你需要一个小型部署环境，可以在 EC2 实例上运行，无需 GPU。请保护好服务端点，在启动实例前设置账单告警，并在使用完毕后停止实例。</p> </a>
+<!-- <a class="note-card" id="cloudlab" href="cloudlab.html"> <div class="note-card-label">Optional (request only when you know what you're doing)</div> <div class="note-card-title">CloudLab</div> <p class="note-card-summary">Choose bare metal when a project must change the kernel, network, or storage stack, or when a measurement cannot tolerate a co-tenant. Otherwise, the HPC is the simpler and faster choice.</p> </a> -->
+</div>
+<hr/>
+</div>
+<div class="col-12 section" id="which">
+<h1>各次作业的环境要求</h1>
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+<thead class="table-light">
+<tr>
+<th scope="col">工作</th>
+<th scope="col">使用</th>
+<th scope="col">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../to_release.html">作业 1</a></td>
+<td>Claude Code + <a href="aws.html">AWS</a></td>
+<td>使用课程智能体账号构建网页界面，如果你希望它可公开访问，可以将其部署在 EC2 上。无需 GPU。</td>
+</tr>
+<tr>
+<td><a href="../to_release.html">作业 2</a> 和 <a href="../to_release.html">作业 3</a></td>
+<td>笔记本电脑/高性能计算集群 + <a href="api.html">哈佛 OpenAI/Gemini/Anthropic API</a></td>
+<td>模型运行在商业 API 后端。任意机器都足够；当实验需要运行数小时时，使用 AWS 或 <a href="cluster.html#interactive">HPC 作业</a>。</td>
+</tr>
+<tr>
+<td><a href="../assignments/assignment4.html">作业 4</a></td>
+<td>HPC GPU (RTX PRO 4500 Blackwell)</td>
+<td>你需要自行在 <a href="cluster.html#gpu"><code>gpu-g7-reserved</code> 分区</a> 的单张 RTX PRO 4500 上部署并提供模型推理服务。
+                </td>
+</tr>
+<tr>
+<td><a href="../assignments/assignment5.html">作业 5</a></td>
+<td>HPC GPU (RTX PRO 4500 Blackwell)</td>
+<td>与作业 4 要求相同，你也可以更换模型。</td>
+</tr>
+<tr>
+<td><a href="../project.html">期末项目</a></td>
+<td>笔记本电脑 + <a href="api.html">模型 API</a>，或 <a href="cluster.html">HPC</a>；必要时使用 <a href="cloudlab.html">CloudLab</a></td>
+<td>托管模型使用 API，需要部署并提供推理服务或训练模型时使用 HPC。仅当你的研究问题依赖裸机控制或隔离时，才使用 CloudLab。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>如果某个项目需要上述环境均不提供的硬件，请在项目范围仍可调整时向授课教师提出。计算资源有时可以协调，但无法保证临时申请就能获得容量。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="everywhere">
+<h1>提示</h1>
+<ul>
+<li><strong>切勿在智能体会话中保留机密信息。</strong>会话记录可能包含智能体读取的文件以及输出的命令，而不仅仅是你的提示词。每次归档前都请遵循 <a href="claude-code.html#privacy">归档前扫描检查清单</a>。
+          </li>
+<li><strong>描述你的环境和实验设置。</strong>报告 GPU、驱动、推理引擎及版本、模型和工作负载。没有这些上下文的延迟或吞吐量结果无法复现或比较。</li>
+<li><strong>释放空闲资源。</strong>退出 Slurm 作业、停止 EC2 实例并终止 CloudLab 实验。共享硬件和付费实例绝不能意外处于空闲状态。</li>
+<li><strong>尽早上报访问权限问题。</strong>第一周出现的账号问题可以修复。截止日期当天出现的同类问题仍然只是账号问题，不能作为申请延期的理由。</li>
+</ul>
+<hr/>
+</div>
+<div class="col-12 section" id="related">
+<h1>相关资料</h1>
+<ul>
+<li><a href="../assignments/index.html">作业</a>：这些环境支持的五项作业说明。</li>
+<li><a href="../project.html#resources">期末项目计算资源</a>：在项目工作中从模型 API、HPC、AWS、FASRC 和 CloudLab 中做选择。</li>
+<li><a href="../policy.html#ai-policy">AI 使用政策</a>：智能体要求、披露规则以及会话文件提交规则。</li>
+</ul>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

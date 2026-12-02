@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680期末项目：构建一个实用的AI系统，或是围绕智能体或运行智能体的系统开展原创研究。项目分为两个方向，包含三项交付物，占课程总成绩的20%。" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 —— 期末项目" property="og:title"/>
+<meta content="CS2680期末项目：构建一个实用的AI系统，或是围绕智能体或运行智能体的系统开展原创研究。项目分为两个方向，包含三项交付物，占课程总成绩的20%。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 —— 期末项目</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a aria-current="page" class="nav-link mx-0 mx-xl-2 active" data-role="project" href="project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../origin-doc/project.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">期末项目</div>
+<div class="col-12 section" id="project-overview">
+<h1>期末项目</h1>
+<p class="lead">期末项目由你选定一个问题，再通过开发系统或设计实验来解决它，并用测量结果支持一项主张。</p>
+<p>在作业中，课程给定问题和评估方式。期末项目中，这两项都由你决定。你可以选择两个方向之一。<a href="project.html#product-track">产品方向</a>要求你开发一个解决实际问题的工具，<a href="project.html#research-track">研究方向</a>要求你对智能体或运行智能体的系统提出原创主张。两个方向的截止日期、提交要求和评分标准相同，研究方向对新颖性和证据的要求更高。</p>
+<p>本项目为个人独立完成，占<strong>课程总成绩的20%</strong>。每位学生需要提交一份提案、进行一次海报展示与演示，并发布一篇博客文章与对应的代码仓库。你可以在提案截止日期前提前开始工作。如果你希望获得关于某个想法或项目范围的反馈、需要计算资源配额，或是希望有人帮忙审阅草稿，请给授课教师发邮件。</p>
+<h2 id="deliverables">提交内容及截止日期</h2>
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead>
+<tr class="table-light">
+<th scope="col">截止日期</th>
+<th scope="col">交付物</th>
+<th scope="col">权重</th>
+<th scope="col">提交方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10 月 28 日（周三）</strong>，晚上11:59</td>
+<td><a href="project.html#proposal">项目提案</a></td>
+<td>2%</td>
+<td>在Canvas上提交一份PDF文件</td>
+</tr>
+<tr>
+<td><strong>12 月 7 日（周一）</strong>，上午9:00–下午1:00</td>
+<td><a href="project.html#poster">海报与演示</a>，包含<a href="project.html#peer-review">同伴评估</a></td>
+<td>10%</td>
+<td>线下进行，地点为SEC 1.402</td>
+</tr>
+<tr>
+<td><strong>12 月 8 日（周二）</strong>，晚上11:59</td>
+<td><a href="project.html#blog">博客文章与代码仓库</a></td>
+<td>8%</td>
+<td>向课程博客仓库提交Pull Request</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+</div>
+<div class="col-12 section" id="tracks">
+<h1>选择项目方向</h1>
+<p>选择与你想要提出的结论相匹配的方向，并在提案中注明。之后如果需要更换方向，给授课教师发邮件即可。</p>
+<h2 id="product-track">产品方向：开发一款实用工具</h2>
+<p>搭建一个AI系统，使其在解决真实问题时表现优于当前最强的现有方案。性能差距可以来自现有方案缺失上下文、可靠性不足、成本过高、响应缓慢、存在隐私约束，或是现有工具不支持特定工作流。</p>
+<p>合适的选题方向包括：</p>
+<ul>
+<li><strong>科研工作流。</strong>自动化完成实验、复现结果、分析论文或管理科研产物。</li>
+<li><strong>学习场景。</strong>搭建一个基于事实的学习工具，或是用于技能练习的系统。</li>
+<li><strong>个人工作流。</strong>优化你自身工作或日常生活中的重复性任务。</li>
+<li><strong>课程作业扩展。</strong>将某一项作业大幅拓展，超出其评分要求。你已提交的作业将作为拓展的起点，提案中必须明确说明新增的内容。</li>
+</ul>
+<h2 id="research-track">研究方向：开展原创研究</h2>
+<p>研究方向要求你提出一项关于智能体或AI系统的原创、可证伪的结论。你的工作必须得出最接近的已发表研究尚未覆盖的结果，解释该结果出现的原因，并明确该结论成立的条件。仅完成完善的实现、复现工作、基准测试或一系列测量，本身并不满足该方向的要求。</p>
+<p>你可以在课程覆盖的任意一侧领域开展工作：</p>
+<ul>
+<li><strong>智能体侧研究。</strong>研究或优化规划、工具调用、记忆、上下文管理、验证、多智能体协作、评估，或是智能体循环的其他组成部分。你测量的指标是智能体的行为、能力、可靠性或成本。</li>
+<li><strong>系统侧研究。</strong>研究或优化推理、批处理、调度、缓存、路由、量化、压缩、内核，或是运行智能体或模型的其他层级。你测量的指标是系统性能、效率、可扩展性或可靠性。</li>
+</ul>
+<p>无论选择哪个方向，成果贡献可分为以下四类：</p>
+<ul>
+<li><strong>测量类。</strong>报告前人工作未提及的行为、瓶颈或权衡，随后解释其成因与出现的条件。在不同模型或机器上运行现有基准测试不算此类贡献，除非该操作能推导出全新结论。</li>
+<li><strong>机制类。</strong>提出一种方法、策略或设计，并将其与已发表的最优替代方案进行对比。通过消融实验分离出核心机制，说明它在什么场景下有效、什么场景下无效，以及背后的原因。</li>
+<li><strong>复现与边界类。</strong>复现一项已发表的结果，随后找出该结论不再成立的工作负载或条件。仅完成复现本身不算贡献。</li>
+<li><strong>工具类。</strong>构建一个基准测试、轨迹或测量运行框架，让此前无法解答的问题变得可验证。验证该工具的有效性，随后用它解答目标问题。</li>
+</ul>
+<div class="evaluation-lens">
+<h4>如何选择选题方向</h4>
+<p class="mb-0">如果核心贡献是一款实用应用，请选择产品方向并对其进行严格评估。如果你能明确表述新结论、指出最接近的已发表结论，并设计出可区分二者的对照实验，请选择研究方向。</p>
+</div>
+<hr/>
+</div>
+<div class="col-12 section" id="proposal">
+<h1>项目提案</h1>
+<div class="table-responsive">
+<table class="table table-bordered">
+<tbody>
+<tr>
+<th scope="row">截止日期</th>
+<td><strong>10 月 28 日（周三）, 11:59pm</strong></td>
+</tr>
+<tr>
+<th scope="row">权重</th>
+<td>占课程总成绩的 2%</td>
+</tr>
+<tr>
+<th scope="row">提交</th>
+<td>在Canvas上提交一份PDF文件 <!-- TODO: link the Canvas proposal assignment --></td>
+</tr>
+<tr>
+<th scope="row">篇幅</th>
+<td>无页数限制</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>项目提案用于让课程教学团队确认：你的项目目标明确、可在五周内完成，并且能在大部分工作启动前对照正确的基准完成评估。请按以下顺序包含九个部分，每个部分会说明两类选题方向必须涵盖的内容，若存在差异则会分别针对每个方向说明要求。</p>
+<ol>
+<li><strong>标题与摘要。</strong>提供项目标题、你的姓名以及所选选题方向。对于研究方向，还需说明工作属于智能体侧还是系统侧。随后用一段文字总结待解决的问题、你的实现思路以及评估方式。</li>
+<li><strong>问题描述。</strong>描述你要解决的问题或要解答的疑问、该问题的受众以及它的重要性。对于产品方向，说明当前该任务的人工处理方式，以及它在时间、资金或错误率方面的成本。对于研究方向，用可测量的量化指标来表述待解答的问题。</li>
+<li><strong>现有工作与研究缺口。</strong>找出最相关的现有系统或已发表结果，并报告你已完成的测试内容。对于产品方向，在你的自定义任务上运行至少三款最相关的商业工具、开源系统或研究原型，将相同输入直接输入前沿模型，逐一描述它们的失效情况。对于研究方向，引用最相关的已发表工作，说明其尚未解决的问题，并报告你目前已完成的复现工作，或是你将如何在自己的环境中复现该最相关结果。最后用一句可验证的陈述点明研究缺口：产品方向的陈述要说明你的系统能实现最强替代方案无法做到的功能；研究方向的陈述要说明你的实验将证实最相关已发表结果尚未覆盖的结论。<a href="project.html#the-gap">寻找研究缺口</a>部分会说明如何完成这项调研。</li>
+<li><strong>核心结论。</strong>陈述评估环节将验证的结论。对于产品方向，用具体指标说明你预期相对于基准取得的提升。对于研究方向，陈述一个可证伪的假设：你预期得到的结果、该结果成立的条件，以及能证明假设不成立的反例结果。</li>
+<li><strong>方案设计。</strong>描述你要搭建的系统或实验：其核心组件、你将自行编写的部分与将复用的部分（包括模型、框架或作业代码），以及你预计会遇到的技术挑战。如果项目是课程作业的扩展，请说明超出作业评分要求的新增内容。对于研究方向，描述你要实现的机制、测量方法或工具，以及你将如何分离其效果。</li>
+<li><strong>评估计划。</strong>列出对应选题方向的两个基准（参见<a href="project.html#baselines">使用正确的基准</a>）、工作负载或任务集及其规模、各项指标以及它们与核心结论的关联，还有实验流程，包括重复试验的次数与消融实验设计。如果你打算在示例上进行调优，请说明预留的测试集。对于研究方向，还需列出你要测试的边界条件，并说明该计划如何满足<a href="project.html#research-bar">研究证据标准</a>。</li>
+<li><strong>目标设定。</strong>设定三级成果目标，每一级都对应具体的产出物或测量结果。<strong>75% 目标</strong>是即使核心思路不成立，你也有信心交付的最低成果，例如带有基准测量结果的可运行端到端原型。<strong>100% 目标</strong>是你计划交付的成果。<strong>125% 目标</strong>是如果你提前完成 100% 目标后将尝试的扩展内容。博客文章需要报告你实际达成的目标等级。</li>
+<li><strong>计划与资源。</strong>给出五周的周度计划（参见<a href="project.html#pacing">五周规划指南</a>），包括首次完成端到端测量的那一周。从<a href="project.html#resources">计算资源表</a>中选择你将使用的计算资源、用到的模型，并估算 API 成本或 GPU 小时数。描述你将使用的数据、调用托管 API 时数据的流向，以及所有相关使用限制。列出主要风险以及每个风险发生时你的应对方案。</li>
+<li><strong>参考文献。</strong>引用提案中提及的所有系统、论文和数据集。</li>
+</ol>
+<p>项目提案的评分依据是完整性与明确性：九个部分是否齐全、研究缺口是否有你报告的测试或复现结果支撑，以及基准、工作负载和指标是否具体到可直接执行。选题方向与计划不具有约束力。如果提案提交后项目方向发生变更，请通过邮件告知授课教师新的选题方向或计划。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="poster">
+<h1>海报与演示</h1>
+<p><strong>12 月 7 日（周一）, 9:00am–1:00pm, SEC 1.402</strong> · 占比 10%</p>
+<p>在课程结束后的海报展示环节以海报形式呈现你的项目。参观者应能在几分钟内了解项目的问题、研究缺口、系统或实验设计以及核心结果。海报中至少包含一张在两米外也能清晰辨认的图。如果项目适合现场演示，请准备一个能在约两分钟内稳定运行的演示版本。</p>
+<h2 id="peer-review">同伴互评</h2>
+<p>海报展示包括同伴互评，互评会计入期末项目成绩。每名同学都要评审其他几项项目，评审意见也是必交材料。</p>
+<!-- TODO: the number of reviews per student, the score sheet, and how peer scores combine are not settled here; docs/syllabus.md promises four randomly assigned reviewers, a median rather than a mean, instructor override, and a penalty for skipped reviews, while policy.html says only that the session is partly peer-scored. Reconcile both against this page. -->
+<div class="tip"><strong>延期额度不适用于海报展示环节。</strong>如果你有无法调整的冲突，例如宗教活动、生病或必须参加的出行，请提前通过邮件告知授课教师。详见<a href="policy.html#late-days">延期政策</a>。</div>
+<hr/>
+</div>
+<div class="col-12 section" id="blog">
+<h1>博客文章与代码仓库</h1>
+<p><strong>12 月 8 日（周二）, 11:59pm</strong> · 占比 8%</p>
+<p>通过向课程博客仓库提交 Pull Request 的方式，将项目报告发布到<a href="https://blog.cs2680.com/" rel="noopener noreferrer" target="_blank">课程博客</a>，发布流程遵循<a href="https://blog.cs2680.com/publish/" rel="noopener noreferrer" target="_blank">发布指南</a>。截止时间以 Pull Request 提交的时间为准，无需在截止时间前完成合并。</p>
+<h2>博客文章</h2>
+<p>参考作业报告的写法，面向有一般技术背景的读者撰写。文章没有篇幅要求，须涵盖以下八项内容。</p>
+<ol>
+<li>待解决的问题或疑问，以及相对于最相关现有系统或已发表结果的研究缺口。</li>
+<li>系统或实验的设计方案。</li>
+<li>评估方法：基准、工作负载、指标与实验流程。</li>
+<li>实验结果，包括你的系统或假设表现不佳的对比情况。</li>
+<li>局限性、失效模式以及对结果有效性的潜在威胁。</li>
+<li>你实际达成了提案中的哪一级目标（75%、100% 或 125%），以及自提案提交以来项目发生的变更。</li>
+<li>代码仓库链接以及所有公开演示的链接。</li>
+<li>符合<a href="policy.html#ai-policy">AI 使用政策</a>要求的说明：你将哪些工作委托给了 AI、哪些工作由你自行完成、AI 在哪些方面提供了帮助、AI 在哪些方面误导了你、你如何发现这些问题，以及相关的成本。</li>
+</ol>
+<h2>代码仓库</h2>
+<p>代码仓库必须能让其他人复现你的核心结果。仓库中需包含安装与运行指南、每张图表对应的原始测量数据、生成图表的脚本，以及所有报告数值对应的硬件、软件版本和工作负载信息。所有坐标轴与单位都要标注清楚，确保图表在打印和灰度显示时都清晰可读。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="grading">
+<h1>评分</h1>
+<p>项目提案的评分方式如<a href="project.html#proposal">项目提案</a>部分所述，海报展示环节的部分分数由同行评定。博客文章与代码仓库将从以下四个维度进行评分，四个维度权重相等。两类选题方向采用相同的评分维度。研究类项目在创新性、实验可控性、可复现性以及与已发表工作的结合度方面有更高的标准，因为这类项目旨在为已发表的研究成果体系做出新增贡献。</p>
+<div class="table-responsive">
+<table class="table table-bordered rubric-table">
+<thead>
+<tr class="table-light">
+<th scope="col">维度</th>
+<th scope="col">优秀成果的表现</th>
+<th scope="col">警示信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题与动机</strong></td>
+<td>清晰的问题或疑问、对现有相关工作的全面调研，以及可验证的研究缺口</td>
+<td>已有现有工具解决了该问题，或已有论文报告了对应的答案</td>
+</tr>
+<tr>
+<td><strong>技术实现</strong></td>
+<td>扎实、技术上合理的实现或测量工作</td>
+<td>代码只能在单台机器、单个输入或单次运行下正常工作</td>
+</tr>
+<tr>
+<td><strong>评估</strong></td>
+<td>合适的基准与指标、受控的对比实验，以及由实验结果支撑的结论</td>
+<td>仅单次运行得到的数值、过弱的基准，或是将你自己的运行结果与论文中未复现的数值进行对比</td>
+</tr>
+<tr>
+<td><strong>报告撰写</strong></td>
+<td>清晰的结论、可复现的证据，以及对局限性和负面结果的准确说明</td>
+<td>图表或结论没有底层测量数据的支撑</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>即使项目的核心思路没有成功，只要博客文章清晰说明了你的预期、实际测量结果以及二者存在差异的原因，项目仍然可以获得接近满分的成绩。无论结果是正面还是负面，只要你的结论没有测量数据支撑，都会被扣分。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="the-gap">
+<h1>找出现有方案的不足</h1>
+<p>在开始搭建工作之前，先调研已有的相关工作，并用一句可验证的陈述点明其局限性。请在提交项目提案前完成这项工作，这样如果已有工具或论文已经覆盖了你的项目方向，你可以尽早调整项目选题。</p>
+<h2>产品项目</h2>
+<p>在你的自定义任务上运行最相关的商业工具、开源系统和研究原型。同时将相同输入直接输入前沿模型；即使这看起来过于简单，它也可以作为一个有效基准。记录你观察到的具体失效情况。例如，“它无法读取我的集群的作业队列”就是一个可验证的研究缺口，而“目前还没有类似的东西”则不是。</p>
+<h2>研究项目</h2>
+<p>阅读智能体侧或系统侧最相关的已发表工作，找出其中尚未明确论证的结论。研究缺口通常来自三个方面：第一，从未有人在你的工作负载、模型或硬件上测量过对应行为；第二，某篇已发表结果依赖的条件在你的场景下会导致结论发生变化；第三，两篇已发表结果的结论相互矛盾。一个“尝试某个想法看它是否可行”的计划还不构成研究问题；你需要明确陈述你预期得到的结果以及背后的依据。</p>
+<p><strong>先复现最相关的已有结果。</strong>论文中报告的数值是在不同的模型、提示词、任务集、GPU、软件版本或工作负载下测得的。将你自己的运行结果和该数值对比时，会把你做的改动和上述这些差异混在一起，因此在尝试改进之前，先在你自己的环境中复现最相关的已有结果。如果无法复现已公开的成果，请记录原因，并构建你能合理说明的最接近的对比基准。</p>
+<div class="tip"><strong>明确你的数据流向。</strong>使用托管API会将你的数据传出本地机器。在使用未公开结果、合作者数据、人类受试者数据或私人通信内容之前，请查阅你所在实验室的规定以及任何IRB（伦理审查委员会）的要求。如果数据不能离开你的本地机器，请像<a href="assignments/index.html#assignment-4">作业4</a>中说明的那样自行部署并提供模型服务。</div>
+<hr/>
+</div>
+<div class="col-12 section" id="build-and-measure">
+<h1>评估</h1>
+<h2 id="baselines">选取合适的基线</h2>
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead>
+<tr class="table-light">
+<th scope="col">方向</th>
+<th scope="col">基准1</th>
+<th scope="col">基准2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>产品方向</strong></td>
+<td>在你的任务上运行当前最强的现有系统</td>
+<td>在你的工具改动它之前，计时得到的当前人工工作流</td>
+</tr>
+<tr>
+<td><strong>研究方向</strong></td>
+<td>未做任何修改的智能体或系统</td>
+<td>在你自己的环境中复现的最强已发表方法或结果</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>如果你引入了新机制，请通过消融实验或其他受控对比将其单独分离出来。既要报告表现更差的配置，也要报告表现更好的配置，即使你的系统不如对比系统，也要纳入最强的对比项。</p>
+<h2 id="research-bar">研究证据要求</h2>
+<p>研究结果必须能在生成它的那次运行之外依然成立。在主实验开始前，先明确假设并固定实验方案。之后运行多次重复试验，报告波动或不确定性，分离出你提出的影响因素，至少测试一个边界条件，并保留所有复现结果所需的产物。</p>
+<p>对于<strong>智能体侧研究</strong>，固定模型版本、提示词、工具、任务集和成功标准。如果你在示例上调整过方法，请使用留出任务集，并将能力与词元成本、延迟以及多次运行之间的波动区分开。对于<strong>系统侧研究</strong>，固定硬件和软件栈，描述工作负载，在受控负载下进行测量，并在适用的情况下同时报告中心趋势行为和尾部行为。</p>
+<p>单个基准分数、一个有利的提示词示例或者一个吞吐量数值都达不到这个要求。</p>
+<h2>选择与研究结论相符的指标</h2>
+<p>智能体项目可能需要记录成功率、延迟、成本、词元使用量、步数、资源使用情况和人力投入。模型推理服务项目可能需要记录吞吐量、首词元时间、单步词元延迟、尾部延迟、内存使用、缓存命中率以及避免的预填充工作量。延迟结果必须说明测量时的请求速率。</p>
+<p><strong>深入一层测量。</strong>将顶层结果拆解为能解释它的各个组成部分。例如，“智能体耗时60秒”只描述了发生的现象，而“工具调用耗时40秒，其中包含一个可以并行运行的30秒调用”则指明了可以改进的地方。Ousterhout的<a href="https://cacm.acm.org/research/always-measure-one-level-deeper/" rel="noopener noreferrer" target="_blank">《永远深入一层测量》</a>一文解释了这种实践方法。</p>
+<p>在主实验开始前固定工作负载、任务集和指标。对于产品方向，在你的工具改动人工工作流之前先对其计时。对于研究方向，不能在看到哪个工作负载能得到最好结果之后再选择该工作负载。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="pacing">
+<h1>五周时间规划</h1>
+<ol>
+<li><strong>第1周。</strong>确定要解决的问题或研究问题。测试最相关的系统或复现最相关的已有结果，并记录基准数据。</li>
+<li><strong>第2周。</strong>运行一个端到端原型，或是完整实验的小规模版本。</li>
+<li><strong>第3和第4周。</strong>改进系统并运行受控实验。</li>
+<li><strong>第5周。</strong>分析结果，准备海报、演示、博客文章和代码仓库。</li>
+</ol>
+<p>在搭建更多基础设施之前，先跑通完整流程并完成第一次测量。如果项目需要GPU，请在计划中包含队列等待时间和重新运行的时间。</p>
+<p>本项目与<a href="assignments/index.html#assignment-4">作业4</a>（截止日期11月10日（周二））和<a href="assignments/index.html#assignment-5">作业5</a>（截止日期11月24日（周二））时间重叠。海报展示环节在12月7日（周一），博客文章截止日期为12月8日（周二），所以请在最后一周之前就开始准备海报和博客文章。</p>
+<hr/>
+</div>
+<div class="col-12 section" id="resources">
+<h1>选择你需要的计算资源</h1>
+<p><a href="computing/index.html">计算环境设置</a>页面包含访问说明。请选择能运行实验的最简单资源。大多数项目可以在笔记本电脑、模型API访问权限或少量GPU上完成。如果你的项目需要此处未列出的硬件或大量计算资源，请尽早联系授课教师。</p>
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead>
+<tr class="table-light">
+<th scope="col">资源</th>
+<th scope="col">适用场景</th>
+<th scope="col">注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="computing/api.html">课程模型API</a></td>
+<td>你需要使用前沿托管模型，但不需要控制推理服务栈</td>
+<td>注意请求成本以及数据会传出你的本地机器</td>
+</tr>
+<tr>
+<td><a href="computing/cluster.html">课程高性能计算集群</a></td>
+<td>你需要CPU或RTX PRO 4500 Blackwell GPU资源；这是大多数模型推理服务项目的默认选择</td>
+<td>CPU作业上限为3天，GPU作业上限为14天，且GPU资源属于共享池</td>
+</tr>
+<tr>
+<td>AWS</td>
+<td>你需要使用已公布课程配额覆盖的云资源</td>
+<td>在配额确认之前不要完全依赖云资源额度</td>
+</tr>
+<tr>
+<td><a href="https://www.rc.fas.harvard.edu/" rel="noopener noreferrer" target="_blank">FASRC</a></td>
+<td>你已经拥有或可以申请访问研究用CPU节点或H100、H200等GPU资源</td>
+<td>需要等待访问审批和队列调度时间</td>
+</tr>
+<tr>
+<td><a href="computing/cloudlab.html">CloudLab</a></td>
+<td>你需要裸机访问权限、内核或网络访问权限，或是需要与共享集群隔离的环境</td>
+<td>需要自行完成环境搭建并保障实验可复现性</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>从成本最低的模型和最小规模的完整实验开始。每次运行API之前设置消费上限，云作业完成后及时终止，在全量运行之前先做小规模参数扫描。GPU配额延迟不会作为申请延期的理由，但课程工作人员可以协助你排查访问问题并调整项目范围。</p>
+<hr/>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

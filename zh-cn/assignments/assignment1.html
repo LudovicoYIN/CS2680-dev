@@ -32,20 +32,20 @@
   <div class="container site-header">
     <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
       <div class="container-fluid">
-        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <a class="navbar-brand" href="../index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarScroll">
           <ul class="navbar-nav">
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
           </ul>
         </div>
       </div>
@@ -63,8 +63,8 @@
       <div class="col-12 section" id="assignment-1">
         <h1>作业 1：体验编程智能体 <span class="para-heading-inline">（10%）</span></h1>
         <p><strong>发布</strong>：9 月 2 日（周三） · <strong>截止</strong>：9 月 20 日（周日）晚上 11:59 · 个人作业 ·
-      <a href="../../origin-doc/assignments/index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment1.html" hreflang="en">英文原文</a></p>
-        <p class="lead">构建一个驱动 <a href="../../origin-doc/computing/claude-code.html">Claude Code</a> 的网页。你输入请求，智能体在你指定的目录中工作，网页实时展示它在做什么。</p>
+      <a href="index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment1.html" hreflang="en">英文原文</a></p>
+        <p class="lead">构建一个驱动 <a href="../computing/claude-code.html">Claude Code</a> 的网页。你输入请求，智能体在你指定的目录中工作，网页实时展示它在做什么。</p>
         <p>这份作业有意把范围定得很小，也是课程中唯一一份不会用作后续作业衡量基准的作业。在自己的电脑上运行即可。
       这是一项创作任务。第 2 部分规定网页必须做到什么，外观和交互由你设计。运行中该怎么呈现、工具结果该显示多少、失败提示该怎么写，
       这些有意思的决定都留给了你。</p>
@@ -102,7 +102,7 @@
       或用 <code>--allowedTools</code>（例如 <code>--allowedTools "Edit" "Bash(pytest:*)"</code>）只自动批准指定的工具。
       第 2 部分的服务器启动智能体时，也要传入所选的同一个参数。</div>
         <div class="tip"><strong>用哈佛账号登录，请勿使用 Agent SDK 或 API 密钥。</strong> 无头模式和交互式 Claude Code
-      读取同一份已保存的凭据，已有的<a href="../../origin-doc/computing/claude-code.html">哈佛账号登录</a>就足够了。
+      读取同一份已保存的凭据，已有的<a href="../computing/claude-code.html">哈佛账号登录</a>就足够了。
       这里不适合用 Agent SDK 有两个原因。第一，Anthropic 的
       <a href="https://code.claude.com/docs/en/legal-and-compliance" target="_blank" rel="noopener">使用政策</a>
       要求 SDK 使用 Claude Console 的 API 密钥，课程并不提供这种密钥。第二，导出 <code>ANTHROPIC_API_KEY</code> 后，
@@ -404,7 +404,7 @@
       这样也能用回放开发树形渲染。</p>
         <p>可以使用任何编程语言和 Web 技术栈。请勿使用智能体框架或自行实现智能体循环，后者是作业 2 的内容。</p>
         <p><strong>在哪里运行。</strong> 自己的电脑就能满足要求，评分不需要公开 URL。如果想让其他设备访问这个网页，
-      也可以用 <a href="../../origin-doc/computing/cloudlab.html">CloudLab</a> 或 AWS。
+      也可以用 <a href="../computing/cloudlab.html">CloudLab</a> 或 AWS。
       这种情况下，要用随机访问令牌保护网页（例如用 <code>openssl rand -hex 16</code> 生成，且不要提交到仓库），
       拒绝所有未携带令牌的请求。公开这个网页，会让别人能远程控制一个可在该机器上读取文件和运行命令的进程。
       无论部署在哪里，都请让智能体在临时目录中工作，避开你的主目录。网页、截图和演示会展示它读取的所有内容。
@@ -446,8 +446,8 @@
       <li><strong>演示视频</strong>：时长 2–3 分钟，上传到 Canvas。展示前端如何处理真实的多轮任务，并让观众看见智能体工作时
         工具调用逐条显示。七项功能必须全部演示，其中包括一次失败的运行和一次启动子智能体的运行。
         另外，可以报名参加 9 月 21 日的分享会，现场展示前端，报名链接将在 Canvas 公布。现场展示为自愿参加，
-        按照<a href="../../origin-doc/discussion.html#presentation-feedback">展示反馈标准</a>最多可加 4 个百分点。</li>
-      <li><strong>Claude Code 会话文件</strong>：按照<a href="../../origin-doc/computing/claude-code.html#export">每次作业需要提交什么</a>
+        按照<a href="../discussion.html#presentation-feedback">展示反馈标准</a>最多可加 4 个百分点。</li>
+      <li><strong>Claude Code 会话文件</strong>：按照<a href="../computing/claude-code.html#export">每次作业需要提交什么</a>
         中的说明归档，提交到仓库的 <code>assignment1/</code> 目录。检查 <code>.gitignore</code> 是否排除了归档。
         和其他作业一样，会话文件没有单独分值，用于佐证报告中的陈述。</li>
     </ol>
