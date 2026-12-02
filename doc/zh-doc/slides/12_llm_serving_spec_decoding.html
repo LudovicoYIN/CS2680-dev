@@ -1510,7 +1510,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="815.44" y="169.22" fill="#a51c30" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">输出</text>
 <text class="translation" x="166.18" y="236.53" fill="#000000" font-size="22.34" text-anchor="middle" font-weight="700" xml:space="preserve">模型权重</text>
 <text class="translation" x="360.23" y="320.82" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">每个 token</text>
-<text class="translation" x="559.27" y="281.79" fill="#000000" font-size="18.05" text-anchor="middle" xml:space="preserve">每加载 1 字节约计算 1 次 FLOP</text>
+<text class="translation" x="559.27" y="281.79" fill="#000000" font-size="18.05" text-anchor="middle" xml:space="preserve">每加载 1 字节约 1 FLOP</text>
 <text class="translation" x="559.15" y="303.44" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">约需 206 次才能占满算力</text>
 <text class="translation" x="815.63" y="278.59" fill="#000000" font-size="22.37" text-anchor="middle" font-weight="700" xml:space="preserve">1 个 token</text>
 <text class="translation" x="815.46" y="301.68" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">每条序列</text>
@@ -13568,7 +13568,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="183.00" fill="#595959" font-size="15.86" text-anchor="start" xml:space="preserve">英译德，使用贪心解码</text>
 <text class="translation" x="550.28" y="177.00" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">为什么模型较大的起草器反而慢</text>
 <text class="translation" x="550.28" y="205.13" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">α 变化不大：0.75、0.80、0.82。</text>
-<text class="translation" x="550.28" y="230.38" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">起草参数从 77M 增至 800M，成本约为 10 倍，</text>
+<text class="translation" x="550.28" y="230.38" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">参数从 77M 增至 800M，成本约 10 倍，</text>
 <text class="translation" x="550.28" y="252.00" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">c·k 抵消了收益。</text>
 <text class="translation" x="66.04" y="474.46" fill="#a51c30" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">要点：成本低且 α 足够高的起草器，能胜过更准确但缓慢的起草器。</text>
 <text class="translation" x="21.20" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">解码为何慢</text>
@@ -23256,7 +23256,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="365.11" y="289.37" fill="#000000" font-size="20.21" text-anchor="middle" font-weight="700" xml:space="preserve">融合</text>
 <text class="translation" x="365.11" y="311.02" fill="#595959" font-size="18.02" text-anchor="middle" xml:space="preserve">拼接后接全连接层</text>
 <text class="translation" x="525.38" y="289.37" fill="#000000" font-size="20.21" text-anchor="middle" font-weight="700" xml:space="preserve">融合后的 g</text>
-<text class="translation" x="525.23" y="311.02" fill="#595959" font-size="18.02" text-anchor="middle" xml:space="preserve">每个 token 一个</text>
+<text class="translation" x="525.23" y="311.02" fill="#595959" font-size="18.02" text-anchor="middle" xml:space="preserve">每词元 1 个</text>
 <text class="translation" x="290.14" y="369.14" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">g 替代最后一层的 h，</text>
 <text class="translation" x="290.14" y="390.79" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">作为起草器输入。</text>
 <text class="translation" x="624.31" y="173.00" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">EAGLE-3 的改进</text>
@@ -29327,7 +29327,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="280.20" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">一次前向对掩码块去噪</text>
 <text class="translation" x="66.04" y="316.25" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">输入</text>
 <text class="translation" x="268.49" y="362.33" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">轻量扩散起草器</text>
-<text class="translation" x="436.92" y="362.33" fill="#a51c30" font-size="18.02" text-anchor="start" xml:space="preserve">目标模型 h</text>
+<text class="translation" x="466.5" y="362.33" fill="#a51c30" font-size="18.02" text-anchor="middle" xml:space="preserve" data-fit="86">目标模型 h</text>
 <text class="translation" x="66.04" y="408.41" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">输出</text>
 <text class="translation" x="570.29" y="201.85" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">起草成本固定：同时填充所有</text>
 <text class="translation" x="570.29" y="223.47" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">掩码位置，16 个 token 的块也只需</text>
@@ -33950,7 +33950,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="128.06" y="423.38" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">关键思路</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <a href="https://arxiv.org/abs/2305.09781" aria-label="https://arxiv.org/abs/2305.09781"><rect x="616.07" y="508.99" width="279.56" height="11.54" fill="transparent"/></a>
 <a href="https://arxiv.org/abs/2305.09781" aria-label="https://arxiv.org/abs/2305.09781"><rect x="614.63" y="524.14" width="46.11" height="8.64" fill="transparent"/></a>
@@ -34914,7 +34914,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="550.28" y="173.00" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">要点</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <a href="https://arxiv.org/abs/2305.09781" aria-label="https://arxiv.org/abs/2305.09781"><rect x="616.07" y="508.99" width="279.56" height="11.54" fill="transparent"/></a>
 <a href="https://arxiv.org/abs/2305.09781" aria-label="https://arxiv.org/abs/2305.09781"><rect x="614.63" y="524.14" width="46.11" height="8.64" fill="transparent"/></a>
@@ -36258,7 +36258,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="280.97" fill="#595959" font-size="15.86" text-anchor="start" xml:space="preserve">位置</text>
 <text class="translation" x="161.55" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <a href="https://arxiv.org/abs/2305.09781" aria-label="https://arxiv.org/abs/2305.09781"><rect x="332.89" y="523.41" width="327.85" height="11.55" fill="transparent"/></a>
 <a href="https://arxiv.org/abs/2305.09781" aria-label="https://arxiv.org/abs/2305.09781"><rect x="661.46" y="528.46" width="3.60" height="1.44" fill="transparent"/></a>
@@ -37217,7 +37217,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="664.34" y="468.82" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">拒绝自己的草稿</text>
 <text class="translation" x="161.55" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <a href="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm" aria-label="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm"><rect x="555.54" y="524.14" width="159.97" height="10.83" fill="transparent"/></a>
 <a href="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm" aria-label="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm"><rect x="716.23" y="528.46" width="3.60" height="1.44" fill="transparent"/></a>
@@ -38008,7 +38008,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="88.04" y="480.24" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">因此应随负载调整 k。</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <text class="translation" x="570.29" y="180.20" fill="#000000" font-size="23.78" text-anchor="start" data-fit="196" xml:space="preserve">每个保留 token 的成本</text>
 <a href="https://arxiv.org/abs/2211.17192" aria-label="https://arxiv.org/abs/2211.17192"><rect x="592.29" y="523.41" width="304.06" height="11.55" fill="transparent"/></a>
@@ -38795,7 +38795,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="128.06" y="454.44" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">关键思路</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <a href="https://arxiv.org/abs/2402.12374" aria-label="https://arxiv.org/abs/2402.12374"><rect x="529.60" y="523.41" width="214.73" height="11.55" fill="transparent"/></a>
 <a href="https://arxiv.org/abs/2402.12374" aria-label="https://arxiv.org/abs/2402.12374"><rect x="744.33" y="528.46" width="4.32" height="1.44" fill="transparent"/></a>
@@ -39848,7 +39848,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="570.29" y="173.00" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">要点</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#595959" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 <a href="https://arxiv.org/abs/2402.12374" aria-label="https://arxiv.org/abs/2402.12374"><rect x="529.60" y="494.57" width="214.73" height="11.54" fill="transparent"/></a>
 <a href="https://arxiv.org/abs/2402.12374" aria-label="https://arxiv.org/abs/2402.12374"><rect x="744.33" y="499.63" width="4.32" height="1.44" fill="transparent"/></a>
@@ -40453,7 +40453,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="187.05" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -41025,7 +41025,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="187.05" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -41657,7 +41657,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="187.05" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -42277,7 +42277,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="187.05" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -42897,7 +42897,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="187.05" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -43508,7 +43508,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="187.05" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -44210,7 +44210,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="128.06" y="462.44" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">加入判别器</text>
 <text class="translation" x="161.55" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">树注意力</text>
 <text class="translation" x="345.85" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">精确树验证</text>
-<text class="translation" x="692.37" y="18.30" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">有损推测解码</text>
+<text class="translation" x="727" y="18.30" fill="#ffffff" font-size="16" text-anchor="middle" xml:space="preserve">有损推测解码</text>
 <text class="translation" x="813.43" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">判别式解码</text>
 </svg>
 </section>
@@ -46491,7 +46491,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="568.28" y="173.00" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">单用户速度与总吞吐</text>
 <text class="translation" x="568.28" y="201.13" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">批大小 16：k = 4 让单用户从 299</text>
 <text class="translation" x="568.28" y="222.75" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">升到 1,005 tok/s，单步仍为 3.3 ms。</text>
-<text class="translation" x="568.28" y="250.16" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">批大小 64：每次 320 个 token，5.2 ms，</text>
+<text class="translation" x="568.28" y="250.16" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">批大小 64：320 token/步，5.2 ms，</text>
 <text class="translation" x="568.28" y="271.79" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">单用户 647 tok/s，总计 41K。</text>
 <text class="translation" x="568.28" y="299.20" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">批大小 256：k = 4 使单步增至</text>
 <text class="translation" x="568.28" y="320.82" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">20.8 ms，单用户 162 tok/s，总计 41K，</text>
@@ -50855,12 +50855,12 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="697.25" y="195.07" fill="#a51c30" font-size="18.02" text-anchor="middle" xml:space="preserve">全部 8K 个 token</text>
 <text class="translation" x="420.21" y="231.12" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">起草</text>
 <text class="translation" x="697.48" y="231.12" fill="#595959" font-size="18.02" text-anchor="middle" xml:space="preserve">跳过</text>
-<text class="translation" x="527.35" y="231.12" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">汇聚 token</text>
+<text class="translation" x="527" y="231.12" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve" data-fit="47">汇聚</text>
 <text class="translation" x="850.34" y="231.12" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">最近窗口</text>
 <text class="translation" x="420.21" y="260.94" fill="#595959" font-size="15.86" text-anchor="start" xml:space="preserve">起草成本不随上下文增长。甚至可用目标模型自己起草。</text>
 <text class="translation" x="440.22" y="335.32" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">KV 读取无法共享：批大小为 32、上下文 8K 时，</text>
 <text class="translation" x="440.22" y="356.97" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每步读取 34 GB KV 和 16 GB 权重。</text>
-<text class="translation" x="440.22" y="384.36" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">注意力仍受访存带宽限制：GQA 下每 KV 字节约 4 FLOP，</text>
+<text class="translation" x="440.22" y="384.36" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">注意力仍受带宽限制：GQA 每 KV 字节约 4 FLOP，</text>
 <text class="translation" x="440.22" y="406.01" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">起草 k 个 token 时为 4(k + 1)，远低于 206。</text>
 <text class="translation" x="440.22" y="433.39" fill="#000000" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">上下文超过约 4K token 后，收益随批次增大。</text>
 <text class="translation" x="440.22" y="455.04" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">批大小 32–256 时最高达 2.51 倍（Llama-3.1-8B）。</text>

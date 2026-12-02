@@ -1392,9 +1392,9 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="279.96" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">复制引擎</text>
 <text class="translation" x="505.29" y="233.90" fill="#ffffff" font-size="15.86" text-anchor="middle" font-weight="700" xml:space="preserve">启动</text>
 <text class="translation" x="635.30" y="233.90" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">其他 CPU 工作</text>
-<text class="translation" x="810.39" y="233.90" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">memcpy 回主机（等待）</text>
+<text class="translation" x="810.39" y="233.90" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">等待 memcpy 回主机</text>
 <text class="translation" x="385.11" y="279.96" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">复制 a、b 到设备</text>
-<text class="translation" x="842.46" y="279.96" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">将 c 复制回主机</text>
+<text class="translation" x="842.46" y="279.96" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">复制 c 到主机</text>
 <text class="translation" x="667.06" y="326.04" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">vec_add 内核运行</text>
 <text class="translation" x="200.11" y="363.13" fill="#595959" font-size="13.70" text-anchor="start" xml:space="preserve">时间</text>
 <text class="translation" x="84.04" y="428.60" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">启动是异步的</text>
@@ -2260,8 +2260,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="554.28" y="210.22" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每个线程根据块编号与线程编号</text>
 <text class="translation" x="554.28" y="231.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">找到自己处理的元素。</text>
 <text class="translation" x="554.28" y="310.62" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">4,096 个线程块</text>
-<text class="translation" x="554.28" y="334.40" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">100 万个线程除以每块 256 个，GPU 将这些块</text>
-<text class="translation" x="554.28" y="356.05" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">分配给 132 个 SM。</text>
+<text class="translation" x="554.28" y="334.40" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">将 100 万线程按每块 256 个分组，<tspan x="554.28" dy="21.65">GPU 把这些块分配给 132 个 SM。</tspan></text>
 <text class="translation" x="554.28" y="430.29" fill="#a51c30" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">块大小取 32 的倍数</text>
 <text class="translation" x="554.28" y="455.54" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">通常为 128–256 个线程，线程束按</text>
 <text class="translation" x="554.28" y="477.16" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">线性线程编号分组。</text>
@@ -4409,7 +4408,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="86.05" y="411.37" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">y = fast(x, w, b)  # 首次调用会编译</text>
 <text class="translation" x="86.05" y="458.96" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve"># JAX：jax.jit(block) 编译到 XLA</text>
 <text class="translation" x="602.32" y="177.00" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">由你决定</text>
-<text class="translation" x="602.32" y="200.81" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">用常规 PyTorch 或 JAX 编写数学运算。</text>
+<text class="translation" x="602.32" y="200.81" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">用 PyTorch 或 JAX 写数学运算。</text>
 <text class="translation" x="602.32" y="222.43" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">无须处理线程、分块或内存。</text>
 <text class="translation" x="602.32" y="294.18" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">由编译器决定</text>
 <text class="translation" x="602.32" y="317.99" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">融合哪些算子、如何划分数据块，</text>
@@ -20755,8 +20754,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="80.04" y="315.21" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">如果各自用独立内核，</text>
 <text class="translation" x="80.04" y="336.86" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">GEMM 必须等待整个</text>
 <text class="translation" x="80.04" y="358.49" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">集合通信完成。</text>
-<text class="translation" x="84.04" y="456.68" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">要点：在 8 张 GPU 上，Flux 最多可把 96% 的通信与计算重叠，与 vLLM 相比，预填充最多快至 1.66 倍，</text>
-<text class="translation" x="84.04" y="478.30" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">解码快至 1.30 倍。</text>
+<text class="translation" x="84.04" y="456.68" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">要点：在 8 张 GPU 上，Flux 最多将 96% 的通信与计算重叠。<tspan x="84.04" dy="21.62">相较 vLLM，预填充最高加速 1.66 倍，解码最高加速 1.30 倍。</tspan></text>
 <text class="translation" x="338.18" y="188.81" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">独立内核：先 GEMM，后 ReduceScatter</text>
 <text class="translation" x="488.29" y="218.86" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">GEMM（所有块）</text>
 <text class="translation" x="338.18" y="258.93" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">融合：每块在计算收尾时直接写入所属 GPU</text>
@@ -21521,8 +21519,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="80.04" y="336.86" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">NCCL 内核还会占用原本</text>
 <text class="translation" x="80.04" y="358.49" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">可用于计算的</text>
 <text class="translation" x="80.04" y="380.11" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">SM。</text>
-<text class="translation" x="84.04" y="456.68" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">要点：DeepEP 在单节点内用 NVLink 实现约 153 GB/s 的分发带宽，跨节点用 RDMA 可达约 43 GB/s，</text>
-<text class="translation" x="84.04" y="478.30" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">接近链路峰值。</text>
+<text class="translation" x="84.04" y="456.68" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">要点：DeepEP 单节点内的 NVLink 分发带宽约为 153 GB/s；<tspan x="84.04" dy="21.62">跨节点 RDMA 约为 43 GB/s，接近链路峰值。</tspan></text>
 <text class="translation" x="338.18" y="188.81" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">串行：分发、专家计算、合并，再进入下一层</text>
 <text class="translation" x="398.04" y="218.86" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">分发</text>
 <text class="translation" x="537.14" y="218.86" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">专家 GEMM</text>
@@ -22120,7 +22117,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="80.04" y="360.50" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">显得运行很快。</text>
 <text class="translation" x="455.02" y="206.24" fill="#000000" font-size="15.86" text-anchor="middle" font-weight="700" xml:space="preserve">智能体编写内核（CUDA、</text>
 <text class="translation" x="455.20" y="224.99" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">Triton、CuTe DSL）</text>
-<text class="translation" x="789.31" y="215.85" fill="#000000" font-size="15.86" text-anchor="middle" font-weight="700" xml:space="preserve">编译（分析 nvcc、ptxas 错误）</text>
+<text class="translation" x="789.31" y="215.85" fill="#000000" font-size="15.86" text-anchor="middle" font-weight="700" xml:space="preserve" data-fit="185">编译：诊断 nvcc / ptxas</text>
 <text class="translation" x="789.48" y="316.43" fill="#000000" font-size="15.86" text-anchor="middle" font-weight="700" xml:space="preserve">用多种形状对比</text>
 <text class="translation" x="789.43" y="335.17" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">PyTorch 参考实现</text>
 <text class="translation" x="455.10" y="316.43" fill="#000000" font-size="15.86" text-anchor="middle" font-weight="700" xml:space="preserve">性能分析：耗时、</text>
@@ -24149,7 +24146,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="508.25" y="324.82" fill="#000000" font-size="23.81" text-anchor="start" font-weight="700" xml:space="preserve">使用更快的指令</text>
 <text class="translation" x="508.25" y="355.83" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">在开销更低的硬件路径上做同样的运算</text>
 <text class="translation" x="508.25" y="386.12" fill="#595959" font-size="20.21" text-anchor="start" xml:space="preserve">如 Tensor Core、较低精度</text>
-<text class="translation" x="86.05" y="466.46" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">这些手段可以叠加：高效 GEMM 合并访存、用双缓冲处理数据块，并用 Tensor Core 计算。</text>
+<text class="translation" x="86.05" y="466.46" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">可叠加：高效 GEMM 合并访存、双缓冲处理数据块、Tensor Core 计算。</text>
 </svg>
 </section>
 <section hidden>
