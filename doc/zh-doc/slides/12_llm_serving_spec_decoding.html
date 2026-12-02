@@ -9096,7 +9096,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="352.80" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">因此 n 个 token 需计算 n·W 次 FLOP。</text>
 <text class="translation" x="526.27" y="411.37" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">批大小和 k 共享算力预算</text>
 <text class="translation" x="526.27" y="437.34" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">n = batch × (k + 1) ≤ 206 时无额外开销。</text>
-<text class="translation" x="526.27" y="458.96" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">批大小为 32 时 k ≤ 5，64 时 k ≤ 2，128 时没有余量。</text>
+<text class="translation" x="526.27" y="458.96" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">批大小为 32 时 k ≤ 5，为 64 时 k ≤ 2。<tspan x="526.27" dy="22">批大小达到 128 时没有余量。</tspan></text>
 <text class="translation" x="21.23" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">解码为何慢</text>
 <text class="translation" x="231.54" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">起草、验证、接受</text>
 <text class="translation" x="427.03" y="18.30" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">拒绝采样与精确性</text>
@@ -45886,10 +45886,8 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="73.24" y="104.20" fill="#000000" font-size="40.37" text-anchor="start" data-fit="852" xml:space="preserve">单步耗时：算力未占满时，验证草稿几乎免费</text>
 <text class="translation" x="66.04" y="160.81" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">按批大小看每次验证前向耗时（ms）</text>
 <text class="translation" x="66.04" y="182.46" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">H200 理想屋顶线，Llama-3-8B FP16，仅统计权重</text>
-<text class="translation" x="668.33" y="166.82" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">约 206 个 token 以内，耗时持平。</text>
-<text class="translation" x="668.33" y="188.47" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每次前向要读完 16 GB 权重，</text>
-<text class="translation" x="668.33" y="210.09" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">80 个 token 和 16 个的开销</text>
-<text class="translation" x="668.33" y="231.72" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">基本一样。</text>
+<text class="translation" x="668.33" y="166.82" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">约 206 个 token 内<tspan x="668.33" dy="21.65">耗时持平</tspan></text>
+<text class="translation" x="668.33" y="210.09" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每次前向都要读取 16 GB 权重，<tspan x="668.33" dy="21.65">处理 80 个或 16 个 token</tspan><tspan x="668.33" dy="21.65">开销基本一样。</tspan></text>
 <text class="translation" x="668.33" y="335.10" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">过了这个点，每增加一个 token</text>
 <text class="translation" x="668.33" y="356.72" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">就多耗时约 0.016 ms，</text>
 <text class="translation" x="668.33" y="378.35" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">所以 1,280 个 token 需要</text>
