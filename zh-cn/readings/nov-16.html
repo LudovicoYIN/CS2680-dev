@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统「高效大语言模型推理服务：KV 缓存优化与模型架构」会议的阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：高效大语言模型推理：KV 缓存优化与模型架构" property="og:title"/>
+<meta content="CS2680 现代 AI 系统「高效大语言模型推理服务：KV 缓存优化与模型架构」会议的阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：高效大语言模型推理：KV 缓存优化与模型架构</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/nov-16.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" id="nov-16">
+<h2><span class="reading-date">11 月 16 日</span> 高效大语言模型推理：KV 缓存优化与模型架构</h2>
+<p>缓存条目由四个维度构成：头数 × 层数 × 词元数 × 维度数，以下每组方法分别针对其中一个维度优化。多查询注意力和分组查询注意力共享头，隐式注意力压缩每个词元的向量，跨层注意力和 YOCO 减少持有独立条目的层数，滑动窗口和训练稀疏性决定保留或读取的词元数量。阅读本页面时请注意标题要素所掩盖的一个核心区别：三个相互独立的指标——每个词元存储的字节数、每个生成词元读取的字节数、每个生成词元的注意力运算量——彼此独立变动。跨层注意力将第一个指标减半，但第二个指标保持不变，因为共享条目在每一个使用它的层中仍会被单独读取。DeepSeek 稀疏注意力将第一个指标提升约五分之一，在 128k 上下文下将第二个指标降低 4.6 倍。隐式注意力同时降低前两个指标，但会提升第三个指标。任何一篇优化了三者之一的论文，都无法直接反映另外两个指标的表现，而大多数论文甚至不会明确说明自己优化的是哪一个指标。</p>
+<p>专门的 <a href="../notes/transformers.html">Transformer 与大语言模型基础</a> 页面提供此处讨论的模型架构的可选背景知识。</p>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">减少存储的键与值数量</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1911.02150" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MQA</strong></a><span class="reading-subtitle">快速 Transformer 解码：一个 Write-Head 即可满足您的需求</span></td>
+<td>2019</td>
+<td>
+<p><strong>背景。</strong> 多头注意力为每个头分配独立的键投影和值投影，因此增量解码需要为序列中的每个词元，在每一层为每个头存储并重新读取一个键向量和一个值向量。</p>
+<p><strong>问题。</strong> 单步解码的运算量极小，却需要读取整个缓存才能完成，因此生成速度由键值数据的传输字节数决定，而非 FLOPs。缓存规模同时随头数、层数、批大小和序列长度同步增长。</p>
+<p><strong>核心思路。</strong> 保留所有查询头，将其余部分合并，用一个共享键头和一个共享值头为所有查询头提供服务。缓存规模按头数比例缩小，每一步解码的读取量也对应减少。</p>
+<p><strong>研究发现。</strong> 在 WMT14 数据集、批大小 1024 的设置下，多查询注意力将增量解码器的单输出词元开销从 46 TPUv2 微秒降至 3.8 TPUv2 微秒，同时束搜索 BLEU 值从 28.4 提升至 28.5。</p>
+<p><strong>重要意义。</strong> 它在任何推理系统介入之前就改变了问题规模，这种优化的代价体现在模型质量的小幅折损上，而非工程投入。本次专题后续的所有优化，都建立在由这一决策预先设定的基准缓存规模之上。</p>
+<p><strong>应用情况。</strong> PaLM 将键和值投影到单个共享头，同时保留所有查询头。Gemini 1.0 将多查询注意力列为支撑其 32K 上下文的高效注意力方案，StarCoder、Falcon-7B 和 Gemma 2B 均搭载了单键值头配置。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2305.13245" rel="noopener noreferrer" target="_blank"><strong class="reading-name">GQA</strong></a><span class="reading-subtitle">从多头检查点训练广义多查询 Transformer 模型</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 多查询注意力将 KV 缓存降至最小，而多头注意力则保留完整质量。二者不同的参数形状曾让人们误以为这种布局是预训练前就必须确定的固定选择。</p>
+<p><strong>问题。</strong> 多查询注意力在部分任务上会损失质量，但将现有多头检查点转换为多查询布局曾被认为需要从头重新预训练。</p>
+<p><strong>核心思路。</strong> 使用中间数量的键值头，每个键值头由一组查询头共享。通过在每个组内对投影做均值池化转换多头检查点，再用持续训练修复转换带来的损失。</p>
+<p><strong>研究发现。</strong> 修复过程仅使用原始预训练步数的 5%。转换后的 8 组模型在论文的七任务平均评测中得分 47.1，与多头注意力的 47.2 基本持平，同时单样本推理时间从 1.51 秒降至 0.28 秒。</p>
+<p><strong>重要意义。</strong> 缓存规模不再是二元选择，而是可以通过分组数量调节的旋钮，现有模型可以沿着这个权衡空间灵活调整。这种近似的代价在转换阶段付出，转换后的模型在推理阶段完全精确。</p>
+<p><strong>应用情况。</strong> Llama 2 70B、所有 Llama 3 和 Llama 4 版本、Qwen 2.5 以及 Mistral 系列模型均采用了分组查询注意力。Hugging Face Transformers、vLLM、SGLang、llama.cpp 和 TensorRT-LLM 都支持该布局。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.04434" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MLA</strong></a><span class="reading-subtitle">DeepSeek-V2：一种强大、经济且高效的专家混合语言模型</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 多查询和分组查询注意力减少了键值头的数量，但保留了每个缓存条目的原有形状。</p>
+<p><strong>问题。</strong> 减少分组数量最终会损失模型质量，因此要实现更大幅度的缓存节省，必须改变缓存条目的存储内容。</p>
+<p><strong>核心思路。</strong> 将隐藏状态投影到低维隐空间并缓存，搭配一个携带旋转位置信息的小型共享键。将上投影操作折叠到查询矩阵和输出矩阵中，使解码过程无需在内存中生成完整的键和值。</p>
+<p><strong>研究发现。</strong> DeepSeek-V2 每层每个词元仅缓存 576 个元素，比 8 组配置的分组查询注意力少 3.56 倍。其对照实验表明，在更大的评测规模下，缓存仅为多头注意力的 4%；常被引用的 93.3% 缓存缩减比例还包含了 6 位缓存量化的效果。</p>
+<p><strong>重要意义。</strong> 隐式注意力压缩的是表示形式而非头数。存储占用和读取流量同步下降，但注意力运算量会上升，因为折叠后的形式需要对更宽的隐向量打分。因此专用的解码内核是该设计不可或缺的组成部分。</p>
+<p><strong>应用情况。</strong> DeepSeek V2 至 V3.2、Kimi K2、Kimi Linear 和 LongCat-Flash 均使用隐式注意力。vLLM、SGLang、TensorRT-LLM、FlashInfer 和 llama.cpp 都提供了对应的专用内核。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.12981" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CLA</strong></a><span class="reading-subtitle">通过跨层注意力减少 Transformer KV 缓存大小</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 早期方法减少头数或条目维度，但为每一层保留独立的缓存。</p>
+<p><strong>问题。</strong> 模型深度会让缓存规模倍增，且随着模型系列缩放，这个乘数还会持续增大。</p>
+<p><strong>核心思路。</strong> 仅为部分层分配键投影和值投影，让相邻层复用这些层的输出。每一层仍保留独立的查询、注意力和输出投影，因此模型共享的是存储状态而非计算过程。</p>
+<p><strong>研究发现。</strong> 在多查询注意力的基础上，成对共享可以将缓存规模减半。1B 参数模型的验证困惑度仅恶化 0.04 点，3B 参数模型恶化 0.05 点，不过这两个模型训练时的上下文长度都仅为 2048 词元。</p>
+<p><strong>重要意义。</strong> 容量和带宽是两个不同的预算。跨层共享让可容纳的序列数量翻倍，但解码时每一层仍需读取共享条目，因此单步流量不会下降。</p>
+<p><strong>应用情况。</strong> Character.AI、苹果端侧基础模型、Gemma 3n 和 Gemma 4 以及 Hunyuan-Large 都采用了跨层共享键值状态的方案。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.05254" rel="noopener noreferrer" target="_blank"><strong class="reading-name">YOCO</strong></a><span class="reading-subtitle">只需缓存一次：语言模型的解码器-解码器架构</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 跨层注意力通过在少数相邻层之间共享状态，将深度乘数减半。</p>
+<p><strong>问题。</strong> 在整个模型范围内共享状态难度更高，因为深层需要访问靠近输入位置计算出的状态。</p>
+<p><strong>核心思路。</strong> 将模型拆分为自解码器和交叉解码器两部分。下半部分生成一组全局共享的键和值，所有上层都对这组键值做注意力计算。缓存规模不再随上层深度增长，预填充过程可以在模型中途就停止生成缓存条目。</p>
+<p><strong>研究结果</strong>。在一百万个词元时，经过训练的 3B 模型使用 12.4 GB 的推理内存，比具有相同内核优化的分组查询基线少 9.4 倍。 30B 和 65B 引用的结果是预测而非测量结果。</p>
+<p><strong>重要意义。</strong> YOCO 从存储维度移除了深度乘数，但没有从解码过程中移除序列长度项。每个交叉解码器层仍需读取全局缓存，因此带宽和运算量仍会随上下文长度增长。</p>
+<p><strong>应用情况。</strong> 苹果端侧基础模型使用了无缓存上层层，微软的 Phi-4-mini-flash-reasoning 让后续层对单个全局注意力层做交叉注意力。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">预先固定的稀疏性</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.06825" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SWA</strong></a><span class="reading-subtitle">Mistral 7B</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 早期方法改变模型每个词元的存储内容，但仍允许每个查询读取所有保留的位置。</p>
+<p><strong>问题。</strong> 固定模式执行成本低，但可能隐藏当前查询所需的远距离信息。</p>
+<p><strong>核心思路。</strong> 让每个查询仅关注最近的 W 个位置，并将缓存存储在固定的循环缓冲区中。单词元的计算量在超过 W 后不再增长，而堆叠层可以将理论感受野扩展到单个窗口之外。</p>
+<p><strong>研究发现。</strong> Mistral 7B 在全部 32 层中使用 4096 词元的窗口，在 32k 序列长度下缓存占用减少 8 倍。该系数等于序列长度除以窗口大小；该论文未评估窗口范围之外的模型质量。</p>
+<p><strong>重要意义。</strong> 滑动窗口可以同时减少存储、读取流量和运算量，对于经该方式训练的模型仍能保持计算精确。但此时决定缓存保留内容的是新近度而非相关性。</p>
+<p><strong>应用情况。</strong> Gemma 2、Gemma 3、GPT-OSS、Cohere Command A 和 Ministral 8B 交错使用窗口注意力层和全注意力层，在限制大多数层缓存大小的同时保留部分全局访问路径。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">消除随序列增长的状态</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2312.00752" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Mamba</strong></a><span class="reading-subtitle">《基于选择性状态空间的线性时间序列建模》</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 上述所有方案都保留了按词元存储的缓存，并通过共享头、压缩条目、共享层或减少读取位置数来缩小缓存。状态空间层携带的循环状态大小由状态维度和通道维度固定，因此序列长度不再参与缓存项的规模计算，而非被按比例缩小。早期的结构化状态空间模型速度很快，但它们的转移过程不依赖输入，导致无法实现基于内容的召回。</p>
+<p><strong>问题。</strong> 忽略输入的循环结构无法决定需要保留的内容，这也是状态空间模型在语言任务上表现不如注意力机制的原因。将转移过程改造为输入的函数可以修复召回能力，但同时也破坏了快速状态空间算法所依赖的卷积形式，这种建模上的改进反而损失了该类模型原本的速度优势。</p>
+<p><strong>核心思路。</strong> 让状态空间参数成为输入的函数（论文中称之为选择机制），然后通过适配硬件的并行扫描恢复吞吐量，将扩展后的状态保存在 SRAM 中而非写入 HBM。这样每个解码步骤中，每一层的每个序列仅携带一个状态，该状态在处理一百万词元后的大小与处理一个词元后的大小完全相同。</p>
+<p><strong>研究发现。</strong> 该论文报告其生成吞吐量是同等规模 Transformer 的 5 倍，且 Mamba-3B 在预训练困惑度和下游评估任务上的表现与参数规模为其两倍的 Transformer 相当。</p>
+<p><strong>重要意义。</strong> 这是本部分中唯一完全消除 KV 缓存项而非缩小其规模的方案，因此批处理容量不再依赖上下文长度，每个生成词元的读取字节数也不再随上下文长度增长。但该方案存在两个代价：固定状态对特定早期词元的召回可靠性低于注意力机制，且它没有可寻址的按词元条目，因此本课程后续基于词元索引缓存构建的模型推理服务机制将失去操作对象：分页分配、前缀复用和驱逐策略都需要该层不存在的条目作为操作目标。</p>
+<p><strong>应用情况。</strong> Mamba 模块已集成到 Hugging Face Transformers 和 vLLM 中。Jamba、Codestral Mamba、Falcon-Mamba 和 NVIDIA 的 Nemotron-H 都采用了状态空间层与注意力层交错的架构，而非完全舍弃注意力，这样可以保留数量有限的仍支持按词元寻址的层。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.26692" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Kimi Linear</strong></a><span class="reading-subtitle">《一种高表达性、高效的注意力架构》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 即使缩减了头数、维度、层数或窗口大小，每个全注意力层仍会保留按词元存储的状态。</p>
+<p><strong>问题。</strong> 压缩无法消除状态随上下文长度的增长；纯线性注意力可以做到这一点，但它对特定早期词元的召回可靠性更低。</p>
+<p><strong>核心思路。</strong> 将大部分循环状态大小固定的线性注意力层与周期性的潜在注意力层结合，以实现精确查找。缓存大小由全注意力层的数量决定，而非网络总深度。</p>
+<p><strong>研究发现。</strong> 该 48B 模型在 27 层中使用了 7 个潜在注意力层，其缓存占用比对应的全注意力模型最多减少 75%。在批大小为 1、序列长度为一百万词元的场景下，解码速度提升 2.2 倍；常被提及的 6 倍提速是指释放的内存支持更大批大小时的预期效果。</p>
+<p><strong>重要意义。</strong> 大多数层用固定大小的循环状态替代了随序列增长的缓存。这种权衡被前置到预训练阶段，线性层与全注意力层的比例在预训练时就已固定，无法在部署阶段按需调整。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">模型内置的稀疏性</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.11089" rel="noopener noreferrer" target="_blank"><strong class="reading-name">NSA</strong></a><span class="reading-subtitle">《原生稀疏注意力：硬件对齐且原生可训练的稀疏注意力》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 许多稀疏注意力方法在推理阶段从经全注意力训练的模型中丢弃部分位置。</p>
+<p><strong>问题。</strong> 此时模型会遇到不熟悉的注意力模式，且分散的词元级稀疏性可能仅减少浮点运算量，却无法降低内存事务开销。</p>
+<p><strong>核心思路。</strong> 预训练三个并行的注意力分支：压缩块摘要、选定的原始块和滑动窗口。使用独立的 sigmoid 门控组合各分支的输出，分块选择机制可以保证连续的内存访问。</p>
+<p><strong>研究发现。</strong> 在 64k 词元场景下，该内核的前向传播速度比 Triton 实现的 FlashAttention-2 快 9.0 倍，反向传播速度快 6.0 倍。单独提到的 11.6 倍是基于内存访问量计算的理论比值，并非实测加速比。</p>
+<p><strong>重要意义。</strong> 稀疏运算量和内存流量降低是两项独立的成果。由于不同查询选择的块各不相同，完整缓存仍需全部存储；该设计仅减少了读取字节数和注意力运算量，并未降低缓存容量需求。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.13189" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MoBA</strong></a><span class="reading-subtitle">《面向长上下文大语言模型的块注意力混合模型》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 混合专家层会选择性地为每个词元路由计算，而注意力机制通常会读取所有键或遵循固定的稀疏模式。</p>
+<p><strong>问题。</strong> 固定模式可能丢弃有用的长距离依赖，而全注意力的计算量随序列长度呈二次方增长。</p>
+<p><strong>核心思路。</strong> 将上下文块视为专家。使用一个无参数门控，根据查询和经均值池化后的键为每个块打分，然后将注意力路由到得分最高的若干块，同时为保证因果性始终保留当前块。</p>
+<p><strong>研究发现。</strong> 在 95.3% 的稀疏度下，8B 模型的注意力层在一百万词元场景下速度比 FlashAttention 最高快 6.5 倍，在一千万词元场景下快 16 倍，其验证损失与全注意力的差距在 0.001 以内。</p>
+<p><strong>重要意义。</strong> 条件计算被应用于上下文而非参数。由于路由过程不引入额外参数，同一层可以在训练阶段或不同推理服务阶段在稀疏注意力和全注意力之间切换。</p>
+<p><strong>应用情况。</strong> 独立实现包括 MIT 和 NVIDIA 开发的 CUDA 内核，以及 flash-linear-attention 中的支持。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.02556" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3.2</strong></a><span class="reading-subtitle">《拓展开源大语言模型的前沿边界》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 原生稀疏注意力方法需要从头预训练，这对于已有的前沿模型检查点来说并不现实。</p>
+<p><strong>问题。</strong> 减少读取的历史词元数量可以降低长上下文场景的成本，但也可能损害依赖上下文的推理和工具调用能力。</p>
+<p><strong>核心思路。</strong> 为稠密检查点添加一个轻量级索引器。该索引器通过每个词元对应的一个共享键为所有历史位置打分，注意力仅读取得分最高的 2048 个潜在条目。首先冻结模型参数，训练索引器模仿稠密注意力的行为，之后再继续训练整个模型。</p>
+<p><strong>研究发现。</strong> 在 128k 词元场景下，报告的推理服务成本预填充阶段降低约 3.5 倍，解码阶段降低 9 倍，同时 MMLU-Pro 得分保持在 85.0。但索引器在每一步仍需要扫描全部上下文。</p>
+<p><strong>重要意义。</strong> 减少读取量不等于减少存储量。完整的潜在缓存仍然保留，且索引器新增了状态，因此即使 128k 场景下的读取流量降低了 4.6 倍，存储字节数仍上升了约五分之一。索引器的全扫描操作也限制了渐近场景下的成本节省上限。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.19348" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V4</strong></a><span class="reading-subtitle">《迈向高效的百万词元上下文智能》</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 词元选择机制减少了注意力的读取量，但仍需为每个词元存储一个缓存条目。</p>
+<p><strong>问题。</strong> 在一百万词元场景下，缓存容量和选择器的全上下文扫描开销仍然很高。</p>
+<p><strong>核心思路。</strong> 在选择操作之前先对词元维度进行压缩。一种层类型会生成长度为原长度四分之一的可学习摘要，并执行 top-k 选择；另一种层类型每 128 个位置进行一次池化，然后执行稠密注意力。两种层都保留了一个未压缩的 128 词元本地窗口。</p>
+<p><strong>研究发现。</strong> 在一百万词元场景下，该更大规模模型的单词元推理浮点运算量仅为 DeepSeek-V3.2 的 27%，缓存占用仅为其 10%，尽管激活的参数数量更多。它在百万词元 MRCR 任务上的得分为 83.5。</p>
+<p><strong>重要意义。</strong> 该方法缩减的是缓存条目的数量，而非条目的宽度或副本数。压缩操作可以同时减少存储、读取流量和运算量；而选择操作仅能减少后两者。</p>
+<p><strong>应用情况。</strong> vLLM、SGLang，以及 vLLM 的昇腾和寒武纪移植版本都实现了该机制。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.17768" rel="noopener noreferrer" target="_blank"><strong class="reading-name">sparse frontier</strong></a><span class="reading-subtitle">《稀疏前沿：Transformer 大语言模型中的稀疏注意力权衡》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 无需训练的稀疏注意力方法在不同序列长度、模型规模、任务和稀疏度设置下报告各自的结果。</p>
+<p><strong>问题。</strong> 这些结果无法回答从业者针对特定工作负载应当选择哪种方法和多大稀疏度的问题。</p>
+<p><strong>核心思路。</strong> 在统一的评估协议下，同时改变序列长度、模型规模和稀疏度，对六种无需训练的稀疏注意力方法进行评估。评估范围覆盖预填充和解码两个阶段。</p>
+<p><strong>研究发现。</strong> 模型对稀疏性的容忍度取决于任务、阶段、模型规模和序列长度。7B 模型在解码阶段的可用压缩比从 16k 词元下的 12 倍下降到 128k 词元下的 5 倍，而 32B 和 72B 模型的可用压缩比始终保持在接近 17 倍的水平。</p>
+<p><strong>重要原因。</strong> 单一固定的稀疏性设置无法适配所有工作负载。稀疏注意力的加速效果不具备可移植性，除非明确指定任务、序列长度、模型规模和执行阶段。整体平均值会掩盖这类实际运行场景的特征。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="note-nav">
+<a href="nov-11.html">← 高效大语言模型推理服务：推测解码</a> <span class="nav-spacer"></span>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

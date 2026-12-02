@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统「智能体设计 II：多智能体架构、协作与通信」会议阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：智能体设计 II：多智能体架构、协作与通信" property="og:title"/>
+<meta content="CS2680 现代 AI 系统「智能体设计 II：多智能体架构、协作与通信」会议阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：智能体设计 II：多智能体架构、协作与通信</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/sep-23.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" data-schedule="https://www.anthropic.com/engineering/multi-agent-research-system https://arxiv.org/pdf/2512.08296 https://cognition.com/blog/dont-build-multi-agents" id="sep-23">
+<h2><span class="reading-date">9 月 23 日</span> 智能体设计 II：多智能体架构、协作与通信</h2>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">多智能体架构与编排</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.08155" rel="noopener noreferrer" target="_blank"><strong class="reading-name">AutoGen</strong></a><span class="reading-subtitle">通过多智能体对话实现下一代大语言模型应用</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong>到 2023 年，「模型+工具+草稿本」的单智能体循环已经成为成熟模式。但用多个这类智能体构建应用时，每次都需要手动编写编排逻辑，因为当时没有定义智能体之间如何交接工作的规范。</p>
+<p><strong>问题。</strong>多智能体应用没有统一的编程模型。智能体是什么、它如何获得执行权、谁来决定下一个轮到谁执行、人在整个流程中处于什么位置，每个应用都有自己的实现方式，导致组件无法组合，也无法复用。</p>
+<p><strong>核心思想。</strong>将对话作为编程模型。智能体是可对话的对象，拥有可配置的角色和工具，人类可以作为平等的参与者加入，控制流就是你在它们之间搭建的任意消息传递模式，包括由管理员选择下一位发言者的群聊模式。</p>
+<p><strong>发现。</strong>在完整的 MATH 测试集上，由助手和代码执行器组成的 AutoGen 对话系统达到了 69.48% 的准确率，而 GPT-4 单独运行的准确率为 55.18%。在 134 个未见过的 ALFWorld 任务上，相比没有 grounding 智能体的同款对话系统，加入 grounding 智能体后平均成功率提升了 15%。</p>
+<p><strong>重要意义。</strong>它为你提供了判断何时值得引入第二个智能体的参考框架。结合扇出运算逻辑，它还能帮你评估这种架构的成本：每增加一个参与者，都要维护自己的上下文，并且在每一轮执行中消耗自己的词元。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.00352" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MetaGPT</strong></a><span class="reading-subtitle">面向多智能体协作框架的元编程</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong>对话式多智能体框架允许智能体自由交流，让协作从对话中自然产生。但人类的软件团队并非这样工作：他们会分配角色，传递预先约定好格式的文档。</p>
+<p><strong>问题。</strong>智能体之间的自由形式对话容易偏离主题。每个智能体都会用自己的话重新表述任务，早期出现的错误会以文本形式传播，后续智能体会将其当作既定事实，而且没有任何步骤定义契约，让下一步在执行前可以校验。</p>
+<p><strong>核心思想。</strong>借鉴软件组织中的角色：产品经理、架构师、工程师和质量保证，要求每个角色输出结构化产物，供下一个角色使用。交接过程是显式的，智能体之间的返回契约成为设计本身，而非只是约定。</p>
+<p><strong>发现。</strong>使用 GPT-4 时，MetaGPT 在 HumanEval 上的 pass@1 达到 85.9%，在 MBPP 上达到 87.7%。其可执行反馈循环相比没有执行反馈的其余部分完全相同的流水线，将 MBPP 得分提升了 5.4 个百分点，这部分增益是独立于更广泛的多智能体架构之外的效果。</p>
+<p><strong>重要意义。</strong>它清晰地阐明了一个观点：让智能体流水线正常工作的是结构化设计，而非更多对话。结构化交接也让流水线具备可调试性，你可以读取产物，查看哪个阶段已经出现了错误。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/engineering/multi-agent-research-system" rel="noopener noreferrer" target="_blank"><strong class="reading-name">多智能体研究系统</strong></a><span class="reading-subtitle">我们如何构建自己的多智能体研究系统（Anthropic）</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>有些智能体开发者偏好使用单个合并后的对话线程。而 Anthropic 的研究功能使用一个主导智能体来委派并行搜索并合成结果。</p>
+<p><strong>问题。</strong>多智能体设计必须指定每个工作智能体的任务、返回格式，以及主导智能体的停止规则。每个工作智能体都需要消耗全新的上下文资源。</p>
+<p><strong>核心思想。</strong>主导智能体委派明确的任务，工作智能体并行探索，每个智能体返回摘要而非完整对话记录。提示工程的重点是教会主导智能体合理划分工作范围。</p>
+<p><strong>发现。</strong>智能体的词元使用量大约是普通聊天交互的 4 倍，多智能体系统的词元使用量大约是 15 倍。在 BrowseComp 数据集上，仅词元使用量就能解释 80% 的性能差异。</p>
+<p><strong>重要意义。</strong>将它与 Cognition 的单线程立场对比：当子任务真正独立且为只读时，并行化能带来收益，而 15 倍的词元成本决定了这种扇出设计是否负担得起。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2512.08296" rel="noopener noreferrer" target="_blank"><strong class="reading-name">扩展智能体系统</strong></a><span class="reading-subtitle">迈向智能体系统的缩放科学</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>上述框架展示了如何连接多个智能体，Anthropic 的工作展示了并行工作智能体能带来收益的一个场景。但两者都没有说明针对不同任务应该选择哪种架构。</p>
+<p><strong>问题。</strong>对智能体团队的比较通常会在改变协作设计的同时，一并改变模型、提示词、工具或计算预算。这样得到的更高分数无法证明是架构带来的提升，添加智能体的效果仍然是未知的。</p>
+<p><strong>核心思想。</strong>保持提示词、工具和计算量固定，对比单智能体与独立式、集中式、分布式、混合式多智能体架构的表现。在 6 个智能体基准测试的 260 种配置下，改变模型能力和任务结构进行实验。</p>
+<p><strong>发现。</strong>与单智能体相比，多智能体的性能表现差异很大：在可分解的金融推理任务上性能提升 80.8%，在顺序规划任务上性能下降 70.0%。独立智能体将轨迹级错误放大了 17.2 倍，而集中式协作下的放大倍数仅为 4.4 倍。</p>
+<p><strong>重要意义。</strong>它为上述架构选择提供了实证检验。当任务可分解时，并行工作能带来收益；而顺序工作可能会因为协作损失准确率。集中验证器也能改变错误的传播范围。应该根据任务及其故障模式选择拓扑结构，而非仅根据智能体数量做决定。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">协作与通信</th>
+</tr>
+<tr>
+<td><a href="https://cognition.com/blog/dont-build-multi-agents" rel="noopener noreferrer" target="_blank"><strong class="reading-name">不要构建多智能体系统</strong></a><span class="reading-subtitle">上下文工程原则（Cognition）</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>上述框架都假设任务分解是有益的：拆分任务，为每个部分分配独立智能体，并行运行各部分，再合并结果。Cognition 开发了长期运行的编码智能体 Devin，在生产环境中运行它后得出了相反的结论。</p>
+<p><strong>问题。</strong>智能体做出的大部分决策都基于从未被记录下来的上下文。将工作拆分给多个并行智能体后，每个智能体都会独立做出这些隐式决策，导致各部分结果不一致，而这种不一致只有在合并阶段才会显现。任务分解带来的不一致性增长速度会超过有效工作的产出速度。</p>
+<p><strong>核心思想。</strong>保留单个对话线程。将完整行动轨迹向前传递，当它变得过长时进行压缩。在不可避免需要子智能体的场景下，只给它分配只读工作，只取回摘要，不允许它执行操作。上下文工程而非编排，成为首要的设计活动。</p>
+<p><strong>重要意义。</strong>这是针对 AutoGen 和 MetaGPT 的反驳观点，由交付实际产品而非发表论文的团队撰写。你可以将其视为一份工程立场文件，思考它提出的哪些主张仍有待评估类论文验证。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="note-nav">
+<a href="sep-16.html">← 智能体设计 I：上下文管理与工具设计</a> <a href="sep-28.html">智能体设计 III：智能体记忆与可靠性 →</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

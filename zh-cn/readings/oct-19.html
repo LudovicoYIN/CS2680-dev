@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统「高效大语言模型推理服务基础 I：大语言模型入门」会议阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：高效大语言模型推理服务基础 I：大语言模型简介" property="og:title"/>
+<meta content="CS2680 现代 AI 系统「高效大语言模型推理服务基础 I：大语言模型入门」会议阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：高效大语言模型推理服务基础 I：大语言模型简介</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/oct-19.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" data-schedule="https://arxiv.org/abs/1706.03762 https://arxiv.org/abs/2407.21783 https://arxiv.org/abs/2401.04088" id="oct-19">
+<h2><span class="reading-date">10 月 19 日</span> 高效大语言模型推理服务基础 I：大语言模型简介</h2>
+<p>本次会议围绕通过模型处理一次请求展开。分词决定该请求会被转换为多少个词元，Transformer 块决定每个词元的计算开销，而模型的结构决定了三项模型推理服务相关的指标：权重字节数、单词元浮点运算数，以及单词元 KV 缓存字节数。请先阅读 Transformer 相关部分了解模型结构，再阅读 Llama 3 相关内容作为端到端定义规模的稠密模型，最后通过算术推导部分自行得出这三项指标。混合专家部分将服务器必须存储的参数与单个词元实际使用的参数区分开，最后一部分则介绍了改变单词元所需前向传播次数的模型。幻灯片中预览的注意力变体（滑动窗口、MLA、线性注意力、状态空间模型以及稀疏注意力）是<a href="nov-16.html">KV 缓存会议</a>的主题。之前的大语言模型讲座阅读材料仍作为<a href="../notes/transformers.html">Transformer 与大语言模型基础</a>的可选背景资料。</p>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">从文本到词元</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1508.07909" rel="noopener noreferrer" target="_blank"><strong class="reading-name">BPE</strong></a><span class="reading-subtitle">《使用子词单元处理稀有词的神经机器翻译》</span></td>
+<td>2015</td>
+<td>
+<p><strong>背景。</strong> 神经翻译系统此前基于固定的数万条目词表运行，所有不在该列表中的词都会被合并为单个未知词元。</p>
+<p><strong>问题。</strong> 稀有词、人名和屈折形式总会落在任何固定词表之外，而模型无法生成它只见过作为未知词的词。扩大词表规模只能移动这个边界，无法从根本上消除问题。</p>
+<p><strong>核心思路。</strong> 从字符开始逐层构建词表。反复合并最常出现的相邻字符对，直到词表达到预设大小，这样常用词会以完整形式保留，稀有词则会被拆解为模型已经见过的片段。</p>
+<p><strong>重要性。</strong> 分词是将用户输入文本转换为词元计数的环节，而这个计数正是推理引擎进行预填充、缓存和计费的依据。本课程中提到的所有序列长度单位，都由该算法选定。</p>
+<p><strong>应用情况。</strong> 字节级BPE是从GPT-2到GPT-4以及Llama 3的分词器，OpenAI的tiktoken和Hugging Face的tokenizers库都直接实现了该合并算法。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">Transformer</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1706.03762" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Transformer</strong></a><span class="reading-subtitle">《注意力就是你所需的一切》</span></td>
+<td>2017</td>
+<td>
+<p><strong>背景。</strong> 在这篇论文之前的序列模型要么是循环模型，要么是卷积模型，注意力机制只是作为附加组件，让解码器能够回看编码器的状态。</p>
+<p><strong>问题。</strong> 循环结构迫使计算逐个位置依次进行，导致训练无法充分利用并行计算设备，而且远距离词元之间的依赖关系必须经过每一个中间步骤才能传递到另一端。</p>
+<p><strong>核心思想。</strong> 舍弃循环和卷积结构，完全基于自注意力和逐位置前馈层构建模型，位置信息通过显式方式提供。每个位置在一个以矩阵乘法为主的块中关注其他所有位置，多个相同的块堆叠在一起。</p>
+<p><strong>研究结果。</strong> 在 WMT 2014 英德翻译任务上，Transformer 达到了 28.4 BLEU，比之前包括集成模型在内的最优结果高出 2 BLEU 以上。在英法翻译任务上，单个模型在 8 块 GPU 上训练 3.5 天后达到了 41.8 BLEU。</p>
+<p><strong>重要意义。</strong> 这是整门课程所优化的目标架构。阅读时重点关注张量形状，而非 BLEU 分数：哪些操作是矩阵乘法，哪些是注意力操作，以及每生成一个词元时需要保留哪些状态。注意力的二次方开销和每个词元对应的状态是后续所有技术都需要应对的两个核心事实。</p>
+<p><strong>采用情况。</strong> PyTorch 的 nn.TransformerEncoderLayer、Hugging Face Transformers 和 vLLM 都直接实现了该块的布局。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://jalammar.github.io/illustrated-transformer/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">图解 Transformer</strong></a><span class="reading-subtitle">《图解 Transformer》</span></td>
+<td>2018</td>
+<td>
+<p><strong>背景。</strong> Transformer 论文用张量上的方程来描述其架构，默认读者在阅读时已经能在脑海中理清张量形状、批处理和多头投影的概念。</p>
+<p><strong>问题。</strong> 以这种方式阅读，难点不在于数学推导，而在于账目管理：哪个维度对应头，序列维度放在哪里，查询、键和值的投影是如何对齐的。方程恰恰隐藏了系统方向读者最需要了解的部分。</p>
+<p><strong>核心思想。</strong> 用图片逐步展示相同的计算过程，一次处理一个张量，从词元和嵌入开始，经过自注意力和多头机制，一直到解码器堆叠结构。每一步都展示数组的重塑过程，而非生成该数组的公式。</p>
+<p><strong>重要原因。</strong>这是理解模型结构最直观的快速路径，而模型结构正是本次会议讨论的核心内容。如果你还不能熟练掌握张量结构相关知识，请在阅读论文前先阅读这份材料。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://nlp.seas.harvard.edu/annotated-transformer/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">带注释的 Transformer</strong></a><span class="reading-subtitle">《带注释的 Transformer》</span></td>
+<td>2018</td>
+<td>
+<p><strong>背景。</strong> 哈佛大学 NLP 团队的带注释实现将<em>注意力机制就是你所需要的全部（Attention Is All You Need）</em>的文本与实现每个部分的代码并列展示，顺序与论文呈现的顺序一致。</p>
+<p><strong>问题。</strong> 架构描述没有说明机械层面的细节：掩码、初始化、标签平滑损失和学习率预热。这些细节决定了实现是否能正常训练，而它们在方程中完全不可见。</p>
+<p><strong>核心思想。</strong> 逐行实现原始架构，并在每个选择的位置添加注释。代码将<em>注意力机制就是你所需要的全部（Attention Is All You Need）</em>中的方程与可执行模块和张量操作关联起来，同时明确了所有隐含的细节。</p>
+<p><strong>重要原因。</strong>这是从论文过渡到可运行、可调试代码的最短路径，本课程中的每一项测量都以此为起点。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">当前模型中的解码器块</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1910.07467" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RMSNorm</strong></a><span class="reading-subtitle">《均方根层归一化》</span></td>
+<td>2019</td>
+<td>
+<p><strong>背景。</strong>每个 Transformer 块都包裹着 LayerNorm，它先减去激活值的均值，再除以其标准差，最后应用可学习的增益和偏置。</p>
+<p><strong>问题。</strong>归一化的算术运算量极小，但需要完整读写整个激活张量，因此它受内存流量约束。LayerNorm 还需要计算两个统计量，而该论文认为中心化操作带来的收益微乎其微：真正重要的不变性是针对重新缩放的不变性。</p>
+<p><strong>核心思路。</strong>去掉均值减法和偏置项。将激活值除以其均方根，再应用可学习的增益，这样既保留了重新缩放不变性，又移除了一次归约操作和多个逐元素操作。</p>
+<p><strong>重要性。</strong>它是值得做算子融合的内存受限操作的典型例子，因为它的几乎所有开销都来自内存访问而非数学计算；这篇篇幅不长的论文出现在每一次算子融合的讨论中。它也为块的其余部分设定了评判标准：廉价操作的性能由移动的字节数衡量，而非由浮点运算数衡量。</p>
+<p><strong>采用情况。</strong>RMSNorm 在 Llama、Qwen、Mistral、Gemma 和 DeepSeek 中取代了 LayerNorm，vLLM、FlashInfer 和 NVIDIA 的 Transformer Engine 都内置了融合后的 RMSNorm 内核。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2002.05202" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SwiGLU</strong></a><span class="reading-subtitle">《GLU 变体改进 Transformer 性能》</span></td>
+<td>2020</td>
+<td>
+<p><strong>背景。</strong>原始 Transformer 中的前馈块是两个权重矩阵，中间夹着一个 ReLU：先投影到更宽的隐藏维度，应用非线性激活，再投影回原维度。</p>
+<p><strong>问题。</strong>这个非线性激活是直接沿用的，并未经过充分论证，而前馈块占据了模型的大部分参数和大部分预填充浮点运算量。任何能提升该部分单参数质量的方案都值得采用，任何改变其形状的改动都会改变整体成本模型。</p>
+<p><strong>核心思路。</strong>用门控线性单元替换单一的非线性激活。输入的两个独立投影结果逐元素相乘，其中一个先经过 Swish 激活，乘积再投影回原维度。这就是 MLP 块有三个权重矩阵而非两个的原因。</p>
+<p><strong>重要性。</strong>它改变了你投入最多的块的浮点运算和参数统计方式，因此当前所有模型的屋顶线估计或内存预算都必须按三个投影而非两个来计算。该论文没有解释门控有效的机制，并且明确说明了这一点；整个领域仅凭实测结果就采用了它。</p>
+<p><strong>采用情况。</strong>SwiGLU 是 PaLM、Llama、Qwen、Mistral 和 Gemma 使用的 MLP 结构，vLLM 和 Unsloth 都内置了针对它的门控-投影-相乘融合内核。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">端到端定义规模的稠密模型</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.21783" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Llama 3</strong></a><span class="reading-subtitle">《Llama 3 模型系列》</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>当前的稠密解码器整合了上述所有组件：带有 RMSNorm 的预归一化块、SwiGLU 前馈层、旋转位置嵌入，以及支持多个查询头共享单个键值头的注意力机制。模型报告以结构参数表的形式给出最终结果，这些结构参数是所有推理服务估算的输入。</p>
+<p><strong>问题。</strong>在 16K-GPU 上运行 405B 参数时，架构既是稳定性决策，也是质量决策。专家的混合会减少每个词元的 FLOPs，但它会在已经很难维持活动的运行中添加路由和负载平衡故障模式。</p>
+<p><strong>关键思想。</strong>保留 Llama 2 的密集 Transformer 并进行一些小的调整，用报告的话来说，选择这些调整是为了最大限度地提高训练稳定性，并将精力花在数据质量和规模上。对于服务而言，重要的调整是具有 8 个键值头的分组查询注意力，用于提高推理速度并在解码期间缩小 KV 缓存、128K 词元词汇表以及针对最多 128K 词元的上下文的 500,000 RoPE 基本频率。</p>
+<p><strong>为什么它很重要。</strong>这些是幻灯片大小端到端的形状。从报告的表 3 中可以看出，70B 模型有 80 层，模型维度为 8,192，FFN 维度为 28,672，64 个查询头共享 8 个键值头，因此其 KV 缓存成本为 BF16 中每个词元 2 × 80 × 8 × 128 × 2 字节 = 327,680 字节（320 KB），是 64 个词元的八分之一键值头需要。以相同的方式导出每个词元的权重字节和 FLOPs，并亲自检查每个幻灯片图。第 3 部分还报告了训练运行的失败率，这是同一份报告的基础设施方面。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">权重、浮点运算数与 KV 缓存</th>
+</tr>
+<tr>
+<td><a href="https://kipp.ly/transformer-inference-arithmetic/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">推理算术</strong></a><span class="reading-subtitle">《Transformer 推理算术》</span></td>
+<td>2022</td>
+<td>
+<p><strong>背景。</strong>推理服务估算从每个模型的三个数值出发：权重字节数、单词元浮点运算数，以及单个词元产生的 KV 缓存字节数。这三个数值都可以从模型结构推导得出，完全不需要使用性能分析工具。</p>
+<p><strong>问题。</strong>基准测试报告的是单个模型在单台机器上的延迟，这个数值无法直接迁移到其他场景。如果不了解背后的推导过程，你就无法判断解码步骤的瓶颈是内存还是计算，因此无法预测更大的批处理规模、其他 GPU 或其他模型的表现。</p>
+<p><strong>核心思路。</strong>从基本原理出发推导每个指标，并将其与硬件的每秒浮点运算数和内存带宽的比值进行比较。每个词元的单参数前向传播开销约为 2 次浮点运算，在 16 位格式下，单词元 KV 缓存开销为 2 × 2 × 层数 × 头数 × 头维度 字节，在批处理包含足够多词元、使得每个权重字节的使用次数达到该比值要求之前，推理步骤始终受内存带宽限制。</p>
+<p><strong>研究结果。</strong>对于 312 TFLOP/s 和 1.5 TB/s 的 A100 40GB，该帖子将比率设置为 208，因此批次中少于约 208 个词元的解码会受到内存带宽的限制。在批次大小为 1 的 13B 模型上与 FasterTransformer 进行检查，其预测的每个词元为 16.8 毫秒，而测量的为 22.0 毫秒，并且该文章通过假设 90% 的峰值带宽并添加激活流量来缩小大部分差距。</p>
+<p><strong>重要原因。</strong>这是幻灯片中权重、计算量和 KV 缓存表格背后的推导过程，内容详细到你可以为这门课程中的任意模型重新进行推导。该阈值取决于 GPU 型号：在 A100 80GB SXM（312 TFLOP/s，2039 GB/s）上阈值为 312 ÷ 2.039 ≈ 153，在 H100 SXM（约 989 TFLOP/s，3.35 TB/s）上阈值约为 295。第二部分后续介绍的批处理、量化和内核相关结论，都是关于工作负载处于这条分界线哪一侧的论断。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">混合专家</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2101.03961" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Switch Transformer</strong></a><span class="reading-subtitle">《通过简单高效的稀疏性扩展到万亿参数模型》</span></td>
+<td>2021</td>
+<td>
+<p><strong>背景。</strong> GShard 建立了将每个词元路由到两个专家的混合专家层结构。其背后的逻辑是，只有当路由器至少有两个专家可供比较时，它才能学习到有用的梯度，因此 top-2 路由被视为最低要求。</p>
+<p><strong>问题。</strong> 将每个词元发送到两个专家，会使专家计算量和将词元传输到对应专家所在设备的全对全通信流量都翻倍。当时的稀疏模型还被报告存在训练不稳定的问题，因此缩减为单专家路由存在直接导致模型训练失败的风险。</p>
+<p><strong>核心思路。</strong> 将每个词元精确路由到一个专家，并证明这种简化方案是可行的。通过负载均衡辅助损失防止路由器将流量集中在少数几个专家上，同时使用容量因子限制每个专家可接受的词元数量，超出部分直接丢弃。</p>
+<p><strong>重要意义。</strong> 路由决策依赖于数据，这正是将专家放置和负载均衡转化为模型推理服务问题的原因。Top-1 路由也是该曲线上成本最低的点，因此它设定了后续所有路由方案在单位通信量下的质量都必须超越的基准。</p>
+<p><strong>应用情况。</strong> 负载均衡辅助损失和基于容量因子的词元丢弃已成为 Megatron-LM 和 DeepSpeed-MoE 中 MoE 层的标准配置，这两个框架也都支持 top-1 路由。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2401.04088" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Mixtral</strong></a><span class="reading-subtitle">《混合专家》</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>2021 年之前的混合专家研究成果都来自权重保存在训练实验室内部的模型，因此只有模型所有者才能研究真实稀疏模型在推理服务负载下的行为表现。</p>
+<p><strong>问题。</strong>你无法测量自己不拥有的参数对应的专家负载倾斜、全对全通信开销或常驻内存占用。稀疏模型包含的参数远多于单个词元实际使用的参数，而这种差距正是导致无法仅凭论文预测其推理服务成本的原因。</p>
+<p><strong>核心思路。</strong>发布一个开源权重的稀疏混合专家模型，其中每个词元在每一层仅访问部分专家。服务器需要常驻的权重数量远多于单个词元实际用到的权重数量，且其开源许可证允许任何人测量这种差距。</p>
+<p><strong>研究结果。</strong>每个词元在访问 470 亿参数池时使用 130 亿个活动参数，并且 Mixtral 在报告的基准中匹配或超过 Llama 2 70B。</p>
+<p><strong>重要原因。</strong>这使得混合专家推理服务实验可以作为课程项目开展。有了权重之后，你就可以观察自己的流量产生的负载倾斜，测量在自己的互联架构上专家并行带来的开销，并确定内存的分配去向。</p>
+<p><strong>采用情况。</strong>vLLM、SGLang、llama.cpp 和 Hugging Face Transformers 均支持 Mixtral 8x7B 和 8x22B 架构。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2401.06066" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeekMoE</strong></a><span class="reading-subtitle">《面向混合专家语言模型的极致专家专业化》</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 传统的混合专家层包含数量适中的大型专家，并将每个词元路由到其中一到两个专家，其假设是如果训练路由器向专家发送一致的任务流，专家就会实现专业化。</p>
+<p><strong>问题。</strong> 粗粒度的专家从两个方面限制了专业化程度。每个专家的规模大到必须同时处理多个不相关的任务，而每个词元都需要的通用知识会在所有专家中分别学习，导致容量被重复内容占用。</p>
+<p><strong>核心思路。</strong> 将每个专家拆分为更细粒度的单元，并将词元路由到更多专家，这样路由器就有更多的组合可供选择。随后预留少量所有词元都会经过的共享专家，让通用知识集中存储在一处，而被路由的专家可以自由地实现专业化。</p>
+<p><strong>重要意义。</strong> DeepSeek 全系列模型都基于该设计构建，因此它决定了模型推理服务栈必须放置、负载均衡并保持常驻的专家形态。每个词元对应大量小专家意味着会产生更多全对全消息，但每个消息的体积更小，这是一个与 top-1 路由完全不同的网络问题。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2412.19437" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DeepSeek-V3</strong></a><span class="reading-subtitle">《技术报告》</span><span class="reading-also">另见 <a href="nov-11.html">11 月 11 日</a></span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>前沿规模的开放权重专家混合模型，总参数为 671B，每个词元激活 37B，在 14.8T 词元上预训练 2.788M H800 GPU 小时。到 2024 年，前沿实验室已停止发布此类数据。</p>
+<p><strong>问题。</strong> 训练如此大规模的稀疏模型会遇到大量故障：路由会坍缩到少数几个专家上，用于防止坍缩的辅助损失会与语言建模目标产生冲突，而专家并行的全对全通信流量会与计算任务争抢同一设备的资源。</p>
+<p><strong>核心思路。</strong> 重点阅读报告的系统部分。无辅助损失的负载均衡通过每个专家的偏置项而非梯度惩罚来引导路由器，多词元预测目标训练出的头可以预测下一个词元之后更远位置的内容，而大部分算术运算都采用FP8精度。该报告明确说明了训练的成本和稳定性。</p>
+<p><strong>为什么重要。</strong>这是内存和计算之间分裂的最明显案例。服务器必须保存所有 671B 参数，BF16 中的参数为 1,342 GB，每个参数为 2 个字节，而一个词元的成本约为 2 × 37B = 74 GFLOP，大约是密集 405B 模型所花费的 810 GFLOP 的十分之一。它的注意力层使用MLA，11月16日的KV-cache会议对此进行了介绍。它的机制也离开了论文：多词元预测头成为 vLLM 和 SGLang 中的推测解码路径，运行背后的内核被发布为 DeepGEMM 和 DeepEP。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">突破固定深度自回归架构的限制</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.05171" rel="noopener noreferrer" target="_blank"><strong class="reading-name">循环深度</strong></a><span class="reading-subtitle">《通过潜在推理扩展测试时计算：一种循环深度方法》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>标准 Transformer 在训练时就固定了深度，因此每个词元经过的层数都相同。想要为每个答案分配更多计算量的推理模型，只能通过生成更多词元来实现，这会导致每一步的上下文和 KV 缓存都随之增长。</p>
+<p><strong>问题。</strong>通过词元消耗测试时计算量的方式，会将计算量与序列长度绑定在一起。更多的推理意味着更多的解码步骤和更大的缓存，并且训练这种模型需要使用推理过程被完整写出的数据集。</p>
+<p><strong>核心思路。</strong>循环使用一个块，而不是堆叠更多块。用 2 层的前置部分对输入进行嵌入，将一个 4 层的核心块循环执行 r 次，再用 2 层的收尾部分生成输出，这样 32 次迭代就能通过仅 8 层权重得到等效 132 层的深度。训练时 r 从均值为 32 的重尾分布中采样，这样模型就能学会在测试时灵活使用分配给它的任意深度。</p>
+<p><strong>研究结果。</strong>3.5B 参数模型在大约 800B 令牌上进行训练，随着迭代次数的增加，推理基准得到改善：ARC-Easy 从 4 次迭代时的 49.07 上升到 32 次迭代时的 69.91。作者报告增益高达相当于 50B 参数模型的计算负载。</p>
+<p><strong>为什么重要。</strong>深度成为一个运行时参数，它将成本从权重内存转移到计算和延迟。循环是连续的，因此迭代 32 次的词元需要支付 32 次通过核心块的费用，同时权重保持在 3.5B 参数。该论文还测试了三种无需重新训练的服务结果：当连续迭代一致时，词元可以提前退出，迭代可以共享固定的 KV 缓存预算，更少的迭代可以起草更多迭代然后验证的词元。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.09992" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LLaDA</strong></a><span class="reading-subtitle">《大语言扩散模型》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>上述所有模型都是从左到右生成内容，每次前向传播生成一个词元，这就是为什么解码是一系列受内存带宽限制的步骤。图像扩散模型的生成方式不同，它通过多次去噪步骤逐步优化整个样本。</p>
+<p><strong>问题。</strong> 普遍的假设是，上下文学习与指令遵循能力均来自自回归目标。在相当规模下，以其他顺序生成的模型必须达到可比的能力水平，其解码特性才值得模型推理服务系统关注。</p>
+<p><strong>核心思路。</strong> 训练一个不带因果掩码的 Transformer，用于预测被掩码的词元。前向过程会掩码序列中的随机一部分，生成过程则反向运行：从完全掩码的响应开始，在选定的步数内逐步解除掩码，每一步对整个序列执行一次前向传播。</p>
+<p><strong>研究发现。</strong>LLaDA 8B 用 2.3 万亿个词元从头预训练，耗费 13 万 H800 GPU 小时。论文对两个基础模型的评估显示，在使用 5 个示例的 MMLU 测试上，LLaDA 8B 得分为 65.9，Llama 3 8B 为 65.4；在使用 4 个示例的 GSM8K 测试上，两者分别得分 70.3 和 48.7。采样步数决定了效率与样本质量之间的取舍。</p>
+<p><strong>重要意义。</strong> 它改变了单步解码的定义。单次前向传播可以填充多个词元，同时通过双向注意力覆盖整个序列，而且论文指出 LLaDA 与 KV 缓存不兼容。因此，第二部分后续内容所优化的单步开销与缓存机制无法直接沿用，这一核算差异正是你需要阅读本文的原因。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.15487" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Dream 7B</strong></a><span class="reading-subtitle">扩散大语言模型</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> LLaDA 在 2.3 万亿词元上从零训练了一个扩散语言模型。同等规模的自回归模型需要多得多的训练量，例如 Qwen2.5 7B 就使用了 18 万亿词元。</p>
+<p><strong>问题。</strong> 从零开始训练每个扩散模型都会重复构建大语言模型过程中成本最高的环节。问题在于，能否将自回归模型的权重作为训练的起点来替代从零初始化。</p>
+<p><strong>关键思想。</strong>使用相同的配置从 Qwen2.5 7B 初始化扩散模型，然后使用屏蔽扩散目标和适应每个词元上下文的噪声调度继续对 580B 词元进行训练。生成保留了扩散属性：任意顺序、填充和以速度换取质量的步数。</p>
+<p><strong>研究发现。</strong> 在论文的对比实验中，8-shot GSM8K 任务上 Dream 7B 得分 77.2，LLaDA 8B 得分为 70.9，Qwen2.5 7B 得分为 78.9。减少扩散步数可以在损失一定质量的前提下加快推理速度，论文报告称在 Countdown 规划任务上，5-20 步的设置在速度和质量上均优于 Qwen2.5 7B。</p>
+<p><strong>为什么重要。</strong>步数是一个按请求参数，将延迟和质量一起设置，这使其成为调度输入，就像自回归模型的输出长度一样。重用自回归权重还降低了该方法的成本：扩散变体需要 580B 的训练词元，而其起始模型的预训练则为 18T。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="note-nav">
+<a href="oct-14.html">← 高级智能体设计 II：智能体安全、自演化运行框架</a> <a href="oct-21.html">高效大语言模型推理服务基础 II：GPU 入门 →</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

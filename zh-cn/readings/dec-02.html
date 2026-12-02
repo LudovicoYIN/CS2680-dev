@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统「高效智能体系统：路由与负载均衡」课程的阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代AI系统 — 阅读材料：高效智能体系统：路由与负载均衡" property="og:title"/>
+<meta content="CS2680 现代 AI 系统「高效智能体系统：路由与负载均衡」课程的阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代AI系统 — 阅读材料：高效智能体系统：路由与负载均衡</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/dec-02.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" id="dec-02">
+<h2><span class="reading-date">12月2日</span> 高效智能体系统：路由与负载均衡</h2>
+<p>“路由”可以指两类决策。它们在 API 层看起来相似，优化目标却不同。负载均衡器在等效副本之间选择，权衡队列长度、缓存亲和性和迁移成本。模型路由器在能力不同的模型之间选择，权衡回答质量、延迟和价格。可以对照阅读这两组材料。两种路由都会在发出请求前估算目标的成本，只有模型路由会改变用户实际收到的回答。</p>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">负载均衡</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.00023" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Preble</strong></a><span class="reading-subtitle">《面向大语言模型推理服务的高效分布式提示词调度》</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>前缀缓存可以让实例跳过与之前服务过的提示词共享前缀的预填充工作。在单实例场景下，这是一个缓存替换问题。</p>
+<p><strong>问题。</strong>在集群环境中，缓存复用取决于请求被路由到的位置。负载均衡路由器会将共享同一前缀的请求分散到多个实例上，导致每个实例都要重新计算相同的前缀，原本可以发挥作用的缓存永远无法命中。</p>
+<p><strong>核心思路。</strong>将前缀复用作为明确的目标来调度和放置请求，让携带长共享前缀的请求到达已经持有该前缀的实例。缓存复用就从单实例缓存策略问题转变为调度和放置问题。</p>
+<p><strong>研究结果。</strong>在由2到8个GPU组成的集群上对5种工作负载进行测试，与分布式SGLang相比，Preble将平均请求延迟降低了1.5-14.5倍，p99延迟降低了2-10倍。</p>
+<p><strong>重要意义。</strong>它将前缀局部性作为路由的一等输入，同时引出了本次课程剩余部分要讨论的核心矛盾：亲和性机制会将流量完全集中到热门前缀所在的节点。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.03243" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Llumnix</strong></a><span class="reading-subtitle">《面向大语言模型推理服务的动态调度》</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>推理服务集群会在请求到达时为其分配一个实例，该请求会一直停留在该实例上直到生成完成。</p>
+<p><strong>问题。</strong> 输出长度在请求到达时未知，因此原本均衡的放置策略会逐渐失效。内存占用不均，某个实例上的请求被抢占而另一个实例仍有空闲空间，一次性调度器无法再处理任意一个实例的请求。</p>
+<p><strong>核心思路。</strong> 在实例之间迁移运行中的请求，包括其KV缓存，这样可以在请求仍在生成内容时调整放置策略。调度从单次准入时的选择转变为持续进行的决策。</p>
+<p><strong>研究结果。</strong> 与已评估的推理服务系统相比，Llumnix 将尾部延迟降低了一个数量级，高优先级请求的处理速度最高提升1.5倍，并且在相似尾部延迟下将成本降低最多36%。</p>
+<p><strong>重要意义。</strong> 它将大语言模型推理服务提升到与虚拟机热迁移同等的层面，并将状态迁移的成本转化为可考量的指标。后续所有路由相关论文要么承担了该成本，要么解释了为何它们仅对排队中的请求进行重路由。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.06502" rel="noopener noreferrer" target="_blank"><strong class="reading-name">DualMap</strong></a><span class="reading-subtitle">为分布式大语言模型推理服务同时实现缓存亲和性与负载均衡</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 具备前缀感知能力的路由器会将每个请求发送到已经存储其前缀的实例，这正是分布式前缀缓存能够发挥价值的原因。</p>
+<p><strong>问题。</strong> 亲和性与负载均衡的目标相互冲突。将一个前缀固定到单个实例会让所有携带该前缀的请求都流向该实例，而热门前缀承载的流量最多，因此最佳的缓存命中率反而会导致最严重的负载倾斜。</p>
+<p><strong>核心思路。</strong> 使用独立的提示哈希将每个请求哈希映射到两个候选实例，然后根据实时负载在二者之间做出选择。这是适配前缀局部性的二选一能力策略，当首词元延迟超出服务水平目标时，会回退到负载感知的放置策略。</p>
+<p><strong>研究结果。</strong> 在真实工作负载下，在相同的首词元延迟服务水平目标约束下，DualMap 比现有调度器最多支持2.25倍的请求量。</p>
+<p><strong>重要意义。</strong> 它量化了缓存亲和性与负载均衡之间的冲突而非仅对其进行定性描述，并展示了第二个候选实例带来的收益：在仅需为每个前缀多缓存一份副本的代价下，恢复大部分负载均衡能力。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan" rel="noopener noreferrer" target="_blank"><strong class="reading-name">LMetric</strong></a><span class="reading-subtitle">简单即优：大语言模型请求调度可能仅需乘法运算</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 前缀感知路由尝试将请求发送到已缓存其前缀的实例，而负载感知路由则尝试保持工作负载均衡。现有调度器会组合这两个信号。</p>
+<p><strong>问题。</strong> 线性组合需要针对特定工作负载调整权重，而模拟器需要准确的硬件和流量模型。两者都会增加调优成本，且仍可能选择不佳的工作点。</p>
+<p><strong>核心思路。</strong> 将两个指标相乘：请求路由到某个实例时所需的新预填充词元数量，以及该实例当前的批处理大小。这种比较方式消去了线性组合中会暴露的超参数，因此该评分无需针对特定工作负载进行调优。</p>
+<p><strong>研究结果。</strong> 在真实聊天机器人和编码智能体工作负载下，与 vLLM-v1 相比，LMetric 将首词元延迟降低了92%，与生产环境调度器相比降低了39%。单输出词元耗时分别降低了24%和51%。该论文还推导得出了乘法运算可能失效的可检测条件。</p>
+<p><strong>重要意义。</strong> LMetric 用一个两个因子都保留明确单位的评分替代了经过调优的权衡方案。推导得出的失效条件让其简洁性可被审计，而非仅作为启发式规则存在。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.08565" rel="noopener noreferrer" target="_blank"><strong class="reading-name">SMetric</strong></a><span class="reading-subtitle">以会话为中心的均衡调度：重新思考面向服务智能体的大语言模型调度</span><span class="reading-also">另见 <a href="nov-30.html">11 月 30 日</a></span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 上述所有路由器都逐个处理请求。DualMap 为每个请求在两个候选实例之间选择，CacheRoute 按前缀键进行规划，但被放置的单元仍然是单个请求。</p>
+<p><strong>问题。</strong> 智能体不会发送独立的请求，它发送的是一个会话，同一会话内的请求几乎共享全部前缀。因此基于单请求的规则会在每一轮重复推导相同的亲和性决策，每次执行时都会继承相同的负载倾斜问题。</p>
+<p><strong>核心思路。</strong> 将决策粒度提升到会话级别。纯粹出于负载均衡的考虑路由会话的第一个请求，然后以缓存感知的方式将会话的后续请求路由到第一个请求所在的实例。在尚无任何缓存、选择不会损失复用性的时刻一次性完成负载均衡选择，之后的每一轮都可以获得缓存复用收益。</p>
+<p><strong>研究结果。</strong> 在来自百炼的生产环境轨迹中，KV 缓存复用率超过请求词元总数的80%，而聊天场景下的复用率仅为54%-62%，这说明为每个会话进行单次放置就足够了。与最先进的调度器相比，在全局存储下预填充-解码共置部署时集群吞吐量提升10-16%，在解耦部署下预填充吞吐量提升2-34%。</p>
+<p><strong>重要意义。</strong> 路由粒度的调整可以消除亲和性与负载均衡之间的权衡：在状态存在之前优先选择负载均衡，之后保留亲和性。该结论的前提是会话足够长且前缀保持稳定。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">模型路由</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.18665" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RouteLLM</strong></a><span class="reading-subtitle">基于偏好数据学习大语言模型路由策略</span><span class="reading-also">另见 <a href="oct-07.html">10 月 7 日</a></span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 实例路由器选择单个模型的运行位置。同时部署低成本模型和高成本模型的系统则需要选择由哪个模型来响应请求。</p>
+<p><strong>问题。</strong> 大多数请求不需要使用强模型，但在任意一个模型给出答案之前，无法得知使用强模型能带来多大的质量提升。固定的流量分配策略无法适配不断变化的预算。</p>
+<p><strong>核心思路。</strong> 从人类偏好数据中学习质量提升幅度。针对模型输出之间的成对偏好训练路由器模型，以预测对于给定提示，弱模型的答案是否会更受青睐，然后设置一个在质量与成本之间进行权衡的阈值，这样路由器可以追踪整个前沿面而非仅停留在单个工作点。</p>
+<p><strong>研究结果。</strong> 在已评估的基准测试中，与始终使用强模型的方案相比，经过学习的路由器有时可以将成本降低超过2倍，且没有可测量的质量损失。该性能在替换为其他模型对时基本可以迁移。</p>
+<p><strong>重要意义。</strong> 质量-成本前沿面成为了核心设计目标，而现有的偏好数据成为了分配模型成本的训练信号。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.14618" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Hybrid LLM</strong></a><span class="reading-subtitle">兼顾成本效率与质量感知的查询路由</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 可以运行在低成本设备（包括边缘设备）上的小模型，其运行成本远低于部署在云 API 后的大模型，并且它可以很好地响应许多请求。</p>
+<p><strong>问题。</strong> 小模型无法同样出色地响应所有请求，而部署方无法提前预知哪些请求属于这类情况。因此仅基于提示进行路由意味着需要预测请求的难度。此外，可接受的难度程度并非固定值：它取决于部署方愿意牺牲多少质量，这在不同场景下有所不同，并且可以在路由器训练完成后发生变化。</p>
+<p><strong>核心思路。</strong> 训练一个路由器来预测查询难度，并将简单请求发送到小模型，将期望的质量水平作为路由规则的显式第二输入。该水平可以在测试时调整，因此一个训练好的路由器可以覆盖整个质量-成本工作点范围，而非仅单个工作点。</p>
+<p><strong>研究结果。</strong> 与将所有请求路由到大模型的方案相比，该方法在响应质量没有下降的情况下，对大模型的调用次数最多减少40%。</p>
+<p><strong>重要意义。</strong> 它将 RouteLLM 合并到单个阈值中的两个量分离开来：作为请求属性的难度估计，以及作为部署属性的质量目标。将二者分离使得同一个路由器可以同时服务要求严格的部署场景和追求节约的部署场景。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.12963" rel="noopener noreferrer" target="_blank"><strong class="reading-name">AutoMix</strong></a><span class="reading-subtitle">自动混合语言模型</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 上述两个路由器都在任何模型运行之前做出决策，仅使用提示作为依据。</p>
+<p><strong>问题。</strong> 提示是很弱的判断依据。小模型能否正确处理一个请求取决于它实际生成的答案，而该证据几乎是免费的，因为小模型本身成本很低，先运行它几乎不会产生额外开销。</p>
+<p><strong>核心思路。</strong> 让小模型生成答案，使用少样本自验证提示让它验证自己的答案，仅当验证结果不可信时才将请求升级到大模型。自验证存在噪声，因此升级决策被建模为一个部分可观测马尔可夫决策过程，其隐藏状态是当前已有答案的正确性，观测值是置信度得分，一旦路由从单次决策转变为序列决策，这就是最自然的表述方式。</p>
+<p><strong>研究结果。</strong> 在五个语言模型和五个难度较高的数据集上，AutoMix 始终优于优秀的级联基线方案，并且与性能相当的基线方案相比，将计算成本降低了50%以上。</p>
+<p><strong>重要意义。</strong> 它将路由从预测转变为观测，将低成本模型自身的尝试作为决策依据的特征。代价是每个被升级的请求都需要同时支付小模型和大模型的计算成本，因此只有当升级率保持在较低水平时才能实现成本节约，这是所有级联方案都需要关注的指标。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2403.12031" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RouterBench</strong></a><span class="reading-subtitle">多大语言模型路由系统基准测试集</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 上述每个路由器都报告了自己的质量-成本前沿面，且各自使用不同的模型对、不同的基准测试组合以及不同的成本核算方式。</p>
+<p><strong>问题。</strong> 这些前沿面之间无法相互比较，因此新的路由策略无法与已发表的策略进行对标。公正评估一个路由策略还需要知道每个候选模型在每个查询上本应给出的答案，这一过程成本极高，甚至会让研究者完全放弃进行相关测量。</p>
+<p><strong>核心思路。</strong> 预先计算一次结果并共享它们。RouterBench 发布了来自代表性大语言模型在基准混合集上的超过 405000 条推理结果，因此路由策略的评估只需查表获取每个模型本会生成的输出，而无需实际调用该模型。该论文还补充了一套路由理论框架，以及在统一指标下对现有方法的对比分析。</p>
+<p><strong>重要性。</strong> 在设计路由模块前请先阅读本文。它明确了前沿性能的定义，给出了路由策略必须超越的非路由参考基准，并将原本需要在所有模型上执行推理的评估简化为查表操作，这让迭代优化路由策略的成本变得可负担。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

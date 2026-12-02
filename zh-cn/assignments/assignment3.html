@@ -32,20 +32,20 @@
   <div class="container site-header">
     <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
       <div class="container-fluid">
-        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <a class="navbar-brand" href="../index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarScroll">
           <ul class="navbar-nav">
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
           </ul>
         </div>
       </div>
@@ -62,7 +62,7 @@
 
       <div class="col-12 section" id="assignment-3">
         <h1>作业 3 — 智能体运行框架竞赛 <span class="para-heading-inline">（20%）</span></h1>
-        <p><strong>发布</strong> 10 月 5 日（周一） · <strong>截止</strong> 10 月 20 日（周二）晚 11:59 · <a href="../slides/8_assignment3.html">幻灯片</a> · <a href="../../origin-doc/assignments/index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment3.html" hreflang="en">英文原文</a></p>
+        <p><strong>发布</strong> 10 月 5 日（周一） · <strong>截止</strong> 10 月 20 日（周二）晚 11:59 · <a href="../slides/8_assignment3.html">幻灯片</a> · <a href="index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment3.html" hreflang="en">英文原文</a></p>
         <div class="tip">
       <p><strong>⚠️ 排行榜不接受延期，将于 10 月 20 日（周二）晚 11:59 关闭。</strong></p>
       <p>如果排行榜关闭时你还没有提交，排行榜部分计 0 分。延期天数只适用于仓库提交和视频。</p>
@@ -161,6 +161,7 @@ dispatcher.done(k, reason, iterations)
         <h2 id="part-1-starter-code">第 1 部分：起始代码</h2>
         <h3 id="initialize-your-repository">先初始化仓库</h3>
         <p>将<a href="../../origin-doc/assignments/assignment3.tar.gz" download>作业 3 起始代码压缩包</a>下载到你们共享的私有课程仓库根目录，并在那里解压。解压后会创建 <code>assignment3/</code>，起始代码位于 <code>assignment3/starter_code/</code>，其中包括 <code>init.sh</code> 和 <code>package_claude_sessions.py</code>。如果已经从课程作业仓库复制了起始代码，请跳过这一步。在现有 <code>assignment3/</code> 上解压会覆盖已修改的文件。</p>
+        <p><a href="assignment3-starter.html">阅读起始代码附带的中文指南</a></p>
         <pre><code># From your shared course repository:
 tar -xzf assignment3.tar.gz
 rm assignment3.tar.gz</code></pre>
@@ -201,7 +202,7 @@ bash assignment3/starter_code/init.sh</code></pre>
     ├── agent_task_input.json     the tasks
     └── task_test.json            the tests each task is graded with</code></pre>
         <h3 id="running-it">运行起始代码</h3>
-        <p><strong>步骤 0：准备环境。</strong>需要 Linux x86_64、Docker、<code>git</code>、带 <code>pip</code> 的 <code>python3</code>（3.10 或以上版本），以及约 15 GB 可用磁盘空间用于存放镜像。如果本机环境有困难，可以使用 <a href="../../origin-doc/computing/cloudlab.html">CloudLab</a> 或 <a href="../../origin-doc/computing/aws.html">AWS</a> 的机器。下面两组命令分别用于尚未安装 Docker 和 Python 3 缺少 pip 的情况。</p>
+        <p><strong>步骤 0：准备环境。</strong>需要 Linux x86_64、Docker、<code>git</code>、带 <code>pip</code> 的 <code>python3</code>（3.10 或以上版本），以及约 15 GB 可用磁盘空间用于存放镜像。如果本机环境有困难，可以使用 <a href="../computing/cloudlab.html">CloudLab</a> 或 <a href="../computing/aws.html">AWS</a> 的机器。下面两组命令分别用于尚未安装 Docker 和 Python 3 缺少 pip 的情况。</p>
         <pre><code># only if Docker is not installed:
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER
@@ -275,7 +276,7 @@ python3 evaluation_scripts/run_all.py --limit 0</code></pre>
         <p>将 <code>assignment3/starter_code/src/</code> 打包为 <code>src.zip</code>，并上传到排行榜的 Submit 页面（第 2 部分，步骤 3）。</p>
         <pre><code># Run from assignment3/starter_code/:
 zip -r src.zip src</code></pre>
-        <p>另请按<a href="../../origin-doc/computing/claude-code.html#export">每次作业应提交的内容</a>中的说明归档 Claude Code 会话文件，并提交到仓库的 <code>assignment3/</code> 目录。请确认 <code>.gitignore</code> 未排除该压缩包。和其他作业一样，会话文件本身不计分，但它们是书面报告中各项陈述的依据。</p>
+        <p>另请按<a href="../computing/claude-code.html#export">每次作业应提交的内容</a>中的说明归档 Claude Code 会话文件，并提交到仓库的 <code>assignment3/</code> 目录。请确认 <code>.gitignore</code> 未排除该压缩包。和其他作业一样，会话文件本身不计分，但它们是书面报告中各项陈述的依据。</p>
         <h4 id="write-up">书面报告</h4>
         <p>请用一份 PDF 回答以下问题。</p>
         <ol>
@@ -326,7 +327,7 @@ score = 81 − r             otherwise</code></pre>
         <p>如果你发现并报告安全漏洞，课程总评最多可加 3 分。滥用漏洞会使你的提交失去资格。</p>
 
         <div class="note-nav" role="navigation" aria-label="相邻作业">
-    <a href="../../origin-doc/assignments/assignment2.html">← 作业 2 — 构建智能体运行框架</a>
+    <a href="assignment2.html">← 作业 2 — 构建智能体运行框架</a>
     <a href="assignment4.html">作业 4 — Mads-Serve：掌控模型 →</a>
   </div>
       </div>

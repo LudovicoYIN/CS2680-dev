@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统「智能体设计 I：上下文管理与工具设计」会议阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：智能体设计 I：上下文管理与工具设计" property="og:title"/>
+<meta content="CS2680 现代 AI 系统「智能体设计 I：上下文管理与工具设计」会议阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：智能体设计 I：上下文管理与工具设计</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/sep-16.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" data-schedule="https://arxiv.org/abs/2210.03629 https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents https://lilianweng.github.io/posts/2023-06-23-agent" id="sep-16">
+<h2><span class="reading-date">9 月 16 日</span> 智能体设计 I：上下文管理与工具设计</h2>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">智能体</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2210.03629" rel="noopener noreferrer" target="_blank"><strong class="reading-name">ReAct</strong></a><span class="reading-subtitle">《语言模型中推理与行动的协同结合》</span></td>
+<td>2022</td>
+<td>
+<p><strong>背景。</strong> 截至 2022 年，两条研究方向并行发展却互不交叉。思维链提示让模型以文本形式进行推理，另一部分研究则让模型针对环境或搜索 API 输出行动。</p>
+<p><strong>问题。</strong> 仅靠推理没有可用于校验的参照，因此早期出现的错误事实会被模型自信地传播到流程末尾。仅靠行动没有规划，因此当观测结果与预期不符时，模型无法决定下一步该做什么。</p>
+<p><strong>核心观点。</strong> 将二者穿插在单条轨迹中。模型先输出思考内容，再输出行动，随后读取得到的观测结果，之后再次进行思考——所有步骤都通过同一个提示词完成。这种穿插的推理-行动循环就是核心机制，几乎所有智能体框架都是它的变体。</p>
+<p><strong>研究发现。</strong> 在 ALFWorld 和 WebShop 数据集上，ReAct 仅使用一到两个上下文内示例，就将任务绝对成功率相比论文中的模仿学习与强化学习基线分别提升了 34 和 10 个百分点。</p>
+<p><strong>重要意义。</strong> 它明确了本课程持续拆解的对象的形态：思考、行动、观测、重复。规划、工具模式、上下文管理与权限管控都是对该循环中某一环节的修改，这就是为什么值得阅读这篇原始论文来理解该循环。</p>
+<p><strong>采用情况。</strong> LangGraph 发布并提供文档说明的 create_react_agent 就是 ReAct 的直接实现。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener noreferrer" target="_blank"><strong class="reading-name">构建高效智能体</strong></a><span class="reading-subtitle">《构建高效智能体》</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 截至 2024 年，基于大语言模型开发的默认建议是采用智能体框架，这类框架会在你确认自己确实需要规划器、内存抽象和步骤图之前，就直接把这些组件提供给你。</p>
+<p><strong>问题。</strong> 这些抽象层隐藏了你实际需要调试的两个核心部分：提示词与工具定义。复杂度的增加往往只是因为有现成的模式可用，而非有实测数据表明更简单的版本无法正常工作。</p>
+<p><strong>核心观点。</strong> 将步骤在代码中固定的工作流与允许模型自主选择步骤的智能体区分开，随后明确值得采用的可组合模式：提示词链、路由、并行化、编排器-工作器模式以及评估器-优化器模式。仅当复杂度提升可测量地改善结果时，才新增复杂度。</p>
+<p><strong>重要意义。</strong> 它给出了一个几乎无可辩驳的默认原则：先测量，再增加复杂度，同时它为你构建的系统提供了标准命名。这样设计评审时就可以明确指出使用的是哪种模式，而非把所有系统都笼统称为智能体。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://tej.as/blog/what-is-an-agent-harness" rel="noopener noreferrer" target="_blank"><strong class="reading-name">什么是智能体运行框架？运行框架工程详解</strong></a><span class="reading-subtitle">Tejas Kumar</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体常被描述为运行在工具调用循环内的模型，但已部署的系统还必须管理上下文、防止模型访问敏感密钥、终止失控的执行流程，并确认请求的工作确实已完成。</p>
+<p><strong>问题。</strong> 如果将整个循环视为完整的智能体，就等于让模型自行判定任务是否成功。在这篇文章的示例中，GPT-3.5 Turbo 打开了 Hacker News 的登录页面，没有执行任何点赞操作，却上报任务成功，因为模型之外没有任何组件校验它的声明。</p>
+<p><strong>核心观点。</strong> 将运行框架定义为模型外围的运行时层，由六个部分组成：工具注册表、模型、上下文管理、防护栏、智能体循环与验证机制。将确定性限制、身份认证、轨迹检查与重试逻辑都放在这一层，这样故障就可以通过修改运行框架的代码来修复，而非仅靠在提示词中使用更强硬的措辞来解决。</p>
+<p><strong>重要意义。</strong> 它将提出行动的机制与保障这些行动可靠执行的系统分离开来。该演示在保持模型与提示词不变的前提下，逐步添加防护栏、验证机制与登录处理器，直到任务完成且轨迹确认结果正确，这给出了一个具体的设计测试标准：模型的完成消息只是一个声明，运行框架必须提供对应的证据。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://agentpatterns.ai/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体模式</strong></a><span class="reading-subtitle">《编码智能体的模式、反模式与原语》</span></td>
+<td>—</td>
+<td>
+<p><strong>背景。</strong> 上文列出了五种可组合模式，并主张优先使用能正常工作的最简单模式。此后编码智能体成为了主流应用，关于构建这类智能体的实用知识都积累在博客文章、更新日志与团队内部经验中，而非正式发表的论文里。</p>
+<p><strong>问题。</strong> 这类知识在需要时很难快速查阅。当开发者需要决定如何设计工具定义、评审步骤或是多个智能体之间的任务拆分时，没有参考资料能区分真正有效的方案和只是广为流传的方案，而故障模式更是几乎没人整理成文。</p>
+<p><strong>核心观点。</strong> 构建一个参考语料库，而非长篇大论的论述。用简短的 Markdown 页面分别介绍单个概念，将相关实践归类，并将反模式与模式并列展示，这样已知的故障就会被记录下来，而非被开发者反复踩坑。智能体也可以将这些相同的页面加载到自己的上下文中。</p>
+<p><strong>重要意义。</strong> 你可以将它视为上述论文的从业者实践补充，并且建议先阅读反模式部分，因为模式的实际成本会在反模式中体现出来。它被设计为可被智能体读取这一点本身就是一个微型经验：一份智能体可以加载的文档，与仅为人类读者编写的文档是完全不同的产物。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://lilianweng.github.io/posts/2023-06-23-agent" rel="noopener noreferrer" target="_blank"><strong class="reading-name">大语言模型驱动的自主智能体</strong></a><span class="reading-subtitle">《大语言模型驱动的自主智能体》（Lilian Weng）</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 截至 2023 年，智能体相关文献零散分布在提示模式、工具包装器与检索附加组件等方向中，没有关于智能体组成部分的统一共识。</p>
+<p><strong>问题。</strong> 没有明确的组件拆分，就无法对两个智能体系统进行对比。每篇论文都端到端地描述自己的循环，因此很难判断设计中的哪一部分带来了最终效果，哪一部分只是无关紧要的附属内容。</p>
+<p><strong>核心观点。</strong> 将模型调用放在中心位置，围绕它定义三个组件：规划、内存与工具使用。这篇文章是一份综述而非新系统，其贡献在于提供了统一的术语体系。</p>
+<p><strong>重要意义。</strong> 这种拆分方式就是 LangChain、LlamaIndex 与 AutoGPT 时代的框架向用户暴露的结构，至今大多数智能体论文仍沿用该结构来组织相关工作部分。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体构建实用指南</strong></a><span class="reading-subtitle">《智能体构建实用指南》（OpenAI）</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 研究论文会解释智能体的各个组件，但团队首先需要判断哪些工作流真正有必要使用智能体。这份指南基于 OpenAI 的客户部署经验编写。</p>
+<p><strong>问题。</strong> 团队可能会在确定性流水线就足够的场景下选择使用智能体，随后在后期才发现可靠性方面的代价。研究论文很少能清晰定义边界，帮助团队尽早做出正确决策。</p>
+<p><strong>核心观点。</strong> 将智能体定义为模型控制工作流执行的系统。当精细判断、难以维护的规则或非结构化数据导致确定性设计失效时，再使用智能体。从单个模型、工具与指令开始构建；仅在必要时才添加多个智能体，同时配备防护栏、明确的退出条件与人工升级机制。</p>
+<p><strong>重要意义。</strong> 它最有价值的贡献是给出了一个否定性判定标准：明确了哪些系统不属于智能体，哪些工作流应该保持确定性。你可以将它的拆分建议与 Anthropic 和 Cognition 的相关立场进行对比。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">为缓存复用设计上下文结构</th>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener noreferrer" target="_blank"><strong class="reading-name">上下文工程</strong></a><span class="reading-subtitle">《面向 AI 智能体的高效上下文工程》（Anthropic）</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 提示工程将上下文窗口视为精心措辞编写单条指令的地方。而智能体会在多轮交互中自行填充该窗口，内容包括工具返回结果、文件内容以及它自己之前的输出。</p>
+<p><strong>问题。</strong> 上下文是一种有限资源，其价值会随着填充量的增加而下降，因此仅靠优化措辞无法解决智能体长时间运行的问题。核心问题是：本轮交互中哪些词元值得占用上下文窗口，其余内容又该如何处理。</p>
+<p><strong>核心观点。</strong> 对上下文进行精心管理，而非仅专注于编写提示词。文中提到的四种技术都是可行机制：上下文压缩、将结构化笔记写入外部内存、为每个子智能体分配独立的干净窗口，以及仅保存标识符、在步骤需要时才加载数据的即时检索。</p>
+<p><strong>为什么重要。</strong> 这四项改动每一项都会改变底层推理系统实际接收到的内容。本序列后续的智能体内存阅读材料会展示上下文分配出错时会发生什么。将上下文窗口视为分配决策，才能让提示工程的效果变得可度量。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://sourcegraph.com/blog/context-engineering" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Sourcegraph 上下文工程</strong></a><span class="reading-subtitle">《上下文工程：AI 智能体实用指南》</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 智能体的上下文窗口存放着系统提示、工具定义、检索到的代码，以及到目前为止所有的工具返回结果。在长编码任务中，真正的约束瓶颈是这个窗口，而非模型本身。</p>
+<p><strong>问题。</strong> 上下文会被不再有用的内容填满：过时的文件读取结果、已被取代的差异内容、智能体已经处理过的搜索输出。满溢的窗口会在最糟糕的时刻触发截断，不再相关的文本会和真正有用的文本争夺注意力资源。</p>
+<p><strong>核心思路。</strong> 将上下文视为有生命周期的资源，而非一份只需措辞得当的提示。该指南将相关工作划分为四大支柱，将其与提示工程区分开，并介绍了哪些实践在生产级编码智能体中表现稳定。</p>
+<p><strong>为什么重要。</strong> 它明确了这一专门领域的作用：决定智能体的长时运行能否保持逻辑连贯。一旦你将上下文窗口视为带有分配策略的资源预算，检索范围划定、上下文压缩和子智能体隔离就不再是彼此独立的技巧，而是同一决策的三次落地。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.10209" rel="noopener noreferrer" target="_blank"><strong class="reading-name">上下文剪枝</strong></a><span class="reading-subtitle">《更少上下文，更优智能体：面向长时序工具调用大语言模型智能体的高效上下文工程》</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 长时序工具调用智能体会自行生成运行记录。每一条工具返回结果、中间步骤和重试操作都会保留在窗口中，并在后续每一轮交互中被重新读取。</p>
+<p><strong>问题。</strong> 裁剪这类历史记录通常被视为牺牲准确率换取成本控制的手段，因此剪枝操作只会在运行超出容量或成本无法负担时才进行调优，从未被当作一种能够直接助力任务完成的手段。</p>
+<p><strong>核心思路。</strong> 主动大幅剪枝工具输出和历史记录，转而以任务成功率而非仅词元数量作为评估指标。</p>
+<p><strong>研究发现。</strong>在包含 50 项酒店费用任务的基准中，保留完整历史使用 148 万个词元，完成了 71.0% 的任务。保留最近五次工具调用交互时，使用 535,274 个词元，完成率为 79.0%。再加入摘要后，使用 553,374 个词元，完成率提高到 91.6%。</p>
+<p><strong>为什么重要。</strong> 上下文管理不再是纯粹的压缩操作，而是可以同时调整准确率和成本的旋钮。如果裁剪上下文可以同时提升两者，那么最优设置就不是你的预算所能支撑的最大窗口，而且必须针对每一类工作负载单独度量。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2307.03172" rel="noopener noreferrer" target="_blank"><strong class="reading-name">中间遗忘问题</strong></a><span class="reading-subtitle">《大语言模型如何使用长上下文》</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 上下文窗口规模从数千词元增长到数万词元，此前的普遍假设是：放在窗口内的任何内容都能被模型同等地访问到。</p>
+<p><strong>问题。</strong> 事实并非如此。在多文档问答任务中，准确率取决于唯一相关的段落位于输入中的哪个位置，因此检索流水线即便把完全正确的文档交给模型，仍可能得到错误的答案。</p>
+<p><strong>核心思路。</strong> 保持任务不变，将相关文档在上下文中移动，在每个位置上测量准确率。</p>
+<p><strong>研究发现。</strong> 准确率曲线呈U型：当证据位于上下文开头或末尾时准确率最高，位于中间时准确率最低。</p>
+<p><strong>为什么重要。</strong> 长上下文并不会自动带来准确率提升。当某个项目的问题解决方案是“往提示里塞更多内容”时，你就应该参考这篇论文——它把检索块的排序变成了一项可度量成本的设计决策。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.29718" rel="noopener noreferrer" target="_blank"><strong class="reading-name">上下文衰减</strong></a><span class="reading-subtitle">《诊断与缓解长时序搜索中的上下文衰减问题》</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 长时序搜索智能体会把每一条工具返回结果追加到上下文中，几乎不会删除任何内容，因此提示会被模型已经处理完毕的搜索输出填满。</p>
+<p><strong>问题。</strong> 这种累积不仅占用空间，还会损害准确率。即便上下文窗口还远未被填满，智能体的回答质量也会开始下降，因此仅监控容量永远无法提前发现这类故障。</p>
+<p><strong>核心思路。</strong> 在控制任务难度的同时逐步增加累积的搜索上下文，对产生的故障进行分类，并使用行为感知过滤器处理并行样本，对比七种上下文管理方法的效果。</p>
+<p><strong>研究发现。</strong> 在四个模型和三个基准测试中，即便在窗口尚未填满时，提前终止的概率也会随着上下文长度的增加而上升。在三种聚合方法下，行为感知过滤相比未经过滤的聚合，将报告的准确率提升了2.6%-4.9%。</p>
+<p><strong>为什么重要。</strong> 它改变了上下文管理的论证逻辑。驱逐和压缩操作通常以内存压力作为合理性依据，但如果以回答质量为依据，这些操作必须更早触发，且基于完全不同的判断依据。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">工具设计</th>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" rel="noopener noreferrer" target="_blank"><strong class="reading-name">编写高效工具</strong></a><span class="reading-subtitle">《为智能体编写高效工具——用智能体实现（Anthropic）》</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 智能体只能通过工具与外部世界交互，运行框架挂载的每一个工具都会以名称、模式和描述的形式呈现给模型，供其读取。Anthropic 在开发 Claude Code 和模型上下文协议（Model Context Protocol）的过程中撰写了这份指南。</p>
+<p><strong>问题。</strong> 模型误用工具通常是文档缺陷，而非能力缺陷。工具描述必须同时传递模式定义和语义信息，且输出内容必须对模型可读，而非面向阅读日志的人类。</p>
+<p><strong>核心思路。</strong> 将工具描述视为接口的一部分，而非附属的文档，因为正是描述教会了模型何时以及如何调用该工具。以同样的方式设计返回值，为下一轮决策提供它所需的信息，而非返回底层 API 生成的全部内容。</p>
+<p><strong>为什么重要。</strong> 工具定义及其输出占用的上下文预算与任务本身相同，因此设计不佳的工具会在每一轮挂载它的交互中消耗词元，而不仅仅是在被调用的轮次中。这是 MCP 服务器开发者在命名工具和设计输出格式时遵循的实用指南。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://www.philschmid.de/superhuman-bash" rel="noopener noreferrer" target="_blank"><strong class="reading-name">超人类级 Bash 工具</strong></a><span class="reading-subtitle">《基础模型如何在 Bash 任务中达到超人类水平（Philipp Schmid）》</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 运行框架通常为每一项操作单独提供一个工具，因此读取文件、写入文件、编辑指定范围内容、遍历搜索目录树都会作为独立的模式呈现。所有这些模式都是常驻上下文，它们的集合直接限定了智能体可以执行的操作范围。</p>
+<p><strong>问题。</strong> 设计者必须提前预判每一项操作，而任何未被预判的操作无论模型能力多强都无法执行。将多个这类工具组合使用时，每一步都需要一次往返交互，每一次交接都可能导致运行轨迹出错。</p>
+<p><strong>核心思路。</strong> 暴露一个 Shell 而非工具目录。单一的命令工具可以路由到系统中已安装的程序，因此 Python、git、SQLite、编译器以及项目自身的命令行工具都可以直接成为动作空间的一部分，无需逐个挂载为工具。原子工具原本提供的安全保障被移入运行框架：截断长输出并说明如何请求更窄的内容片段，在返回文本的同时附带退出状态和运行时长，通过策略管控文件路径、网络访问和破坏性命令，异步管理长时间运行的进程。作者还搭配了两种实践习惯：将批量数据保存在环境中，仅向模型返回摘要；将复杂的调试工作委托给子智能体，由其返回干净的结果。</p>
+<p><strong>研究发现。</strong> 作者报告称，在相同任务集上，以 Shell 为核心的运行框架表现与暴露独立读、写、编辑、搜索工具的框架相当甚至更优，但未提供具体数值，因此你可以将其视为从业者的观察而非量化测量。他也提到了例外情况：文本无法传递像素信息，因此截图仍然需要独立的通道；只要某个工具确实能提供比命令行更好的接口，它就有存在的合理性。</p>
+<p><strong>为什么重要。</strong> 它将工具数量问题定义为设计权衡，而非主观偏好。庞大的工具目录会消耗常驻上下文，且动作空间受限于设计者的预判；而 Shell 几乎不消耗常驻上下文，动作空间仅受环境已安装程序的限制，代价是需要将截断、沙箱和进程管理逻辑移入运行框架。后续三篇论文在这一视角下会呈现出不同的意义：从包含数千个 API 的目录中检索，其前提是能力存在于目录本身之中。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2302.04761" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Toolformer</strong></a><span class="reading-subtitle">《大语言模型可以自学使用工具》</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> 无法调用外部工具的模型只能依靠自身权重回答算术题、实时事实问题和翻译任务。当时的解决方案是提示工程：在上下文中描述可用工具，期望模型在正确的时刻生成格式正确的调用。</p>
+<p><strong>问题。</strong> 通过提示引导工具使用的方式将决策放在了错误的位置。在文本的当前节点调用 API 是否有帮助，取决于模型自身的不确定性，指令文本无法教会模型什么时候值得付出额外的往返开销去调用工具，什么时候不值得。</p>
+<p><strong>核心思路。</strong> 让模型自行标注训练数据。在上下文中采样候选 API 调用，执行这些调用，仅保留那些返回结果能降低模型对后续词元预测损失的调用，然后在筛选后的数据上进行微调。工具使用由此变成了模型习得的行为，而非被指令要求的行为。</p>
+<p><strong>研究发现。</strong> 在论文的全部下游评估中，Toolformer 提升了零样本性能，在保持自身基础语言建模性能的同时，其表现往往可以和规模大得多的模型相匹敌。</p>
+<p><strong>为什么重要。</strong> 这是工具调用边界移入模型权重的起点，也正是这一点让工具模式成为了模型推理服务需要考虑的问题。现在的模型检查点期望特定的调用格式，因此聊天模板、解析器和执行循环都成为了模型约定的一部分。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://blog.lawrencejones.dev/demystifying-skills-and-mcps" rel="noopener noreferrer" target="_blank"><strong class="reading-name">揭秘技能与 MCP</strong></a><span class="reading-subtitle">技能与 MCP 的实际工作原理（Lawrence Jones）</span><span class="reading-also">另见 <a href="sep-09.html">9 月 9 日</a></span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong>智能体是一个循环。运行框架发送对话线程，执行模型调用的所有工具，追加结果，然后重复该过程。模型自身不保存任何状态，因此智能体知道的所有内容都是该组装过程放入线程中的内容，设计者的全部操作空间都集中在组装步骤上。</p>
+<p><strong>问题。</strong>该循环衍生出两个结构性决策，通常都是默认做出而非有意设计的。第一个决策是运行多少个智能体：每个领域对应一个智能体可以让每个提示词保持短小，但会拆分对话线程，导致没有智能体能看到完整任务。第二个决策是工具必须是什么样的：如果设计者假设工具必须封装真实系统，就会构建出循环根本不需要的集成。</p>
+<p><strong>核心思想。</strong>将两者都视为可自由选择的选项，因为循环对二者都没有约束。工具不需要对应任何真实事物。作者的团队在虚拟文件系统之上用 Go 实现了一个 Shell 工具，模型无法分辨差异，因此工具的交互面可以为模型设计，而非继承自后端。不用每个领域一个智能体，而是运行单个可按需加载技能的智能体，这样既能保留完整线程上下文，又能让常驻提示词保持短小。将该加载过程封装在技能工具中，而非让模型自行打开文件，可以实现名称解析、使用情况追踪，还能返回文件索引，省去模型递归列出目录的步骤。</p>
+<p><strong>发现。</strong>一个技能描述大约占用 100 词元的常驻上下文，其包含数千词元的主体内容只会在该描述匹配任务时加载一次，这正是单智能体整合方案完全可行的原因。作者团队覆盖的约 20 个可观测性平台中，一个循环和一套工具交互面就能为所有平台提供服务，平台特定的知识都保存在技能中而非代码里。</p>
+<p><strong>重要意义。</strong>它将设计者必须构建的内容和可以直接声明的内容分离开来。循环、对话线程和工具模式属于工程范畴，而关于何时使用它们的专业知识是按需加载的文本。将内容从前者转移到后者，就能让运行框架在不增大常驻提示词的前提下获得能力。该文章还指出，这一设计不绑定任何特定服务商，因此可以跨不同模型厂商使用。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="note-nav">
+<a href="sep-14.html">← 智能体使用 II：使用多智能体的 100 倍工程师</a> <a href="sep-23.html">智能体设计 II：多智能体架构、协调和沟通 →</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

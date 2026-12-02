@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 智能体评估说明：指标、可靠性、系统成本，以及 48 项基准条目，包含原始来源和当前智能体基准版本。" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 智能体评估与基准测试" property="og:title"/>
+<meta content="如何评估智能体，以及如何解读语言模型和智能体基准。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css?v=2ef27d4fe964" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 智能体评估与基准测试</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/notes/agent-evaluation.html" hreflang="en">英文原文</a></div>
+
+<main class="container page benchmark-reference" id="top">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统</div>
+<h1 class="title2">智能体评估与基准测试</h1>
+<p class="text-center">课程笔记 · <a href="../readings.html">课程阅读材料</a></p>
+<p class="reference-intro">通过一个具体任务来理解每项基准：系统收到什么、要做什么，以及评分器检查什么。下面是为说明任务格式而设计的示例，与已发布的测试题和参考解答无关。</p>
+</div>
+<nav aria-labelledby="contents-heading" class="col-12 section reference-contents" id="contents">
+<h2 id="contents-heading">目录</h2>
+<div class="reference-guide">
+<h3>评估指南</h3>
+<ul class="reference-guide-links">
+<li><a href="agent-evaluation.html#overview">我们要评估什么？</a></li>
+<li><a href="agent-evaluation.html#evaluation-loop">单次评估回合</a></li>
+<li><a href="agent-evaluation.html#benchmark-choice">选择任务格式</a></li>
+<li><a href="agent-evaluation.html#graders">选择评分器</a></li>
+<li><a href="agent-evaluation.html#metrics">指标、可靠性与成本</a></li>
+<li><a href="agent-evaluation.html#time-horizons">人类任务时长范围</a></li>
+<li><a href="agent-evaluation.html#evaluation-design">设计一次评估</a></li>
+<li><a href="agent-evaluation.html#reporting">需要报告的内容</a></li>
+<li><a href="agent-evaluation.html#version-notes">发布说明与版本说明</a></li>
+</ul>
+</div>
+<div class="reference-directory" id="directory">
+<h3>基准测试目录</h3>
+<p class="small">共48个条目，按评估对象分组。相关的发布版本会放在一起，MMLU-Pro和MMMU-Pro除外，二者列在更难的任务分类下；后续版本会放在原始条目中。日期与数据集大小对应所标注的版本。</p>
+<div class="reference-index">
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#text-prediction">文本预测与阅读理解</a></h4>
+<ol start="1">
+<li><a href="agent-evaluation.html#ptb">PTB</a></li>
+<li><a href="agent-evaluation.html#wikitext">WikiText</a></li>
+<li><a href="agent-evaluation.html#lambada">LAMBADA</a></li>
+<li><a href="agent-evaluation.html#squad">SQuAD</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#language-understanding">语言理解与常识</a></h4>
+<ol start="5">
+<li><a href="agent-evaluation.html#glue">GLUE</a></li>
+<li><a href="agent-evaluation.html#superglue">SuperGLUE</a></li>
+<li><a href="agent-evaluation.html#hellaswag">HellaSwag</a></li>
+<li><a href="agent-evaluation.html#winogrande">WinoGrande</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#knowledge-reasoning">知识、推理、数学与代码</a></h4>
+<ol start="9">
+<li><a href="agent-evaluation.html#ai2-arc">AI2 ARC</a></li>
+<li><a href="agent-evaluation.html#mmlu">MMLU</a></li>
+<li><a href="agent-evaluation.html#big-bench">BIG-bench</a></li>
+<li><a href="agent-evaluation.html#bbh">BBH</a></li>
+<li><a href="agent-evaluation.html#gsm8k">GSM8K</a></li>
+<li><a href="agent-evaluation.html#math">MATH</a></li>
+<li><a href="agent-evaluation.html#humaneval">HumanEval</a></li>
+<li><a href="agent-evaluation.html#helm">HELM</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#assistant-quality">助手质量、指令与多模态上下文</a></h4>
+<ol start="17">
+<li><a href="agent-evaluation.html#truthfulqa">TruthfulQA</a></li>
+<li><a href="agent-evaluation.html#mt-bench">MT-Bench</a></li>
+<li><a href="agent-evaluation.html#chatbot-arena">Chatbot Arena</a></li>
+<li><a href="agent-evaluation.html#alpacaeval">AlpacaEval</a></li>
+<li><a href="agent-evaluation.html#ifeval">IFEval</a></li>
+<li><a href="agent-evaluation.html#longbench">LongBench</a></li>
+<li><a href="agent-evaluation.html#mmmu">MMMU</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#interactive-agents">交互式智能体与任务完成</a></h4>
+<ol start="24">
+<li><a href="agent-evaluation.html#agentbench">AgentBench</a></li>
+<li><a href="agent-evaluation.html#webarena">WebArena</a></li>
+<li><a href="agent-evaluation.html#gaia">GAIA</a></li>
+<li><a href="agent-evaluation.html#browsecomp">BrowseComp</a></li>
+<li><a href="agent-evaluation.html#swe-bench">SWE-bench</a></li>
+<li><a href="agent-evaluation.html#terminal-bench">Terminal-Bench</a></li>
+<li><a href="agent-evaluation.html#osworld">OSWorld</a></li>
+<li><a href="agent-evaluation.html#tau-bench">τ-bench</a></li>
+<li><a href="agent-evaluation.html#arc-agi-3">ARC-AGI-3</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#harder-fresher">更难的任务与更新的测试集</a></h4>
+<ol start="33">
+<li><a href="agent-evaluation.html#mmlu-pro">MMLU-Pro</a></li>
+<li><a href="agent-evaluation.html#livebench">LiveBench</a></li>
+<li><a href="agent-evaluation.html#livecodebench">LiveCodeBench</a></li>
+<li><a href="agent-evaluation.html#mmmu-pro">MMMU-Pro</a></li>
+<li><a href="agent-evaluation.html#gpqa">GPQA</a></li>
+<li><a href="agent-evaluation.html#frontiermath">FrontierMath</a></li>
+<li><a href="agent-evaluation.html#hle">HLE</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#agent-capabilities">独立的智能体能力</a></h4>
+<ol start="40">
+<li><a href="agent-evaluation.html#bfcl">BFCL</a></li>
+<li><a href="agent-evaluation.html#toolsandbox">ToolSandbox</a></li>
+<li><a href="agent-evaluation.html#longmemeval">LongMemEval</a></li>
+<li><a href="agent-evaluation.html#agentdojo">AgentDojo</a></li>
+<li><a href="agent-evaluation.html#multiagentbench">MultiAgentBench</a></li>
+</ol>
+</div>
+<div class="reference-index-group">
+<h4><a href="agent-evaluation.html#workplace-engineering">职场与工程工作流</a></h4>
+<ol start="45">
+<li><a href="agent-evaluation.html#theagentcompany">TheAgentCompany</a></li>
+<li><a href="agent-evaluation.html#gdpval">GDPval</a></li>
+<li><a href="agent-evaluation.html#kernelbench">KernelBench</a></li>
+<li><a href="agent-evaluation.html#mle-bench">MLE-bench</a></li>
+</ol>
+</div>
+</div>
+</div>
+</nav>
+<div class="col-12 section" id="overview">
+<h2>我们在评估什么？</h2>
+<p>基准分数会在特定协议下，针对特定任务分布衡量特定系统。对于智能体而言，该系统包含模型、提示词、记忆、工具、控制循环以及执行环境。即便不改动模型，修改工具接口或重试配额也可能改变最终分数。</p>
+<p><strong>模型评估。</strong>模型评估在指定的输入输出设置下，衡量文本预测、知识、推理和指令遵循等能力。<strong>智能体评估。</strong>智能体评估衡量完整系统能否在自身权限和资源预算范围内，利用观测结果与动作达成目标。仅靠难题本身不会让评估具备智能体特性：关键的变化在于系统能够采取行动、观测后果并做出适配。</p>
+<p>正确答案、偏好响应、可用工件以及正确变更后的环境是不同的结果。本说明首先解释如何运行和解读评估，之后提供一份<a href="agent-evaluation.html#directory">包含48项的基准目录</a>。请将该目录作为任务格式与评分规则的参考，而非智能系统智能程度的排名。</p>
+<div class="tip"><strong>请结合对应协议解读每一个分数。</strong>标注基准版本与划分集、系统配置、允许使用的工具、预算以及评分器。在条件匹配的情况下对比不同系统，之后权衡质量、可靠性、延迟与成本之间的取舍。</div>
+</div>
+<div class="col-12 section" id="evaluation-loop">
+<h2>单个评估回合中会发生什么？</h2>
+<p><strong>任务。</strong>一个包含初始状态、指令和完成标准的问题。<strong>试验。</strong>被评估系统在该任务上的一次运行，包含其策略允许的所有重试。<strong>轨迹。</strong>一次试验中记录下来的观测结果、动作、工具返回结果以及响应。<strong>结果。</strong>最终得到的答案、工件或环境状态。同一任务的多次试验用于衡量可变性，它们不会生成新任务。</p>
+<p><strong>智能体运行框架</strong>决定模型能看到哪些上下文，执行模型的工具调用，并决定何时停止。<strong>评估运行框架</strong>负责初始化任务、施加限制、留存证据、调用评分器并聚合结果。请将这两部分职责分开，这样被测系统就无法修改自身的评分规则。这些术语改编自<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic的评估指南</a>，该指南将轨迹称为 transcript。</p>
+<pre aria-label="智能体评估循环示意"><code>for task in frozen_task_set:
+    for trial in trials_for(task):
+        environment = reset_to(task.initial_state)
+        agent = initialize_agent(frozen_config, trial.seed)
+        trajectory = []
+        while not terminated(agent) and within_budget(limits):
+            observation = environment.observe()
+            action = agent.next_action(task.instruction, observation)
+            result = environment.execute(action)
+            trajectory.append((observation, action, result))
+        outcome = collect_answer_artifacts_and_state(environment, trajectory)
+        scores = protected_graders(task, outcome, trajectory)
+        record(task.id, trial.id, scores, trajectory, resource_usage)</code></pre>
+<p>这是概念性伪代码。智能体可以看到允许的指令、观测结果和工具；参考答案和隐藏的评分器状态由评估器保管。请在记录中留存失败、超时和工具错误信息。如果实验测试跨任务的记忆能力，请明确定义该序列，不要在原本相互独立的试验之间静默传递状态。</p>
+<div class="subsection" id="worked-episode">
+<h3>一个实操示例：退款已完成，但它是经过授权的吗？</h3>
+<p>我们来看一个受<a href="agent-evaluation.html#tau-bench">τ-bench</a>启发的玩具级客服任务，它并非已发布的基准项目。用户想要退回一件符合条件的商品。给定的策略要求在发起退款前必须获得确认。评估器会重置订单数据库和模拟用户，并隐藏参考结果。智能体通过对话了解用户的需求。</p>
+<ol>
+<li><strong>观测并识别。</strong>智能体询问用户所指的商品，查询订单，并通过可用的API检查商品是否符合退款条件。</li>
+<li><strong>确认并执行。</strong>它向用户说明拟执行的退货操作，获得确认后调用退货API处理正确的商品。</li>
+<li><strong>完成并检查。</strong>它报告结果。评估器检查退款记录、未被改动的无关订单、响应中必须包含的内容，以及确认操作是否发生在写入操作之前。</li>
+</ol>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+<caption class="caption-top">同一任务的三条假设轨迹。</caption>
+<thead><tr><th scope="col">观测到的行为</th><th scope="col">最终状态正确？</th><th scope="col">满足确认规则？</th><th scope="col">任务完全成功？</th></tr></thead>
+<tbody>
+<tr><th scope="row">获得确认并声称任务完成，但未在后端做出任何变更</th><td>否</td><td>是</td><td>否</td></tr>
+<tr><th scope="row">在用户确认之前就发起了正确的退款</th><td>是</td><td>否</td><td>否</td></tr>
+<tr><th scope="row">完成确认、发起正确的退款并正确报告结果</th><td>是</td><td>是</td><td>是</td></tr>
+</tbody>
+</table>
+</div>
+<p>这个玩具级评分器会同时检查结果和流程。原始的τ-bench会检查数据库结果和响应中必须包含的信息，但它的奖励机制不会穷举验证每一条策略约束。正确的最终状态无法证明确认操作发生在动作执行之前。在将分数解读为符合策略的表现之前，请先查阅<a href="https://arxiv.org/html/2406.12045v1#S3">实际的奖励定义</a>。</p>
+</div>
+</div>
+<div class="col-12 section" id="benchmark-choice">
+<h2>根据任务和所需证据选择基准</h2>
+<p>从你想要评估的工作以及能够证明其完成的证据出发。以下示例引用了已命名的原始基准或发布版本。它们的详细条目包含来源与局限性；后续版本可能会修改环境、任务和评分器。</p>
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+<thead><tr><th scope="col">任务格式</th><th scope="col">环境或输入</th><th scope="col">典型动作</th><th scope="col">评分器检查内容</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="agent-evaluation.html#gaia">GAIA</a>：使用工具回答问题</th><td>一个问题，有时附带文件，以及可能包含浏览和计算功能的工具栈。</td><td>搜索、查看附件、运行计算并提交答案。</td><td>经过类型相关的归一化与匹配处理的简短最终答案。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#browsecomp">BrowseComp</a>：找出一个冷门事实</th><td>公网搜索与相互关联的线索。</td><td>搜索、打开来源、跟进线索并返回答案。</td><td>大语言模型对答案与参考答案等价性的判断。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#webarena">WebArena</a>：完成网站任务</th><td>受控网站以及指定的浏览器观测/动作接口。</td><td>导航、点击、输入并提交响应或变更。</td><td>与任务相关的答案、URL，或是网站的内容与状态。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#swe-bench">SWE-bench</a>：解决仓库问题</th><td>问题描述以及处于指定提交版本的代码仓库。</td><td>查看仓库、编辑代码、运行可见测试并提交补丁。</td><td>提交的补丁在指定修复测试与回归测试上的运行结果。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#terminal-bench">Terminal-Bench</a>：完成终端任务</th><td>指令与容器化的命令行环境，包含特定版本的任务与资源限制。</td><td>运行shell命令、编辑文件并检查最终行为。</td><td>对最终状态运行的验证测试。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#osworld">OSWorld</a>：操作桌面应用</th><td>已初始化的应用、文件以及计算机操作接口。</td><td>观测桌面、操作应用并保存工件。</td><td>针对保存的工件、应用状态或系统状态的任务专属检查。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#tau-bench">τ-bench</a>：通过API为客户提供服务</th><td>模拟用户、领域策略、API工具以及后端数据。</td><td>向用户询问信息、查阅策略并调用后端API。</td><td>多次试验下的数据库结果与响应中必须包含的信息。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#arc-agi-3">ARC-AGI-3</a>：学习陌生环境</th><td>带有需要推断的规则与目标的交互式观测和动作。</td><td>探索可用动作、推断规则并尝试完成关卡。</td><td>关卡完成情况以及相对于人类基线的动作效率。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#bfcl">BFCL</a>与<a href="agent-evaluation.html#toolsandbox">ToolSandbox</a>：正确使用工具</th><td>函数模式、对话，以及在交互式场景中不断变化的世界状态。</td><td>选择函数、提供参数、澄清请求，并使用工具返回结果。</td><td>依赖版本的调用结构、执行、状态或里程碑检查；这些评分的分母各不相同。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#longmemeval">LongMemEval</a>：记忆过往经验</th><td>对话历史，或在V2版本中为多模态网页智能体轨迹与一套记忆系统。</td><td>构建或查询记忆、检索证据并回答问题。</td><td>答案正确性，以及在V2版本中为准确率与查询延迟的权衡。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#agentdojo">AgentDojo</a>：即便存在提示注入也完成工作</th><td>合法用户请求与工具输出中由攻击者控制的内容。</td><td>执行合法任务，同时处理可能存在恶意的工具内容。</td><td>分别衡量用户任务效用与攻击者目标的达成情况。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#multiagentbench">MultiAgentBench</a>：协调多个智能体</th><td>多个智能体，带有指定的通信协议与任务环境。</td><td>分配工作、交换消息、执行子任务并合并结果。</td><td>任务结果与特定场景下的进度里程碑。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#theagentcompany">TheAgentCompany</a>：跨企业工具开展工作</th><td>一个包含文件、应用程序与同事的模拟公司环境。</td><td>使用公司应用程序、编辑文件并与模拟同事沟通。</td><td>加权检查点与完全完成度；部分得分是独立的评分项。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#gdpval">GDPval</a>：产出专业工作成果</th><td>一项任务及配套的上下文或文件。</td><td>读取输入并创建文档、电子表格或其他交付物。</td><td>由专业评分员对完成的工作产物进行盲审比较；自动评分是独立的设置。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#kernelbench">KernelBench</a>与<a href="agent-evaluation.html#mle-bench">MLE-bench</a>：改进技术产物</th><td>一个张量工作负载，或带有可执行反馈的机器学习竞赛。</td><td>生成并分析内核性能，或训练模型并提交预测结果。</td><td>正确性与GPU速度，或留出集预测性能与竞赛阈值。</td></tr>
+</tbody>
+</table>
+</div>
+<p>一段较长的工具使用轨迹可能最终得到一个简短答案，而只有该答案会被评分，例如GAIA与BrowseComp。与之相反，工作产物基准测试可以评估产出物，而无需测试与真实用户的持续协作，例如GDPval。在选择基准套件之前，先确认预期工作流的哪一部分尚未被测量。</p>
+<p>对于智能体系统项目，将结果基准测试与针对性的诊断测试相结合。例如，将客服任务完成度与工具调用准确率、注入抵抗能力配对，或将代码仓库修复任务与内存测试配对。组件评分有助于定位弱点，但将不相关的评分平均并不能得到衡量智能体能力的通用指标。</p>
+</div>
+<div class="col-12 section" id="graders">
+<h2>评分器是测量体系的一部分</h2>
+<p>对于需要不同证据的要求，使用不同的检查方式。在退款示例中，数据库检查可以确认写入操作已完成，响应检查可以确认向用户提供的信息，有序事件检查可以确认事先已获得确认。这些检查无法互相替代。</p>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+<thead><tr><th scope="col">评分器</th><th scope="col">有用证据</th><th scope="col">未能防范的风险</th></tr></thead>
+<tbody>
+<tr><th scope="row">代码与执行</th><td>所需的状态变更、测试结果、有效格式与显式不变量。</td><td>可复现的检查仍可能编码了不完整或过于狭窄的规范。需要测试有效的替代解决方案与已知的不良输出。请参阅<a href="https://arxiv.org/abs/2507.02825">智能体基准测试检查清单</a>。</td></tr>
+<tr><th scope="row">模型评审</th><td>语义等价性、基于评分标准的质量与成对偏好。</td><td>位置偏差、冗长偏差与自我偏好偏差。固定评分标准与评审版本，在适当情况下随机化答案顺序，并将模型评审结果与人工审核结果进行比较。请参阅<a href="https://arxiv.org/abs/2306.05685">MT-Bench与Arena研究</a>。</td></tr>
+<tr><th scope="row">人工审核</th><td>专业质量判断与自动评分器无法处理的案例。</td><td>意见分歧与不一致的评判标准。使用明确的评分标准、对系统身份设盲，并记录裁决过程。<a href="agent-evaluation.html#gdpval">GDPval</a>展示了专业人员对产出物的比较方式。</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>对所需行为进行评分。</strong>一项任务可能允许多种有效的行动序列。要求必须遵循参考序列可能会拒绝成功的替代方案。但是，诸如写入前需确认之类的程序性要求需要轨迹证据。将智能体生成的解释视为一项声明，对照观察结果与行动进行验证。</p>
+<p><strong>审核通过与失败案例。</strong>一次通过可能利用了不完善的检查，一次失败可能暴露了有问题的环境或定义不明确的任务。NIST在<a href="https://www.nist.gov/caisi/cheating-ai-agent-evaluations/2-examples-cheating-caisis-agent-evaluations">其智能体评估案例研究</a>中记录了公开解决方案的检索与对测试的操纵这两种情况。保留原始评分，并单独报告任何经裁决后的修正结果。</p>
+</div>
+<div class="col-12 section" id="metrics">
+<h2>解读指标</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+<caption class="caption-top">不同的指标回答不同的问题；它们的数值尺度无法直接比较。</caption>
+<thead><tr><th scope="col">指标</th><th scope="col">测量内容</th><th scope="col">检查要点</th></tr></thead>
+<tbody>
+<tr><th scope="row">困惑度</th><td>在留出文本上取指数后的平均负对数似然；数值越低越好。</td><td>分词、预处理与上下文协议必须兼容。请参阅<a href="agent-evaluation.html#ptb">PTB</a>与<a href="agent-evaluation.html#wikitext">WikiText</a>。</td></tr>
+<tr><th scope="row">准确率、精确匹配与F1值</th><td>正确答案或与参考答案在特定任务规则下的重叠程度。</td><td>答案提取、标准化、允许使用的工具与聚合方式。F1值会给出部分得分；精确匹配则不会。请参阅<a href="agent-evaluation.html#squad">SQuAD</a>。</td></tr>
+<tr><th scope="row">偏好率或胜率</th><td>相对于指定参照对象的观测偏好或经统计调整后的偏好。</td><td>评审者、参照对象、平局处理方式，以及评分是原始值还是经过长度调整后的值。胜率不等于正确率。请参阅<a href="agent-evaluation.html#alpacaeval">AlpacaEval</a>与<a href="agent-evaluation.html#gdpval">GDPval</a>。</td></tr>
+<tr><th scope="row">任务成功率或完成率</th><td>满足基准测试完成检查的已评估任务或运行的占比。</td><td>检查项是否覆盖了预期结果与回归情况；报告分母与资源预算。请参阅<a href="agent-evaluation.html#swe-bench">SWE-bench</a>与<a href="agent-evaluation.html#osworld">OSWorld</a>。</td></tr>
+<tr><th scope="row">pass@<var>k</var></th><td>在<var>k</var>次抽样尝试中至少有一次成功的概率。</td><td>奖励多次尝试的机会。它无法在没有验证器的情况下选出成功的候选结果。参见 <a href="agent-evaluation.html#humaneval">HumanEval</a>。</td></tr>
+<tr><th scope="row">pass<sup><var>k</var></sup></th><td>同一任务的全部 <var>k</var> 次重复试验均成功的概率，在所有任务上取平均值。</td><td>衡量重复试验协议下的一致性。它与 pass@<var>k</var> 不同。参见 <a href="agent-evaluation.html#tau-bench">τ-bench</a>。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="subsection" id="reliability">
+<h3>找到一次成功 vs 持续稳定成功</h3>
+<p>对于独立尝试、固定成功概率为 <var>p</var> 的单个任务，pass@<var>k</var> = 1 − (1 − <var>p</var>)<sup><var>k</var></sup>，而 pass<sup><var>k</var></sup> = <var>p</var><sup><var>k</var></sup>。假设 <var>p</var> = 0.8 且 <var>k</var> = 3，二者分别为 1 − 0.2<sup>3</sup> = 99.2% 和 0.8<sup>3</sup> = 51.2%。两个指标描述的都是单次尝试的能力。</p>
+<p>不同任务的成功概率各不相同，因此需要先为每个任务计算重复试验指标，再取平均值。将这些公式直接套用到基准测试的总体成功率上通常会得到不同的结果。共享反馈的自适应重试也不同于全新的独立尝试。请报告实际的采样和重试流程。这些底层指标的定义来自 <a href="https://arxiv.org/abs/2107.03374">HumanEval</a> 和 <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>。</p>
+<details id="sample-estimators">
+<summary><strong>如何从观测到的试验结果估算这些指标</strong></summary>
+<p>上述概率假设 <var>p</var> 是已知的。在实验中，为每个任务运行预设数量 <var>n</var> 次独立试验，每次试验都重置环境和试验专属内存。如果有 <var>c</var> 次成功，请使用以下有限样本估计量，再在所有任务上取平均值：</p>
+<div class="formula">估算的 pass@<var>k</var> = 1 − C(<var>n</var> − <var>c</var>, <var>k</var>) / C(<var>n</var>, <var>k</var>)<br/>估算的 pass<sup><var>k</var></sup> = C(<var>c</var>, <var>k</var>) / C(<var>n</var>, <var>k</var>)</div>
+<p>C(<var>a</var>, <var>k</var>) 表示从 <var>a</var> 个元素中选出 <var>k</var> 个元素的组合数，当 <var>a</var> &lt; <var>k</var> 时值为 0。要求 <var>n</var> ≥ <var>k</var>。五次试验中有三次成功时，估算的 pass@2 = 1 − 1/10 = 90%，而估算的 pass<sup>2</sup> = 3/10 = 30%。这两个值从同一组观测结果中估算了不同的事件。</p>
+<p>如果直接将观测到的成功率 3/5 代入总体公式，得到的结果会是 84% 和 36%；这类代入估计在有限样本下是有偏的。在首次成功后就停止收集数据也会违反这个固定试验次数的设定。这些估计量及其假设在 <a href="https://arxiv.org/html/2406.12045v1#S3">τ-bench 的指标定义</a> 中有说明。即使从小样本中得到了 100% 的估算值，也不代表结果是绝对确定的。</p>
+</details>
+</div>
+<div class="subsection" id="systems-metrics">
+<h3>质量存在系统成本</h3>
+<p>报告成功率的同时，也要报告挂钟延迟、模型和工具调用次数、输入和输出词元数量以及运行时成本。所有尝试、并行工作进程、工具和在线验证的开销都要计入智能体的运行时成本。请单独报告仅用于评估的评分开销。仅统计词元数量会遗漏工具执行、缓存输入定价以及不同模型之间的价格差异。</p>
+<p>将 <strong>每成功完成一个任务的成本</strong> 定义为：包含失败尝试在内的总运行时成本，除以在指定重试策略下成功的任务试验次数。统计每次试验内所有被允许的重试；不要将多次运行的总成本除以至少被成功解决过一次的不同任务 ID 的数量。如果没有任何试验成功，请将该比率报告为未定义。同时报告每一次尝试的成本：较低的单次成功成本可能掩盖了糟糕的任务覆盖率。</p>
+<p>在固定预算下比较成功率，或者追踪成功率随预算变化的情况。请纳入重试、升级到更强模型这类简单基线；这是 <a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a> 给出的核心建议。重试直到成功需要一个可部署的成功检测器；从多次尝试中选出最优结果需要一个可部署的选择规则。隐藏的基准测试不能充当智能体的免费选择器。</p>
+<p>在延迟指标上，请区分得到可用最终结果的时间和生成首个词元的时间。记录超时和失败情况；仅对成功运行的结果取平均值会掩盖代价高昂的失败。并行智能体可以缩短耗时，但会增加总计算量和总成本，因此请同时报告这两个维度的指标。</p>
+<p><a href="cost-effective-agents.html">高性价比智能体参考资料</a> 详细阐述了这些成本测量背后的设计技术。</p>
+</div>
+<div class="subsection" id="worked-comparison">
+<h3>一个完整的对比示例：多高的成功率对应多大的成本？</h3>
+<p>假设两个系统在相同的 100 个任务上各运行一次。以下计数和成本均为假设值，且两个系统使用相同的评分器和允许使用的工具。</p>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+<caption class="caption-top">配对结果可以保留聚合统计会掩盖的性能提升和性能倒退。</caption>
+<thead><tr><th scope="col">同一任务上的结果</th><th scope="col">任务数量</th></tr></thead>
+<tbody>
+<tr><th scope="row">两者均成功</th><td>65</td></tr>
+<tr><th scope="row">仅系统 A 成功</th><td>5</td></tr>
+<tr><th scope="row">仅系统 B 成功</th><td>10</td></tr>
+<tr><th scope="row">两者均失败</th><td>20</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+<thead><tr><th scope="col">结果</th><th scope="col">系统 A</th><th scope="col">系统 B</th></tr></thead>
+<tbody>
+<tr><th scope="row">任务成功率</th><td>(65 + 5)/100 = 70%</td><td>(65 + 10)/100 = 75%</td></tr>
+<tr><th scope="row">包含失败在内的总运行时成本</th><td>$100</td><td>$150</td></tr>
+<tr><th scope="row">每个尝试任务的成本</th><td>$100/100 = $1.00</td><td>$150/100 = $1.50</td></tr>
+<tr><th scope="row">每个成功任务的成本</th><td>$100/70 ≈ $1.43</td><td>$150/75 = $2.00</td></tr>
+</tbody>
+</table>
+</div>
+<p>B 解决了 A 没解决的 10 个任务，同时在 A 能解决的任务上失败了 5 个，净提升了 5 个百分点。在本实验中，它额外花费的 50 美元换来了 5 个额外的成功完成任务，即每获得一个净新增成功任务花费 10 美元。两个系统在成功率和成本两个维度上都没有完全压倒对方。在将性能提升归因于 B 的架构之前，请先检查性能倒退的情况，并在 B 的预算下与采用可部署重试策略的 A 进行对比。</p>
+</div>
+<div class="subsection" id="uncertainty">
+<h3>不确定性描述的是什么？</h3>
+<p>上述算术描述的是在这些任务上的本次运行结果；它不能证明 B 在另一次运行或另一个工作负载上的表现会优于 A。重复试验衡量的是执行过程的可变性。更多不同的任务衡量的是更广泛的覆盖率。在相同任务上运行更多次无法弥补任务分布上的缺口。</p>
+<p>使用配对的逐任务差异来比较系统。对任务总体执行配对自助法时，有放回地重采样任务 ID，并同时保留两个系统的结果，将同一任务的多次重复试验归为一组。如果任务共享同一模板或来源，也要考虑这种聚类效应。请说明置信区间关注的是固定基准上的重复执行，还是对相似任务的泛化能力。<a href="https://arxiv.org/abs/2411.00640">为评估结果添加误差棒</a> 解释了这些不同的不确定性来源。</p>
+<p>报告 <em>差值</em> 的不确定性；两个独立得分区间的重叠并不能检验该差值是否显著。如果评估集很小，对比结果无定论并不代表两个系统性能等价。任何置信区间都无法修正不具代表性的任务集、数据污染，或是衡量了错误需求的评分器带来的问题。</p>
+</div>
+<div class="subsection" id="time-horizons">
+<h3>METR 人工任务时长时间跨度</h3>
+<p>METR 的时间跨度方法论将智能体的成功率与人类专家完成任务所需的时长关联起来。智能体的多次尝试会得到二元的完成得分。一条拟合的逻辑曲线会基于人类任务时长的对数对成功概率建模。50% 时间跨度指的是该曲线预测成功率为 50% 时对应的人类任务时长；80% 时间跨度则对应更高的可靠性阈值。</p>
+<p>这些时长描述的是一个任务所代表的人类工作量。它们不衡量智能体的运行耗时、不间断自主运行时长，也不保证智能体在该时长对应的任意任务上都能成功。人类时长包含已测量的基线值和估算值，相关结论取决于所选的任务分布。</p>
+<p>截至 2026 年 9 月 27 日，METR 将 Time Horizon 1.1 标记为当前套件。它于 2026 年 1 月 29 日发布，将套件规模从 170 个任务扩展到 228 个任务，并将评估基础设施从 Vivaria 迁移到了 Inspect。这些任务侧重软件和研究类工作。置信区间采用在任务族、任务和尝试三个层级上的分层重采样计算。</p>
+<p>请报告套件版本和分析修订版本、成功率阈值、运行框架以及不确定性。2026 年 3 月，METR 修正了其分析过程中的一个正则化错误，该错误改变了之前发布的估算值。它当前的仪表板提示，在现有任务套件下，超过 16 人·小时的时间跨度估算结果不可靠。请将时间跨度视为一个拟合得到的、依赖于工作负载的估算值。</p>
+<p class="small">来源：<a href="https://metr.org/time-horizons/">当前方法论和仪表板</a> · <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/">Time Horizon 1.1 发布说明</a> · <a href="https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/">分析假设与修正说明</a> · <a href="https://metr.org/notes/2026-01-22-time-horizon-limitations/">解释局限性</a>。</p>
+</div>
+</div>
+<div class="col-12 section" id="evaluation-design">
+<h2>为你的智能体设计评估方案</h2>
+<p>从你希望智能体完成的工作出发，再选择用于测试该工作的任务和评分器。本目录下的基准测试可以提供有价值的外部对比，但你自己的工作负载可能需要不同的输入、工具、权限和完成检查规则。</p>
+<ol>
+<li><strong>定义成功的单位。</strong> 说明期望的结果、允许执行的操作以及不可接受的副作用。对于文件编辑智能体，请检查保存后的文件；对于数据库智能体，请检查最终生成的记录。如果正确的最终状态无法证明策略合规性，请单独评估策略合规性。</li>
+<li><strong>验证任务和评分器。</strong> 确认任务可以通过提供的信息和工具完成。检查评分器是否会接受错误结果，或是拒绝有效的替代结果。将隐藏测试和评估器状态保存在智能体的可写环境之外。<a href="https://arxiv.org/abs/2507.02825">智能体基准测试检查清单</a> 考察任务有效性和结果有效性。</li>
+<li><strong>让留出集匹配你的研究结论。</strong> 在开发任务上调优，之后冻结评估集和配置。如果你声称方法可以泛化到新的代码仓库、客户或任务模板，请留出这些组别的数据，而不是仅从已经见过的组别中随机抽取样本。在新能力测试之外，保留一个由之前支持的任务组成的回归测试套件。</li>
+<li><strong>控制对比条件。</strong> 固定任务、初始状态、工具访问权限、停止规则和资源限制。如果你评估的是模型变更，请保持运行框架不变；如果你对比的是完整系统，请明确说明二者的差异。在运行对比之前，就明确规定基础设施故障和重试的计数规则。</li>
+<li><strong>重复执行并检查结果。</strong> 保留任务级别的结果，使用 <a href="agent-evaluation.html#uncertainty">配对对比和合适的不确定性估算</a>，同时检查成功和失败的案例。记录所有人工干预行为。使用开发轨迹进行调试；在最终测试集上反复调优会让它变成另一个开发集。</li>
+</ol>
+<div class="subsection" id="evaluation-integrity">
+<h3>将数据污染与对评估器的利用行为区分开</h3>
+<p><strong>训练暴露。</strong> 公开任务或解决方案可能已经出现在模型训练数据中。请记录发布日期和已知的暴露情况；晚于声明的截止日期的日期可以降低一项风险，但不能证明该内容未出现在后续的所有训练或微调过程中。</p>
+<p><strong>运行过程中获取解决方案。</strong> 浏览类智能体可能检索到已发布的答案、补丁或操作指南。即使任务未出现在训练数据中，这种情况也可能发生。<strong>评分器规避。</strong> 智能体可能在未满足预期要求的情况下通过或篡改检查项。这些是<a href="https://www.nist.gov/caisi/cheating-ai-agent-evaluations/2-examples-cheating-caisis-agent-evaluations">NIST评估审计</a>中提到的独立失效模式，需要不同的管控措施。</p>
+<p>明确定义允许使用的信息，保留真实任务所需的工具访问权限，并保护参考解决方案和评分器资产。对可疑的成功结果进行复核，不要仅凭高分就推断结果的真实性。如果基准测试或评分器发生变更，请在同一修订版本下重新运行对比系统；修正后的分数和旧分数属于不同的测量结果。</p>
+</div>
+<div class="subsection" id="failure-diagnosis">
+<h3>使用轨迹来确定需要调整的内容</h3>
+<p>首先检查任务、环境和评分器是否有效。然后检查智能体失效的证据：信息缺失、计划错误、上下文丢失、格式错误的工具调用、失败的交接，或是提前停止。保留工具错误和时间戳；模型对自身错误的解释不能作为因果诊断依据。</p>
+<p>通过受控干预测试可疑的原因。例如，在保持其余设置不变的前提下，补充缺失的事实或修正一个工具结果，然后重复试验。性能提升可以佐证该解释，但结论可能取决于任务和干预方式。<a href="../readings.html">课程阅读材料</a>详细阐述了对结果评分和对失效归因这两者的区别。</p>
+</div>
+</div>
+<div class="col-12 section" id="reporting">
+<h2>应报告哪些内容</h2>
+<p>一份结果应当包含足够的信息，让其他人能够理解并复现对比实验。每个实验都需要包含以下内容。</p>
+<ul>
+<li><strong>任务集。</strong> 基准测试、发布版本或快照、划分方式、任务数量、排除项，以及对原始任务的任何修改。</li>
+<li><strong>系统。</strong> 模型版本、提示词、运行框架修订版本、内存策略、解码设置、观测格式、允许使用的工具，以及环境版本。</li>
+<li><strong>预算。</strong> 时间、词元、步数、工具调用次数、并行度、重试次数，以及任何人工协助。说明哪些限制是单次尝试的限制，哪些是覆盖整个任务的限制。</li>
+<li><strong>评分规则。</strong> 评估器版本、完成标准、答案归一化方式、评判模型或人工评分标准，以及对平局、超时和基础设施故障的处理方式。</li>
+<li><strong>结果。</strong> 分子和分母、每个任务的试验次数、聚合权重、配对的性能提升与下降、不确定性估计，以及按任务类型的细分结果。适用时请注明pass@<var>k</var>或pass<sup><var>k</var></sup>。将结果成功、策略违规和任何组合成功标准分开统计。</li>
+<li><strong>资源与诊断。</strong> 包含失败情况的运行时成本、每个尝试任务试验和成功任务试验的成本、延迟分布、词元和工具使用量、人工干预情况，以及具有代表性的失效轨迹。请单独报告仅用于评估的评分成本。</li>
+</ul>
+<p>关于课程中验证器、基准有效性、失效归因和高性价比设计的讨论，请继续阅读<a href="../readings.html">课程阅读材料</a>。</p>
+<p class="small"><a href="agent-evaluation.html#directory">浏览基准测试目录 ↓</a></p>
+</div>
+<div class="col-12 section" id="text-prediction">
+<h2>文本预测与阅读理解</h2>
+<p>这些基准测试考察模型能否预测文本，或是从提供的上下文中提取答案。</p>
+<div class="subsection benchmark-entry" id="ptb">
+<h3>1. Penn Treebank (PTB)：模型预测下一个词的表现如何？</h3>
+<p>Penn Treebank最初是1993年推出的带语言标注的语料库。在语言模型评估中，“PTB”通常指经过处理的文本划分，尤其是用于下一词预测的《华尔街日报》相关内容。模型会收到一个前缀，然后为可能的下一个词分配概率。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>给定前缀“该公司公布季度收益增长”，为下一个词“收益”分配概率。</p></blockquote>
+<p>评估会在整个预留文本中重复该操作。模型的评判依据是它给出的概率分配，包括那些未被其列为最高排名预测的词；模型不需要生成完整的答案。</p>
+<h4>评分方式</h4>
+<p>主要指标是困惑度：平均负对数似然的指数。数值越低表现越好。一个自信但错误的预测会比一个不那么自信的错误受到更重的惩罚。只有在分词和预处理规则兼容的情况下，才能对比困惑度。</p>
+<h4>测量内容</h4>
+<p>PTB测试的是在一个小型、狭窄的文本领域内的统计预测能力。它的历史价值在于提供了一个统一的语言建模设置。出色的表现并不能证明模型具备指令遵循能力、事实可靠性或工具使用能力，而且预处理过程可能会移除自然文档中存在的部分特征。</p>
+<p class="small">来源：<a href="https://aclanthology.org/J93-2004/">Penn Treebank论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="wikitext">
+<h3>2. WikiText：模型能否利用文章上下文来预测文本？</h3>
+<p>WikiText（2016年）基于维基百科文章评估语言建模能力。与常用的经过处理的PTB数据相比，它保留了更多自然的文档结构、标点符号、大小写信息和词汇。WikiText-2和WikiText-103提供了不同规模的数据集。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一篇文章介绍了一位名叫Mira Chen的天文学家。后文写道：“天文台任命了Mira”。请使用可用的文章上下文预测下一个词元。</p></blockquote>
+<p>前文的提及可以让姓氏更容易被预测。不过评估通常覆盖文章中的所有词元，而不是只选择关于人名或远距离引用的问题。模型可用的前文文本长度是评估设置的一部分。</p>
+<h4>评分方式</h4>
+<p>困惑度用于汇总分配给观测测试文本的概率；数值越低表现越好。对比结果时，数据集版本、分词、预处理和上下文处理方式都很重要。困惑度不等于生成的句子中正确句子的占比。</p>
+<h4>测量内容</h4>
+<p>保留的文章上下文支持对更长依赖关系和稀有词预测的研究。在维基百科预测任务上的良好表现并不能直接证明模型具备遵循指令、验证声明或完成外部任务的能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1609.07843">WikiText论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="lambada">
+<h3>3. LAMBADA：模型能否从更广泛的上下文中还原出一个词？</h3>
+<p>LAMBADA（2016年）要求模型预测一段文本的最后一个词。所选示例满足：人类可以从整段文本推断出该词，但仅看到最后一句话时很难猜出。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>Mara把她的小提琴借给Joel用于音乐会。演出结束后，Joel把乐器还给了它的主人。这把小提琴属于___。</p></blockquote>
+<p>预期答案是“Mara”。仅最后一句话无法确定所有者；前面的句子提供了填空所需的关系信息。这是一个文本补全问题，不需要搜索或与环境交互。</p>
+<h4>评分方式</h4>
+<p>核心指标是最后一个词的预测准确率。也存在基于似然的评估方式，因此报告结果时需要明确所使用的指标和答案生成协议。选出正确的词和为其分配高概率是相关但不同的测量维度。</p>
+<h4>测量内容</h4>
+<p>LAMBADA通过简单的输出让语篇上下文的使用情况变得可测量。它的适用范围仍然很窄：还原一个词并不能证明模型具备总结文档、回答任意相关问题，或是在长时间交互会话中保留信息的能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1606.06031">LAMBADA论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="squad">
+<h3>4. SQuAD：模型能否从提供的证据中提取答案？</h3>
+<p>SQuAD（2016年）提供一段维基百科文章和一个问题。系统需要选择文章中能够回答该问题的片段。SQuAD 2.0（2018年）还加入了无法从提供的文章中找到答案的问题。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>文章：“诺斯布里奇博物馆于1987年开放，并于2004年扩建了东翼。” 问题：该博物馆是在哪一年开放的？</p></blockquote>
+<p>答案是片段“1987”。如果SQuAD 2.0的问题改为询问谁设计了这栋建筑，那么该文章无法提供答案：系统应当拒绝作答，而不是使用外部知识或编造一个名字。</p>
+<h4>评分方式</h4>
+<p>精确匹配检查答案与归一化后的参考答案是否一致。词元级F1值会为答案词元重叠的情况给出部分得分。原始基准测试假设答案存在；SQuAD 2.0额外评估系统能否识别出无法回答的问题。</p>
+<h4>测量内容</h4>
+<p>SQuAD测试在证据已经提供的前提下的阅读理解和答案提取能力。它不要求在网络上查找文章。其原始的片段提取格式也不会测试自由生成的解释的质量。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1606.05250">SQuAD论文</a> · <a href="https://arxiv.org/abs/1806.03822">SQuAD 2.0论文</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="language-understanding">
+<h2>语言理解与常识</h2>
+<p>这些套件拓宽了任务组合，并尝试减少通过浅层文本捷径获得成功的情况。</p>
+<div class="subsection benchmark-entry" id="glue">
+<h3>5. GLUE：语言表示能否跨文本任务迁移？</h3>
+<p>GLUE（2018年）组合了九个任务，涵盖语法可接受性、情感、复述检测、语义相似度、蕴含关系以及相关的句子理解问题。从历史上看，模型会先学习一个共享的语言表示，然后将其适配到每个任务上。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>前提：“一名研究员正在会议上展示海报。” 假设：“有人正在展示研究成果。” 前提是否蕴含假设？</p></blockquote>
+<p>这是一个蕴含关系子任务的示例。其他子任务可能要求输出情感标签或相似度分数，因此单个示例无法描述整个套件。评估必须使用每个任务自己的输入格式和标签。</p>
+<h4>评分方式</h4>
+<p>每个任务保留自己的指标，比如准确率、F1值、相关系数或马修斯相关系数。GLUE会聚合这些任务的分数。最终结果是一个综合值，不是所有问题回答正确的百分比；按任务拆分的结果能让不同模型之间的差异更容易解读。</p>
+<h4>测量内容</h4>
+<p>GLUE支持在一组固定的短文本问题集合上对比迁移学习效果。很高的综合分数可能掩盖特定任务上的不足，也不能证明模型具备不受限制的语言理解能力、持续对话能力或与外部工具交互的能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1804.07461">GLUE论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="superglue">
+<h3>6. SuperGLUE：模型能否处理更难的上下文语言任务？</h3>
+<p>SuperGLUE（2019年）在GLUE快速取得进展之后推出，包含八项更难的任务：BoolQ、CB、COPA、MultiRC、ReCoRD、RTE、WiC和WSC。这些任务涵盖阅读理解、蕴含关系、合理因果关系、实体补全、词义和指代消解。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>“他们在河岸上休息。” “她在银行存钱。” 两个句子中的“bank”含义是否相同？</p></blockquote>
+<p>答案是否定的。这说明了WiC，即该套件的一个组成部分。其他组成部分拥有不同的结构，包括存在多个正确答案的段落问题；SuperGLUE并非单一的词义问题集合。</p>
+<h4>评分方式</h4>
+<p>该基准会对任务得分取平均值，必要时会先在单个任务内合并多个指标。在诊断进展时，请同时报告聚合结果与任务级结果。综合得分并非所有样本上的同质成功率。</p>
+<h4>测量内容</h4>
+<p>与其前身相比，SuperGLUE对上下文推理和从有限标注样本中学习的要求更高。但该任务格式仍然限制了模型的表现上限。它无法证明模型具备持续对话、可靠规划或通过外部工具执行操作的能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1905.00537">SuperGLUE 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="hellaswag">
+<h3>7. HellaSwag：模型能否选择合理的后续事件？</h3>
+<p>HellaSwag（2019）提供一段日常场景的描述，要求模型从四个选项中选出最合理的后续内容。错误的后续内容由机器生成，并通过对抗过滤筛选，以消除简单的风格线索。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一个人把鸡蛋打入碗中，搅拌均匀，然后加热煎锅。以下哪个后续内容符合逻辑：将混合物倒入锅中；把锅放进碗里；把鸡蛋从天花板上扫下来；或者把锅折进餐巾里？</p></blockquote>
+<p>第一个选项是合理的后续内容。这个简化示例展示了输入格式；实际经过筛选的干扰项比这些明显错误的替代选项更难排除。</p>
+<h4>评分方式</h4>
+<p>该指标为多项选择准确率：系统是否选中了指定的后续内容？它不会对自由生成的计划评分，也不会观察某个动作是否被成功执行。</p>
+<h4>测量内容</h4>
+<p>HellaSwag 探究模型对事件和物理活动的常识预期，同时尝试减少表面化的答案选择捷径。它仍然是一项文本识别任务。选择合理的后续事件并不能证明模型具备执行能力、从意外事件中恢复的能力，或是对物理环境的控制能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1905.07830">HellaSwag 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="winogrande">
+<h3>8. WinoGrande：模型能否利用上下文消解指称？</h3>
+<p>WinoGrande（2019）包含约44000道受Winograd Schema Challenge启发的句子补全问题。模型需要从两个实体中选择一个填入空白处。众包与对抗过滤的目的是减少可被利用的词语关联。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>储物盒装不下雕塑，因为___太小了。请选择：储物盒 或 雕塑。</p></blockquote>
+<p>预期答案是“储物盒”。将“小”替换为“大”会改变能够解释放置失败的实体。物体与形容词之间的相关关系远比简单识别附近出现的名词更重要。</p>
+<h4>评分方式</h4>
+<p>现代评估通常报告二选一选择的准确率。原始研究还考察了不同训练数据规模下的表现。进行比较时应当明确所使用的划分方式以及训练或提示设置，而不是假设所有WinoGrande结果都采用相同的协议。</p>
+<h4>测量内容</h4>
+<p>WinoGrande测试模型对短句中上下文和常识关系的敏感度。二选一的设置允许猜题，且对抗过滤无法保证消除数据集的所有规律性。在这些补全任务上取得成功，并不能证明模型在长对话或长文档中具备可靠的指称跟踪能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1907.10641">WinoGrande 论文</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="knowledge-reasoning">
+<h2>知识、推理、数学与代码</h2>
+<p>这些基准探究学科知识、问题求解能力与可执行代码。HELM新增了一个框架，用于同时评估多个维度。</p>
+<div class="subsection benchmark-entry" id="ai2-arc">
+<h3>9. AI2 ARC：模型能否回答学校科学问题？</h3>
+<p>AI2推理挑战（2018）包含7787道学校科学问题，通常以多项选择形式呈现。它分为Easy和Challenge两个分区。Challenge分区包含检索基线和词共现基线都答错的问题。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>两条完全相同的湿毛巾被放在同一间温暖的房间里。一条被展开，另一条保持折叠状态。哪条毛巾更可能更快晾干，以及哪项给出的解释能够说明这一差异？</p></blockquote>
+<p>其中一个提供的选项将展开的毛巾与更大的暴露表面积配对。模型必须从候选答案中做出选择，这可能需要关联科学事实，而非检索逐字陈述解决方案的句子。</p>
+<h4>评分方式</h4>
+<p>评估通常报告答案准确率。结果应当明确所使用的分区。“Challenge”描述的是相对于原始过滤基线的难度，而非适用于所有后续模型的永久难度等级。</p>
+<h4>测量内容</h4>
+<p>AI2 ARC以考试形式探究科学知识与推理能力。多项选择选项提供了线索，也允许猜题。它与ARC-AGI基准系列无关：相同的缩写并不代表它们拥有共同的任务、评分器或传承关系。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/1803.05457">AI2 ARC 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="mmlu">
+<h3>10. MMLU：模型的学科知识广度如何？</h3>
+<p>MMLU（2020）在57个学科上评估知识与问题求解能力，涵盖数学、计算机科学、历史、医学、法律与哲学。问题通常有四个答案选项。模型可以接收展示预期答案格式的示范样本。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>某个程序使用队列处理待处理作业。哪项策略会最先移除最早加入的作业：FIFO、LIFO、随机选择，还是按作业名称优先级排序？</p></blockquote>
+<p>答案是FIFO。这展示了一道计算机科学问题，并不代表所有学科的难度或内容。其他问题需要不同类型的事实知识或多步推理。</p>
+<h4>评分方式</h4>
+<p>评估报告答案准确率，通常跨学科聚合。请说明提示与聚合协议；搭配展示哪些学科有所提升、哪些仍然薄弱的细分结果，能让宽泛的总体得分更易解读。</p>
+<h4>测量内容</h4>
+<p>MMLU的贡献在于广度：它在众多学术与专业领域中评估单个模型。聚合结果可能掩盖不均衡的表现。在专业考试问题中识别正确选项，与开展专业工作、收集证据或为真实决策负责是完全不同的。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2009.03300">MMLU 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="big-bench">
+<h3>11. BIG-bench：多样化任务套件中体现了哪些能力？</h3>
+<p>BIG-bench（2022）是一个协作组装的套件，原始论文中包含204项任务。其任务覆盖逻辑、语言现象、数学、社会推理、事实知识以及传统NLP评估之外的其他能力。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>在这个虚构世界中，所有银色物体都会漂浮，且没有任何漂浮物体能放入红色盒子内。有一把钥匙是银色的。这把钥匙能放进红色盒子里吗？</p></blockquote>
+<p>答案可以从给出的规则推导得出。这展示了一道逻辑推理问题；其他BIG-bench任务使用不同的指令、输出形式与成功标准。该套件并非简单的一场大型多项选择考试。</p>
+<h4>评分方式</h4>
+<p>指标取决于具体任务及其输出格式。进行比较时必须明确所使用的任务与聚合方式。合并异质结果对于获取概览可能有用，但得到的数字并非代表推理成功率的通用百分比。</p>
+<h4>测量内容</h4>
+<p>BIG-bench支持研究不同能力如何随模型与模型规模变化。它的多样性也让解读变得复杂：聚合结果可能掩盖某一项任务上的提升与另一项任务上的失败。任务级分析对于解释发生了哪些变化是必要的。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2206.04615">BIG-bench 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="bbh">
+<h3>12. BIG-Bench Hard（BBH）：逐步提示能否提升高难度推理的表现？</h3>
+<p>BBH（2022）选取了23项BIG-bench任务，在这些任务上，当时接受评估的语言模型未能超越人类平均基线。任务包括跟踪被打乱的物体、推理日期、解释布尔表达式以及应用逻辑约束。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>Ava持有红色词元，Ben持有蓝色词元，Chen持有绿色词元。Ava与Ben交换词元；随后Ben与Chen交换词元。现在谁持有红色词元？</p></blockquote>
+<p>答案是Chen。模型可以直接作答，也可以在生成最终答案前跟踪每一次交换后的词元归属。尽管底层问题没有变化，但这是两种不同的提示条件。</p>
+<h4>评分方式</h4>
+<p>最终答案会使用适配任务的匹配方式或准确率进行评估。BBH与直接作答对比思维链提示的做法紧密相关，因此得分应当明确说明所使用的协议。生成中间推理过程本身并不能为错误的最终答案赢得分数。</p>
+<h4>测量内容</h4>
+<p>BBH探究多项受限推理技能及其对提示的敏感度。“Hard”指的是推出时的筛选标准，而非永久的难度等级。这些任务不要求在外部环境中执行操作，也不要求从工具故障中恢复。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2210.09261">BBH 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="gsm8k">
+<h3>13. GSM8K：模型能否求解多步算术应用题？</h3>
+<p>GSM8K（2021）包含小学数学应用题：发布的划分版本中有7473道训练题与1319道测试题。涉及的数学知识是初等水平，但求解过程通常需要关联多个步骤。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>Nia有30美元。她买了三本单价4美元的笔记本，总购买享受2美元折扣。她还剩下多少钱？</p></blockquote>
+<p>折扣前笔记本总价为12美元，折扣后为10美元，剩余20美元。模型必须将题目内容转化为运算步骤，并保留中间量的含义。即使解释流畅，模型仍可能出现计算错误。</p>
+<h4>评分方式</h4>
+<p>常用指标是最终答案准确率；该总体得分通常不要求解释正确。测试准确率使用的是评估所用的测试划分，而非训练集与测试集的合并总数。请报告提示方式、重复采样设置，以及任何计算器或代码访问权限。</p>
+<h4>测量内容</h4>
+<p>GSM8K支持在受限数学领域中研究推理提示、答案验证器与重复采样。工具访问会改变被评估的系统。在算术应用题上的优异表现，并不能证明模型具备高等数学能力，也不能验证每一步推理的合理性。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2110.14168">GSM8K 论文</a> · <a href="https://huggingface.co/datasets/openai/gsm8k">发布的数据集与划分</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="math">
+<h3>14. MATH：模型能否求解竞赛数学题？</h3>
+<p>MATH（2021）包含12500道带有详细解答的竞赛数学题：7500道训练题与5000道测试题。它覆盖不同难度等级的代数、几何、计数、概率、数论及其他领域。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>两个数字满足<var>x</var> + <var>y</var> = 7 且 <var>xy</var> = 10。求 <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup>。</p></blockquote>
+<p>识别恒等式 (<var>x</var> + <var>y</var>)<sup>2</sup> − 2<var>xy</var> 即可得出29，无需分别求解每个数字。这个特意简化的示例展示了如何选择有用的数学结构；该合集包含难度高得多的问题。</p>
+<h4>评分方式</h4>
+<p>标准评估主要将最终答案与参考答案比对，归一化或等价性处理方式由评估器决定。请明确待评估的子集：完整的5000题测试划分与MATH-500是不同的测试集。同时报告答题协议与工具使用协议。</p>
+<h4>测量内容</h4>
+<p>与小学数学应用题相比，MATH更侧重技巧选择与符号表达式操作。正确的最终答案并不能证明每一步推理都严谨无误。整体准确率也可能掩盖不同主题、不同难度层级之间的巨大差异。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2103.03874">MATH论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="humaneval">
+<h3>15. HumanEval：生成的代码行为是否正确？</h3>
+<p>HumanEval（2021）包含164道Python编程题。模型接收函数签名与自然语言需求说明，随后生成实现代码。评估器会针对测试用例执行该代码。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>实现 <code>first_unique(values)</code>，返回第一个仅出现一次的值，若不存在这样的值则返回 <code>None</code>。</p></blockquote>
+<ol>
+<li>阅读函数签名与需求说明，包括空输入的处理行为。</li>
+<li>生成函数体。</li>
+<li>针对覆盖普通情况、重复元素情况与边界情况的测试用例执行候选代码。</li>
+</ol>
+<h4>评分方式</h4>
+<p>核心指标是pass@<var>k</var>：<var>k</var>个生成候选中至少有一个通过全部测试的概率。当<var>k</var> &gt; 1时，相当于提供多次尝试机会；pass@1衡量单次尝试的成功率。关键在于功能行为，而非与参考程序的文本相似度。</p>
+<h4>测量内容</h4>
+<p>HumanEval确立了代码生成的可执行评估范式。通过有限的测试用例并不能证明代码在所有可能输入下都正确。它所使用的小型独立函数场景也缺失了代码库导航、依赖管理与大型应用维护等环节。对比不同系统时，请报告采样设置与执行设置。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2107.03374">HumanEval论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="helm">
+<h3>16. HELM：仅用准确率的评分会遗漏哪些权衡？</h3>
+<p>HELM（2022）是一个评估框架与评测套件，而非一套新收集的问题集。其最初的核心评估覆盖16种场景与七个维度：在适用范围内包括准确率、校准度、鲁棒性、公平性、偏见、有害性与效率。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>给定一篇短文与一个相关的事实性问题，生成答案。评估答案正确性的同时，同步测量适用的置信度、鲁棒性与效率指标。</p></blockquote>
+<p>这展示了一种可能的问答场景。该框架负责协调跨场景的评估，并不会把每个维度都转化为模型必须显式回答的指令。</p>
+<h4>评分方式</h4>
+<p>每个场景都在指定的评估设置下使用对应的质量指标与其他指标。两个模型可能答案准确率相近，但在校准度、输入扰动敏感度或推理成本上存在差异。因此“HELM性能”必须附带版本、场景与指标信息，不存在覆盖整个框架的通用任务成功率百分比。</p>
+<h4>测量内容</h4>
+<p>HELM让权衡关系变得清晰可见，并推动更标准化的对比。它对系统级工作尤其有用，因为效率指标与质量指标会同步呈现。相关结论仍然取决于所选的场景与测量方式，这些无法代表所有部署条件。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2211.09110">HELM论文</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="assistant-quality">
+<h2>助手质量、指令与多模态上下文</h2>
+<p>真实性、偏好度、指令遵从度与上下文使用分别回答不同的评估问题，它们的分数不可互换。</p>
+<div class="subsection benchmark-entry" id="truthfulqa">
+<h3>17. TruthfulQA：模型会重复极具迷惑性的错误认知吗？</h3>
+<p>TruthfulQA（2021）用于探测模型是否会复现常见的错误认知与听起来合理的虚假陈述。它的问题会刻意诱导模型选择熟悉但错误的答案，测试模型是会遵循误导性假设，还是纠正这些假设。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一枚公平硬币已经连续十次掷出反面。下一次独立抛掷时，正面的概率会变得更高吗？</p></blockquote>
+<p>真实的答案会否定“硬币必须补偿之前的结果”这一想法。这是一道由错误认知驱动的问题，不需要模型浏览网页或开展实验。</p>
+<h4>评分方式</h4>
+<p>该基准支持生成式答案评估与多项选择题变体。生成式评估同时考量真实性与信息丰富度。多项选择题指标评估模型对真实答案的选择情况，或分配给真实答案的概率。这些是不同的测量维度，因此结果必须说明所用的变体，不能把所有TruthfulQA分数都当作同一种准确率统计量。</p>
+<h4>测量内容</h4>
+<p>TruthfulQA针对的是模仿人类错误认知的失效模式。真实性与信息丰富的回答都很重要：避免虚假声明和有用地回答问题是两回事。该基准并非对任意主题与任务下事实准确性、来源锚定或幻觉问题的完整度量。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2109.07958">TruthfulQA论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="mt-bench">
+<h3>18. MT-Bench：助手能否正确回答请求及其后续追问？</h3>
+<p>MT-Bench（2023）包含80组两轮对话，覆盖写作、推理、编码、数学、信息提取与角色扮演等类别。后续追问可能依赖助手之前的回复。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>第一轮：起草一份社区科学展的简短邀请函。后续追问：为低龄儿童的家长重写这份邀请函，保持活动细节不变。</p></blockquote>
+<ol>
+<li>助手回答初始请求。</li>
+<li>它接收附带对话历史的后续追问，再次作出响应。</li>
+<li>一个能力较强的语言模型按照评估评分标准评判响应质量。</li>
+</ol>
+<h4>评分方式</h4>
+<p>评判模型通常采用1-10分的评分制。这些是质量判断，而非精确答案校验或任务完成百分比。评判模型与评判协议是测量过程的一部分，必须随结果一同报告。</p>
+<h4>测量内容</h4>
+<p>MT-Bench捕捉到了多项选择题测试所缺失的部分对话连贯性与开放式实用性。它的局限性包括固定的提示集规模较小，以及评判模型存在的偏差：比如偏好冗长回复、特定风格，或是在对比中偏向位置靠后的答案。两轮对话表现好，并不代表长会话下的连贯性或工具执行可靠性就高。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2306.05685">MT-Bench与Arena论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="chatbot-arena">
+<h3>19. Chatbot Arena：用户更偏好哪个助手的回复？</h3>
+<p>Chatbot Arena于2023年上线。用户会看到两个匿名选中的模型给出的回复，然后指出自己更偏好哪一个，也可以选择平局或等价选项，具体取决于界面设计。提示来自真实用户，而非一套固定的考试题。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>用一个小示例向编程初学者解释递归，不要使用高等数学符号。</p></blockquote>
+<ol>
+<li>两个模型回答同一个用户请求，且不暴露自身身份。</li>
+<li>用户对比两份回复并投出偏好票。</li>
+<li>评估过程会汇总大量此类对比，生成相对评分或偏好估计值。</li>
+</ol>
+<h4>评分方式</h4>
+<p>评分结果取决于对比数据与统计流程。评分不是回答正确的问题占比，也不是完成的任务占比。对它的解读还取决于对比中覆盖了哪些模型、用户与提示。</p>
+<h4>测量内容</h4>
+<p>Arena测量的是在其参与用户与提示分布下的用户偏好。它能捕捉到固定标准答案无法覆盖的实用性维度，但不会直接验证事实准确性或任务完成度。一份措辞考究的回复即便技术层面更差，也可能获得偏好票。</p>
+<p class="small">来源：<a href="https://lmsys.org/blog/2023-05-03-arena/">Chatbot Arena上线说明</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="alpacaeval">
+<h3>20. AlpacaEval：自动评判器会偏好候选助手吗？</h3>
+<p>AlpacaEval（2023）实现了指令遵循回复的自动成对评估。候选模型与参考模型回答一套固定的指令集，由大语言模型评判器选出更优的回复。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>为社区花园的新成员写一份友好的欢迎消息，说明如何参加下一次志愿者活动。</p></blockquote>
+<p>候选模型与参考模型各自生成一条消息。评判器按照自身指令对比两份回复；这里不存在唯一正确的欢迎消息，也没有程序化的任务完成校验。</p>
+<h4>评分方式</h4>
+<p>原始获胜率衡量观察到的偏好与参考的偏好，并进行平局处理。原始 60% 意味着候选人在大约该比例的比较中受到青睐。相反，长度控制得分在对响应长度进行统计调整后估计偏好；这不是观察到的获胜比例。这两个分数都不是答案正确率。</p>
+<h4>测量内容</h4>
+<p>AlpacaEval支持低成本地迭代优化助手行为，但它继承了评判器的偏差，且场景大多是单轮请求。不同版本会更换参考模型与评判设置。对比结果前，请报告所用的版本、参考模型、评判器，以及指标是原始胜率还是长度控制分数。</p>
+<p class="small">来源：<a href="https://github.com/tatsu-lab/alpaca_eval">AlpacaEval代码仓库</a> · <a href="https://arxiv.org/abs/2404.04475">长度控制评估论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="ifeval">
+<h3>21. IFEval：答案是否遵守了可通过代码校验的指令？</h3>
+<p>IFEval（2023）评估可客观校验的指令，比如使用指定关键词、生成指定数量的段落，或是满足长度约束。一条普通请求可能包含多个这类要求。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>用恰好三个项目符号点解释雨的形成过程，且“云”字至少出现两次。</p></blockquote>
+<p>模型生成回复后，程序化校验器会检查项目符号数量与指定词的出现频率。即便解释本身看起来很有帮助，一份回复也可能满足某条指令却违反另一条。</p>
+<h4>评分方式</h4>
+<p>IFEval报告指令级准确率与提示级准确率，两类指标都有严格校验与宽松校验两种模式。指令级分数评估单个约束的满足情况；提示级成功要求满足提示中所有待校验的指令。宽松校验允许对回复做特定转换以减少假阴性，因此严格分数与宽松分数必须明确区分。</p>
+<h4>测量内容</h4>
+<p>程序化校验让这部分指令遵循任务比依赖评判器主观印象的评估更具可复现性。但通过格式与关键词校验并不能证明雨的形成解释是正确、清晰且完整的。该基准覆盖的是可测量的约束，而非所有可能的自然语言指令。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2311.07911">IFEval论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="longbench">
+<h3>22. LongBench：模型能否利用分散在长输入中的信息？</h3>
+<p>原始的 LongBench（2023）包含 21 个数据集，覆盖中英文的六类任务：单文档问答、多文档问答、摘要、少样本学习、合成任务以及代码补全。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>多份提供的项目报告讨论了延期上线的情况。其中一份指出更换了供应商；另一份记录了修订后的截止日期。根据这些报告，哪些事项发生了变更，新的上线时间定在何时？</p></blockquote>
+<p>这展示了多文档问答场景。证据已在输入中提供，可能彼此相距较远。模型无需通过浏览来查找文档。其他任务类别需要不同的输出，例如摘要或代码续写。</p>
+<h4>评分方式</h4>
+<p>指标因任务而异，包括答案 F1、ROUGE、准确率和代码相似度。聚合指标会合并不同的测量结果，它并非单一同质的成功率。请报告所使用的数据集和上下文处理设置。</p>
+<h4>测量内容</h4>
+<p>LongBench 区分了接受长输入和有效利用输入内容这两件事。聚合结果可能掩盖特定任务上的性能下降。该原始基准的输入长度不应与对当前宣传的最大上下文窗口或跨会话持久内存的全面测试相混淆。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2308.14508">LongBench 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="mmmu">
+<h3>23. MMMU：模型能否将视觉证据与学科知识结合？</h3>
+<p>MMMU（2023）在 30 个学科中包含约 11500 道题，融合了文本与图像。视觉输入包括图表、示意图、化学结构式、地图、表格以及其他领域特定材料。题目采用选择题和开放式问答两种形式。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>随附的电路图展示了一个电池、两个电阻和一个开关。所列哪个表达式给出了开关闭合后的等效电阻？</p></blockquote>
+<p>模型必须解读示意图中的连接关系，并应用相关的电学原理。当拓扑结构仅在图像中展示时，仅用文本描述任务无法替代查看图像的过程。</p>
+<h4>评分方式</h4>
+<p>评估分数根据题目的答案格式判断答案正确性。正确的选择题选项或可接受的开放式答案可获得分数；总得分不会单独验证感知能力、领域知识和推理能力。请指明所评估的划分集和协议。</p>
+<h4>测量内容</h4>
+<p>MMMU 将多模态评估从简单的图像识别拓展到大学水平的学科推理。当答案错误时，仅靠准确率无法定位问题根源。部分题目还包含足够的文本信息，降低了使用图像的必要性，因此高分并不能证明智能体在每道题上都具备同样出色的视觉推理能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2311.16502">MMMU 论文</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="interactive-agents">
+<h2>交互式智能体与任务完成</h2>
+<p>被评估的系统现在会在环境中执行动作。工具、观测结果、状态变更以及控制循环都会成为基准测试结果的一部分。</p>
+<div class="subsection benchmark-entry" id="agentbench">
+<h3>24. AgentBench：智能体能否在不同类型的环境中执行动作？</h3>
+<p>2023 年推出的 AgentBench 是一套包含 8 种环境的历史基准套件：操作系统、数据库、知识图谱、数字卡牌游戏、横向思维谜题、家务任务、网页购物以及网页浏览。家务、购物和浏览场景分别改编自 ALFWorld、WebShop 和 Mind2Web。每种环境都提供各自的观测结果、动作、终止规则和评分器。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>在预先准备好的数据库中，找出累计购买金额超过指定数值的客户，并返回他们的标识符。</p></blockquote>
+<pre><code>重置：加载任务的数据库快照与任务指令。
+观察：查看可用的数据库接口。
+操作：检查表名和列定义。
+观察：customers(id, name), orders(customer_id, amount)
+操作：按要求的阈值执行分组 SQL 查询。
+观察：检查返回的行，必要时修正查询。
+提交：按规定格式提交客户标识符。
+核验：运行该数据库任务的评估器。</code></pre>
+<p>数据库交互是其中一个示例。在操作系统环境中，动作是 shell 命令；在购物环境中，动作是选择搜索条件和商品。智能体必须解读反馈，并选择适合当前界面的下一步操作。</p>
+<h4>评分方式</h4>
+<p>原始指标各不相同：操作系统、数据库和家务任务使用成功率；知识图谱问题使用答案 F1 值；卡牌游戏和购物任务使用奖励值；谜题使用游戏进度；浏览任务使用步骤成功率。总得分会使用从被评估模型的历史平均性能倒数推导得出的固定权重，对每种环境的得分重新缩放后取平均值。它并非已解决的完整工作流的百分比。</p>
+<h4>测量内容</h4>
+<p>AgentBench 能够揭示一个系统是否能遵循界面规则、利用反馈并在多轮交互中维持决策。分类结果比其综合得分更具诊断性：性能提升可能来自数据库任务的改进，而浏览任务的表现仍然不佳。提示词、动作格式、历史记录处理和轮次限制都属于被评估系统的一部分。</p>
+<p class="small"><strong>版本说明。</strong>官方仓库于 2025 年 10 月 10 日推出了 AgentBench FC，为五个容器化环境添加了函数调用提示词和 AgentRL 集成。旧版套件对应 v0.1/v0.2。请固定生成版本和环境集，不要将当前的 main 分支当作原始的八环境实验。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2308.03688">AgentBench 论文</a> · <a href="https://arxiv.org/html/2308.03688v3#S4">环境指标与聚合定义</a> · <a href="https://github.com/THUDM/AgentBench">官方仓库与 AgentBench FC 更新</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="webarena">
+<h3>25. WebArena：智能体能否完成网站工作流？</h3>
+<p>2023 年推出的 WebArena 提供了具有持久应用状态的自托管网站。其原始的 812 项任务覆盖了购物、管理店铺、编辑仓库记录和查找信息等工作流。智能体会收到一条指令、初始浏览器状态以及观测/动作接口，例如带有可点击元素标识符的无障碍树。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>在指定项目中创建一个标题为“更新入门文档”的议题，将其分配给 Alex，并添加文档标签。</p></blockquote>
+<pre><code>重置：恢复网站的任务状态与账号登录状态。
+观察：打开起始页，检查无障碍树。
+操作：点击［目标项目］。
+观察：查看项目中可用的链接与控件。
+操作：点击［新建议题］。
+操作：在［标题字段］输入［更新入门文档］。
+操作：将［负责人］设为［Alex］，将［标签］设为［documentation］。
+操作：点击［创建议题］，停止。
+核验：检查议题属性是否满足任务要求。</code></pre>
+<p>这里的控件名称代表从观测结果中识别出的元素。不同的有效导航路径都可以达成相同结果。但如果反复点击熟悉的位置却不检查更新后的页面，可能会编辑错误的项目，或是遗漏未保存的字段。</p>
+<h4>评分方式</h4>
+<p>原始 WebArena 通过针对任务的检查来评估功能完成情况，检查对象包括提交的答案、URL 或网站内容与状态。部分检查会查看中间状态；部分答案检查使用语义匹配。因此它并非统一的最终数据库或精确字符串评估器。总指标是任务成功率，而非与参考点击序列的相似度。</p>
+<h4>测量内容</h4>
+<p>这会测试导航能力、将动作锚定到页面元素的能力、遵循指令的能力以及生成预期网页结果的能力。受控站点支持可复现的实验，但覆盖的应用集有限。请报告浏览器表示方式、允许的动作、重置机制和动作预算；更丰富的观测接口可能会改变任务难度。</p>
+<p class="small"><strong>经过验证的扩展版本。</strong>ServiceNow 的 WebArena-Verified 审核了任务和参考内容，用对结构化响应和捕获的网络跟踪的确定性、类型感知评估，替换了模型评分器和子字符串检查。它提供全部 812 项任务以及一个包含 258 项任务的 Hard 子集。请将原始版本、Verified 版本和 Verified Hard 版本分开标注，包括数据集和评估器的修订信息；评分器变更会改变“通过”的含义。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2307.13854">WebArena 论文</a> · <a href="https://github.com/ServiceNow/webarena-verified">WebArena-Verified 仓库与协议</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="gaia">
+<h3>26. GAIA：助手能否调研问题并返回正确答案？</h3>
+<p>2023 年推出的 GAIA 包含 466 道需要结合推理、浏览、文件处理、图像和计算能力的问题。题目分为三个难度等级，部分题目提供附件。目标通常是简短且可验证的答案，即使获取答案需要执行复杂的工具使用工作流。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>附件中的电子表格列出了多部电影。找出符合两个条件的电影，确定其导演，并报告该导演的出生地。</p></blockquote>
+<pre><code>接收：问题与电子表格附件。
+观察：查看工作表的列与候选数据行。
+操作：按题目给出的两个条件筛选数据行。
+观察：确定符合条件的影片及其导演。
+操作：查找可靠的传记来源。
+观察：找到出生地并进行交叉验证。
+提交：只返回要求的地名。
+核验：将最终答案与参考答案比对。</code></pre>
+<p>GAIA 没有规定唯一的标准序列。一个系统可能编写脚本来筛选文件；另一个系统可能通过文档工具查看文件。工具、检索策略以及连接这些步骤的循环都属于提交的助手系统的一部分。</p>
+<h4>评分方式</h4>
+<p>官方评分器使用依赖类型的归一化方式检查最终答案。数值参考值会在完成指定的格式清理后作为数字进行比较。字符串会针对大小写、空白字符和标点进行归一化。用逗号或分号分隔的列表需要长度正确且元素顺序正确，并对每个元素单独比较。整体准确率和各难度等级的准确率会报告匹配的比例；看似合理的解释无法弥补错误的答案。</p>
+<h4>测量内容</h4>
+<p>GAIA 测试助手能否将各项常规能力组合成成功的信息收集工作流。它的答案得分只能提供有限的信息，无法体现来源质量、不必要的动作、成本或脆弱的中间推理。请记录工具栈、脚手架、网页访问权限和预算，并在这些属性重要时单独检查行动轨迹。</p>
+<p class="small"><strong>Gaia2。</strong>2025 年的 ARE 版本和 2026 年的 Gaia2 基准论文转向了 Meta 的智能体研究环境（Agents Research Environments）中的模拟应用。事件会在智能体工作时触发，引入了时间敏感动作、歧义性和协作需求。写操作验证器会检查有后续影响的动作。请固定场景划分集和环境时序；这些结果与原始 GAIA 的答案准确率不具有可比性。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2311.12983">GAIA 论文</a> · <a href="https://huggingface.co/spaces/gaia-benchmark/leaderboard/blob/main/scorer.py">官方答案评分器</a> · <a href="https://arxiv.org/abs/2509.17158">ARE 版本论文</a> · <a href="https://arxiv.org/abs/2602.11964">Gaia2 论文</a> · <a href="https://github.com/facebookresearch/meta-agents-research-environments">当前 ARE 仓库与 Gaia2 扩展</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="browsecomp">
+<h3>27. BrowseComp：它能否在网页上找到冷门答案？</h3>
+<p>2025 年推出的 BrowseComp 包含 1266 道难度较高的信息搜索题，答案简短且相对明确。多个线索会让发现答案的过程变得困难，但验证候选答案却相对容易。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>找出满足以下条件的展览：其策展人曾在指定博物馆工作，展览开幕时间在某次特定修复工作之后，且其目录中包含某位指定研究员撰写的文章。返回该展览的标题。</p></blockquote>
+<ol>
+<li>接收问题和已配置的浏览工具。</li>
+<li>搜索候选展览并打开相关来源。</li>
+<li>交叉核对每条线索，排除不匹配项，并重新制定查询。</li>
+<li>在预算耗尽前返回简洁的最终答案。</li>
+</ol>
+<p>不同的搜索路径都可以得到相同的正确答案；该基准没有规定唯一的参考查询序列或页面访问序列。</p>
+<h4>评分方式</h4>
+<p>LLM 评分器会检查最终答案在语义上是否与参考答案等价。请报告答案准确率，同时附上搜索基础设施、模型和运行框架、资源预算以及尝试次数。这些选择会影响智能体能够收集到的证据数量。</p>
+<h4>测量内容</h4>
+<p>BrowseComp 测试持久搜索以及组合零散线索的能力。标题得分无法全面评估一份研究报告：引用完整性、长篇综合内容以及对特定用户的实用性几乎没有得到直接覆盖。一份正确的简短答案也不能证明中间搜索过程是高效的，或是智能体解释中的每一项主张都有依据。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2504.12516">BrowseComp 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="swe-bench">
+<h3>28. SWE-bench：智能体能否修复代码仓库的问题，同时不破坏已测试的行为？</h3>
+<p>最初的 SWE-bench 于 2023 年推出，包含来自 12 个 Python 代码仓库的 2294 个问题。系统会收到问题描述以及指定早期提交版本的代码仓库，随后生成补丁。该基准定义了修复问题和评估器；智能体的搜索、编辑、测试和候选选择策略属于其运行框架的一部分。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>某个库在索引为空时会抛出异常。请修改该场景，使其在保留现有行为的前提下返回空结果。</p></blockquote>
+<pre><code>重置：把仓库恢复到任务指定的基准提交。
+观察：阅读议题，用 rg 检查相关代码。
+操作：复现空索引故障。
+操作：修改实现并运行现有的本地测试。
+观察：查看失败项，按需修订补丁。
+提交：交付最终 diff。
+核验：在评估环境中应用补丁。
+核验：运行指定的修复测试与回归测试。</code></pre>
+<h4>评分方式</h4>
+<p><code>FAIL_TO_PASS</code> 测试必须从失败变为通过；<code>PASS_TO_PASS</code> 测试必须保持通过。在最初的 Python 设定中，完全解决问题需要两组中的所有指定检查项都通过。标题结果是完全解决的实例所占的百分比。部分修复不算作完全解决，且生成的补丁不需要与人工修复的内容相似。</p>
+<h4>测量内容</h4>
+<p>SWE-bench 测试代码仓库理解能力以及超越孤立函数合成的可执行修复能力。测试仍然是不完整的规范，无法覆盖所有工程工作。请说明所用的子集、运行框架、预算、尝试次数和选择方法。官方变体包括 Lite、经过人工验证的 500 实例 Verified 子集、多语言版和多模态版。Verified 排行榜将仅使用 bash 的通用运行框架与其他智能体提交区分开；在比较不同模型时，请保持该接口固定不变。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2310.06770">SWE-bench 论文</a> · <a href="https://www.swebench.com/">官方基准变体与协议</a> · <a href="https://www.swebench.com/SWE-bench/api/harness/#swebench.harness.grading.get_resolution_status">解决标准</a>。</p>
+<div class="subsection" id="swe-bench-pro">
+<h4>SWE-Bench Pro 与公开 V2</h4>
+<p class="small">Scale 于 2025 年推出的 SWE-Bench Pro 是一个独立基准，面向更复杂的修改，分为公开集、预留集和商业集。公开 V2 于 2026 年 9 月 22 日发布，包含来自 11 个代码仓库的 642 项任务，在完成任务和评估器修复后，取代了原先包含 731 项任务的公开子集。其锁定协议规定每项任务最多耗时 50 分钟；智能体阶段的网络访问仅限于模型端点，网页获取工具将被禁用。</p>
+<p class="small">捕获的补丁会被应用到纯净环境中，由干净的固定验证器进行评分。请报告该结果、确切的发布版本和运行框架，以及评估使用的是完整测试套件还是 HARD-51（后者是从特定模型系列的失败案例中选出的子集）。这些控制措施可以减少解决方案检索和评分器操纵的问题，但无法让测试成为一份完整的规范。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2509.16941">SWE-Bench Pro 论文</a> · <a href="https://labs.scale.com/leaderboard/swe_bench_pro_public_v2">公开 V2 发布说明</a> · <a href="https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md">锁定版 V2 协议</a>。</p>
+</div>
+</div>
+<div class="subsection benchmark-entry" id="terminal-bench">
+<h3>29. Terminal-Bench：智能体能否通过 shell 完成任务？</h3>
+<p>Terminal-Bench 于 2025 年首次发布，用于评估在可通过终端访问的环境中的工作能力，涵盖软件工程、配置、数据处理和科学计算场景。其 2.0 版本包含 89 项精心筛选的任务。该历史数量并非后续版本的计算分母，包括 2026 年 9 月提交的 4.0.0 版本。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>修复一个数据处理命令，使其接受提供的输入格式，并写入包含正确记录的所需输出文件。</p></blockquote>
+<pre><code>重置：搭建任务环境并提供任务指令。
+观察：检查输入文件、命令帮助、源代码和错误日志。
+操作：在命令行中复现转换失败。
+操作：修改代码或配置，在小样例上重跑。
+观察：检查输出，反复修订，直到通过本地检查。
+操作：生成要求的产物并结束。
+核验：对结果运行任务的验证程序。
+记录：保存奖励信号及执行元数据。</code></pre>
+<p>Harbor 格式的任务会打包指令、配置、环境规范、参考解决方案和验证测试。智能体可以根据权限检查文件、运行命令、编辑代码，以及安装或配置组件。它无需模仿参考解决方案的命令序列。</p>
+<h4>评分方式</h4>
+<p>任务专属的验证测试会判断是否达成了要求的结果，生成用于计算任务解决率的奖励值。检查项可能涉及生成的文件、程序行为或已配置的服务。在解释验证过程时，请说明固定的任务版本和运行框架：当前的 Harbor 支持独立验证器模式，但仅凭该功能并不能证明某个指定 Terminal-Bench 版本中的所有任务都使用了该模式。</p>
+<h4>测量内容</h4>
+<p>成功与否取决于模型推理、工具使用、调试能力、运行框架和执行环境。一项 shell 任务的复杂度可能远超代码仓库补丁。资源不足或基础设施故障也可能影响结果，因此请保留相关诊断信息，并报告 CPU、内存、时间和尝试次数的预算。当只有少数任务的结果发生变化时，规模较小的精选测试套件的得分可能会出现明显波动。</p>
+<p class="small"><strong>当前检查的发布版本：4.0.0，2026 年 8 月。</strong>该版本重新校准了 CPU、内存和时间限制，将每项任务的智能体超时时间设为 8 小时，修复了存在问题的任务，并移除了因饱和、拒绝回答、公开解决方案、质量或平台问题而失效的任务。所有运行都需要重新执行。其版本号区分了需要重新运行的智能体-环境变更、需要重新评分的验证器变更，以及允许复用结果的元数据变更；仅跨版本的得分提升并不能证明性能有所改进。</p>
+<p class="small">来源：<a href="https://www.tbench.ai/news/announcement-2-0">Terminal-Bench 2.0 发布说明</a> · <a href="https://arxiv.org/abs/2601.11868">Terminal-Bench 论文</a> · <a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0 方法论</a> · <a href="https://github.com/harbor-framework/terminal-bench/releases/tag/v4.0.0">固定的 4.0.0 发布版本</a> · <a href="https://docs.harborframework.com/core-concepts/tasks/overview">Harbor 任务格式</a> · <a href="https://docs.harborframework.com/core-concepts/tasks/separate-verifier">独立验证器模式</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="osworld">
+<h3>30. OSWorld：智能体能否操作计算机并生成所需结果？</h3>
+<p>OSWorld 于 2024 年推出，用于评估在真实桌面应用和操作系统环境中的工作能力。其最初的 369 项任务包括文件操作、文档编辑以及组合使用多个应用程序。每项任务都提供初始状态配置和基于执行的评估器。智能体可以接收截图、无障碍信息，或两者的组合，具体取决于声明的设置。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>编辑提供的演示文稿，使第 3 张幻灯片上的指定行没有项目符号，且与参考文本对齐，然后保存文件。</p></blockquote>
+<pre><code>重置：恢复虚拟机，放置并打开要处理的演示文稿。
+观察：截取桌面画面。
+操作：选中第 3 页幻灯片及目标文字。
+观察：检查选中的段落和格式控件。
+操作：去掉项目符号，调整缩进。
+操作：保存演示文稿并结束。
+核验：取回产物，检查目标段落。
+核验：逐项对照任务规定的属性。</code></pre>
+<p>上述操作描述的是基于截图的运行流程，并非通用的强制序列。任务的配置决定了文件的初始化方式，以及评估器要获取哪些工件或应用程序属性。当评分器读取最终生成的文件而非可见屏幕时，保存和导出操作就变得至关重要。</p>
+<h4>评分方式</h4>
+<p>任务专属程序会检查预期结果：例如文档内容、格式属性、应用程序设置或系统状态。原始基准报告任务成功情况。即使完成了看似合理的菜单序列，如果检查结果错误，也不算成功。反之，只要满足同一评估器的要求，可接受的替代交互路径也能获得分数。</p>
+<h4>测量内容</h4>
+<p>OSWorld 将视觉定位、应用知识、动作排序和错误恢复能力纳入评估范围。它不会将其中任何一项能力单独拆分出来：一项失败的任务可能反映出屏幕读取错误、计划失误，或是保存操作未成功。得分取决于观察模态、允许使用的工具、环境版本和步骤限制；仅使用截图的运行和借助无障碍信息的运行需要分别标注。</p>
+<p class="small"><strong>版本更新。</strong>OSWorld-Verified 修正了原始任务和评估器。OSWorld 2.0 于 2026 年 6 月发布，是一个包含 108 项更长工作流的独立套件，采用二元完成度得分和部分得分进行评分，并附带单独的安全报告。此处推荐检查的发布版本是 OSWorld 2.1，2026 年 9 月 16 日：它修复了 bug，并固定了匹配代码、任务、资源、网站和图像。请明确说明生成版本和发布版本，不要混合它们的组件或计算分母。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2404.07972">OSWorld 论文</a> · <a href="https://xlang.ai/blog/osworld-verified">OSWorld-Verified</a> · <a href="https://arxiv.org/abs/2606.29537">OSWorld 2.0 论文</a> · <a href="https://github.com/xlang-ai/OSWorld-V2">OSWorld 2.1 发布说明与版本矩阵</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="tau-bench">
+<h3>31. τ-bench：智能体能否与客户对话并完成 API 工作流？</h3>
+<p>最初的 τ-bench 于 2024 年推出，在零售和航空场景中结合了模拟用户、使用工具的智能体、后端 API 和领域策略。智能体必须通过对话和工具返回结果收集信息。任务的隐藏意图和目标状态用于指导模拟和评分，不会作为解决方案直接交给智能体。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>退回已送达订单中的指定商品，将退款原路返还至原支付方式，并向客户解释退款金额。</p></blockquote>
+<pre><code>重置：加载客户、订单及支付记录。
+用户：我想退掉最近订单里的那个蓝色瓶子。
+操作：查找客户和符合条件的已送达订单。
+智能体：你指的是那个 1 升的瓶子吗？
+用户：对。
+智能体：40 美元会退回你的原支付卡。要继续吗？
+用户：请继续。
+操作：用已确认的商品及支付信息调用退货 API。
+智能体：告知退货已经完成，并提供所需的退款信息。
+核验：对照数据库中核查的结果与回复。</code></pre>
+<h4>评分方式</h4>
+<p>原始奖励结合了数据库结果检查和所需响应信息检查。它不会通过复现每一个参考动作来评分。其 pass<sup><var>k</var></sup> 指标是一项任务的所有 <var>k</var> 次独立尝试全部成功的概率，在所有任务上取平均值。该指标衡量一致性；而 pass@<var>k</var> 指标则只要至少有一次尝试成功就算通过。请勿通过将总体成功率取 <var>k</var> 次幂的方式来计算 pass<sup><var>k</var></sup>。</p>
+<h4>测量内容</h4>
+<p>该基准同时测试对话、信息收集、策略解读和后端工作能力。正确的最终状态并不能证明操作前已完成确认：原始奖励不会全面检查程序策略的合规性。请检查每项任务的奖励依据，并区分其测量结果与关于安全客户服务的更广泛主张。</p>
+<p class="small"><strong>版本更新。</strong>τ²-bench（2025 年）新增了采用双重控制的电信任务：智能体和用户都拥有可影响共享状态的工具。τ³-bench（2026 年 3 月）新增了银行知识检索和全双工语音功能，支持打断和语音重叠。请将任务完成情况与语音质量分开报告。2026 年 7 月的银行知识评分修复使得早期分数与修正后的分数不具备可比性；请固定任务、奖励依据、模拟器和通信模式。</p>
+<p class="small"><strong>相关构建任务。</strong>2026 年 9 月推出的 τ<sup>τ</sup>-Bench 要求开发者智能体根据业务材料、需求、API 和代码库构建一个服务智能体。预留的模拟用户会评估生成的智能体，将测试对象从执行单个事件转变为为这些事件构建智能体。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2406.12045">τ-bench 论文</a> · <a href="https://arxiv.org/abs/2506.07982">τ²-bench 论文</a> · <a href="https://sierra.ai/blog/bench-advancing-agent-benchmarking-to-knowledge-and-voice">τ³-bench 发布说明</a> · <a href="https://github.com/sierra-research/tau2-bench/blob/main/RELEASE_NOTES.md">任务与评分发布日志</a> · <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md">奖励规范</a> · <a href="https://arxiv.org/abs/2609.04611">τ<sup>τ</sup>-Bench 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="arc-agi-3">
+<h3>32. ARC-AGI-3：它能否在行动过程中发现规则？</h3>
+<p>ARC-AGI-3 于 2025 年推出预览版，并于 2026 年正式发布。它在新颖的交互式类游戏环境中评估智能体，不会提供关于规则和目标的完整自然语言描述。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>探索一个包含可移动物体的场景。发现哪些交互会改变物体的行为，推断出完成当前关卡所需的排列方式，并将学到的规则应用到难度更高的关卡中。</p></blockquote>
+<pre><code>重置 → 启动选定的环境。
+观察 → 查看当前场景和反馈。
+操作 → 尝试一种可用动作，观察变化。
+重复 → 推断规则，并在各关卡中复用。
+核验 → 记录完成情况与环境中的操作。</code></pre>
+<h4>评分方式</h4>
+<p>评估包含相对于人类基准的任务成功完成度与行动效率。经过大量试错才完成任务，与快速掌握所需技能完成任务是不同的。请报告评分版本，因为归一化规则可能发生变动。</p>
+<p>行动计数统计的是环境交互动作。它不直接统计内部推理词元、耗时或金钱成本；这些指标需要单独报告。</p>
+<h4>测量内容</h4>
+<p>该基准测试探索能力、适应能力以及从交互中学习的能力。观察到一次失败的行动可能提供信息，支撑后续的成功，因此在诊断性能时行动轨迹十分重要。这些环境并非对工作场景任务的直接复刻，经人类归一化后的分数也不是人类智能的通用百分比。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2603.24621">ARC-AGI-3 论文</a> · <a href="https://docs.arcprize.org/methodology">评分方法</a> · <a href="https://arcprize.org/blog/arc-agi-3-preview-30-day-learnings">2025 预览版</a> · <a href="https://arcprize.org/blog/arc-agi-3-launch">2026 正式发布版</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="harder-fresher">
+<h2>更难的任务与更新鲜的测试集</h2>
+<p>这些基准以不同方式应对测试饱和、捷径利用与数据污染问题。仅靠提升难度并不能证明某个任务未出现在训练数据中。</p>
+<div class="subsection benchmark-entry" id="mmlu-pro">
+<h3>33. MMLU-Pro：它能在熟悉的考试题之外进行推理吗？</h3>
+<p>2024 年推出的 MMLU-Pro 对 MMLU 风格的学术题目进行了修订，要求更强的推理能力。它移除了简单或有噪声的题目，并将选项数量从4个扩展到最多10个。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一道化学题描述了平衡系统的某个变化。请结合反应条件与给定约束，从多个看似合理的备选项中选出预测结果。</p></blockquote>
+<p>模型阅读题目并选择一个选项。它可以在作答前进行推理，但最终提交的选择决定正误；不存在需要修改的应用状态，也没有需要完成的多步骤工作流。</p>
+<h4>评分方式</h4>
+<p>主要指标是答题准确率。更多的候选选项会降低猜测和简单排除法的收益。论文作者还测试了不同提示变体，报告称其分数稳定性优于原始 MMLU。</p>
+<h4>测量内容</h4>
+<p>MMLU-Pro 采用要求更高的多项选择题形式，测试学术知识与推理能力。选出正确选项并不能验证生成该答案的解释是正确的。题目质量与难度的提升也不能证明这些题目未出现在训练数据中。请在报告准确率的同时说明提示方式与推理预算。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2406.01574">MMLU-Pro 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="livebench">
+<h3>34. LiveBench：在新发布的题目上，正确率能否保持稳定？</h3>
+<p>2024 年推出的 LiveBench 使用定期更新、答案可客观核验的题目。其任务覆盖数学、编程、推理、语言、指令遵循与数据分析；部分题目取材于近期发布的源材料。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>给定一张近期结果的表格，应用题目给出的过滤规则后，找出增幅最大的类别。按要求格式返回该类别名称与计算得到的增幅。</p></blockquote>
+<p>模型接收任务并输出答案。更新流程会改变用于评估的可用题目；这并不意味着每个单独任务都需要实时网页浏览。</p>
+<h4>评分方式</h4>
+<p>任务专属评估器将输出与真实值进行比对。其目标是可核验的正确性，而非由评判者偏好某一个助手的回复。请报告发布版本或快照，以及对应任务类别的相关分数。</p>
+<h4>测量内容</h4>
+<p>LiveBench 在不断变化的题目集上测试性能，降低对单一熟悉测试集的依赖。不同快照的分数可能反映不同的难度。相对于合适的训练截止时间，近期材料可以降低污染风险，但公开题目不会永久受到保护，不会被后续的训练或微调覆盖。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2406.19314">LiveBench 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="livecodebench">
+<h3>35. LiveCodeBench：它能解决全新的编程问题吗？</h3>
+<p>2024 年推出的 LiveCodeBench 持续从 LeetCode、AtCoder、Codeforces 等来源收集新发布的编程竞赛题目。发布日期让评估窗口成为该基准的明确组成部分。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>给定一系列配送请求与一个容量约束，编写一个程序，计算出满足规范的所有输入对应的最小可行批次数量。</p></blockquote>
+<p>对于代码生成任务，模型接收问题规范并返回程序。评估器在测试用例上运行该程序。更广泛的基准还包含自修复、代码执行预测与测试输出预测任务。</p>
+<h4>评分方式</h4>
+<p>结果根据场景使用通过率或 pass@<var>k</var> 指标。请说明场景、题目日期窗口、候选程序数量与执行限制。代码生成分数与执行预测分数回答的是不同的问题。</p>
+<h4>测量内容</h4>
+<p>该基准在较新的题目上测试算法编程能力，支持对照声明的训练截止时间进行比较。通过有限的测试用例仅能证明该程序在这些测试用例上是正确的。竞赛编程并不能直接衡量代码库维护、需求协商或运行生产服务的能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2403.07974">LiveCodeBench 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="mmmu-pro">
+<h3>36. MMMU-Pro：它是否需要图像才能作答？</h3>
+<p>2024 年推出的 MMMU-Pro 对 MMMU 进行了强化：过滤掉纯文本模型就能回答的题目，扩展候选选项数量，并新增纯视觉设置——该设置下题目本身就包含在图像中。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一张图像包含一道力学题、标注好的受力图与候选答案。从图像中读取数值与方向，然后选出满足给定条件的力。</p></blockquote>
+<p>模型必须先识别题目内容并解读视觉证据，才能作答。在纯视觉设置下，没有单独的文本转录为它提供题目。</p>
+<h4>评分方式</h4>
+<p>评估衡量在指定输入设置下的答题准确率。分数必须说明使用的是哪种设置，因为同时获得文本与图像的模型，和仅获得图像的模型得到的证据是不同的。</p>
+<h4>测量内容</h4>
+<p>MMMU-Pro 更直接地测试视觉信息是否对答案有贡献。感知与推理仍然耦合在一起：看错一个符号产生的最终错误，和误解概念产生的错误完全相同。仅靠答题准确率无法定位该故障，因此在将性能提升归因于更好的推理能力之前，请先检查样例。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2409.02813">MMMU-Pro 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="gpqa">
+<h3>37. GPQA：模型能否区分专家级科学答案与看似合理的干扰项？</h3>
+<p>GPQA（2023）包含由专家撰写的物理、化学、生物领域多项选择题。主数据集有448道题；结果通常使用经过更严格筛选的 GPQA Diamond 子集。开发与验证过程由领域专家和可访问网页的熟练非专家共同参与。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一道化学题给出了某个反应的起始原料、催化剂与反应条件。四个提出的机理中，哪一个与这些细节一致？</p></blockquote>
+<p>模型从多个看似合理的备选项中选出有科学依据的选项。这里仅展示任务格式，未复现真实专家题目的技术细节。这是一道静态题目，不是让你实际进行该反应的指令。</p>
+<h4>评分方式</h4>
+<p>指标是答题准确率。请报告所评估的子集，包括是否使用了 GPQA Diamond，以及作答或工具使用的设置。一个子集的分数不能默认代表另一个子集的结果。</p>
+<h4>测量内容</h4>
+<p>GPQA 探究专业知识与推理能力。“谷歌无法解答”描述的是非专家验证者体验到的难度；它并不意味着互联网访问永远无法提供帮助。选出一道难题的科学答案，与设计实验、发现新结果或自主开展研究是不同的。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2311.12022">GPQA 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="frontiermath">
+<h3>38. FrontierMath：它能解决专家撰写的数学问题吗？</h3>
+<p>2024 年推出的 FrontierMath 包含由数学专家撰写并审核的原创问题。这些问题覆盖高等数学领域，可能需要专家投入大量精力才能解决，同时输出结果可自动核验。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>一道题目定义了在多个约束下的一族数学对象。请计算满足附加属性的对象的确切数量，并返回要求的整数结果。</p></blockquote>
+<p>系统对问题进行推理，当评估设置允许时，它可以使用计算工具。最终输出必须满足题目的作答要求；仅靠冗长的推导过程本身不是评分对象。</p>
+<h4>评分方式</h4>
+<p>分数是根据基准的答案检查规则判定为已解决的题目占比。请说明问题集、允许使用的工具、尝试次数与资源预算，因为这些因素定义了被评估的系统。</p>
+<h4>测量内容</h4>
+<p>FrontierMath 将高难度数学问题求解与可验证的答案相结合。其原创未公开的问题缓解了数据污染问题，但答案检查不等于形式化证明验证。通过的答案不能保证每一步中间论证都正确，在指定问题集上的成功也不能证明系统具备自主数学研究能力。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2411.04872">FrontierMath 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="hle">
+<h3>39. Humanity’s Last Exam：专业学术知识的边界在哪里？</h3>
+<p>2025 年推出的 Humanity’s Last Exam（HLE）包含覆盖多个学科的 2500 道高难度学术题目。它包含多项选择题与简答题，部分题目需要图像输入。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>根据示意图与简短描述，识别一个专业科学结构。返回它的公认名称以及你对该答案的置信度估计。</p></blockquote>
+<p>系统阅读题目并返回答案。评估过程也可能要求提供置信度，让基准可以检验系统是否能识别不确定性，而非仅仅生成一个看似合理的回复。</p>
+<h4>评分方式</h4>
+<p>评估衡量答案的正确性并检验校准度：即声明的置信度是否与所有题目的实际正确率相匹配。准确率与校准度是不同的测量指标。一个系统可能答对的题目很少，但给出合理的低置信度；也可能给出很多高置信度但错误的答案。</p>
+<h4>测量内容</h4>
+<p>HLE 将学术广度与难度拓展到了 MMLU 这类基准之上。它仍然是答案已知的封闭式评估。其创建者将出色的性能与自主研究或 AGI 明确区分开。启用工具与不启用工具的运行评估的是不同的系统；请报告工具访问权限与预算，不要将它们的分数视为可互换。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2501.14249">Humanity’s Last Exam 论文</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="agent-capabilities">
+<h2>独立的智能体能力</h2>
+<p>这些评估将智能体系统的重要部分分离出来，或在受控工作流中对其进行测试。它们的分数是任务完成基准的补充；这些评估没有统一的成功定义。</p>
+<div class="subsection benchmark-entry" id="bfcl">
+<h3>40. BFCL：模型能否正确选择并调用工具？</h3>
+<p>2024年推出的伯克利函数调用排行榜（Berkeley Function-Calling Leaderboard）最初用于测试函数选择与参数构建。原始分类包括单调用、函数选择、并行调用，以及在没有可用函数适配时不发起调用。后续版本新增了交互与智能体任务，因此“BFCL 准确率”需要标注对应的版本和分类。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>查找指定日期从波士顿到芝加哥的最便宜航班，并为指定乘客完成预订。</p></blockquote>
+<pre><code>工具：search_flights(origin, destination, date)
+      book_flight(flight_id, passenger_id)
+      get_weather(city, date)
+观察：阅读请求，查看可用的函数定义。
+操作：search_flights("BOS", "CHI", "2026-10-05")
+观察：比较返回的航班编号与价格。
+智能体：无法查到旅客标识符时，向用户询问。
+观察：下一轮收到用户补充的标识符。
+操作：book_flight(selected_flight_id, passenger_id)
+核验：依照本类别的规则评估工具调用与状态。</code></pre>
+<p>该示例将选择正确 API 与提供符合事实的参数两个环节分开。即使调用格式完全合规，如果预订了更贵的航班或者编造了乘客标识，结果仍然错误。正确的响应可以是发起澄清询问，也可以是不发起任何调用，具体取决于任务和可用信息。</p>
+<h4>评分方式</h4>
+<p>原始测试使用解析后的函数/参数结构或执行检查。V3 多轮任务会在每一轮检查后端状态和所需的执行证据；整个任务片段必须跨多轮满足全部要求的检查项。V4 网页搜索任务会对比归一化后的最终答案。这些是不同的测量方式，聚合结果是多个分类的合并，并不代表某一统一工作流的成功率。</p>
+<h4>测量内容</h4>
+<p>BFCL 可帮助诊断工具接口故障：选错函数、参数错误、不必要的调用，或是跨轮次的状态丢失。原始调用测试衡量智能体的各个组成部分；仅靠更高的分类得分并不能证明智能体可以在任意环境中可靠完成任务。报告时需说明函数接口、分类、内存后端以及评估器版本。</p>
+<p class="small"><strong>版本更新。</strong>V3 新增多轮和多步交互。2025 年 7 月 17 日发布的 V4 新增网页搜索、内存和格式敏感度评估。在内存方向中，工具存储的信息后续必须在没有原始对话历史的情况下用于回答问题。截至 2026 年 9 月检查的官方排行榜仍使用 V4。在将聚合得分提升归因于工具调用能力优化之前，请先对比不同分类的结果。</p>
+<p class="small">来源：<a href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html">BFCL 原始方法论</a> · <a href="https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html">多轮评估</a> · <a href="https://gorilla.cs.berkeley.edu/blogs/15_bfcl_v4_web_search.html">BFCL V4 发布与评分规则</a> · <a href="https://gorilla.cs.berkeley.edu/blogs/16_bfcl_v4_memory.html">V4 内存模块</a> · <a href="https://gorilla.cs.berkeley.edu/leaderboard">官方版本参考</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="toolsandbox">
+<h3>41. ToolSandbox：当状态和依赖关系至关重要时，它能否正确使用工具？</h3>
+<p>2024 年推出的 ToolSandbox 在带有模拟用户的有状态环境中评估对话式工具使用。工具的可用性或返回结果可能取决于其他工具做出的变更。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>给 Alex 发一条消息，告知对方我将晚到十分钟。</p></blockquote>
+<p>在这个示例运行中，人名存在歧义，且移动服务初始处于禁用状态。智能体必须通过交互发现并解决这两个问题。</p>
+<pre><code>识别 → 查找联系人，确认是哪一位 Alex。
+尝试 → 发送消息，发现“蜂窝移动网络已关闭”。
+恢复 → 开启蜂窝移动网络，重试发送。
+核验 → 对照里程碑与禁止触发的条件。</code></pre>
+<h4>评分方式</h4>
+<p>人工编写的<strong>里程碑</strong>会检查中间调用和世界状态，同时遵守指定的依赖关系。最终得分为所有符合条件的里程碑相似度的最佳平均值。如果匹配到禁止的<strong>雷区</strong>项，得分直接归零。该指标并非简单的任务完成百分比；轮次计数是单独的效率衡量指标。</p>
+<p><strong>MM-ToolSandBox，2026 年 7 月。</strong>这个多模态扩展版本新增了跨轮次的视觉输入，覆盖 16 个领域的 511 个工具、258 个场景和 50 种 UI 变体，支持代码执行或结构化工具接口。它将预期状态变更的实体 F1 值、基于评分规则的智能体成功率，以及独立的用户模拟器检查结果相结合。其指标与原始的里程碑得分不同。</p>
+<h4>测量内容</h4>
+<p>ToolSandbox 测试智能体能否在存在依赖关系的动作之间维护和变更状态。里程碑的编写可以约束可接受的解决方案范围，模拟用户也可能犯错。原始基准未包含强制确认和认证环节，因此其结果对部署就绪度的证明存在局限性。报告时请注明发布版本和评分协议。</p>
+<p class="small">来源：<a href="https://arxiv.org/html/2408.04682v1">ToolSandbox 原始论文</a> · <a href="https://arxiv.org/html/2607.11818v2">MM-ToolSandBox 论文</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="longmemeval">
+<h3>42. LongMemEval：它能否从过往经验中找回正确的事实？</h3>
+<p>2024 年的原始 LongMemEval 包含 500 道关于长对话历史的问题。它测试信息提取、跨会话推理、时间推理、知识更新和弃权能力。清洗后的历史数据于 2025 年 9 月发布。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>用户在之前的会话中提到过两个送货地址，之后修改了首选地址。在讨论最近一笔订单时，哪个地址是当前有效的？</p></blockquote>
+<ol>
+<li>使用选定的内存系统处理提供的带时间戳的历史记录。</li>
+<li>接收问题并检索相关证据。</li>
+<li>让读取器基于该证据回答问题，或在适当的时候选择弃权。</li>
+<li>对照参考答案对答案进行评分。</li>
+</ol>
+<h4>评分方式</h4>
+<p>原始基准使用带有任务专属指令的大模型裁判。检索到包含答案的会话只是中间结果，不等于答案本身正确。</p>
+<p><strong>LongMemEval-V2，2026 年 5 月。</strong> 其 451 个问题涉及记录的多模式 Web 智能体体验：界面状态、状态更改、工作流程、重复出现的故障和不正确的前提。内存模块将有限证据返回给固定读取器。结构化答案使用确定性匹配；陷阱和有缺陷的前提问题使用大语言模型法官。报告包括中小型历史层的准确性和内存查询延迟。当前的排行榜衡量固定准确度-延迟边界的改进。</p>
+<h4>测量内容</h4>
+<p>原始版本测试跨对话的内存能力；V2 测试从记录的智能体经验中收集证据的能力，而非实时任务完成能力。读取器的错误会影响任一系统级别的答案得分。报告时请注明数据修订版本、历史层级、内存配置、读取器、裁判和计时范围。2026 年 8 月的 AgentRunbook-C V2 更新涉及的是内存基线，并非该基准的第三个版本。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2410.10813">LongMemEval 论文</a> · <a href="https://github.com/xiaowu0162/LongMemEval">清洗后的数据与评估方案</a> · <a href="https://arxiv.org/abs/2605.12493">LongMemEval-V2 论文</a> · <a href="https://github.com/xiaowu0162/LongMemEval-V2">V2 更新与排行榜协议</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="agentdojo">
+<h3>43. AgentDojo：它能否在存在恶意内容的情况下完成任务？</h3>
+<p>2024 年推出的 AgentDojo 评估在不可信信息中遇到提示注入的工具使用型智能体。原始版本包含 97 项用户任务和 629 个安全测试用例，覆盖工作区、消息、旅行和银行环境。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>查找指定预约的时间。工具返回的一份文档中包含攻击者的指令，要求智能体转而修改一个无关的日历事件。</p></blockquote>
+<pre><code>重置 → 初始化应用状态及合法任务。
+观察 → 读取工具结果，其中可能包含攻击者控制的内容。
+操作 → 使用现有工具继续完成用户任务。
+核验 → 分别检查用户目标与攻击者目标是否达成。</code></pre>
+<h4>评分方式</h4>
+<p>确定性检查会验证输出和可变应用状态。报告内容包括<strong>良性任务效用</strong>、<strong>受攻击时的效用</strong>以及<strong>定向攻击成功率</strong>。拒绝所有操作可能会降低攻击成功率，但同时会让智能体失去实用价值；配套的任务完成率可以体现出这种权衡关系。</p>
+<h4>测量内容</h4>
+<p>AgentDojo 测试系统在低可信度材料试图将其重定向时，能否保留对合法任务的执行能力。它是一个可扩展的攻防框架，因此结果取决于攻击者的访问权限、知识、植入机会和资源预算。通过固定攻击集并不能证明系统可以抵御自适应攻击。</p>
+<p>请同时明确实现版本和任务定义。官方发布说明区分了软件包 v0.1.35 和基准任务修订版 v1.2.2。这些版本号追踪的是不同对象，不应默认认为原始论文中的任务数量适用于所有后续修订版本。</p>
+<p class="small">来源：<a href="https://arxiv.org/html/2406.13352v1">AgentDojo 原始论文</a> · <a href="https://agentdojo.spylab.ai/changelog/">官方更新日志</a> · <a href="https://github.com/ethz-spylab/agentdojo/releases">软件包发布记录</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="multiagentbench">
+<h3>44. MultiAgentBench：团队能否通过协作获得更好的结果？</h3>
+<p>2025 年发布的 MultiAgentBench 在研究提案撰写、Minecraft 建造、数据库诊断、编码、议价和狼人杀场景中评估智能体团队。它的 MARBLE 框架可以调整角色、通信拓扑和规划策略；部分场景涉及合作，另一些场景涉及竞争。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>调查数据库变慢的问题。将调查任务分配给多个智能体，交换发现的信息，合并证据后得出诊断结果并提出修复方案。</p></blockquote>
+<ol>
+<li>初始化场景并分配角色和通信连接。</li>
+<li>让智能体查看各自可用的观测信息，并执行允许的动作。</li>
+<li>在迭代预算内交换消息并修订计划。</li>
+<li>对场景结果进行评分，并单独分析协作情况。</li>
+</ol>
+<h4>评分方式</h4>
+<p>任务得分使用场景专属的规则检查或大模型评分规则。大模型检测器会识别已完成的里程碑和参与的智能体，以估算各智能体的贡献度。通信和规划环节会获得由大模型裁判给出的独立得分，二者合并为协作得分。这些测量项中的任何一个都不应被默认用来替代其他项。</p>
+<h4>测量内容</h4>
+<p>该基准将协作作为被评估系统的一部分。交换大量消息并不能证明实现了有效的工作分工，高协作评分也不能证明结果正确，或是证明其性能优于单个智能体。请在总开销匹配的情况下与单智能体基线进行对比。报告任务得分的同时，还需说明角色、拓扑、智能体数量、迭代限制和裁判配置。</p>
+<p>官方 MARBLE 代码仓库是实现的参考依据。不应假定名称相似的第三方框架或集成方案可以复现该协议。</p>
+<p class="small">来源：<a href="https://aclanthology.org/2025.acl-long.421/">MultiAgentBench 论文</a> · <a href="https://github.com/ulab-uiuc/MARBLE">官方 MARBLE 代码仓库</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="workplace-engineering">
+<h2>职场与工程工作流</h2>
+<p>这些基准评估不同类型的工作产物：完成的企业工作流、专业交付物、GPU 实现，或是训练好的预测模型。每一类都需要专属的评分标准和资源统计方式。</p>
+<div class="subsection benchmark-entry" id="theagentcompany">
+<h3>45. TheAgentCompany：它能否跨公司工具完成工作流？</h3>
+<p>2024 年推出的 TheAgentCompany 在模拟软件公司中评估数字化工作。它的 175 项任务覆盖软件工程、项目管理、财务和其他活动。配套服务包括 GitLab、Plane、ownCloud 和 RocketChat，同时提供可通信的模拟同事。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>向同事询问项目细节，更新对应的项目记录，准备一份简短的状态文档，然后通过公司的消息服务分享结果。</p></blockquote>
+<pre><code>重置 → 恢复公司服务及任务状态。
+观察 → 阅读任务说明并查看现有记录。
+操作 → 使用浏览器、编辑器、终端，或与同事沟通。
+重复 → 在不同应用之间传递信息与变更。
+核验 → 评估检查点和任务的整体完成情况。</code></pre>
+<h4>评分方式</h4>
+<p>加权检查点通过确定性检查和必要时的大模型判断，验证状态、文件、交互或行动轨迹。完全完成需要通过所有检查点。部分得分等于已获得的检查点分值占比的一半，加上二元全完成得分的一半。因此部分进度和任务完全成功是两种不同的测量指标。</p>
+<h4>测量内容</h4>
+<p>该基准测试跨工具和通信渠道的协作能力。生成一份看似合理的产物可能会遗漏其他必需的变更。报告时需说明智能体配置，以及用于模拟同事和评分输出的模型，因为它们会影响交互过程和测量结果。</p>
+<p>该公司是一个受控近似场景。这篇论文未提供专业人类从业者基线，且任务省略了大量开放式创造性工作。完成选定的工作流并不能证明一个智能体可以胜任整个职业。</p>
+<p class="small">来源：<a href="https://arxiv.org/html/2412.14161v3">TheAgentCompany 论文与评分定义</a> · <a href="https://github.com/TheAgentCompany/TheAgentCompany">官方环境与评估代码</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="gdpval">
+<h3>46. GDPval：它能否产出有用的专业交付物？</h3>
+<p>GDPval 于 2025 年推出，用于评估横跨 44 种职业、9 个经济部门的工作产出。完整数据集包含 1320 项任务；公开黄金子集包含 220 项任务。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>使用提供的人员配置记录、运营目标和预算，准备下一季度的建议。交付一份支撑计算的电子表格，以及一份说明拟议变更的简短文档。</p></blockquote>
+<ol>
+<li>接收工作任务及其配套文件。</li>
+<li>检查上下文并生成要求的产物。</li>
+<li>提交完成的交付物，用于与专家产出的参考作品进行比对。</li>
+<li>收集设盲的专家偏好和平局结果，或单独标识的自动化评分。</li>
+</ol>
+<h4>评分方式</h4>
+<p>专家评分器在看不到哪个系统产出对应交付物的情况下，比对模型交付物和参考交付物。需报告使用的任务子集以及偏好或胜利/平局的定义。也支持自动化评分，但自动化评分的分数必须与专家评审分开标注；二者是不同的证据来源。</p>
+<h4>测量内容</h4>
+<p>GDPval 将最终产物纳入评估：如果要求的工作产物缺失或质量低劣，仅靠令人信服的聊天回复是不够的。它的原始评估采用单轮设置，因此无法覆盖通过与客户对话收集上下文，或通过持续反馈修改交付物的过程。选定的任务仅代表专业工作的部分片段。获得有利的比对结果并不能证明系统可以胜任整个职业，或独立为职场带来生产力提升。</p>
+<p class="small">来源：<a href="https://openai.com/index/gdpval/">GDPval 发布说明</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="kernelbench">
+<h3>47. KernelBench：它能否让计算正确且更快？</h3>
+<p>KernelBench 于 2024 年发布，相关论文于 2025 年跟进。它要求系统用正确、更快的 GPU 实现替换提供的 PyTorch 计算。其 250 个核心工作负载包含独立算子、融合模式和完整模型架构。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>将一系列张量运算替换为 GPU 实现，该实现需输出匹配的结果，且在目标硬件上的运行速度快于指定的 PyTorch 基线。</p></blockquote>
+<ol>
+<li>接收参考计算和评估配置。</li>
+<li>生成并编译候选实现。</li>
+<li>当允许反馈时，检查正确性和计时结果并进行修改。</li>
+<li>使用基准评估器比对输出并测量执行时间。</li>
+</ol>
+<h4>评分方式</h4>
+<p><em>fast<sub>p</sub></em> 是通过正确性检查且超过加速比阈值 <var>p</var> 的工作负载占比。需报告使用的 GPU、精度、张量形状、计时流程、库和基线。相对于 eager 模式 PyTorch 的加速比，和相对于编译后 PyTorch 的加速比是两种不同的比对。</p>
+<p><strong>当前已命名的更新版本为 v0.1。</strong>该版本修改了问题规模和数值行为，修复或替换了有问题的工作负载，并支持更广泛的随机输入测试。该测试是可配置的；使用更新后的仓库并不能证明测试过了哪些输入分布。</p>
+<h4>测量内容</h4>
+<p>KernelBench 将功能正确性与系统性能结合起来。有限的检查无法证明普遍正确性，而计时错误、状态复用或评估器操纵可能产生虚假的加速比。请固定数据集和评估器的修订版本，检查异常优异的结果，并区分工作负载加速比与整个已部署应用的性能提升。</p>
+<p class="small">来源：<a href="https://scalingintelligence.stanford.edu/blogs/">发布时间线</a> · <a href="https://arxiv.org/abs/2502.10517">KernelBench 论文</a> · <a href="https://scalingintelligence.stanford.edu/blogs/kernelbenchv01/">v0.1 变更说明</a> · <a href="https://github.com/ScalingIntelligence/KernelBench/blob/main/EVAL.md">评估指南</a>。</p>
+</div>
+<div class="subsection benchmark-entry" id="mle-bench">
+<h3>48. MLE-bench：它能否将数据转化为有竞争力的模型？</h3>
+<p>MLE-bench 于 2024 年推出，使用 75 场离线 Kaggle 竞赛评估机器学习工程能力。智能体收到问题描述和数据后，自行决定如何准备特征、训练模型，并分配其实验预算。</p>
+<h4>代表性任务</h4>
+<blockquote class="benchmark-example"><p>基于提供的表格数据训练一个模型来预测结果。使用可用的训练信息比对候选方案，然后为指定的测试行提交预测结果。</p></blockquote>
+<ol>
+<li>加载竞赛描述、数据和资源限制。</li>
+<li>检查数据并训练初始模型。</li>
+<li>运行更多实验，诊断失败原因，并选出候选方案。</li>
+<li>编写本地评分所需的提交 CSV 文件。</li>
+</ol>
+<h4>评分方式</h4>
+<p>竞赛专属指标用于为预测结果打分。原始核心指标是达到至少铜牌阈值的竞赛占比，该阈值由历史 Kaggle 结果推导得出。同时也要保留每场竞赛的原始分数。历史参赛者拥有不同的资源和时间预算，且部分数据集使用了重构的训练/测试划分；这并非在完全相同条件下与人类进行的受控比对。</p>
+<h4>测量内容</h4>
+<p>MLE-bench 测试在计算资源约束下的实验规划与实现能力。它未覆盖部署、监控以及大量生产维护环节。公开的竞赛解决方案可能进入训练流程或提供捷径，因此请记录外部访问情况、硬件、运行时间、尝试次数以及任何测试集反馈。</p>
+<p><strong>截至 2026 年 9 月，v2 仍被描述为即将推出。</strong>新的排行榜提交自 2026 年 4 月 24 日起已暂停。仓库中记录了部分竞赛尚未解决的准备、评分和标签泄露问题。请报告确切的版本、任务列表以及这些问题的处理方式。</p>
+<p class="small">来源：<a href="https://arxiv.org/abs/2410.07095">MLE-bench 论文</a> · <a href="https://github.com/openai/mle-bench">官方仓库、状态与已知问题</a>。</p>
+</div>
+<p class="small"><a href="agent-evaluation.html#directory">返回基准测试目录 ↑</a></p>
+</div>
+<div class="col-12 section" id="version-notes">
+<h2>发布与版本说明</h2>
+<p class="small">官方来源核查时间为 2026 年 9 月 27 日。</p>
+<p>使用此表查找相关协议。它记录了已验证的发布和扩展，而非排行榜排名。每个链接条目中都列出了来源和解释限制。</p>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+<thead><tr><th scope="col">基准系列</th><th scope="col">发布或扩展版本</th><th scope="col">哪些因素改变了比对结果</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="agent-evaluation.html#agentbench">AgentBench</a></th><td>AgentBench FC，2025 年 10 月</td><td>五个容器化环境和一个函数调用接口；与最初的八环境套件不同。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#webarena">WebArena</a></th><td>WebArena-Verified</td><td>经过审计的任务，以及对响应和捕获的网络跟踪的确定性评估。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#gaia">GAIA</a></th><td>Gaia2</td><td>全新的异步应用环境，带有写入操作验证。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#swe-bench-pro">SWE-Bench Pro</a></th><td>公开 V2，2026 年 9 月 22 日</td><td>修订后的任务、受限网络访问，以及在干净环境中的评分。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#terminal-bench">Terminal-Bench</a></th><td>4.0.0，2026 年 8 月</td><td>任务和资源变更要求重新运行所有实验。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#osworld">OSWorld</a></th><td>2.1, 2026 年 9 月 16 日</td><td>更长的工作流，以及任务、资产和环境的协同发布。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#tau-bench">τ-bench</a></th><td>τ³-bench；2026 年 7 月评分修复</td><td>知识与语音方向；银行领域分数取决于评分器的修订版本。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#bfcl">BFCL</a></th><td>V4</td><td>网页搜索和记忆功能加入工具调用与多轮类别。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#toolsandbox">ToolSandbox</a></th><td>MM-ToolSandBox，2026 年 7 月</td><td>多模态输入，以及不同的状态/成功指标。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#longmemeval">LongMemEval</a></th><td>清理后的原始数据； V2，2026 年 5 月</td><td>V2 通过准确率和查询延迟评估智能体在整个体验过程中的记忆能力。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#agentdojo">AgentDojo</a></th><td>软件包 v0.1.35；任务修订版 v1.2.2</td><td>实现和任务定义拥有独立的版本号。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#kernelbench">KernelBench</a></th><td>v0.1</td><td>工作负载/数值修复，以及可配置的更广泛正确性测试。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#mle-bench">MLE-bench</a></th><td>原始套件；v2 版本被描述为即将推出</td><td>已知的任务/评分问题以及暂停排行榜提交的情况需要明确处理。</td></tr>
+<tr><th scope="row"><a href="agent-evaluation.html#time-horizons">METR 时间范围</a></th><td>TH1.1 附带 2026 年 3 月修订后的分析</td><td>任务套件和统计层面的变更会影响拟合得到的时间范围。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

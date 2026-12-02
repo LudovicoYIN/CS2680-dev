@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代AI系统「高效LLM模型推理服务基础II：GPU简介」会议阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：高效大语言模型推理服务基础 II：GPU 入门" property="og:title"/>
+<meta content="CS2680 现代AI系统「高效LLM模型推理服务基础II：GPU简介」会议阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：高效大语言模型推理服务基础 II：GPU 入门</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/oct-21.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" data-schedule="https://docs.nvidia.com/cuda/cuda-c-programming-guide/" id="oct-21">
+<h2><span class="reading-date">10 月 21 日</span> 高效大语言模型推理服务基础 II：GPU 入门</h2>
+<p>GPU 性能取决于运算强度、内存流量、启动开销与通信开销。CUDA 编程指南定义了用于衡量这些开销的线程与内存层次结构，而屋顶线模型给出了判断哪一项是性能瓶颈的模型。随后阅读注意力、融合与编译器相关部分，了解改变这些开销的方法，再阅读运行时部分，了解 CUDA 图与 PyTorch 编译如何将内核连接到调度器。最后阅读测量论文，确认 GPU 上的推理时间实际消耗在哪些环节。</p>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">GPU 编程模型</th>
+</tr>
+<tr>
+<td><a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CUDA 编程指南</strong></a><span class="reading-subtitle">CUDA Programming Guide</span></td>
+<td>—</td>
+<td>
+<p><strong>背景。</strong> CUDA 模型是一个层次结构。线程以 warp 为单位运行，warp 组成块，块组成网格，每个层级都配有对应的内存，从寄存器、共享内存一直延伸到 L2 缓存与全局内存。本指南正是 NVIDIA 定义该模型及其使用规则的文档。</p>
+<p><strong>问题。</strong> 其应用编程接口不会告诉你任何操作的实际开销。一次内存加载能否合并、一个块最多可以申请多少共享内存、块大小如何限制驻留在流式多处理器上的 warp 数量，这些规则都不在函数签名中，一旦出错只会表现为无法解释的性能下降。</p>
+<p><strong>核心思路。</strong> 本指南是这些规则的规范性说明，按层次结构的不同层级组织。将其作为参考手册而非通读材料，了解内存层次结构与占用率章节的位置，在需要做决策时再查阅对应部分。</p>
+<p><strong>重要意义。</strong> PyTorch、CUTLASS、cuDNN 与 FlashAttention 中的每一个 CUDA 内核都是参照本文档编写的，Triton 与 CUDA Python 也继承了它的内存模型与启动配置。本次会议后续介绍的注意力内核与编译器隐藏了线程层次结构，但并未消除它；当分块或生成的内核性能不佳时，原因通常都可以在本指南中找到。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">性能模型</th>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/1498765.1498785" rel="noopener noreferrer" target="_blank"><strong class="reading-name">屋顶线模型</strong></a><span class="reading-subtitle">多核架构的可视化性能模型（An Insightful Visual Performance Model for Multicore Architectures）</span></td>
+<td>2009</td>
+<td>
+<p><strong>背景。</strong> 到 2009 年，多核处理器的算术吞吐量已经超过了内存系统能够供给的上限，当时的调优工作都是针对特定机器和特定内核进行的，没有统一的方式来描述性能天花板。</p>
+<p><strong>问题。</strong> 一台机器的峰值 FLOP/s 无法说明单个内核的性能上限。如果不知道内存流量还是算术运算才是约束瓶颈，你可能会花费数周时间优化根本就不是限制因素的部分。</p>
+<p><strong>核心思路。</strong> 将可实现性能绘制成运算强度的函数，运算强度指内核从内存中每移动一字节数据所执行的浮点运算次数。机器存在两个性能上限：带宽斜率与平坦的计算上限，内核落在哪个区域就决定了需要优化的方向。</p>
+<p><strong>重要意义。</strong> 它为课程后续内容提供了统一的度量单位，也是作业 5 中正确的第一步。该领域后续的大多数研究成果本质上都是关于提升两个上限之一，或是让内核沿运算强度轴移动。</p>
+<p><strong>应用情况。</strong> Nsight Compute 与 Intel Advisor 都内置了屋顶线图表作为分析器视图，NERSC 的经验屋顶线工具包可以测量真实机器实际能达到的性能上限。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://horace.io/brrr_intro.html" rel="noopener noreferrer" target="_blank"><strong class="reading-name">让深度学习快到飞起</strong></a><span class="reading-subtitle">从第一性原理出发，让深度学习跑得更快（Making Deep Learning Go Brrrr From First Principles）</span></td>
+<td>2022</td>
+<td>
+<p><strong>背景。</strong> 屋顶线模型将内核的时间划分为算术运算与内存流量两部分。深度学习程序是一个发出数千个小算子的 Python 进程，因此它的时间会消耗在第三个地方：将工作负载提交到 GPU 的过程。</p>
+<p><strong>问题。</strong> 这类代码通常不属于屋顶线模型描述的两种区域中的任何一种。Python 调度与单内核启动开销会导致 GPU 在算子之间处于空闲状态，而任何分块或融合操作都无法消除这部分时间。</p>
+<p><strong>核心思路。</strong> 先进行诊断，从三种而非两种运行区域入手：计算受限、带宽受限与开销受限。每种区域都有对应的测试方法与修复方案，因此在做任何修改之前，先确定你要解决的是哪一类问题。</p>
+<p><strong>重要意义。</strong> 它给出了这类工作负载所需的屋顶线模型形式，并将开销从测量噪声提升为一个有明确定义的独立区域。它还解释了为什么融合与图捕获是两种不同的工具，而非两种独立的加速手段。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">FlashAttention 需要你的关注</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2205.14135" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FlashAttention</strong></a><span class="reading-subtitle">具有 IO 感知能力的快速、内存高效的精确注意力</span></td>
+<td>2022</td>
+<td>
+<p><strong>背景。</strong> 对长度为 N 的序列执行注意力操作会生成一个 N×N 的分数矩阵，对其执行 softmax 后再与值矩阵相乘。标准实现会将该矩阵写入高带宽内存（HBM），并在后续每一步操作中重新读取它。</p>
+<p><strong>问题。</strong> 该矩阵的大小随序列长度呈二次方增长，运行时的瓶颈是高带宽内存的流量而非算术运算。内存也限制了可用于训练的序列长度，因此上下文限制并非来自模型本身，而是来自实现选择。</p>
+<p><strong>核心思路。</strong> 将计算分块，让查询块与键块在静态随机存取存储器（SRAM）中完成运算，使用运行归一化器累加 softmax 结果，完全不将 N×N 的分数矩阵写入高带宽内存。输出是精确的注意力结果，而非近似值。</p>
+<p><strong>研究发现。</strong> 与论文中的基线相比，FlashAttention 在 BERT-large 上比 MLPerf 1.1 记录的墙钟速度快 15%，在序列长度为 1000 的 GPT-2 上实现 3 倍加速，在序列长度 1000-4000 的 Long Range Arena 任务上实现 2.4 倍加速。其块稀疏扩展在序列长度 64000 的 Path-256 任务上达到 63.1% 的准确率。</p>
+<p><strong>重要意义。</strong> 它是本课程中最清晰的演示，证明预算的瓶颈是 IO 而非 FLOP。一套算术运算完全相同、输出完全一致的算法之所以运行更快，是因为它移动的数据量更少，这一经验教训被本节后续的所有内核所沿用。</p>
+<p><strong>应用情况。</strong> PyTorch 的 scaled_dot_product_attention 会调度到 FlashAttention 内核，vLLM、SGLang、TensorRT-LLM 与 Hugging Face Transformers 都会调用该内核；xformers 与 FlashInfer 提供了其变体实现。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2307.08691" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FlashAttention-2</strong></a><span class="reading-subtitle">通过更好的并行性和工作分区实现更快的注意力</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong> FlashAttention 已经避免了将分数矩阵写入高带宽内存，因此剩余的优化空间在内核内部：如何将工作负载分配到线程块与 warp，以及如何减少不在张量核心上运行的算术运算量。</p>
+<p><strong>问题。</strong> 原始内核仅在批次与注意力头维度上做并行化，当批次较小而序列较长时，流式多处理器会处于空闲状态。同时它在通用计算单元上执行重缩放操作，其单操作吞吐量远低于张量核心。</p>
+<p><strong>核心思路。</strong> 优化工作负载划分，减少非矩阵乘法的浮点运算次数。同时在序列维度上做并行化，将每个分块的工作分配到多个 warp，使它们不再需要通过共享内存交换部分结果，并延迟 softmax 的除法操作，从而减少每个分块的重缩放操作次数。</p>
+<p><strong>研究结果。</strong>在 A100 上，FlashAttention-2 的运行速度约为 FlashAttention 的 2 倍，达到理论峰值吞吐量的 50-73%。端到端 GPT 风格训练在单块 A100 上可达 225 TFLOP/s，模型浮点运算利用率为 72%。</p>
+<p><strong>重要意义。</strong>它表明消除内存瓶颈仅仅是第一步。一旦 IO 问题得到解决，剩余的性能提升就来自工作的放置位置：跨块、跨线程束，以及选择哪个功能单元。这正是本节后续内容使用的核心表述框架。</p>
+<p><strong>采用情况。</strong>PyTorch 的 scaled_dot_product_attention、Hugging Face Transformers 的 flash_attention_2 实现、Megatron-LM、DeepSpeed 以及 vLLM 的预填充模块都集成了 FlashAttention-2。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.08608" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FlashAttention-3</strong></a><span class="reading-subtitle">基于异步与低精度的快速精准注意力</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong>Hopper 架构改变了早期内核所基于的执行模型。它新增了用于异步拷贝的张量内存加速器、可异步发射的线程组级矩阵乘法指令，以及 FP8 张量核心。</p>
+<p><strong>问题。</strong>为同步加载和单线程束矩阵乘法编写的内核无法让这些硬件单元保持忙碌，因为拷贝、矩阵乘法和 softmax 会按顺序执行，而硬件本可以让它们同时运行。FP8 带来了第二个难题：注意力计算中的指数运算和离群值无法通过简单的量化操作保留精度。</p>
+<p><strong>核心思路。</strong>针对全新的内存与执行模型重写同一算法。线程束被专门划分为负责发射异步拷贝的生产者和执行矩阵乘法的消费者；一个瓦片的 softmax 计算与下一个瓦片的矩阵乘法相互重叠；同时通过块量化和非相干处理应用 FP8，保证精度不受损。</p>
+<p><strong>研究结果。</strong>在 H100 上，FP16 内核的速度比 FlashAttention-2 快 1.5-2.0 倍，达到 740 TFLOP/s，利用率为 75%。FP8 路径的性能接近 1.2 PFLOP/s，数值误差比论文中的基线 FP8 注意力低 2.6 倍。</p>
+<p><strong>重要意义。</strong>这是一个典型案例，展示了硬件代际更迭给内核开发者带来的成本。数学原理没有改变，代码却必须修改，因为关键单元已经变为异步执行。每一代新架构都会带来这类开发成本，Blackwell 架构对应的情况可以参考 FlashAttention-4。</p>
+<p><strong>采用情况。</strong>vLLM 为其 Hopper 注意力后端构建并安装了专用的 FlashAttention-3 组件。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.05451" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FlashAttention-4</strong></a><span class="reading-subtitle">面向非对称硬件缩放的算法与内核流水线协同设计</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong>FlashAttention-3 是为 Hopper 调优的，该架构下张量核心吞吐量、SRAM 带宽和指数计算单元之间保持着特定的平衡关系。Blackwell 打破了这一平衡：张量核心吞吐量大幅提升，另外两个单元的性能却没有增长。</p>
+<p><strong>问题。</strong>当一个单元变快而相邻单元没有同步提升时，瓶颈就会转移。注意力的 softmax 需要计算指数，还要求瓦片驻留在 SRAM 中，因此为 Hopper 平衡设计的流水线在 Blackwell 上会把大量时间花在等待那些没有完成性能缩放的单元上。</p>
+<p><strong>核心思路。</strong>针对新的性能比例协同设计算法和内核流水线，而不是直接移植 Hopper 的调度方案。副标题点明了两个设计方向，核心在于二者必须同步调整：为一组单元吞吐量平衡设计的流水线，在另一组不同的吞吐量比例下就不再适用。</p>
+<p><strong>研究结果。</strong>在搭载 BF16 的 B200 上，FlashAttention-4 达到 1613 TFLOP/s，利用率为 71%，比 cuDNN 9.13 最高快 1.3 倍，比 Triton 快 2.7 倍。它的 CuTe-DSL 实现的编译速度比公开的 C++ 模板路径快 20-30 倍。</p>
+<p><strong>重要意义。</strong>这是关于硬件非对称缩放时如何重新设计内核的具体经验。厂商宣传的峰值 FLOP/s 在这里是最没有实际参考价值的指标；真正驱动重写工作的，是那些没能跟上峰值性能增长的单元。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://iaroslavelistratov.github.io/b200-attention" rel="noopener noreferrer" target="_blank"><strong class="reading-name">B200 注意力内核</strong></a><span class="reading-subtitle">60 张图从零实现接近 SOTA 的 B200 注意力内核（Iaroslav Elistratov）</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong>FlashAttention 系列论文报告了最终内核所能达到的性能，而 FlashAttention-4 提到的非对称缩放正是其 Blackwell 调度方案与 Hopper 方案不同的原因。在 B200 上，张量核心性能大致翻倍，但指数计算单元的性能没有提升，因此尽管 softmax 的浮点运算量少得多，它消耗的周期数却和矩阵乘法大致相当。</p>
+<p><strong>问题。</strong>一篇报告协同设计内核单个性能数字的论文，不会说明其中哪些选择真正带来了加速；而且在该硬件上，现有的分步讲解内容都针对矩阵乘法，而非注意力计算。想要编写这类内核，或者想要判断在新形状下应该尝试哪种优化的读者，找不到一份按顺序说明每项优化实际价值的资料。</p>
+<p><strong>核心思路。</strong>逐个添加优化来构建内核，每一步都进行测量。实现 14 个版本的稠密非因果 BF16 内核，头维度为 128，每个版本都只在前一个版本的基础上做一处修改，从朴素基线开始，沿用相同的瓦片分解方式，逐步达到接近参考实现的性能。过程中在首次需要的位置引入 Blackwell 相关机制：tcgen05 张量核心指令、存储其累加值的张量内存、交错的共享内存布局、由屏障驱动的异步拷贝、线程束专门化，以及让 softmax 与矩阵乘法重叠的加载和计算流水线。</p>
+<p><strong>研究结果。</strong>在 FlashAttention-4 论文使用的 4000、8000 和 16000 词元形状下，每个版本的性能都以同一块 B200 上标准 FlashAttention-4 的性能为基准进行评分，整个优化阶梯从基线的 14.2% 提升到最终的 94.4%。带来大幅性能提升的步骤包括：共享内存交错（15% 到 26%）、每个块处理第二个查询瓦片且复用相同的键和值加载（27% 到 41%）、加载流水线（49%）、计算流水线（58%），以及直接针对指数单元优化的两个步骤：调用硬件指令而非包装函数（64%）、用三个链式融合乘加指令模拟四分之一的指数运算以减轻该单元的压力（70%）。有两个步骤——将概率瓦片移入张量内存和第一次线程束专门化——单独来看几乎没有带来性能提升，但它们被保留了下来，因为后续步骤依赖它们。</p>
+<p><strong>重要意义。</strong>这是指令粒度层面的屋顶线模型经验，绑定资源并非硬件主打宣传的部分：未能完成性能缩放的专用单元决定了运行时间，14 个优化步骤中有 6 个都是为了掩盖该单元的瓶颈。它还表明优化阶梯无法分解为相互独立的收益，因为单独测量时毫无价值的步骤，恰恰是后续步骤得以实现的前提。对于本课程中任何编写内核的人来说，这是最接近完整实操示例的参考资料，包含了在同一 GPU 上对照固定参考基准评估每一次尝试的严谨方法。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">推理引擎中的注意力内核</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2501.01005" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FlashInfer</strong></a><span class="reading-subtitle">面向大语言模型推理部署的高效可定制注意力引擎</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>推理引擎永远不会给注意力模块传入规整的批处理数据。请求到达时长度各不相同，会共享前缀，可能被抢占，它们的 KV 缓存以页为单位分散存放在 HBM 中。每个引擎都开发了自己的注意力内核，以匹配自身的数据布局。</p>
+<p><strong>问题。</strong>内核开发和调度工作过去是分开解决的，二者都存在缺陷。为一种 KV 布局编写的内核无法直接迁移；分组查询注意力、滑动窗口和自定义掩码等变体都会导致代码分支；而不规则的批处理形状会破坏固定瓦片分配方案所假设的负载均衡。</p>
+<p><strong>核心思路。</strong>为内核层提供统一接口。将所有页式或共享前缀的 KV 布局都表示为块稀疏形式；通过即时编译从模板生成每种注意力变体，而非手动编写；使用负载均衡器分配瓦片，它可以适配不同的序列长度，同时保持与 CUDA 图的兼容性。</p>
+<p><strong>研究结果。</strong>在论文的部署基准测试中，与其他编译器后端相比，FlashInfer 将词元间延迟降低了 29-69%。它将长上下文推理的延迟降低了 28-30%，并将并行生成部署的速度提升了 13-17%。</p>
+<p><strong>重要意义。</strong>这是内核层与调度层的交汇点。经验教训是，在规整批处理上测得的峰值内核吞吐量并不是部署场景下的正确目标；你真正能保留的吞吐量，是在不规则批处理和页式缓存下依然能够维持的吞吐量。</p>
+<p><strong>采用情况。</strong>FlashInfer 是 SGLang 的默认注意力后端，同时也是 vLLM 和 MLC-LLM 支持的后端。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.15464" rel="noopener noreferrer" target="_blank"><strong class="reading-name">不规则页式注意力</strong></a><span class="reading-subtitle">面向 TPU 的高性能灵活大语言模型推理内核</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong>页式注意力将 KV 缓存保存在固定大小的块中，通过块表进行访问，因此包含不同长度请求的批处理会读取一组不规则的块，而非单个稠密张量。实现该功能的内核此前都是 CUDA 代码。</p>
+<p><strong>问题。</strong>TPU 没有线程束，内存系统也不同，因此 CUDA 内核无法逐行移植。这就引出了一个问题：页式注意力内核中哪些部分是通用算法，哪些部分是 CUDA 特有的经验性实现细节？</p>
+<p><strong>核心思路。</strong>为 TPU 原生实现页式注意力：保留相同的块表 KV 布局，采用不规则批处理，让不同长度的序列在同一个内核中完成服务，而不是填充到相同长度，同时选择适配 TPU 内存系统的分块策略。</p>
+<p><strong>研究结果。</strong>在 TPU7x 上运行 Llama 3 8B 模型时，该内核在解码阶段的内存带宽利用率最高可达 86%，在预填充阶段的模型浮点运算利用率可达 73%。</p>
+<p><strong>重要意义。</strong>这是将算法与其实现分离的典型推动案例。如果页式注意力在迁移到没有线程束的硬件后依然可以正常工作，那么块表和逐瓦片遍历就是可移植的核心内容，其余部分只是针对特定厂商硬件的调优。</p>
+<p><strong>采用情况。</strong>vLLM 的 TPU 后端运行着一个采用该设计的不规则页式注意力内核，使用 Pallas 编写，采用与 GPU 后端相同的块表 KV 布局。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">内核融合</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.06858" rel="noopener noreferrer" target="_blank"><strong class="reading-name">FLUX</strong></a><span class="reading-subtitle">FLUX：通过内核融合在 GPU 上实现快速基于软件的通信重叠</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> 张量并行将层拆分到多台设备上，以容纳单设备放不下的权重，每个拆分后的层都以一次集合通信收尾，该操作会重组部分结果。§7.20 统计得出，参考模型的每轮解码迭代中共有 64 次这类集合通信。</p>
+<p><strong>问题。</strong> 这些集合通信位于依赖路径上，因为下一层必须等当前层的结果合并完成才能启动。解码阶段的消息体积很小，因此其开销体现为延迟而非带宽，且即便单设备的计算量下降，该延迟也不会随并行度提升而降低。</p>
+<p><strong>核心思路。</strong> 将通信和计算拆分为比层细得多的粒度，再把这些细粒度片段融合进单个内核，这样在其他瓦片仍在计算时，某个瓦片的数据就可以开始传输。重叠成为内核本身的属性，而非运行时在其外围调度的机制。</p>
+<p><strong>研究结果。</strong> 该论文报告称，融合内核内部最多可隐藏 96% 的通信开销，在 8 张 GPU 上相比 vLLM 实现了 1.66 倍的预填充加速和 1.30 倍的解码加速，在 128 张 GPU 上训练时相比 Megatron-LM 实现了 1.24 倍加速。</p>
+<p><strong>重要意义。</strong> 它是 §7.20 第三条推论的具体体现：推理引擎可以在依赖关系允许的情况下，将层的集合通信与算术运算重叠执行，同时也点明了对应的代价。这种重叠必须内置到内核中，因此它是随融合操作一同生效的特性，而非你可以手动开启的某个设置。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">编译器与巨内核</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1802.04799" rel="noopener noreferrer" target="_blank"><strong class="reading-name">TVM</strong></a><span class="reading-subtitle">一款面向深度学习的端到端自动优化编译器</span></td>
+<td>2018</td>
+<td>
+<p><strong>背景。</strong> 2018 年的框架通过将模型的算子调度到 cuDNN 等厂商内核库来运行模型。因此模型只有在厂商为其所用算子编写并调优过内核的硬件上才能快速运行。</p>
+<p><strong>问题。</strong> 每出现一个新算子、新融合方式或新加速器，就需要另一个手写内核，算子与硬件的配对数量会以乘积形式增长。仅靠图级编译器无法解决这个问题，因为性能的高低由算子内部决定。</p>
+<p><strong>核心思路。</strong> 将张量算子的计算逻辑与其执行方式分离。计算表达式只需编写一次；调度则指定瓦片划分、循环顺序、向量化和内存放置，随后即可从计算表达式与调度的配对中为每个目标生成代码。通过搜索调度替代手动调优。</p>
+<p><strong>研究结果。</strong> 在低功耗 CPU、移动 GPU、服务器 GPU 和 FPGA 加速器上，生成的实现性能均可与该论文中最先进的手动调优库相媲美。该结果实现了跨不同目标硬件的性能可移植性，而非仅在单台设备上取得优势。</p>
+<p><strong>重要意义。</strong> 计算与调度的分离是后续包括 Triton 和 TileLang 在内的内核语言的核心组织思想，它明确了决定内核性能的层级。这也引出了下一篇阅读材料要解决的自动调优问题。</p>
+<p><strong>采用情况。</strong> Apache TVM 作为一套完整的编译器栈发布：MLC-LLM 基于 TVM Unity 构建其端侧大语言模型运行时，AWS SageMaker Neo 则使用它编译客户的模型。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.05751" rel="noopener noreferrer" target="_blank"><strong class="reading-name">Mirage</strong></a><span class="reading-subtitle">面向张量程序的多级超级优化器</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> GPU 张量程序同时存在三个层级：设备上启动的内核、内核内的线程块、块内的线程。编译器通常一次只优化一个层级，并将算子图视为给定的固定输入。</p>
+<p><strong>问题。</strong> 最优实现有时需要同时修改全部三个层级，例如用采用不同瓦片划分的等价算子序列替换原有算子序列。仅重写单个层级的优化遍无法得到这类程序，因为性能收益只有在所有层级都修改后才会显现。</p>
+<p><strong>核心思路。</strong> 直接搜索最优程序，而非仅优化给定的现有程序。候选实现会在内核、线程块和线程三个层级上联合生成，每个候选实现都要先经过与原程序的等价性检查，才会被接受。</p>
+<p><strong>研究结果。</strong> 在该论文中经过深度优化的深度神经网络工作负载上，Mirage 相比现有编译器和库实现最高可将性能提升 3.3 倍。</p>
+<p><strong>重要意义。</strong> 它展示了当每个算子的内核都经过单独调优后，性能提升空间仍隐藏在何处——即算子之间的边界处。优化的基本单位从单个算子变为模型中的一段区域，这正是下一篇阅读材料将推向结论的前提。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.22219" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MPK</strong></a><span class="reading-subtitle">面向张量程序巨内核化的编译器与运行时</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 模型通常以一系列内核启动的方式运行，每个算子至少对应一次启动，启动之间存在设备级同步。在解码阶段的小批量场景下，每个内核的运行时间很短，因此启动和同步时间在单步耗时中占比很高。</p>
+<p><strong>问题。</strong> 启动边界阻碍了两种可隐藏该开销的机制：算子无法在前驱算子完成前就对已就绪的瓦片开始执行，集合通信也无法在计算内核占用设备时推进。为单个模型手动编写巨内核是可行的，但为每个模型都这么做则不现实。</p>
+<p><strong>核心思路。</strong> 将整个多 GPU 模型编译为一个持久化巨内核，其内部的内核调度器从任务图中调度 SM 级任务。算子间的启动边界完全消失，这使得跨算子流水线、计算与通信重叠都可以在单个内核内部表达。</p>
+<p><strong>研究结果。</strong> 在该论文的多 GPU 推理工作负载上，MPK 相比每算子一个内核的模型推理服务系统，最高可实现 1.7 倍的端到端推理加速。</p>
+<p><strong>重要意义。</strong> 它将调度逻辑从 CUDA 运行时移入内核内部，同时也点明了代价：运行时必须将 SM 划分为工作单元和调度器，并根据物理 SM 总数调整任务图的大小，因此编译出的产物与构建它的 GPU 强绑定。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">调度器与内核之间的运行时层</th>
+</tr>
+<tr>
+<td><a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#cuda-graphs" rel="noopener noreferrer" target="_blank"><strong class="reading-name">CUDA 图</strong></a><span class="reading-subtitle">CUDA C++ 编程指南：图章节</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong> 任务一次一个启动地提交到 GPU，无论序列是否重复，每次启动都会产生主机侧开销。解码步骤在生成每个词元时都会发出几乎完全相同的内核序列。</p>
+<p><strong>问题。</strong> 重复已知序列仍然需要花费开销来描述它。常规的启动 API 无法告知驱动程序本轮迭代的工作与上一轮形状完全相同，因此每一步都要重新构建并重新提交描述信息。在耗时仅几毫秒的解码步骤中，主机反而可能成为 GPU 等待的瓶颈。</p>
+<p><strong>核心思路。</strong> 将任务的定义与执行分离。图只需记录一次操作序列及其依赖关系，可以通过捕获流或直接构建节点的方式完成，之后实例化的图就可以作为单次提交启动。</p>
+<p><strong>重要意义。</strong> 重放需要预先记录的固定形状，因此推理引擎会为固定的批量大小列表捕获图，并将实际输入填充到最近的匹配值。形状不可变性是一项 API 约束；而避免指针更新是实现层面的选择。</p>
+<p><strong>采用情况。</strong> vLLM、SGLang 和 TensorRT-LLM 都会针对一组固定的批量大小捕获解码图，这就是它们的配置会暴露捕获列表和最大捕获批量的原因。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3620665.3640366" rel="noopener noreferrer" target="_blank"><strong class="reading-name">PyTorch 2</strong></a><span class="reading-subtitle">PyTorch 2：通过动态 Python 字节码转换与图编译实现更快的机器学习</span></td>
+<td>2024</td>
+<td>
+<p><strong>背景。</strong> PyTorch 一次执行一个张量操作，在程序运行时从 Python 逐个调度这些操作。这是该框架易于调试的原因，也导致每个操作都成为主机必须单独发出的独立启动。</p>
+<p><strong>问题。</strong> 在不放弃即刻执行语义的前提下捕获全图表示，此前的尝试均以失败告终。记录单次执行的追踪器会专门适配它恰好观察到的情况，而 Python 中依赖数据的控制流、可变修改和副作用意味着，在下一个输入上，记录的程序可能在用户毫无察觉的情况下出错。</p>
+<p><strong>核心思路。</strong> 在 CPython 字节码运行前拦截它，将张量操作提取为图，并附加守卫条件，精确说明图所依赖的观察状态的属性。守卫失败时会重新追踪或回退到 Python 执行，因此正确性永远不会依赖于单条追踪路径的全局有效性。随后后端会降低图的层级，为 GPU 生成 Triton 代码。</p>
+<p><strong>研究结果。</strong> 在 NVIDIA A100 上的 180 多个真实世界模型中，TorchInductor 相比即刻执行的 PyTorch，推理的几何平均加速为 2.27 倍，训练的几何平均加速为 1.41 倍。这些是广泛的框架基准测试，而非对持续批处理推理服务引擎的测量结果。</p>
+<p><strong>重要意义。</strong> 守卫条件决定了部署的模型重新编译的频率。当批量大小或序列长度变化时，推理服务引擎会遇到新的形状，因此守卫集合决定了编译是在启动时一次性完成，还是在负载运行期间反复触发。该评估使用的是开源基准套件，而非实际部署的工作负载。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">测量分析</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.01644" rel="noopener noreferrer" target="_blank"><strong class="reading-name">大语言模型推理特性分析</strong></a><span class="reading-subtitle">GPU 上大语言模型推理的系统性特性分析</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong> 本课程提出的屋顶线模型论点基于一个关于时间去向的论断：预填充是计算绑定的，而解码是内存带宽绑定的。该论断通常是从第一性原理推导得出，而非在特定型号的机器上实际测量得到。</p>
+<p><strong>问题。</strong> 阶段标签无法告诉你该阶段实际在做什么。解码阶段的时间可能消耗在内核组合、发射停顿或分散内存访问上，而这些因素中哪一个占主导，决定了给定的优化是否能起到任何作用。</p>
+<p><strong>核心思路。</strong> 将推理拆分为预填充和解码两个阶段，在 A100 服务器和 Jetson Orin 边缘设备上进行测量，将每个阶段的开销追溯到内核组合、屋顶线边界、发射停顿和内存访问模式。</p>
+<p><strong>研究结果。</strong> 在 A100 上，两个阶段都有 70-80% 的周期处于停顿状态，但原因各不相同。张量并行将预填充时间从 1.24 秒缩短到 0.66 秒，但由于通信和同步开销，它反而增加了解码延迟。</p>
+<p><strong>为什么这很重要。</strong> 它为本课程后续提出的屋顶线模型相关论断提供了实证基础，而两款差异极大的设备也能帮你区分哪些结论适用于所有Transformer，哪些结论仅针对某一类特定的内存系统。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="note-nav">
+<a href="oct-19.html">← 高效LLM模型推理服务基础I：LLM简介</a> <a href="nov-04.html">高效LLM模型推理服务基础III：批处理、内存分页与并行 →</a>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>
