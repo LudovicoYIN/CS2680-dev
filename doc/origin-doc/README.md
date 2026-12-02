@@ -19,4 +19,4 @@
 - [作业说明和官网提供的起始代码](assignments/)
 - [期末项目](project.html)
 
-将仓库克隆到本地后，用浏览器打开 `origin-doc/index.html` 可浏览离线页面。外站论文和视频保留原链接。原件来源见[哈佛 CS2680 官网](https://cs2680.seas.harvard.edu/)。
+将仓库克隆到本地后，用浏览器打开 `doc/origin-doc/index.html` 可浏览离线页面。外站论文和视频保留原链接。原件来源见[哈佛 CS2680 官网](https://cs2680.seas.harvard.edu/)。
