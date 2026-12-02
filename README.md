@@ -2,6 +2,7 @@
 
 哈佛大学 CS2680「智能体与系统优化」（2026 年秋季）的简体中文资料。
 
+- [按讲次和作业浏览课程资料](coursework/README.md)
 - [中文课程首页与课表](doc/zh-doc/index.html) · [阅读材料汇总](doc/zh-doc/readings.html)
 - [作业与起始代码指南](doc/zh-doc/assignments/index.html) · [期末项目](doc/zh-doc/project.html)
 - [计算环境](doc/zh-doc/computing/index.html) · [课程政策与常见问题](doc/zh-doc/policy.html)
