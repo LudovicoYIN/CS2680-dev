@@ -12405,8 +12405,8 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="78.03" y="316.97" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">GPU 空闲</text>
 <text class="translation" x="78.03" y="345.10" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">CPU 启动开销或</text>
 <text class="translation" x="78.03" y="366.73" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">数据加载</text>
-<text class="translation" x="78.03" y="398.46" fill="#a51c30" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">接着看 Nsight Systems</text>
-<text class="translation" x="78.03" y="420.11" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">时间轴，或试 CUDA Graphs</text>
+<text class="translation" x="78.03" y="398.46" fill="#a51c30" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">接着用 Nsight Systems</text>
+<text class="translation" x="78.03" y="420.11" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">查看时间轴，或试<tspan x="78.03" dy="21.62">CUDA Graphs。</tspan></text>
 <text class="translation" x="332.17" y="293.19" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">线程块</text>
 <text class="translation" x="332.17" y="316.97" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">太少</text>
 <text class="translation" x="332.17" y="345.10" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">工作量无法</text>
@@ -13667,8 +13667,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="289.14" y="446.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">Split-KV、CUDA Graphs、</text>
 <text class="translation" x="289.14" y="464.90" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">PDL、巨型内核</text>
 <text class="translation" x="500.25" y="176.85" fill="#0e2841" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">3  不同 GPU 之间</text>
-<text class="translation" x="500.25" y="340.54" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">GPU 等待彼此的</text>
-<text class="translation" x="500.25" y="360.00" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">数据。</text>
+<text class="translation" x="500.25" y="340.54" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">GPU 等待彼此的数据。</text>
 <text class="translation" x="500.25" y="426.66" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">融合式集合通信、</text>
 <text class="translation" x="500.25" y="446.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">MoE 全互换与计算重叠</text>
 <text class="translation" x="726.38" y="176.85" fill="#0e2841" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">编写内核</text>
@@ -13676,8 +13675,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="848.69" y="249.07" fill="#000000" font-size="15.15" text-anchor="middle" xml:space="preserve">测试</text>
 <text class="translation" x="726.38" y="319.63" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">耗费工程时间</text>
 <text class="translation" x="726.38" y="340.54" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">每代新 GPU 都需要</text>
-<text class="translation" x="726.38" y="360.00" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">重新手工调优</text>
-<text class="translation" x="726.38" y="378.74" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">内核。</text>
+<text class="translation" x="726.38" y="360.00" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">重新手工调优内核。</text>
 <text class="translation" x="726.38" y="426.66" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">用智能体编写</text>
 <text class="translation" x="726.38" y="446.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">和测试内核</text>
 <text class="translation" x="78.03" y="319.63" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">耗时在哪里</text>
@@ -15869,7 +15867,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="290.14" y="344.38" fill="#000000" font-size="15.15" text-anchor="start" xml:space="preserve">沿序列拆分工作，</text>
 <text class="translation" x="290.14" y="362.41" fill="#000000" font-size="15.15" text-anchor="start" xml:space="preserve">减少重新缩放次数。</text>
 <text class="translation" x="290.14" y="402.31" fill="#000000" font-size="15.15" text-anchor="start" font-weight="700" xml:space="preserve">约为 FA1 的两倍，</text>
-<text class="translation" x="290.14" y="420.33" fill="#000000" font-size="15.15" text-anchor="start" font-weight="700" xml:space="preserve">最高约达 A100 峰值 70%。</text>
+<text class="translation" x="290.14" y="420.33" fill="#000000" font-size="15.15" text-anchor="start" font-weight="700" xml:space="preserve">达 A100 峰值约 70%。</text>
 <text class="translation" x="504.25" y="244.23" fill="#000000" font-size="15.15" text-anchor="start" xml:space="preserve">线程束加载数据、</text>
 <text class="translation" x="504.25" y="262.25" fill="#000000" font-size="15.15" text-anchor="start" xml:space="preserve">计算 softmax 时，</text>
 <text class="translation" x="504.25" y="280.28" fill="#000000" font-size="15.15" text-anchor="start" xml:space="preserve">Tensor Core 在等待。</text>
@@ -18343,8 +18341,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="80.04" y="224.76" fill="#ffffff" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">几十个小内核。</text>
 <text class="translation" x="80.04" y="252.15" fill="#ffffff" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">每次启动消耗 CPU 与</text>
 <text class="translation" x="80.04" y="273.80" fill="#ffffff" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">驱动程序几微秒，导致</text>
-<text class="translation" x="80.04" y="295.42" fill="#ffffff" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">GPU 在相邻内核之间</text>
-<text class="translation" x="80.04" y="317.05" fill="#ffffff" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">空等。</text>
+<text class="translation" x="80.04" y="295.42" fill="#ffffff" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">GPU 在相邻内核之间空等。</text>
 <text class="translation" x="338.18" y="190.82" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">常规流：每个内核都由 CPU 启动一次</text>
 <text class="translation" x="338.18" y="280.97" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">CUDA Graph：一次调用重放全部内核</text>
 <text class="translation" x="422.79" y="307.04" fill="#000000" font-size="13.70" text-anchor="start" xml:space="preserve">启动计算图</text>
@@ -22110,7 +22107,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="80.04" y="203.29" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">每代 GPU 的新特性（TMA、</text>
 <text class="translation" x="80.04" y="224.91" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">TMEM、FP4）和每种注意力</text>
 <text class="translation" x="80.04" y="246.54" fill="#ffffff" font-size="18.05" text-anchor="start" xml:space="preserve">变体都需要新的</text>
-<text class="translation" x="80.04" y="268.19" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">手工调优内核，而能做这件事的</text>
+<text class="translation" x="80.04" y="268.19" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">手工调优内核，能做到的</text>
 <text class="translation" x="80.04" y="289.81" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">工程师不多。</text>
 <text class="translation" x="80.04" y="317.22" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">生成的内核可能靠通过</text>
 <text class="translation" x="80.04" y="338.85" fill="#ffffff" font-size="18.02" text-anchor="start" xml:space="preserve">较弱的测试或钻框架的空子，</text>
