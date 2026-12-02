@@ -19850,8 +19850,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="252.12" y="187.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">token 级起草器接受率较低。小模型的下一 token 预测较弱，Medusa 的</text>
 <text class="translation" x="252.12" y="208.90" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">多个头也看不到彼此的猜测。</text>
 <text class="translation" x="252.12" y="288.62" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">倒数第二层的特征比 token 更有规律，更易外推。但采样结果会影响后续</text>
-<text class="translation" x="252.12" y="310.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">特征，起草器必须知道采到的 token，才能确定后续文本</text>
-<text class="translation" x="252.12" y="331.87" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">走向。</text>
+<text class="translation" x="252.12" y="310.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">特征，起草器必须知道采到的 token，才能确定后续文本的走向。</text>
 <text class="translation" x="252.12" y="411.62" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">预测目标模型的下一特征，并把采样的 token 告知起草器，</text>
 <text class="translation" x="252.12" y="433.24" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">让它知道文本实际走向。</text>
 <text class="translation" x="128.06" y="199.04" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">问题</text>
@@ -47011,9 +47010,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="252.12" y="208.90" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">验证最终被拒的候选会占用其他请求需要的算力。</text>
 <text class="translation" x="252.12" y="299.42" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">最优 k 随批大小和接受率逐步变化。可以预测接受长度</text>
 <text class="translation" x="252.12" y="321.07" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">和组批后的单步耗时。</text>
-<text class="translation" x="252.12" y="400.79" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">有效吞吐量 = 生成的 token 数 ÷ 单步耗时。用接受历史预测各请求的</text>
-<text class="translation" x="252.12" y="422.42" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">接受长度，用线性模型预测单步耗时，为各请求选择让有效吞吐量</text>
-<text class="translation" x="252.12" y="444.07" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">最大的 k。</text>
+<text class="translation" x="252.12" y="400.79" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">有效吞吐量 = 生成的 token 数 ÷ 单步耗时。<tspan x="252.12" dy="21.63">根据历史接受情况预测各请求的接受长度，再用线性模型预测单步耗时。</tspan><tspan x="252.12" dy="21.63">为每个请求选择使有效吞吐量最大的 k。</tspan></text>
 <text class="translation" x="128.06" y="199.04" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">问题</text>
 <text class="translation" x="128.06" y="311.21" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">动机</text>
 <text class="translation" x="128.06" y="423.38" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">关键思路</text>
