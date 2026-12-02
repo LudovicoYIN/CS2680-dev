@@ -6430,8 +6430,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">陷阱 4：比较不公平</text>
 <text class="translation" x="66.04" y="471.45" fill="#a51c30" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">做法：在相同硬件上分别调优每条基线，再单独关闭每项优化，量出</text>
 <text class="translation" x="66.04" y="495.26" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">各自带来的收益。</text>
-<text class="translation" x="86.05" y="175.56" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">资源或调优程度</text>
-<text class="translation" x="86.05" y="198.62" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">不同</text>
+<text class="translation" x="86.05" y="175.56" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">资源或调优程度不同</text>
 <text class="translation" x="86.05" y="233.95" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">我们的方案：8 张 GPU</text>
 <text class="translation" x="86.05" y="300.04" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">基线：4 张 GPU</text>
 <text class="translation" x="86.05" y="397.42" fill="#a51c30" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">GPU 数量翻倍就可能</text>
@@ -17875,15 +17874,14 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="347.31" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">样本 3</text>
 <text class="translation" x="284.05" y="347.31" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">提示 KV，副本 3</text>
 <text class="translation" x="483.09" y="347.31" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">输出 3</text>
-<text class="translation" x="610.31" y="178.83" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">并行采样：同一提示生成 n 条回复，</text>
+<text class="translation" x="610.31" y="178.83" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">并行采样：同一提示生成 n 条回复</text>
 <text class="translation" x="610.31" y="200.48" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">提示也会复制 n 遍。</text>
 <text class="translation" x="610.31" y="232.21" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">束搜索：各条路径共享提示，</text>
 <text class="translation" x="610.31" y="253.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">还有每步都可能变化的前缀，</text>
 <text class="translation" x="610.31" y="275.46" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">每次分叉都要复制整个</text>
 <text class="translation" x="610.31" y="297.11" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">连续内存块。</text>
 <text class="translation" x="610.31" y="328.84" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享系统提示：每个用户请求</text>
-<text class="translation" x="610.31" y="350.47" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">都重复发送同一份</text>
-<text class="translation" x="610.31" y="372.12" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">指令。</text>
+<text class="translation" x="610.31" y="350.47" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">都重复发送同一份指令。</text>
 </svg>
 </section>
 <section hidden>
@@ -33264,8 +33262,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="88.04" y="349.10" fill="#000000" font-size="22.37" text-anchor="start" font-weight="700" xml:space="preserve">流水线并行和序列并行</text>
 <text class="translation" x="88.04" y="375.79" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">增加容量</text>
 <text class="translation" x="88.04" y="402.48" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">流水线可以低流量跨节点，但会引入</text>
-<text class="translation" x="88.04" y="424.10" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">气泡。序列并行切分很长的</text>
-<text class="translation" x="88.04" y="445.73" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">提示。</text>
+<text class="translation" x="88.04" y="424.10" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">气泡。序列并行切分很长的提示。</text>
 <text class="translation" x="509.26" y="349.10" fill="#000000" font-size="22.37" text-anchor="start" font-weight="700" xml:space="preserve">专家并行用于</text>
 <text class="translation" x="509.26" y="375.79" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">MoE 模型</text>
 <text class="translation" x="509.26" y="402.48" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">专家分布到不同 GPU，代价是全互换</text>

@@ -3225,7 +3225,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 <text class="translation" x="73.24" y="104.20" fill="#000000" font-size="40.37" text-anchor="start" data-fit="852" xml:space="preserve">拒绝采样保证低成本猜测的精确性</text>
 <text class="translation" x="86.05" y="166.99" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">示例：p(x) = 3x²，x ∈ [0, 1]</text>
-<text class="translation" x="86.05" y="192.94" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">从 [0, 1] 均匀采样 X 和 U。若 U ≤ X²，就保留 X。</text>
+<text class="translation" x="86.05" y="192.94" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">从 [0, 1] 均匀采样 X、U。若 U ≤ X²，保留 X。</text>
 <text class="translation" x="130.99" y="464.90" fill="#a51c30" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">保留 4%</text>
 <text class="translation" x="235.30" y="464.90" fill="#a51c30" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">保留 64%</text>
 <text class="translation" x="108.05" y="229.11" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">保留：U ≤ X²</text>
@@ -7425,7 +7425,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="227.07" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">各 token 经两种路径输出的概率</text>
 <text class="translation" x="626.33" y="237.10" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">逐个核对 token</text>
 <text class="translation" x="626.33" y="371.22" fill="#404040" font-size="18.02" text-anchor="start" xml:space="preserve">总概率与目标 p 一致。</text>
-<text class="translation" x="626.33" y="400.79" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">青色部分 = α：0.3 + 0.3 + 0.1 = 0.7</text>
+<text class="translation" x="626.33" y="400.79" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">青色 α = 0.3 + 0.3 + 0.1 = 0.7</text>
 <text class="translation" x="66.04" y="479.47" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">要点：每个 token 的两种路径之和还原 p，因此输出严格服从 p。</text>
 <text class="translation" x="197.45" y="262.90" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">接受猜测</text>
 <text class="translation" x="379.34" y="262.90" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">重采样</text>
@@ -9094,9 +9094,9 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="526.27" y="305.21" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">拐点为 n = F / B ≈ 206</text>
 <text class="translation" x="526.27" y="331.15" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">每个权重占 2 字节，每 token 计算 2 FLOP，</text>
 <text class="translation" x="526.27" y="352.80" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">因此 n 个 token 需计算 n·W 次 FLOP。</text>
-<text class="translation" x="526.27" y="411.37" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">批大小和 k 共享算力预算</text>
-<text class="translation" x="526.27" y="437.34" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">n = batch × (k + 1) ≤ 206 时无额外开销。</text>
-<text class="translation" x="526.27" y="458.96" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">批大小为 32 时 k ≤ 5，为 64 时 k ≤ 2。<tspan x="526.27" dy="22">批大小达到 128 时没有余量。</tspan></text>
+<text class="translation" x="526.27" y="404.37" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">批大小和 k 共享算力预算</text>
+<text class="translation" x="526.27" y="429.34" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">n = batch × (k + 1) ≤ 206 时无额外开销。</text>
+<text class="translation" x="526.27" y="450.96" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">批大小为 32 时 k ≤ 5，为 64 时 k ≤ 2。<tspan x="526.27" dy="19.65">批大小达到 128 时没有余量。</tspan></text>
 <text class="translation" x="104.04" y="18.30" fill="#595959" font-size="17" text-anchor="middle" xml:space="preserve">解码为何慢</text>
 <text class="translation" x="306.72" y="18.30" fill="#595959" font-size="17" text-anchor="middle" xml:space="preserve">起草、验证、接受</text>
 <text class="translation" x="559.08" y="18.30" fill="#595959" font-size="17" text-anchor="middle" xml:space="preserve">拒绝采样与精确性</text>
@@ -9937,7 +9937,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="73.24" y="105.64" fill="#000000" font-size="43.97" text-anchor="start" data-fit="852" xml:space="preserve">接受率决定加速比</text>
 <text class="translation" x="88.04" y="200.83" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">α  一个草稿 token 被接受的概率</text>
 <text class="translation" x="88.04" y="226.80" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">k  每轮草稿的长度</text>
-<text class="translation" x="88.04" y="252.77" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">c  一个起草步成本 ÷ 一个目标模型步成本</text>
+<text class="translation" x="88.04" y="252.77" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">c  起草步成本 ÷ 目标模型步成本</text>
 <text class="translation" x="88.04" y="290.98" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">每次目标模型前向的期望 token 数</text>
 <text class="translation" x="88.04" y="353.00" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">相对普通解码的加速比</text>
 <text class="translation" x="88.04" y="419.34" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">例如 α = 0.8、k = 4、c = 0.05，</text>
@@ -12950,9 +12950,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="690.36" y="301.28" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">温度为 0 时，各模型</text>
 <text class="translation" x="690.36" y="322.91" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">把全部概率放在</text>
 <text class="translation" x="690.36" y="344.53" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">同一个候选 token 上，</text>
-<text class="translation" x="690.36" y="366.18" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">α 就等于</text>
-<text class="translation" x="690.36" y="387.81" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">起草器首选项与</text>
-<text class="translation" x="690.36" y="409.46" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">目标模型首选项一致的概率。</text>
+<text class="translation" x="690.36" y="366.18" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">α 是两个模型的<tspan x="690.36" dy="21.63">首选项一致的概率。</tspan></text>
 <text class="translation" x="146.09" y="263.37" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">目标模型 p</text>
 <text class="translation" x="316.15" y="263.37" fill="#4e88c7" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">起草器 q</text>
 <a href="https://arxiv.org/abs/2211.17192" aria-label="https://arxiv.org/abs/2211.17192"><rect x="592.29" y="523.41" width="304.06" height="11.55" fill="transparent"/></a>
@@ -20615,7 +20613,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="295.15" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">置信度扩展候选树。</text>
 <text class="translation" x="506.26" y="232.68" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题：训练从未使用</text>
 <text class="translation" x="506.26" y="254.31" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">起草器自己的猜测。</text>
-<text class="translation" x="506.26" y="284.60" fill="#000000" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">做法：在自己的输出上</text>
+<text class="translation" x="506.26" y="284.60" fill="#000000" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">做法：用自身输出</text>
 <text class="translation" x="506.26" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">训练，并融合三个</text>
 <text class="translation" x="506.26" y="327.87" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">层级的特征。</text>
 <text class="translation" x="717.37" y="199.51" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">2026 年预印本</text>
@@ -25088,8 +25086,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="586.30" y="203.29" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">一次校准：按批大小、上下文与</text>
 <text class="translation" x="586.30" y="224.91" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">树的大小测量验证延迟。</text>
 <text class="translation" x="586.30" y="276.11" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">按收益／成本扩展：只要比值</text>
-<text class="translation" x="586.30" y="297.76" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">还高于阈值，就继续加宽</text>
-<text class="translation" x="586.30" y="319.38" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">或加深。</text>
+<text class="translation" x="586.30" y="297.76" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">还高于阈值，就继续加宽或加深。</text>
 <text class="translation" x="586.30" y="348.95" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">同个起草器应对各种负载：</text>
 <text class="translation" x="586.30" y="370.58" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">小批次或长上下文用深树，</text>
 <text class="translation" x="586.30" y="392.23" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">大批次用链。</text>
@@ -32022,8 +32019,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="550.28" y="295.60" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">越长（α·p）。若没有匹配，</text>
 <text class="translation" x="550.28" y="317.22" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">照常解码。</text>
 <text class="translation" x="550.28" y="346.07" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">历史记录贡献最大：大部分收益来自</text>
-<text class="translation" x="550.28" y="367.70" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">保留过去请求的</text>
-<text class="translation" x="550.28" y="389.32" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">全局树。</text>
+<text class="translation" x="550.28" y="367.70" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">保留过去请求的全局树。</text>
 <text class="translation" x="550.28" y="417.45" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">收益取决于负载：智能体任务中最高</text>
 <text class="translation" x="550.28" y="439.10" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">加速 5.3 倍，比 EAGLE-2/3 快 2.8 倍。</text>
 <text class="translation" x="550.28" y="460.73" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">开放式聊天可与 EAGLE-3 一起用。</text>
@@ -47328,8 +47324,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="73.24" y="105.64" fill="#000000" font-size="43.97" text-anchor="start" data-fit="852" xml:space="preserve">TurboSpec 每步都计算有效吞吐量</text>
 <text class="translation" x="78.03" y="179.01" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">1 跟踪 α</text>
 <text class="translation" x="78.03" y="204.95" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">接受率 α 的</text>
-<text class="translation" x="78.03" y="226.60" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">移动</text>
-<text class="translation" x="78.03" y="248.23" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">平均值</text>
+<text class="translation" x="78.03" y="226.60" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">移动平均值</text>
 <text class="translation" x="294.16" y="179.01" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">2 预测 E</text>
 <text class="translation" x="294.16" y="204.95" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">估每种 k 的</text>
 <text class="translation" x="294.16" y="226.60" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">预期保留数 E(k)，</text>
