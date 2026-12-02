@@ -780,7 +780,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <use data-text="4" xlink:href="#slide-4-font_3_851" transform="matrix(12.265,0,0,-12.265,912.69,529.721)" fill="#a51c30"/>
 </g>
 <g clip-path="url(#slide-4-clip_13)">
-<path transform="matrix(1,0,0,-1,0,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-20.04,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
 </g>
 <g clip-path="url(#slide-4-clip_14)">
 </g>
@@ -9336,7 +9336,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <use data-text="1" xlink:href="#slide-16-font_3_848" transform="matrix(12.265,0,0,-12.265,912.8149,529.721)" fill="#a51c30"/>
 </g>
 <g clip-path="url(#slide-16-clip_13)">
-<path transform="matrix(1,0,0,-1,0,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-20.04,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
 </g>
 <g clip-path="url(#slide-16-clip_14)">
 </g>
@@ -11427,10 +11427,10 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="502.26" y="279.81" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">和热点代码行。</text>
 <text class="translation" x="502.26" y="307.19" fill="#000000" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">查找：某个内核变慢的原因。重放用时</text>
 <text class="translation" x="502.26" y="328.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">用于比较。</text>
-<text class="translation" x="75.55" y="412.16" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">nsys：找出慢的区域</text>
-<text class="translation" x="294.70" y="412.16" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">ncu：解释单个内核</text>
-<text class="translation" x="527.39" y="412.16" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">只改一项</text>
-<text class="translation" x="747.68" y="412.16" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">重新测量</text>
+<text class="translation" x="162.36" y="412.16" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">nsys：找出慢的区域</text>
+<text class="translation" x="374.4" y="412.16" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">ncu：解释单个内核</text>
+<text class="translation" x="586.08" y="412.16" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">只改一项</text>
+<text class="translation" x="798.12" y="412.16" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">重新测量</text>
 <text class="translation" x="84.04" y="478.50" fill="#a51c30" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">类比：先扫描全身（时间轴）看看时间花在哪，再放大局部（内核）查原因。</text>
 </svg>
 </section>
@@ -12862,7 +12862,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <use data-text="1" xlink:href="#slide-24-font_3_848" transform="matrix(12.265,0,0,-12.265,912.8149,529.721)" fill="#a51c30"/>
 </g>
 <g clip-path="url(#slide-24-clip_13)">
-<path transform="matrix(1,0,0,-1,0,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-20.04,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
 </g>
 <g clip-path="url(#slide-24-clip_14)">
 </g>
@@ -17536,8 +17536,8 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="338.18" y="189.81" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">每个请求的 KV 页</text>
 <text class="translation" x="660.34" y="189.81" fill="#000000" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">Split-KV：每个 SM 4 页</text>
 <text class="translation" x="616.06" y="345.05" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">对每个请求合并各部分的 (m, ℓ, O)，类似在线 softmax</text>
-<text class="translation" x="367.65" y="403.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">分页 KV 可视作块稀疏行</text>
-<text class="translation" x="660.26" y="403.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">固定网格，兼容 CUDA Graph</text>
+<text class="translation" x="474.12" y="403.15" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">分页 KV 可视作块稀疏行</text>
+<text class="translation" x="758.16" y="403.15" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">固定网格，兼容 CUDA Graph</text>
 <text class="translation" x="80.04" y="174.44" fill="#ffffff" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">问题</text>
 <text class="translation" x="338.18" y="164.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">解决方法</text>
 <text class="translation" x="940.47" y="22.22" fill="#ffffff" font-size="15.86" text-anchor="end" font-weight="700" xml:space="preserve">进阶内容，可浏览或自行深入阅读</text>
@@ -21536,9 +21536,9 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="755.12" y="329.04" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">合并 A</text>
 <text class="translation" x="847.95" y="329.04" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">合并 B</text>
 <text class="translation" x="430.21" y="359.08" fill="#595959" font-size="15.86" text-anchor="start" xml:space="preserve">基于钩子的传输在网卡上运行，无需占用 SM</text>
-<text class="translation" x="364.37" y="399.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">FP8 分发</text>
-<text class="translation" x="527.26" y="399.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">BF16 合并</text>
-<text class="translation" x="691.85" y="399.15" fill="#000000" font-size="15.86" text-anchor="start" xml:space="preserve">NVLink → RDMA 转发</text>
+<text class="translation" x="417.96" y="399.15" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">FP8 分发</text>
+<text class="translation" x="586.44" y="399.15" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">BF16 合并</text>
+<text class="translation" x="784.08" y="399.15" fill="#000000" font-size="15.86" text-anchor="middle" xml:space="preserve">NVLink → RDMA 转发</text>
 <text class="translation" x="80.04" y="172.43" fill="#ffffff" font-size="22.37" text-anchor="start" font-weight="700" xml:space="preserve">问题</text>
 <text class="translation" x="338.18" y="164.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">解决方法</text>
 <text class="translation" x="940.47" y="22.22" fill="#ffffff" font-size="15.86" text-anchor="end" font-weight="700" xml:space="preserve">进阶内容，可浏览或自行深入阅读</text>
@@ -23710,7 +23710,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <use data-text="0" xlink:href="#slide-40-font_3_847" transform="matrix(12.265,0,0,-12.265,912.8149,529.721)" fill="#a51c30"/>
 </g>
 <g clip-path="url(#slide-40-clip_13)">
-<path transform="matrix(1,0,0,-1,0,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,-20.04,540)" d="M439.92 228.16H560.16006V233.9214H439.92Z" fill="#a51c30" fill-rule="evenodd"/>
 </g>
 <g clip-path="url(#slide-40-clip_14)">
 </g>
