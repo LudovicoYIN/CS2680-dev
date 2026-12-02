@@ -4617,10 +4617,9 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="106.98" y="201.67" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">早到的请求要等待内核编译、</text>
 <text class="translation" x="106.98" y="225.48" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">惰性加载、GPU 提升频率，</text>
 <text class="translation" x="106.98" y="249.99" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">并面对冷的前缀缓存。</text>
-<text class="translation" x="106.98" y="276.68" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">晚到的请求在逐渐缩小的批次中运行。</text>
+<text class="translation" x="106.98" y="276.68" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve" data-fit="317">后来的请求在逐渐缩小的批次中运行。</text>
 <text class="translation" x="79.97" y="304.09" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">对整个过程取平均会把两者混在一起。</text>
-<text class="translation" x="59.96" y="363.30" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">做法：报告稳态</text>
-<text class="translation" x="59.96" y="387.09" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">性能。</text>
+<text class="translation" x="59.96" y="363.30" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve"><tspan>做法：</tspan><tspan font-weight="400" fill="#000000">报告稳态性能。</tspan></text>
 <text class="translation" x="462.24" y="162.97" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">一次测试的吞吐量（千 token/s）</text>
 <text class="translation" x="462.24" y="184.62" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">示意图，横轴单位为秒</text>
 <text class="translation" x="622.99" y="439.42" fill="#595959" font-size="20.18" text-anchor="middle" font-weight="700" xml:space="preserve">预热</text>
@@ -6446,7 +6445,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="650.33" y="198.62" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">算法贡献</text>
 <text class="translation" x="712.51" y="263.99" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">实现</text>
 <text class="translation" x="840.34" y="263.99" fill="#a51c30" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">算法</text>
-<text class="translation" x="720.71" y="302.05" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">占性能提升的 70%</text>
+<text class="translation" x="730.50" y="302.05" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">占性能提升的 70%</text>
 <text class="translation" x="650.33" y="397.42" fill="#a51c30" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">仅有 30% 的收益来自</text>
 <text class="translation" x="650.33" y="417.62" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">算法本身</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">评测</text>
@@ -10541,8 +10540,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 </g>
 </g>
-<text class="translation" x="73.24" y="71.58" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">预填充优先能保护 TTFT，</text>
-<text class="translation" x="73.24" y="110.51" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">解码优先能保护 TPOT</text>
+<text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">预填充优先能保护 TTFT，解码优先能保护 TPOT</text>
 <text class="translation" x="86.05" y="176.23" fill="#000000" font-size="22.37" text-anchor="start" font-weight="700" xml:space="preserve">预填充优先　SGLang</text>
 <text class="translation" x="86.05" y="256.97" fill="#196b24" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">+ TTFT：新提示立即开始</text>
 <text class="translation" x="86.05" y="284.38" fill="#196b24" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">+ 吞吐量：每步补充批次</text>
@@ -10557,9 +10555,9 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="503.26" y="412.61" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">解耦</text>
 <text class="translation" x="503.26" y="434.23" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">在不同 GPU 上执行预填充与解码</text>
 <text class="translation" x="207.98" y="217.09" fill="#000000" font-size="18.05" text-anchor="middle" font-weight="700" xml:space="preserve">预填充</text>
-<text class="translation" x="413.83" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
+<text class="translation" x="401.80" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
 <text class="translation" x="751.26" y="217.09" fill="#000000" font-size="18.05" text-anchor="middle" font-weight="700" xml:space="preserve">预填充</text>
-<text class="translation" x="837.04" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
+<text class="translation" x="825.00" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">调度</text>
 </svg>
 </section>
@@ -14077,8 +14075,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 </g>
 </g>
-<text class="translation" x="73.24" y="71.58" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">PD 解耦需要搬运 KV 缓存，</text>
-<text class="translation" x="73.24" y="110.51" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">例如跨节点传输</text>
+<text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">PD 解耦需要搬运 KV 缓存，例如跨节点传输</text>
 <text class="translation" x="66.04" y="166.99" fill="#a51c30" font-size="20.18" text-anchor="start" data-fit="390" font-weight="700" xml:space="preserve">KV 大小：Llama-3.1-70B（GQA），FP16</text>
 <text class="translation" x="84.04" y="224.52" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">2（K、V）× 80 层 × 8 个 KV 头</text>
 <text class="translation" x="84.04" y="248.30" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">× 128 维 × 2 字节</text>
@@ -14586,8 +14583,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 </g>
 </g>
-<text class="translation" x="73.24" y="71.58" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">从 FCFS 到 SJF：让短请求</text>
-<text class="translation" x="73.24" y="110.51" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">少等长请求</text>
+<text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">从 FCFS 到 SJF：让短请求少等长请求</text>
 <text class="translation" x="66.04" y="166.42" fill="#a51c30" font-size="22.37" text-anchor="start" font-weight="700" xml:space="preserve">队首阻塞：批次已满，请求按到达顺序处理</text>
 <text class="translation" x="141.09" y="239.91" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">批次已满</text>
 <text class="translation" x="404.12" y="218.26" fill="#000000" font-size="20.18" text-anchor="middle" font-weight="700" xml:space="preserve">R0 · 长回答</text>
@@ -14598,12 +14594,8 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="854.59" y="239.91" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">20 token</text>
 <text class="translation" x="893.90" y="291.18" fill="#a51c30" font-size="20.18" text-anchor="end" font-weight="700" xml:space="preserve">R1–R4 等待 R0 全部输出完毕</text>
 <text class="translation" x="66.04" y="289.02" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">队首在左，到达顺序 R0 → R4</text>
-<text class="translation" x="88.04" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">按到达顺序服务，是 vLLM 和 SGLang</text>
-<text class="translation" x="88.04" y="396.22" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">的默认策略。一个长任务会拖住后面</text>
-<text class="translation" x="88.04" y="420.03" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">的所有请求。</text>
-<text class="translation" x="511.25" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">最短任务优先，能让平均等待时间</text>
-<text class="translation" x="511.25" y="396.22" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">最短，但需要提前知道每个任务的</text>
-<text class="translation" x="511.25" y="420.03" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">大小。</text>
+<text class="translation" x="88.04" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">vLLM 和 SGLang 默认按到达顺序服务，<tspan x="88.04" dy="24.52">一个长任务会拖住之后的所有请求。</tspan></text>
+<text class="translation" x="511.25" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">最短任务优先能使平均等待时间最短，<tspan x="511.25" dy="24.52">但需要预先知道每个任务的大小。</tspan></text>
 <text class="translation" x="66.04" y="481.48" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">对 LLM，任务大小取决于输出长度，而输出长度要等解码结束才知道。</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">调度</text>
 </svg>
@@ -17432,8 +17424,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 </g>
 </g>
-<text class="translation" x="73.24" y="71.58" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">输出长度未知，预留 KV 空间会造成</text>
-<text class="translation" x="73.24" y="110.51" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">三类内存浪费</text>
+<text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">输出长度未知，预留 KV 空间会造成三类内存浪费</text>
 <text class="translation" x="66.04" y="164.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">两张 H200 上的 Llama-3.1-70B，共 282 GB 显存</text>
 <text class="translation" x="78.03" y="200.04" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">权重 141 GB · 50%</text>
 <text class="translation" x="492.26" y="200.04" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">KV 缓存约 130 GB · 45%</text>
@@ -19829,8 +19820,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <g clip-path="url(#slide-37-clip_75)">
 </g>
 </g>
-<text class="translation" x="73.24" y="70.83" fill="#000000" font-size="38.23" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">前缀缓存复用服务端已计算的</text>
-<text class="translation" x="73.24" y="111.95" fill="#000000" font-size="38.21" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">前缀 KV</text>
+<text class="translation" x="73.24" y="91.39" fill="#000000" font-size="38.23" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">前缀缓存复用服务端已计算的前缀 KV</text>
 <text class="translation" x="66.04" y="167.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">三个对话请求共享一条系统提示</text>
 <text class="translation" x="66.04" y="217.09" fill="#000000" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">请求 1</text>
 <text class="translation" x="289.96" y="217.09" fill="#000000" font-size="18.05" text-anchor="middle" xml:space="preserve">系统提示：预填充</text>
@@ -19841,8 +19831,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="387.16" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">预填充工作量：1,000 个提示 token + 50 个问题 token</text>
 <text class="translation" x="66.04" y="414.57" fill="#595959" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">无缓存：3 × 1,050 = 3,150 token</text>
 <text class="translation" x="66.04" y="438.38" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">前缀缓存：1,050 + 50 + 50 = 1,150 token</text>
-<text class="translation" x="610.31" y="174.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享前缀来自</text>
-<text class="translation" x="610.31" y="196.46" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">哪些地方</text>
+<text class="translation" x="610.31" y="184" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享前缀来自哪里？</text>
 <text class="translation" x="610.31" y="228.19" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">系统提示：每个请求都会</text>
 <text class="translation" x="610.31" y="249.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">重复同一套指令。</text>
 <text class="translation" x="610.31" y="281.57" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">多轮对话：每轮都会</text>
@@ -20575,24 +20564,17 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <g clip-path="url(#slide-38-clip_87)">
 </g>
 </g>
-<text class="translation" x="73.24" y="70.83" fill="#000000" font-size="38.23" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">块哈希：用整个前缀的哈希值</text>
-<text class="translation" x="73.24" y="111.95" fill="#000000" font-size="38.21" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">定位缓存的 KV 块</text>
+<text class="translation" x="73.24" y="91.39" fill="#000000" font-size="38.23" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">块哈希：用整个前缀的哈希值定位缓存的 KV 块</text>
 <text class="translation" x="66.04" y="167.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">一个提示，每块 4 个 token（vLLM 每块用 16 个）</text>
 <text class="translation" x="139.86" y="367.35" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">命中：块 7</text>
 <text class="translation" x="315.94" y="367.35" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">命中：块 2</text>
 <text class="translation" x="492.21" y="367.35" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">未命中：计算</text>
 <text class="translation" x="66.04" y="413.21" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每个哈希都包含父块的哈希，所以 h2 覆盖全部 12 个 token，</text>
 <text class="translation" x="66.04" y="434.86" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">包括最后一块之前的 token。</text>
-<text class="translation" x="620.32" y="174.84" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">查找：计算新提示中每个完整块的</text>
-<text class="translation" x="620.32" y="196.46" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">哈希，首次未命中就停止。</text>
-<text class="translation" x="620.32" y="228.19" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享：命中后给块的引用计数</text>
-<text class="translation" x="620.32" y="249.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">加一，无须</text>
-<text class="translation" x="620.32" y="271.46" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">复制。</text>
-<text class="translation" x="620.32" y="303.19" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">淘汰：无引用块继续缓存，</text>
-<text class="translation" x="620.32" y="324.82" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">等内存有需求时再按最近</text>
-<text class="translation" x="620.32" y="346.47" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">最少使用顺序回收。</text>
-<text class="translation" x="620.32" y="378.20" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">粒度：最后一块如果没填满，</text>
-<text class="translation" x="620.32" y="399.82" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">就不能共享。</text>
+<text class="translation" x="620.32" y="174.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">查找：</tspan>计算新提示中完整块的<tspan x="620.32" dy="21.62">哈希，遇到未命中即停止。</tspan></text>
+<text class="translation" x="620.32" y="237.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">共享：</tspan>命中时引用计数加一，<tspan x="620.32" dy="21.62">无须复制该块。</tspan></text>
+<text class="translation" x="620.32" y="300.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">淘汰：</tspan>无引用块保留在缓存，<tspan x="620.32" dy="21.62">需要内存时按 LRU 顺序回收。</tspan></text>
+<text class="translation" x="620.32" y="363.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="400" xml:space="preserve"><tspan fill="#a51c30" font-weight="700">粒度：</tspan>未填满的最后一块<tspan x="620.32" dy="21.62">不参与共享。</tspan></text>
 <text class="translation" x="66.04" y="488.48" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">在 PagedAttention 之上加一张哈希表，就能把共享块组织成缓存。</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">前缀缓存</text>
 </svg>
@@ -21548,7 +21530,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 <text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">自测：前缀缓存</text>
 <text class="translation" x="88.04" y="160.81" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题 1：两个提示各有 1,000 个 token，只有第 3 个不同。可共享多少 KV？</text>
-<text class="translation" x="88.04" y="209.45" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">答：最多共享前两个 token。每个 token 的 KV 依赖它之前的内容，所以按 16 个 token 做块哈希时无法共享任何完整块。</text>
+<text class="translation" x="88.04" y="198.64" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">答：最多共享前两个 token。每个 token 的 KV 依赖它之前的内容，<tspan x="88.04" dy="21.62">所以按 16 个 token 做块哈希时无法共享任何完整块。</tspan></text>
 <text class="translation" x="88.04" y="285.02" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题 2：为什么提高前缀缓存命中率会和公平调度冲突？</text>
 <text class="translation" x="88.04" y="333.63" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">答：优先服务缓存最多的客户端，可能让其他客户端一直等不到资源。</text>
 <text class="translation" x="88.04" y="409.21" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题 3：缓存的前缀结束在块中间。块哈希和基数树，哪个还能复用它？</text>
@@ -22252,7 +22234,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="697.14" y="327.28" fill="#404e5c" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">把模型切到 4 张 GPU</text>
 <text class="translation" x="697.48" y="447.47" fill="#404e5c" font-size="18.02" text-anchor="middle" xml:space="preserve">每张存 35 GB 权重，剩余空间留给 KV</text>
 <text class="translation" x="86.05" y="415.22" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">粗略估算</text>
-<text class="translation" x="86.05" y="470.01" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">70B bf16 在 H200 上：140 GB ÷ 4.8 TB/s ≈ 29 ms</text>
+<text class="translation" x="86.05" y="470.01" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve" data-fit="375">H200 / 70B BF16：140 GB ÷ 4.8 TB/s ≈ 29 ms</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">并行</text>
 </svg>
 </section>

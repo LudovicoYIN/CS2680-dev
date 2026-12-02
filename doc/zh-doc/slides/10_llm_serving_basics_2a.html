@@ -3307,7 +3307,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="324.17" y="171.98" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">64 核服务器 CPU</text>
 <text class="translation" x="74.04" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">并行执行单元</text>
 <text class="translation" x="324.17" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">64 核</text>
-<text class="translation" x="613.32" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">132 个 SM，16,896 个 FP32 核心</text>
+<text class="translation" x="613.32" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">132 SM，16,896 FP32 核心</text>
 <text class="translation" x="74.04" y="248.10" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">在途线程</text>
 <text class="translation" x="613.32" y="248.10" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">270,336 个（每 SM 2,048 个）</text>
 <text class="translation" x="74.04" y="286.16" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">内存带宽</text>
@@ -13069,20 +13069,18 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <path transform="matrix(1,0,0,-1,0,540)" d="M630 236.08H906.48V239.68091H630Z" fill="#fcb315" fill-rule="evenodd"/>
 </g>
 </g>
-<text class="translation" x="73.24" y="69.37" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">趋势：精度越低，</text>
-<text class="translation" x="73.24" y="116.96" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">拐点越向右移动</text>
+<text class="translation" x="73.24" y="93.18" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">趋势：精度越低，拐点越向右移动</text>
 <text class="translation" x="66.04" y="167.02" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">拐点 = 稠密峰值算力 ÷ HBM 带宽，单位 FLOP/B</text>
 <text class="translation" x="73.24" y="413.40" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">Rubin（初步）</text>
 <text class="translation" x="644.33" y="185.02" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">FP4 把拐点继续右移</text>
 <text class="translation" x="644.33" y="213.14" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">Rubin 的稠密 NVFP4 要约</text>
 <text class="translation" x="644.33" y="234.77" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每字节 1,600 次 FLOP，</text>
 <text class="translation" x="644.33" y="256.39" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">才会受到算力限制。</text>
-<text class="translation" x="644.33" y="335.25" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">算力增长快于</text>
-<text class="translation" x="644.33" y="359.06" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">带宽增长</text>
-<text class="translation" x="644.33" y="387.16" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">从 A100 到 Rubin，BF16</text>
-<text class="translation" x="644.33" y="408.81" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">算力约为 13 倍，带宽约为</text>
-<text class="translation" x="644.33" y="430.44" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">9 倍，越来越多内核</text>
-<text class="translation" x="644.33" y="452.06" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">受带宽限制。</text>
+<text class="translation" x="644.33" y="335.25" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">算力增长快于带宽</text>
+<text class="translation" x="644.33" y="363.35" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">从 A100 到 Rubin，BF16</text>
+<text class="translation" x="644.33" y="385" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">算力约为 13 倍，带宽约为</text>
+<text class="translation" x="644.33" y="406.63" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">9 倍，越来越多内核</text>
+<text class="translation" x="644.33" y="428.25" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">受带宽限制。</text>
 </svg>
 </section>
 <section hidden>
@@ -16273,7 +16271,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="73.24" y="69.37" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">LLM 的计算主要是矩阵乘法，</text>
 <text class="translation" x="73.24" y="116.96" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">Tensor Core 为它加速</text>
 <text class="translation" x="66.04" y="164.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">一条线程束指令：D = A × B + C</text>
-<text class="translation" x="84.04" y="361.54" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">矩阵乘法占 LLM 浮点运算的 99% 以上</text>
+<text class="translation" x="84.04" y="361.54" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">矩阵乘法占 LLM 浮点运算超 99%</text>
 <text class="translation" x="84.04" y="388.20" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">softmax 和归一化用 FP32 核心。</text>
 <text class="translation" x="84.04" y="443.67" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">一次 MMA = 2,048 次乘加</text>
 <text class="translation" x="84.04" y="470.33" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">每条指令的运算量是一次 FMA 的 64 倍。</text>
@@ -18196,8 +18194,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="496.75" y="460.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每个线程发起四次独立读取</text>
 <text class="translation" x="496.75" y="481.88" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">批量异步复制（TMA）</text>
 <a href="https://doi.org/10.1287/opre.9.3.383" aria-label="https://doi.org/10.1287/opre.9.3.383"><rect x="469.07" y="516.22" width="247.88" height="14.40" fill="transparent"/></a>
-<a href="https://doi.org/10.1287/opre.9.3.383" aria-label="https://doi.org/10.1287/opre.9.3.383"><rect x="720.55" y="516.22" width="7.92" height="11.52" fill="transparent"/></a>
-<a href="https://doi.org/10.1287/opre.9.3.383" aria-label="https://doi.org/10.1287/opre.9.3.383"><rect x="727.75" y="516.22" width="14.42" height="11.52" fill="transparent"/></a>
+<a href="https://doi.org/10.1287/opre.9.3.383" aria-label="https://doi.org/10.1287/opre.9.3.383"><rect x="720.55" y="516.22" width="21.62" height="11.52" fill="transparent"/></a>
 <a href="https://www.nvidia.com/en-us/data-center/h200/" aria-label="https://www.nvidia.com/en-us/data-center/h200/"><rect x="750.81" y="516.22" width="87.92" height="11.52" fill="transparent"/></a>
 </svg>
 </section>
@@ -23845,7 +23842,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="102.04" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">为执行单元</text>
 <text class="translation" x="527.26" y="207.46" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">ROCm 和 HIP 提供 CUDA 风格 C++，</text>
 <text class="translation" x="527.26" y="229.08" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">hipify 能转换 CUDA 源码</text>
-<text class="translation" x="527.26" y="256.49" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">PyTorch、vLLM 和 SGLang 都能跑在 ROCm 上</text>
+<text class="translation" x="527.26" y="256.49" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">ROCm 支持 PyTorch、vLLM 和 SGLang</text>
 <text class="translation" x="527.26" y="284.60" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">用 Triton 或 Composable Kernel</text>
 <text class="translation" x="527.26" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">写自定义内核</text>
 <text class="translation" x="82.03" y="445.43" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">稠密 FP8</text>
@@ -25621,8 +25618,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="102.04" y="278.12" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">没有硬件缓存</text>
 <text class="translation" x="102.04" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">收益来自 MXFP8 与 MXFP4。每核 BF16</text>
 <text class="translation" x="102.04" y="327.87" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">算力与 Trainium2 相同</text>
-<text class="translation" x="527.26" y="207.46" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">Neuron SDK 编译 PyTorch 与 JAX</text>
-<text class="translation" x="527.26" y="229.08" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">计算图</text>
+<text class="translation" x="527.26" y="207.46" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve"><tspan>Neuron SDK</tspan><tspan font-weight="400"> 编译 PyTorch 与 JAX 的计算图</tspan></text>
 <text class="translation" x="527.26" y="256.49" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">NKI（Neuron Kernel Interface）用 Python</text>
 <text class="translation" x="527.26" y="278.12" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">编写内核，显式在 HBM 和 SRAM 间</text>
 <text class="translation" x="527.26" y="299.74" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">搬运数据块</text>
@@ -26174,8 +26170,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <use data-text="6" xlink:href="#slide-41-font_6_853" transform="matrix(12.265,0,0,-12.265,890.69198,529.423)" fill="#595959"/>
 </g>
 </g>
-<text class="translation" x="73.24" y="69.37" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">其他加速器：用片上 SRAM</text>
-<text class="translation" x="73.24" y="116.96" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">替代 HBM</text>
+<text class="translation" x="73.24" y="93.18" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">其他加速器：用片上 SRAM 替代 HBM</text>
 <text class="translation" x="74.04" y="177.99" fill="#a51c30" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">芯片</text>
 <text class="translation" x="277.80" y="177.99" fill="#a51c30" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">片上 SRAM</text>
 <text class="translation" x="440.22" y="177.99" fill="#a51c30" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">片外内存</text>
