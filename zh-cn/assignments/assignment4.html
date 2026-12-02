@@ -32,20 +32,20 @@
   <div class="container site-header">
     <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
       <div class="container-fluid">
-        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <a class="navbar-brand" href="../index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarScroll">
           <ul class="navbar-nav">
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
           </ul>
         </div>
       </div>
@@ -62,7 +62,7 @@
 
       <div class="col-12 section" id="assignment-4">
         <h1>作业 4 —  <span class="para-heading-inline">（20%）</span></h1>
-        <p><strong>发布</strong> 10 月 21 日（周三） · <strong>截止</strong> 11 月 10 日（周二）晚 11:59 · 个人作业 · <a href="../slides/assignment4.html">幻灯片</a> · <a href="../../origin-doc/assignments/index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment4.html" hreflang="en">英文原文</a></p>
+        <p><strong>发布</strong> 10 月 21 日（周三） · <strong>截止</strong> 11 月 10 日（周二）晚 11:59 · 个人作业 · <a href="../slides/assignment4.html">幻灯片</a> · <a href="index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment4.html" hreflang="en">英文原文</a></p>
         <p>在作业 3 中，你的智能体通过课程 API 调用模型。本次作业要求你在一张 <strong>RTX PRO 4500（32 GB）</strong>上自行部署模型，让作业 3 的智能体调用它，再通过修改推理服务引擎或智能体来提速。</p>
         <div class="tip">
     <p><strong>⚠️ 同一时间只能使用一张 RTX PRO 4500。</strong></p>
@@ -75,6 +75,7 @@
 
         <h2 id="initialize-your-repository">先初始化你的仓库</h2>
         <p>在作业 3 使用的机器上，将<a href="../../origin-doc/assignments/assignment4.tar.gz" download>作业 4 的起始代码压缩包</a>下载到你的共享私有课程仓库根目录，并在那里解压。解压后会创建 <code>assignment4/</code>，起始代码位于 <code>assignment4/starter_code/</code>。</p>
+        <p><a href="assignment4-starter.html">阅读起始代码附带的中文指南</a></p>
         <pre><code># From your shared course repository:
 tar -xzf assignment4.tar.gz
 rm assignment4.tar.gz</code></pre>
@@ -84,13 +85,13 @@ bash assignment4/starter_code/init.sh</code></pre>
         <p>该脚本会将 <code>package_agent_sessions.py</code> 复制到仓库根目录，并在同一位置写入 <code>CLAUDE.local.md</code>，替换作业 3 的文件。这样，Claude Code 会把你的更改与仓库的会话日志（Claude Code、Cursor 和 Codex）一并提交，日志打包为仓库根目录下的 <code>agent-sessions.tar.gz</code>。提交作业时还需再运行一次打包脚本（见<a href="#part-4-submission-and-grading">第 4 部分</a>）。</p>
 
         <h2 id="part-1-run-the-basic-sglang-setup">第 1 部分：运行基础 SGLang 配置</h2>
-        <p>如果你还没用过课程集群，先按 HPC 页面完成<a href="../../origin-doc/computing/cluster.html#first-time">首次设置</a>。下方标出的部分步骤只需在登录节点运行一次，其余步骤在 GPU 节点的 screen 会话中运行。</p>
+        <p>如果你还没用过课程集群，先按 HPC 页面完成<a href="../computing/cluster.html#first-time">首次设置</a>。下方标出的部分步骤只需在登录节点运行一次，其余步骤在 GPU 节点的 screen 会话中运行。</p>
         <h3 id="start-a-job-on-a-gpu-node">在 GPU 节点启动作业</h3>
         <p>从登录节点（<code>ssh cs2680</code>）提交一个作业，在 RTX PRO 4500 节点上保持一个 <code>screen</code> 会话，然后连接到该会话。</p>
         <pre><code>sbatch -p gpu-g7-reserved --gres=gpu:rtxpro4500:1 -c 8 --mem=28G -t 4:00:00 -J work -o /dev/null --wrap 'screen -dmS work; while screen -ls work | grep -q "\.work"; do sleep 30; done'
 squeue -u $USER --name=work                 # wait for state R, and note the JOBID
 srun --jobid=&lt;JOBID&gt; --overlap --pty screen -r work</code></pre>
-        <p>已关机的节点启动约需 4 分钟（状态为 <code>CF</code>）。即使连接中断，screen 会话仍会运行。按 <code>Ctrl-a d</code> 可断开会话，再次运行上面的 <code>srun</code> 命令即可重新连接。作业将在 4 小时后结束，也可在登录节点运行 <code>scancel &lt;JOBID&gt;</code> 提前结束。用完请结束作业，因为同一时间只能占用一张 GPU。HPC 页面的<a href="../../origin-doc/computing/cluster.html#serving">在 GPU 节点上部署模型</a>一节解释了这些命令。</p>
+        <p>已关机的节点启动约需 4 分钟（状态为 <code>CF</code>）。即使连接中断，screen 会话仍会运行。按 <code>Ctrl-a d</code> 可断开会话，再次运行上面的 <code>srun</code> 命令即可重新连接。作业将在 4 小时后结束，也可在登录节点运行 <code>scancel &lt;JOBID&gt;</code> 提前结束。用完请结束作业，因为同一时间只能占用一张 GPU。HPC 页面的<a href="../computing/cluster.html#serving">在 GPU 节点上部署模型</a>一节解释了这些命令。</p>
         <h3 id="set-up-the-environment-variables">设置环境变量</h3>
         <p>在登录节点为服务端创建一次密码。智能体每次发请求都会带上密码，只有持有密码的人才能使用你的 GPU。</p>
         <pre><code>mkdir -p ~/a4/engine &amp;&amp; (umask 077 &amp;&amp; openssl rand -hex 16 &gt; ~/a4/serve.key)</code></pre>
@@ -170,7 +171,7 @@ export PYTHONPATH=~/a4/sglang/python HF_HOME=$A4/hf HF_HUB_OFFLINE=1 OPENAI_API_
     </details>
 
         <h3 id="connect-your-agent">连接你的智能体</h3>
-        <p>智能体和它的任务容器需要 Docker。集群没有安装 Docker，因此它们要在作业 3 使用的机器上运行。该机器必须接入哈佛校内网络或哈佛大学 VPN 才能访问集群。<code>assignment4/starter_code/</code> 中的起始代码（请<a href="#initialize-your-repository">先解压并初始化</a>）沿用作业 3 的框架，加入 25 个新任务，并用你的服务端替换课程 API。调度器取消了同时进行的任务数上限。请用作业 3 的 <code>src/</code> 覆盖起始代码的 <code>src/</code>。出站代理运行在容器里，无法访问宿主机的 <code>localhost</code>。请在 Docker 网桥地址（通常是 <code>172.17.0.1</code>）上建立通往 GPU 节点的 <a href="../../origin-doc/computing/cluster.html#tunnel">SSH 隧道</a>，并让智能体运行框架使用该地址。如果使用 CloudLab 或 AWS，请按 HPC 页面<a href="../../origin-doc/computing/cluster.html#cloudlab-aws">从 CloudLab 或 AWS 连接集群</a>一节建立隧道。</p>
+        <p>智能体和它的任务容器需要 Docker。集群没有安装 Docker，因此它们要在作业 3 使用的机器上运行。该机器必须接入哈佛校内网络或哈佛大学 VPN 才能访问集群。<code>assignment4/starter_code/</code> 中的起始代码（请<a href="#initialize-your-repository">先解压并初始化</a>）沿用作业 3 的框架，加入 25 个新任务，并用你的服务端替换课程 API。调度器取消了同时进行的任务数上限。请用作业 3 的 <code>src/</code> 覆盖起始代码的 <code>src/</code>。出站代理运行在容器里，无法访问宿主机的 <code>localhost</code>。请在 Docker 网桥地址（通常是 <code>172.17.0.1</code>）上建立通往 GPU 节点的 <a href="../computing/cluster.html#tunnel">SSH 隧道</a>，并让智能体运行框架使用该地址。如果使用 CloudLab 或 AWS，请按 HPC 页面<a href="../computing/cluster.html#cloudlab-aws">从 CloudLab 或 AWS 连接集群</a>一节建立隧道。</p>
         <pre><code>cd assignment4/starter_code                           # from your course repository; the rest runs here
 ssh -f -N -o ExitOnForwardFailure=yes -L 172.17.0.1:30000:&lt;node&gt;:30000 cs2680
 export A3_API_UPSTREAM=http://172.17.0.1:30000
@@ -372,7 +373,7 @@ score = max(61 − r, 0)     otherwise</code></pre>
         <p>例如，第 1 名得 60 分，第 12 名无论是否达到基准线都得 49 分，第 30 名达到基准线得 40 分，否则得 31 分。</p>
 
         <div class="note-nav" aria-label="相邻作业">
-    <a href="../../origin-doc/assignments/assignment3.html">← 作业 3 · 智能体运行框架竞赛</a>
+    <a href="assignment3.html">← 作业 3 · 智能体运行框架竞赛</a>
     <a href="assignment5.html">作业 5 · Mads-Stack →</a>
   </div>
       </div>

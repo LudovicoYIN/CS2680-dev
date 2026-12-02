@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 预期背景、评分规则、排行榜计分、延期额度、AI使用规范、出勤要求、学术诚信、适配安排与常见问题" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 课程政策与常见问题" property="og:title"/>
+<meta content="CS2680 预期背景、评分规则、排行榜计分、延期额度、AI使用规范、出勤要求、学术诚信、适配安排与常见问题" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 课程政策与常见问题</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a aria-current="page" class="nav-link mx-0 mx-xl-2 active" data-role="policy" href="policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../origin-doc/policy.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        课程政策与常见问题
+      </div>
+<div class="col-12 section" id="policy">
+<div class="subsection" id="background">
+<h2>先修知识</h2>
+<p>这是一门研究生阶段的计算机系统课程。前几节课不会涉及系统相关内容，但后半部分会以系统内容为主。部分学生将计算机系统视为计算机科学的同义词，但在本课程中二者并不能互换。</p>
+<p>如果你对以下大部分术语都不熟悉，这门课程可能并不适合你：延迟、吞吐量、尾延迟、可扩展性、阿姆达尔定律、进程、线程、协程、并发、互斥锁、原子操作、竞态条件、死锁、饥饿、缓存一致性、伪共享、虚拟内存、缺页中断、上下文切换、系统调用、中断、DMA、写时复制、NUMA、IOPS、局部性、工作集、LRU、预写日志、持久性、事务、ACID、可串行性、B树、RPC、分片、容错、负载均衡、拥塞控制、NIC、RDMA、批处理、流水线、异步执行。</p>
+<p>有少数不熟悉的术语不是问题，主页上的<a href="index.html#overview">背景阅读材料</a>可以覆盖常见的知识缺口。本提示仅针对你对上述列表中大部分内容都完全陌生的情况。</p>
+</div>
+<hr/>
+<div class="subsection" id="grading">
+<h2>成绩构成</h2>
+<table class="table table-bordered policy-grade-table">
+<thead>
+<tr class="table-light">
+<th scope="col">组成部分</th>
+<th scope="col">权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作业1 — 体验编码智能体：为Claude Code构建Web界面</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>作业2 — 构建一个智能体</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>作业3 — 让智能体更智能、更快、成本更低</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>作业4 — 部署并提供你自己的智能体服务</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>作业5 — 优化全栈</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><a href="project.html">期末项目</a></td>
+<td>20%</td>
+</tr>
+<tr>
+<td>课堂参与</td>
+<td>10%</td>
+</tr>
+<tr class="table-light">
+<td><strong>附加分</strong>（可选报告、课程反馈、AI无法解决的问题以及作业5的排行榜排名）</td>
+<td>最高10%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>我们执行20%的A级政策。</strong> 正如课堂上所宣布的，全班获得A级的人数不会超过总人数的20%。</p>
+</div>
+<hr/>
+<div class="subsection" id="leaderboard-grading">
+<h2>作业 3 和作业 5 的排行榜评分</h2>
+<p>作业 3 和作业 5 在排行榜上评分。每项满分为 100 分，在<a href="policy.html#grading">上面的细目分类</a>中，作业 3 占课程成绩的 20%，作业 5 占课程成绩的 10%。对于作业 3，其中 80 分用于系统性能，20 分用于文章（已发表的博客文章）和视频。对于作业 5，排行榜 50 分，已发布的博客文章 40 分，视频 10 分。</p>
+<p>两项作业的排行榜评分方式不同。作业3根据任务解决率和成本进行排名。作业5的排行榜运行Terminal-Bench 2.0（包含89项任务），统计已解决的任务数和端到端耗时。正如<a href="assignments/assignment5.html#baseline">作业5页面</a>所说明的，达到基线要求的提交即可获得全部50分的排行榜分数。</p>
+<p><strong>作业3的性能分数。</strong> 80分的性能分数由你在排行榜上的排名决定，提供的基线为该分数设置了下限：</p>
+<p class="leaderboard-formula">性能分数 = max(80 − 排名, 如果你超过基线则为50)</p>
+<p>因此，超过基线可以保证你在80分的性能分中至少拿到50分，而基线的设计目标是相对容易超越。当排名为30时，上述两个计算项的结果相等，因此在前30名内该下限不会产生任何影响，你的分数为80 − 排名。你的作业总分为性能分数加上书面报告和视频的分数。</p>
+<p>以下是四个示例场景，每个场景的书面报告和视频得分均为20分中的18分：</p>
+<div class="table-responsive">
+<table class="table table-bordered rubric-table">
+<thead>
+<tr class="table-light">
+<th scope="col">排名</th>
+<th scope="col">是否超过基线</th>
+<th scope="col">性能分数</th>
+<th scope="col">作业总分</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>35</td><td>否</td><td>45</td><td>63</td></tr>
+<tr><td>35</td><td>是</td><td>50</td><td>68</td></tr>
+<tr><td>20</td><td>是</td><td>60</td><td>78</td></tr>
+<tr><td>5</td><td>是</td><td>75</td><td>93</td></tr>
+</tbody>
+</table>
+</div>
+<p>你们中的大多数人在作业3中不会拿到80分或更高的分数。整个学期都有<a href="policy.html#bonus">附加分</a>可以用来补足这部分差距。</p>
+</div>
+<hr/>
+<div class="subsection" id="late-days">
+<h2>延期额度</h2>
+<p>你在整个学期共有<strong>4个延期额度</strong>，可以自由分配到各个作业中使用。延期额度按完整天数计算：比截止时间晚一分钟提交就会消耗一整个延期额度。</p>
+<p>对于公开发布的博客文章（作业3、作业5以及项目），截止时间为<strong>拉取请求提交的时刻</strong>——而非拉取请求被合并的时刻。
+          </p>
+<ul>
+<li>延期额度为每位学生独立拥有。</li>
+<li>一旦你的延期额度用完，迟交的作业每天将扣除20%的分数，5天后分数将降为0。</li>
+<li>延期额度<strong>不能</strong>用于学生分享环节或期末项目海报展示环节。</li>
+<li>如果遇到严重情况（疾病、家庭紧急事件、特殊适配需求），请发送邮件告知授课教师和课程助教。 </li>
+</ul>
+</div>
+<hr/>
+<div class="subsection" id="guest-speakers">
+<h2>参加嘉宾讲座</h2>
+<p>我们计划邀请来自业界的特邀演讲者，他们正是我们课程所研究系统的构建者。这些是本课程最有价值的环节，要求大家务必出席。请带着问题前来——演讲者们抽出了自己的时间，一片沉默的教室会浪费这次宝贵的机会。</p>
+<p>未经演讲者明确同意，不得对特邀讲座进行录音、拍照或二次传播。</p>
+<p>我们将安排与演讲者的会面，确保所有学生都有机会与他们互动。我们还将组织一场可选午餐会，让所有想要在更轻松的环境中与演讲者交流的学生参与。</p>
+</div>
+<hr/>
+<div class="subsection" id="bonus">
+<h2>加分</h2>
+<p>即使下面的活动加起来更多，奖励积分总体上限为 10%。</p>
+<ul>
+<li><strong>可选报告，每份最高4%。</strong> 在分享环节展示你作业1的前端，或自愿在讨论课上展示一篇论文。每份报告最多可获得4个附加百分点；<a href="discussion.html#presentation-feedback">报告反馈标准</a>中说明了具体评分方式。</li>
+<li><strong>课程反馈，最高4%。</strong> 在学期内提交关于课程内容、阅读材料、作业或课程进度的实质性反馈。批判性反馈和表扬的价值相同，通常前者的参考价值更高。</li>
+<li><strong>当前AI无法解决的问题，每个2%。</strong> 在本课程的主题范围内找到一个ChatGPT、Claude和Gemini全部答错的问题——它们要么无法解决该问题，要么基于过时的知识给出了看似自信的错误回答。</li>
+<li><strong>作业5排名，最高5%。</strong> 作业5的排行榜同时运行作业4中的26项任务。达到该任务基线的提交，可根据其在26项任务中的排名获得最多3个附加百分点，根据其在Terminal-Bench 2.0中的排名获得最多2个附加百分点。具体规则请参阅<a href="assignments/assignment5.html#bonus">作业5页面</a>。</li>
+</ul>
+<h3>什么样的提交才算合格的AI难题</h3>
+<p>该领域的发展速度快于模型训练的运行速度，因此这些系统关于GPU、推理框架和内核API的大量“已知”信息都在悄然过时。找到这些知识缺口是一项非常实用的技能，也是本练习的核心目的。一份合格的提交必须同时满足以下四点：</p>
+<ul>
+<li><strong>完全准确的提示词</strong>，可以逐字复现结果。</li>
+<li><strong>全部三个模型的回复</strong>，同时附上你使用的日期和模型版本。</li>
+<li><strong>正确答案</strong>，并附上佐证材料：一手来源、技术规范或你自己完成的测量结果。</li>
+<li>一句话说明模型<strong>失败的原因</strong>：问题本身确实尚未被解决、训练数据过时、模型生成了看似合理的虚构内容，或是推理过程出现错误。</li>
+</ul>
+<div class="tip">
+<strong>评分标准：</strong>你的答案必须正确。如果提交的内容中模型是正确的而你是错误的，你将得不到任何分数，在提交前仔细核对这一点是本练习的核心部分。仅仅是生僻琐事的问题不算合格；该问题必须对构建这些系统的人有实际意义。
+          </div>
+</div>
+<hr/>
+<div class="subsection" id="ai-policy">
+<h2>AI 使用政策</h2>
+<p>本课程鼓励你使用AI工具。</p>
+<p><strong>披露使用情况。</strong> 每一份提交的成果都必须包含一段简短说明，描述你使用了哪些工具以及用途：几句话就足够。未披露AI使用情况属于学术诚信违规；你在作业中使用AI工具不会受到任何处罚。</p>
+<p><strong>提交完整记录。</strong> 作业1需要提交三份成果：你的代码、书面报告，以及一份<a href="computing/claude-code.html#export">你的Claude Code会话文件归档</a>。每一项作业都要求使用Claude Code，因此五项作业都需要提交相同的三份成果。我们查阅这些内容是为了了解全班同学使用智能体的方式，并为你提供相关反馈，它们也可以在评分时作为你书面报告中过程描述的佐证。这些记录不会在<a href="policy.html#grading">上述评分占比</a>中单独占用权重。</p>
+<p><strong>为内容负责。</strong> 你需要为自己提交的所有内容负责。如果AI工具生成的代码存在隐蔽bug、基准测试存在方法论缺陷，或是生成了某篇论文中根本不存在的结论，这些都属于你的错误。在讨论环节、你的报告过程中以及后续的提问环节，你需要在不借助任何辅助工具的情况下解释自己的工作。</p>
+</div>
+<hr/>
+<div class="subsection" id="attendance">
+<h2>出勤、课堂参与与笔记本电脑使用</h2>
+<p>课程要求出勤。课堂参与占总成绩的10%，缺席无法获得这部分分数。论文报告是可选的，可以获得附加分；课堂参与分数可以通过课堂讨论和学生分享环节获得。</p>
+<p><strong>参与分数针对的是主动参与行为。</strong> 你们中的很多人已经在这方面做得很好了。但我们不会专门记录出勤情况，因此仅仅到场并不等同于参与，完全没有参与行为的话参与分数将为0。</p>
+<p>笔记本电脑和平板电脑可用于记笔记和学习。但在学生报告和特邀讲座期间请关闭它们；对着一整排亮着的屏幕进行展示会让人非常沮丧，你的同学也理应得到你在轮到自己展示时希望获得的同等关注。</p>
+<p>如果你必须缺课，不需要申请许可。但请务必提前告知授课教师和课程助教。</p>
+</div>
+<hr/>
+<div class="subsection" id="religious-observance">
+<h2>宗教与精神信仰相关活动</h2>
+<p>哈佛支持学生在充分参与学业的同时遵守自身的宗教与精神传统。如果某项宗教或精神活动与课程、作业或其他任何课程要求冲突，请尽早与我联系，以便我们共同确定符合课程要求与学校政策的合理学业调整方案。</p>
+<p>由于不同传统、不同个体的仪式与实践各有差异，你无需将申请限制在公开宗教日历标注的日期范围内。我们鼓励学生在学期初查阅<a href="https://www.hds.harvard.edu/community-life/religious-and-spiritual-life/multifaith-calendar" rel="noopener noreferrer" target="_blank">哈佛多信仰日历</a>与<a href="https://chaplains.harvard.edu/" rel="noopener noreferrer" target="_blank">哈佛校牧团队</a>的相关资源，并尽可能提前告知预期的时间冲突。</p>
+</div>
+<hr/>
+<div class="subsection" id="integrity">
+<h2>学术诚信</h2>
+<p>我们鼓励你与同学讨论想法。共同阅读论文、就设计方案展开辩论、互相协助调试代码，都是系统领域研究工作的常规组成部分。</p>
+<p>以下行为均不可接受：提交并非你独立完成的作业、未标注来源就复制文本或代码、伪造实验结果、歪曲测量数据的实际含义。伪造数据是本课程中唯一无例外的严重违规行为——一篇评估结果不可信的系统论文毫无价值，本课程同样遵循这一原则。</p>
+<p>占期末项目成绩一半的海报展示环节部分采用同伴评分，因此以下两类行为同样属于违规：与他人协商交换好评、因你认定对方给出了批判性评价就刻意压低其分数。评分对展示者匿名，仅对授课教师公开，正是为了避免这类情况。</p>
+<p>请标注所有引用来源：包括论文、博客文章、代码仓库以及AI工具。所有作业均需遵守<a href="https://honorcouncil.fas.harvard.edu/honor-code" rel="noopener noreferrer" target="_blank">哈佛学院荣誉守则</a>，同时在适用范围内符合GSAS学术诚信政策的要求。</p>
+</div>
+<hr/>
+<div class="subsection" id="diversity">
+<h2>欢迎所有同学</h2>
+<p>本课程面向所有背景的学生。大家从机器学习、操作系统、计算生物学等不同领域，或是从工业界进入AI系统方向，这种多元背景正是让讨论变得生动有趣的核心。没有人在入门时就掌握全部相关知识。</p>
+<p>需要学业适配安排的学生请联系<a href="https://dao.fas.harvard.edu/" rel="noopener noreferrer" target="_blank">无障碍访问办公室</a>，并尽可能在学期初期（最好是前两周内）告知授课教师。</p>
+</div>
+<hr/>
+<div class="subsection" id="auditing">
+<h2>课程旁听</h2>
+<p>在名额允许的情况下欢迎旁听。请在第一节课前给授课教师发送邮件。旁听生需要完成所参加讨论环节的阅读材料（讨论形式依赖于大家的预习情况），但无需提交作业，也不会获得评分。</p>
+</div>
+<hr/>
+<div class="subsection" id="wellbeing">
+<h2>身心健康</h2>
+<p>研究生系统课程的工作量往往会不断扩张直至填满所有可用时间。本课程的五项作业本身就有相当分量，<a href="project.html">期末项目</a>还需要在最后一项作业的基础上推进——因此请根据学期实际剩余时间规划项目范围，而非按照你理想中的规模设定。如果工作量已经难以负荷，请在情况失控前告知授课教师；尤其是项目范围，通常都可以进行调整。</p>
+<p>哈佛提供全天候可用的资源：</p>
+<ul>
+<li><a href="https://camhs.huhs.harvard.edu/" rel="noopener noreferrer" target="_blank">心理咨询与心理健康服务（CAMHS）</a>，电话617-495-2042，24/7全天候开放</li>
+<li><a href="https://academicresourcecenter.harvard.edu/" rel="noopener noreferrer" target="_blank">FAS学术资源中心</a></li>
+</ul>
+<p>你的健康比本页面上的任何截止日期都更重要。</p>
+</div>
+<hr/>
+<div class="subsection" id="faq">
+<h2>常见问题</h2>
+<p>以下是最常被问到的问题。如果你的问题不在此处，请给<a href="index.html#staff">课程团队</a>发邮件，或是在答疑时间前来咨询。如果问题有代表性，我们会将其补充到本页面中。</p>
+<div class="faq-list">
+<div class="faq-item">
+<h3>我需要提前掌握CUDA吗？</h3>
+<p>不需要。所有作业都不要求使用CUDA，我们也不会默认你有CUDA使用经验。如果你想在第5项作业中走内核级优化路线，可以自行深入探索。</p>
+</div>
+<div class="faq-item">
+<h3>这是一门机器学习课程吗？</h3>
+<p>不是。模型质量在本课程中是一项约束条件与可测量的结果，而非课程的核心研究对象。我们关注的是部署并提供服务一个智能体需要多少成本，以及对智能体和系统的调整会如何改变成本、延迟、吞吐量或任务成功率。如果你想研究模型架构或学习理论，这门课并不适合你。如果你想了解为什么推理是内存受限的，以及可以采取哪些应对方案，这门课正是你要找的。</p>
+</div>
+<div class="faq-item">
+<h3>课程会用到哪些编程语言？</h3>
+<p>你需要掌握Python和Shell。课程过程中你可能会接触到JavaScript、C/C++、Rust或其他编程语言，但你的智能体完全可以帮你应对这些内容。 </p>
+</div>
+<div class="faq-item">
+<h3>必须出勤吗？</h3>
+<p>我们要求你出勤，课堂参与也是你成绩的组成部分。</p>
+</div>
+<div class="faq-item">
+<h3>课程会录制视频吗？</h3>
+<p>不会，课程不会录制视频。</p>
+</div>
+<div class="faq-item">
+<h3>我可以旁听这门课吗？</h3>
+<p>可以，在名额允许的情况下。请在第一节课前给授课教师发邮件。我们无法为旁听学生提供计算资源访问权限。</p>
+</div>
+<div class="faq-item">
+<h3>有考试吗？</h3>
+<p>没有。没有期中考试，也没有期末考试。</p>
+</div>
+<div class="faq-item">
+<h3>我需要自备GPU或是自行支付API费用吗？</h3>
+<p>不需要。只要是课程范围内的合理使用，所有相关费用都由我们承担。</p>
+</div>
+<div class="faq-item">
+<h3>这门课的工作量有多大？</h3>
+<p>你需要计划每周阅读几篇论文，再完成五项作业。课后你还需要投入大量时间自主学习和实验。如果你想拿到A，就要做好相应的时间规划。</p>
+</div>
+<div class="faq-item">
+<h3>我的问题不在列表里。</h3>
+<p>给<a href="index.html#staff">课程团队</a>发邮件，或是在答疑时间前来咨询。如果问题有代表性，我们会将其补充到本页面中。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

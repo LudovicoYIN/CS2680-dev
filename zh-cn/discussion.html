@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 课程中如何阅读、评判和讨论系统论文，以及可选学生报告的指导说明" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 论文讨论" property="og:title"/>
+<meta content="CS2680 课程中如何阅读、评判和讨论系统论文，以及可选学生报告的指导说明" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 论文讨论</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../origin-doc/discussion.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        论文讨论
+      </div>
+<div class="col-12">
+<div class="section" id="overview">
+<h2>论文讨论准备</h2>
+<p class="lead">两场论文讨论分别在 10 月 14 日（智能体安全与自进化运行框架）和 11 月 16 日（KV 缓存优化与模型架构）举行。论文展示为可选环节，每场展示最多可获得 4 个额外百分点的加分；想要做展示的学生可以个人或团队形式自愿报名。每位学生都需要为每一场讨论阅读论文，并到场准备检验论文中的主张。</p>
+<p>课前阅读指定论文。你不需要理解每一个细节，但需要形成自己的观点。到场时至少准备一个你不认同的点，以及一个你认为可以用不同方式实现的点。</p>
+<p>每一场会议对应的指定论文列在 <a href="index.html#schedule">日程表</a> 中。每个问题的补充文献会随对应会议一同公布，你可以在其中查找相关领域的已有工作，或是选择一篇自愿展示的论文。</p>
+<div class="discussion-questions">
+<h4>阅读每篇论文时需要思考的问题：</h4>
+<ul>
+<li>这篇论文要解决的是什么问题，实际上谁会遇到这个问题？</li>
+<li>硬件、工作负载或模型层面发生了什么变化，使得这个问题现在值得被解决？</li>
+<li>用一句话、不带行话表述的核心洞见是什么？</li>
+<li>该设计为了实现这一点放弃了什么？所有系统都要做出取舍。</li>
+<li>对比基准是否公平？什么样的对比基准会让论文的结果看起来更差？</li>
+<li>论文评估的是什么工作负载，它的代表性如何？</li>
+<li>如果将模型大小、上下文长度或请求速率翻倍，哪些数值会发生变化？</li>
+<li>在生产环境中，有哪些论文没有讨论的因素会导致这个系统失效？</li>
+<li>该结果在当前的硬件上仍然成立吗，还是它只是针对某一代特定 GPU 的结论？</li>
+</ul>
+</div>
+</div>
+<div class="section" id="discussion-structure">
+<h2>课堂安排</h2>
+<p class="lead">大多数讨论会议会覆盖两篇论文。当有学生自愿报名时，每篇论文由个人或团队负责展示；否则由授课教师提供开场背景并主持讨论。常规流程如下：</p>
+<div aria-label="讨论日程" class="discussion-schedule-inline" role="table">
+<div class="schedule-row" role="row">
+<div class="schedule-cell" role="cell">
+<time class="duration" datetime="PT5M">5 分钟</time>
+<div class="activity">授课教师做简要背景介绍。</div>
+</div>
+<div class="schedule-cell" role="cell">
+<time class="duration" datetime="PT20M">20 分钟</time>
+<div class="activity">第一场展示。</div>
+</div>
+<div class="schedule-cell" role="cell">
+<time class="duration" datetime="PT15M">15 分钟</time>
+<div class="activity">公开讨论。</div>
+</div>
+<div class="schedule-cell" role="cell">
+<time class="duration" datetime="PT20M">20 分钟</time>
+<div class="activity">第二场展示。</div>
+</div>
+<div class="schedule-cell" role="cell">
+<time class="duration" datetime="PT15M">15 分钟</time>
+<div class="activity">公开讨论。</div>
+</div>
+</div>
+</div>
+<p>包含三篇指定论文的会议会保持相同流程，但每个环节的时长会缩短。授课教师会提前与所有自愿展示的学生确认论文内容和时间安排。</p>
+</div>
+<div class="section" id="presenter-guide">
+<h2>主讲同学须知</h2>
+<p class="lead">如果你自愿报名，在两篇论文的会议中你或你的团队将拥有约 20 分钟时间。请大致按以下结构分配时间。</p>
+<div class="reading-passes">
+<div class="reading-pass">
+<div class="pass-header">
+<h3>1. 背景与动机 <span class="pass-goal">—— 约 5 分钟</span></h3>
+<p class="pass-goal">为什么在场的人需要关注这个主题？</p>
+</div>
+<div class="pass-content">
+<h4>涵盖以下内容：</h4>
+<ul>
+<li>具体陈述问题，最好用一个能体现问题严重性的数值来说明。</li>
+<li>在这篇论文发表之前人们的做法，以及为什么那些做法不够好。</li>
+<li>发生了什么变化，使得这个想法在当下成为合适的时机。</li>
+</ul>
+<div class="tip">
+<strong>提示：</strong>假设听众已经读过论文。不要花 5 分钟解释什么是 KV 缓存，把时间用来解释为什么这篇论文的作者认为现有方案存在缺陷。
+                </div>
+</div>
+</div>
+<div class="reading-pass">
+<div class="pass-header">
+<h3>2. 核心思想与设计 <span class="pass-goal">—— 约 8 分钟</span></h3>
+<p class="pass-goal">核心洞见是什么，它是如何实现的？</p>
+</div>
+<div class="pass-content">
+<h4>涵盖以下内容：</h4>
+<ul>
+<li>在介绍任何机制之前，先用一句话说明核心思想。</li>
+<li>机制部分：说明系统的组成方式，论文中的优质图表可以直接使用，不合适的部分可以使用你自己制作的图表。</li>
+<li>一个核心难点。每篇系统类论文都有一个想法落地时遇到现实阻碍、变得复杂的地方。找到它并解释清楚。</li>
+</ul>
+<div class="tip">
+<strong>提示：</strong>如果你无法脱离论文的图表解释核心思想，说明你可能还没有真正理解它。先试着向课程之外的人解释一遍。
+                </div>
+</div>
+</div>
+<div class="reading-pass">
+<div class="pass-header">
+<h3>3. 评估 <span class="pass-goal">—— 约 5 分钟</span></h3>
+<p class="pass-goal">数据能否支撑文中的结论？</p>
+</div>
+<div class="pass-content">
+<h4>涵盖以下内容：</h4>
+<ul>
+<li>实验设置：硬件、模型、工作负载。要明确说出来，因为问题往往就出在这里。</li>
+<li>真正关键的两到三张图，其余部分可以跳过。</li>
+<li>基线：它是当前最强的替代方案，还是作者随手选的方便对比项？</li>
+<li>哪些内容<em>没有</em>被测量。</li>
+</ul>
+<div class="evaluation-lens">
+<h4>评估视角</h4>
+                  针对 AI 系统论文尤其要注意：检查吞吐量提升是否以尾延迟为代价、工作负载的请求长度分布是否符合现实、“GPU 利用率”指的是硬件占用率还是有效 FLOPs，以及对比过程中是否保持了模型精度不变。
+                </div>
+</div>
+</div>
+<div class="reading-pass">
+<div class="pass-header">
+<h3>4. 讨论与要点总结 <span class="pass-goal">—— 约 2 分钟</span></h3>
+<p class="pass-goal">给听众留下可以展开讨论的内容。</p>
+</div>
+<div class="pass-content">
+<h4>涵盖以下内容：</h4>
+<ul>
+<li>如果明天由你来构建一个系统，你会沿用这篇论文中的哪些设计？</li>
+<li>自论文发表以来，哪些内容已经被更新的工作取代了？</li>
+<li><strong>准备两到三个讨论问题</strong>，要开放式问题而非事实性问题。目标是引发不同观点的碰撞，而不是考察记忆。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="tip">
+<strong>提示：</strong>在制作幻灯片之前，请阅读 Patterson 的<a href="https://people.eecs.berkeley.edu/~pattrsn/talks/BadTalk.pdf" rel="noopener noreferrer" target="_blank">如何发表糟糕的演讲</a>（大约 1983 年，由 Mark D. Hill 提供注释）。它规定了破坏演讲的十条规则，每一条都转化为你可以采取行动的东西：写大字，使用颜色，用插图代替描述，眼睛盯着房间，当你跑很长的时间时，剪幻灯片而不是说得更快。帕特森将第十个列为最重要的一个，这也是本课程要求你的。大声练习，争分夺秒，至少一次。
+          </div>
+</div>
+<div class="section" id="presentation-feedback">
+<h2>报告反馈</h2>
+<p class="lead">每份可选报告最多可以获得四个额外百分点，每个评判标准对应一分。符合要求的报告有两类：讨论会上的论文报告，以及作业 1 分享会上的前端系统报告。在以下评判标准中，“报告内容”指你展示的论文或者你搭建的系统。</p>
+<ul>
+<li><strong>内容与理解，最高 1%：</strong>准确解释报告内容的问题、方法与贡献。</li>
+<li><strong>幻灯片与展示，最高 1%：</strong>使用清晰有效的图示，逻辑组织连贯，严格遵守约定时长。</li>
+<li><strong>批判性分析，最高 1%：</strong>指出报告内容的核心优势、缺陷、隐含假设以及缺失的证据。</li>
+<li><strong>讨论引导，最高 1%：</strong>提出能帮助在场听众检验报告结论的问题。</li>
+</ul>
+<p>如果你希望在展示前获得反馈，请至少在活动开始前<strong>24 小时</strong>将幻灯片发给授课教师。</p>
+</div>
+<div class="section" id="audience-guide">
+<h2>听众须知</h2>
+<p class="lead">课堂参与占你总成绩的 10%。分数来自课堂讨论和<a href="index.html#schedule">学生分享会</a>；主动报名做论文报告是鼓励的，但不是强制要求。</p>
+<div class="discussion-questions">
+<h4>如何有效参与：</h4>
+<ul>
+<li>阅读论文。不是摘要，是整篇论文。</li>
+<li>到场时至少准备一个写下来的问题。把问题写在纸上会大大提高你主动提问的概率。</li>
+<li>针对你没理解的内容提问。你几乎不可能是唯一一个没看懂的人。</li>
+<li>对评估环节的结论提出质疑。“基线的配置是怎样的？”几乎永远是一个好问题。</li>
+<li>把不同论文之间、论文和课程内容之间关联起来，好的讨论往往由此产生。</li>
+<li>可以不同意论文的观点、不同意报告人的观点、也可以不同意授课教师的观点。讨论要围绕观点本身展开。</li>
+</ul>
+</div>
+<p>质量比数量更重要。一个有深度的问题远胜于五个泛泛的评论。</p>
+</div>
+<div class="section" id="paper-reading-strategy">
+<h2>如何高效阅读论文</h2>
+<p class="lead">改编自 Keshav 的三遍阅读法。合理分配你的注意力，不是每篇论文都值得你投入同等深度的精力。</p>
+<div class="reading-passes">
+<div class="reading-pass">
+<div class="pass-header">
+<h3>第 1 阶段（10–30 分钟）：分类和思维导图</h3>
+<p class="pass-goal">判断是否需要继续读下去，以及后续的阅读方式。</p>
+</div>
+<div class="pass-content">
+<h4>要做的事：</h4>
+<ul>
+<li>仔细阅读标题、摘要和引言。</li>
+<li>阅读章节标题，跳过正文内容。</li>
+<li>浏览每一张图并阅读图题说明。</li>
+<li>阅读结论部分。快速浏览参考文献，标记出你熟悉的相关工作。</li>
+</ul>
+<h4>完成后的收获：</h4>
+<ul>
+<li>你可以说出这篇论文的所属类别、研究背景、核心结论，以及它的评估环节看起来是否可信。</li>
+</ul>
+<div class="tip">
+<strong>提示：</strong>如果您无法说出论文在第 1 遍后解决了什么问题，这通常是关于论文写作的事实，而不是关于您的事实。
+                </div>
+</div>
+</div>
+<div class="reading-pass">
+<div class="pass-header">
+<h3>第 2 阶段（1–2 小时）：理解和评估</h3>
+<p class="pass-goal">掌握系统的设计，评判文中给出的证据是否充分。</p>
+</div>
+<div class="pass-content">
+<h4>明确以下内容：</h4>
+<ul>
+<li>系统的架构，以及真正起到核心作用的一到两个机制。</li>
+<li>该设计依赖的每一个假设，包括关于工作负载、硬件和模型的假设。</li>
+<li>实验设置，以及每张图实际支撑了哪些结论。</li>
+<li>作者刻意选择不去测量的内容。</li>
+</ul>
+<h4>完成后的收获：</h4>
+<ul>
+<li>你可以向同事概括这篇论文的内容，并且能够为它的核心结论做辩护或者提出反驳。</li>
+</ul>
+</div>
+</div>
+<div class="reading-pass">
+<div class="pass-header">
+<h3>第 3 关（深入研究）：重新推导和压力测试</h3>
+<p class="pass-goal">先站在作者的视角阅读，再站在审稿人的视角阅读。</p>
+</div>
+<div class="pass-content">
+<h4>要做的事：</h4>
+<ul>
+<li>在看作者的实现方式之前，先自己尝试复现设计思路，把你自己的选择和作者的选择做对比。</li>
+<li>用粗略的估算来验证文中的关键数字是否合理：比如带宽、FLOPs、内存容量。这些数字说得通吗？</li>
+<li>找出让文中结果成立的那些未被明说的隐含假设。</li>
+<li>思考如果实验结果是负面的，这篇论文会变成什么样子。</li>
+</ul>
+<h4>完成后的收获：</h4>
+<ul>
+<li>你已经可以独立复现这个系统，并且清楚地知道它会在什么场景下出现故障。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="strategy-summary">
+<p>在所有事情上使用第 1 阶段，在分配讨论的论文上使用第 2 阶段，在您正在演示的论文以及与您自己的工作接近的任何内容上使用第 3 阶段。 <strong>仔细阅读更少的论文胜过浏览大量论文。</strong></p>
+<div class="reference-links">
+<h4>额外参考资料：</h4>
+<ul>
+<li><a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" rel="noopener noreferrer" target="_blank">Keshav：如何阅读一篇论文</a></li>
+<li><a href="https://cacm.acm.org/research/always-measure-one-level-deeper/" rel="noopener noreferrer" target="_blank">Ousterhout：永远多深入一层做测量</a></li>
+<li><a href="https://www.usenix.org/conference/osdi22/presentation/yu" rel="noopener noreferrer" target="_blank">Orca (OSDI '22)</a> — 论证严谨的系统评估的优秀范本</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>

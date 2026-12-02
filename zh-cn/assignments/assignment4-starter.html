@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>作业 4 · 起始代码使用指南</title></head>
+<body><div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a aria-current="page" class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div>
+<main class="container page"><div class="row"><div class="col-12 section">
+<p><a href="assignment4.html">返回作业 4</a> · <a href="../../origin-doc/assignments/assignment4.tar.gz">下载原版起始代码和说明</a></p>
+<h1 id="assignment-4-starter-code">作业4初始代码</h1>
+<p>这是作业3的框架，针对作业4做了六处修改。作业内容本身在课程网站上。</p>
+<ul>
+<li><strong>任务。</strong><code>evaluation_scripts/agent_task_input.json</code>和<code>task_test.json</code>包含25个SWE-bench Pro任务，与作业3的任务以及排行榜的任务都不同。</li>
+<li><strong>所有任务同时处于活跃状态。</strong>调度器允许你的智能体同时保持全部25个任务开启（作业3只允许5个）。不要修改运行框架的设置：排行榜将按发布的版本运行该运行框架，包含其26个任务。</li>
+<li><strong>从整次运行启动起算 4 小时。</strong>这与排行榜一致。作业 3 的计时从启动首个任务开始。端到端耗时从整次运行启动算到最后一个任务完成。</li>
+<li><strong>使用你自己的服务器而非课程API。</strong>出口代理会将你的智能体的模型调用转发到<code>A3_API_UPSTREAM</code>，也就是你的服务器，不会转发到其他任何地址。没有默认地址。</li>
+<li><strong>你的服务器文件夹。</strong><code>engine/</code>文件夹会告诉排行榜如何启动你的服务器，提交内容中该文件夹与<code>src/</code>放在同一级。参见<a href="#engine-and-launchsh">engine/ 和 launch.sh</a>。</li>
+<li><strong>新名称。</strong>驱动程序是<code>madsServe.py</code>（作业3中是<code>madsOpt.py</code>），它会将你的智能体的行动轨迹写入<code>madsServe_logs/</code>。会话打包工具是<code>package_agent_sessions.py</code>（作业3中是<code>package_claude_sessions.py</code>），Claude Code每轮提交的会话归档文件是<code>agent-sessions.tar.gz</code>（作业3中是<code>claude-sessions.tar.gz</code>）。如果你的智能体读取<code>MADSOPT_MAX_ITERATIONS</code>，请将其改为读取<code>MADSSERVE_MAX_ITERATIONS</code>，因为只有新名称的环境变量会传递到智能体容器中。</li>
+</ul>
+<h2 id="prerequisites">先修要求</h2>
+<p>和作业3一样，需要一台装有Docker的Linux x86_64机器。此外还需要：</p>
+<ul>
+<li><strong>磁盘。</strong>任务镜像下载需要约40 GB空间，磁盘上占用约105 GB；如果你的Docker使用containerd镜像存储（<code>docker info</code>会显示<code>io.containerd.snapshotter.v1</code>），则总共需要约145 GB空间。</li>
+<li><strong>CPU和内存。</strong>每个任务容器最多可使用1个CPU和4 GB内存，开启25个任务时它们会同时运行，最多还会同时运行3个评分进程。</li>
+<li><strong>网络。</strong>机器必须能够访问集群的登录节点，该节点仅在哈佛校园网络和哈佛大学VPN下可访问。CloudLab或AWS机器要么接入VPN，要么通过一台已接入VPN的笔记本电脑连接到你的服务器，具体如<a href="../computing/cluster.html#cloudlab-aws">HPC页面</a>所述。使用笔记本电脑时，下方所有针对<code>cs2680</code>的<code>ssh</code>或<code>scp</code>操作都要在该笔记本电脑上执行，如该页面所示。</li>
+</ul>
+<h2 id="pointing-the-harness-at-your-server">将运行框架指向你的服务器</h2>
+<p>出口代理在容器中运行，容器无法访问其所在机器的<code>localhost</code>。请将<a href="../computing/cluster.html#tunnel">SSH隧道</a>打开到你的服务器节点的Docker网桥地址，容器可以访问该地址。该地址通常是<code>172.17.0.1</code>；执行命令<code>docker network inspect bridge -f '{{(index .IPAM.Config 0).Gateway}}'</code>可以打印出该地址。</p>
+<pre><code class="language-bash">ssh -f -N -o ExitOnForwardFailure=yes -L 172.17.0.1:30000:&lt;node&gt;:30000 cs2680   # &lt;node&gt;: your server's node
+export A3_API_UPSTREAM=http://172.17.0.1:30000          # an origin: no /v1
+export CS2680_API_KEY=$(ssh cs2680 cat a4/serve.key)    # the same key as your server
+export CS2680_MODEL_EXPERT=qwen3.6-35b-a3b-fp4 CS2680_MODEL_STANDARD=qwen3.6-35b-a3b-fp4 CS2680_MODEL_STARTER=qwen3.6-35b-a3b-fp4
+curl -s -H "Authorization: Bearer $CS2680_API_KEY" $A3_API_UPSTREAM/v1/models   # should list qwen3.6-35b-a3b-fp4
+bash evaluation_scripts/prepare_images.sh             # once
+python3 evaluation_scripts/run_all.py --limit 0       # preflight
+python3 evaluation_scripts/run_all.py
+</code></pre>
+<p>通过预检的输出会打印<code>egress: your server via ... -&gt; 200, serving ['qwen3.6-35b-a3b-fp4']</code>，然后是<code>EGRESS OK</code>，接着会为0到24的每个任务打印<code>preflight k: k ok</code>。<code>HTTP 502</code>表示代理无法访问<code>A3_API_UPSTREAM</code>：可能是隧道断开、地址错误，或者防火墙阻止了Docker网桥的访问。<code>HTTP 401</code>表示你的服务器拒绝了该密钥。当你的服务器任务结束后，在为下一个任务的节点打开新隧道之前，请先停止当前隧道。</p>
+<p>三个模型ID都指向你的服务器部署并提供服务的同一个模型，因此作业3的智能体无需修改即可调用它。将你作业3的<code>src/</code>文件夹复制到本文件夹的<code>src/</code>上。</p>
+<h2 id="engine-and-launchsh">engine/ 和 launch.sh</h2>
+<p><code>engine/</code>是你提交内容中用于启动服务器的部分。本文件夹中的副本是基础的SGLang配置：</p>
+<ul>
+<li><code>engine.json</code>指定框架为<code>sglang</code>，模型为<code>nvidia/Qwen3.6-35B-A3B-NVFP4</code>，版本与排行榜目录中列出的一致。不要修改该模型；修改模型是作业5的内容。</li>
+<li><code>flags.txt</code>是<code>$A4/basic-sglang-flags.txt</code>的副本，即基础配置的参数。</li>
+<li><code>launch.sh</code>用于启动服务器。其中有效的一行代码是<code>exec a4-serve --flags-file "$A4_ENGINE_DIR/flags.txt"</code>。</li>
+</ul>
+<p>如果你修改了SGLang，你的修改内容也要放入<code>engine/sglang.patch</code>，如作业页面第4部分所述。该模板适用于SGLang；排行榜的<a href="https://leaderboard.cs2680.com/a4/engines.html">推理引擎约定页面</a>给出了vLLM的相关约定。</p>
+<p>要使用其他框架，请将其构建到位于<code>/shared/courseSharedFolders/176914outer/176914/a4-models/&lt;your cluster username&gt;/</code>下的环境文件夹中，在<code>engine.json</code>中将<code>"engine"</code>设置为<code>"other"</code>，并添加一个<code>"env"</code>键，值为该文件夹的路径。之后你的<code>launch.sh</code>就可以从该文件夹启动服务器。推理引擎约定页面中的<a href="https://leaderboard.cs2680.com/a4/engines.html#own-engine">自定义推理引擎</a>部分说明了该文件夹的规则、一个经过测试的示例，以及测试方法。课程不会修复你自定义推理引擎内部的问题。</p>
+<p>排行榜会在全新的RTX PRO 4500节点上用bash运行<code>launch.sh</code>，替代<code>serve.sh</code>或你自己的批处理脚本，因此脚本中的<code>#SBATCH</code>行不会生效。它运行在课程的沙箱环境中，该环境没有网络，并且隐藏了<code>/shared</code>、<code>/scratch</code>和所有主目录。<code>$A4</code>或<code>~/a4</code>下的所有内容都不存在，因此调用<code>$A4/bin/serve.sh</code>的<code>launch.sh</code>在排行榜上会运行失败。对于<code>sglang</code>，沙箱会为<code>launch.sh</code>提供课程环境、位于<code>PATH</code>上的课程辅助工具<code>a4-serve</code>、在<code>PYTHONPATH</code>上带有你补丁的SGLang v0.5.20、位于<code>HF_HOME</code>中且已关闭下载功能的模型本地副本，以及环境变量<code>A4_ENGINE_DIR</code>（本文件夹）、<code>A4_MODEL_PATH</code>、<code>A4_SERVED_MODEL_NAME</code>、<code>A4_HOST</code>、<code>A4_PORT</code>和<code>A4_KEY_FILE</code>。<code>launch.sh</code>中的注释列出了它能获取的所有变量。对于<code>other</code>，<code>launch.sh</code>在节点自身的shell中运行，没有<code>a4-serve</code>或<code>PYTHONPATH</code>，只能获取<code>A4_ENV_DIR</code>，即你的环境文件夹的路径，这是<code>/shared</code>中它可以读取的唯一部分。<a href="https://leaderboard.cs2680.com/a4/engines.html#own-engine">自定义推理引擎</a>部分列出了它能获取的所有内容。</p>
+<p>服务器必须监听<code>127.0.0.1:$A4_PORT</code>，对每个请求都要求提供<code>$A4_KEY_FILE</code>中的密钥（只有<code>/health</code>和<code>/metrics</code>可以无需密钥响应），部署并提供服务恰好一个名为<code>$A4_SERVED_MODEL_NAME</code>的模型，并且必须在评分作业启动后的45分钟内准备就绪。<code>a4-serve</code>会为SGLang和vLLM完成这些配置：它使用文件中的参数启动推理引擎，然后从上述环境变量中补充<code>--model-path</code>、<code>--served-model-name</code>、<code>--host</code>、<code>--port</code>和<code>--api-key</code>参数。</p>
+<p>要像排行榜运行时那样测试<code>launch.sh</code>，首先将本文件夹的<code>engine/</code>复制到集群上的<code>~/a4/engine</code>（在本文件夹下执行命令：<code>scp -r engine cs2680:a4/</code>，该命令也会用本文件夹的<code>flags.txt</code>覆盖集群上的对应文件）。然后，在GPU节点的作业中执行完<code>setup.sh</code>之后（对于<code>vllm</code>执行<code>setup.sh --vllm</code>，对于<code>other</code>执行<code>setup.sh --weights-only</code>），运行：</p>
+<pre><code class="language-bash">bash $A4/bin/check-submission.sh --launch      # tests ~/a4/engine; --launch DIR tests DIR/engine
+</code></pre>
+<p>在打包你的提交压缩包之前，将<code>~/a4/engine</code>复制回本文件夹的<code>engine/</code>（在本文件夹下执行命令：<code>scp -r 'cs2680:a4/engine/*' engine/</code>），这样排行榜运行的就是你测试过的内容。</p>
+<h2 id="session-logs">会话日志</h2>
+<p>在你开始使用Claude Code工作之前，从本文件夹执行一次<code>bash init.sh</code>。它会将<code>package_agent_sessions.py</code>复制到你的课程仓库根目录，并在那里写入<code>CLAUDE.local.md</code>，覆盖作业3的对应文件，这样Claude Code每轮都会将仓库的会话日志提交到仓库根目录下的<code>agent-sessions.tar.gz</code>中。提交前，从仓库根目录执行<code>python3 package_agent_sessions.py</code>，该命令会生成<code>assignment4/a4-sessions.tar.gz</code>。</p>
+</div></div></main></body></html>

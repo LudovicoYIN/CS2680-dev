@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<meta content="CS2680 现代 AI 系统 智能体设计 III：智能体内存与可靠性 课程的阅读材料" name="description"/>
+<meta content="Juncheng Yang" name="author"/>
+<link href="../../origin-doc/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="CS2680 现代 AI 系统 — 阅读材料：智能体设计 III：智能体记忆与可靠性" property="og:title"/>
+<meta content="CS2680 现代 AI 系统 智能体设计 III：智能体内存与可靠性 课程的阅读材料" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="CS2680 现代 AI 系统" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../origin-doc/css/main.css" rel="stylesheet"/>
+<title>CS2680 现代 AI 系统 — 阅读材料：智能体设计 III：智能体记忆与可靠性</title>
+</head>
+<body>
+<div class="container site-header">
+<nav aria-label="课程导航" class="navbar navbar-expand-lg sticky-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="../index.html"><img alt="哈佛工程与应用科学学院" class="seas-logo-header" src="../_template/seas-logo.png"/></a>
+<button aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航" class="navbar-toggler" data-bs-target="#navbarScroll" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarScroll">
+<ul class="navbar-nav">
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="assignments" href="../assignments/index.html">作业</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
+<li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="header-spacer"></div>
+</div><div class="container page small text-end mb-2"><a href="../../origin-doc/readings/sep-28.html" hreflang="en">英文原文</a></div>
+
+<div class="container page">
+<div class="row">
+<div class="col-12">
+<div class="title">CS2680 现代 AI 系统：智能体与系统优化</div>
+</div>
+<div class="col-12 title2">
+        阅读材料
+      </div>
+<div class="col-12">
+<p class="small text-muted">“阅读理由”部分的摘要由AI生成。但阅读材料本身由授课教师筛选和整理。</p>
+<div class="section">
+<div class="subsection reading-meeting" data-schedule="https://arxiv.org/abs/2509.25370 https://arxiv.org/abs/2310.08560" id="sep-28">
+<h2><span class="reading-date">9 月 28 日</span> 智能体设计 III：智能体内存与可靠性</h2>
+<div class="table-responsive">
+<table class="table table-hover readings-table">
+<thead>
+<tr class="table-light">
+<th scope="col">论文</th>
+<th scope="col">年份</th>
+<th scope="col">阅读理由</th>
+</tr>
+</thead>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">状态管理与智能体内存</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2005.11401" rel="noopener noreferrer" target="_blank"><strong class="reading-name">RAG</strong></a><span class="reading-subtitle">面向知识密集型 NLP 任务的检索增强生成</span></td>
+<td>2020</td>
+<td>
+<p><strong>背景。</strong>2020 年之前，模型回答知识密集型问题的依据完全来自预训练阶段写入其权重的内容。更新一个事实意味着重新训练，并且当答案出错时，没有可指向的对应段落。</p>
+<p><strong>问题。</strong>参数化知识在训练阶段就已固定，且无法被检查。当被问及权重中不存在的内容时，模型仍会生成流畅的答案，输出中没有任何内容能告诉你当前属于哪种情况。</p>
+<p><strong>核心思路。</strong>在预训练的序列到序列生成器前放置一个基于维基百科索引的稠密检索器，为每个输入拉取相关段落，并以这些段落为条件进行生成，在索引保持固定的前提下联合训练检索器和生成器。知识从权重中移出，存入你可以编辑的存储库。</p>
+<p><strong>研究发现。</strong>RAG 在三项开放域问答任务上取得了当时公开的最优结果，并且生成的内容比该论文仅使用参数化的序列到序列基线模型具备更高的事实准确性。</p>
+<p><strong>重要意义。</strong>它是那些冗长、部分重复的提示词的起源，这类提示词让前缀缓存的构建变得有价值。它还将模型推理服务拆分为两部分：拥有独立索引和延迟的检索层，以及输入长度由检索内容总量决定的生成层。</p>
+<p><strong>采用情况。</strong>Hugging Face Transformers 实现了原始 RAG 模型和检索器类，为该架构提供了持续维护的外部实现。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.08560" rel="noopener noreferrer" target="_blank"><strong class="reading-name">MemGPT</strong></a><span class="reading-subtitle">迈向作为操作系统的大语言模型</span></td>
+<td>2023</td>
+<td>
+<p><strong>背景。</strong>上下文窗口是固定的资源配额，任何长对话或长任务都会超出其容量。标准的解决方案是截断、摘要，以及在模型外部附加检索功能。</p>
+<p><strong>问题。</strong>这三种方案都会在未询问智能体仍需要哪些内容的情况下丢弃状态，没有一种方案允许智能体决定哪些内容需要保留在驻留内存中。上下文窗口是由外部为模型管理，而非由模型自身管理。</p>
+<p><strong>核心思路。</strong>将上下文窗口视为内存层次结构的顶层，为模型提供显式的分页操作，以访问下层的内存层级。哪些内容驻留、哪些内容被驱逐、哪些内容被取回，都成为智能体通过函数调用做出的决策。</p>
+<p><strong>重要意义。</strong>它是该列表中最具系统风格的智能体论文，完整引入了虚拟内存的设计：一个小而快的层级、一个大而慢的层级，以及在两者之间移动数据的显式策略。一旦上下文窗口成为缓存，内存压缩和检索就不再是相互独立的功能。</p>
+</td>
+</tr>
+<tr class="reading-topic">
+<th colspan="3" scope="colgroup">常见故障模式与防护机制</th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.25370" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体的失效场景</strong></a><span class="reading-subtitle">大语言模型智能体在何处失效，以及它们如何从故障中学习</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>智能体故障是在一条行动轨迹的末尾被观测到的。可见的只有错误答案，而导致该结果不可避免的步骤往往已经过去了多轮。</p>
+<p><strong>问题。</strong>错误是级联而非累积的。一个错误决策进入记录后，后续每一步都会将其作为既定事实进行推理，因此最后看起来出错的步骤很少是真正出错的那一步。从最终答案出发进行诊断只能识别出症状。</p>
+<p><strong>核心思路。</strong>转而在步骤层级对故障进行标注。按照产生错误的模块对错误进行分类，覆盖内存、反思、规划、行动和系统操作，然后构建一个调试器，定位根本原因所在的步骤，并将修正信息反馈到新的尝试中。</p>
+<p><strong>研究发现。</strong>根因反馈的价值高于简单重试：该论文报告称，与最强基线相比，全正确准确率提升了 24%，步骤准确率提升了 17%，在 ALFWorld、GAIA 和 WebShop 上的任务成功率相对提升最高可达 26%。</p>
+<p><strong>重要意义。</strong>它给出了本次会议配套数据集的诊断顺序，论证了将行动记录作为核心工件的必要性。只有每一步都被记录下来，才有可能完成根因归因，这正是仪器化部分要求你在需要之前就构建的内容。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.13657" rel="noopener noreferrer" target="_blank"><strong class="reading-name">多智能体系统为何失效</strong></a><span class="reading-subtitle">多智能体大语言模型系统为何会失败？</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>前述论文针对单个智能体行动轨迹中的故障进行诊断。多智能体系统增加了任务交接和共同决策环节，因此最终的任务成功会掩盖到底是哪一次交互出了问题。</p>
+<p><strong>问题。</strong>多智能体故障可能源于系统设计、智能体之间的相互误解，或是薄弱的任务验证机制。没有统一的术语体系时，两个因无关原因失效的系统从得分上看完全相同，修复措施会被指向错误的组件。</p>
+<p><strong>核心思路。</strong>从实际证据而非架构图出发构建术语体系。对主流多智能体框架的运行轨迹进行标注，通过仔细研读子集内容推导出分类体系，在大规模应用前通过人工标注者完成验证。</p>
+<p><strong>研究发现。</strong>该分类体系命名了归为三大类的 14 种故障模式：系统设计问题、智能体间不一致、任务验证问题。它通过对 150 条轨迹的细致分析构建而成，标注者间一致性很高（kappa = 0.88），并在来自 7 个框架的超过 1600 条标注轨迹的数据集上得到应用。</p>
+<p><strong>重要意义。</strong>它将上述步骤级诊断扩展到了智能体之间的故障场景。三大类故障会告诉你应该修复整体设计、智能体之间的约定，还是检查输出的验证器；下文更宽泛的分类体系则将协同问题归入其他智能体故障模式之中。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.05775" rel="noopener noreferrer" target="_blank"><strong class="reading-name">智能体故障分类体系</strong></a><span class="reading-subtitle">超越排行榜：大语言模型智能体中工具使用、规划与推理故障的综合研究</span></td>
+<td>2026</td>
+<td>
+<p><strong>背景。</strong>智能体的进展通常以通过率来报告，每个运行框架在每个测试套件下对应一个数值。关于智能体失效原因的已知信息分散在基准论文、分类体系和审计报告中，这些资料没有共享的术语体系。</p>
+<p><strong>问题。</strong>通过率只能告诉你一次运行失败的频率，无法说明到底哪里出了问题。两个得分相同的运行框架可能因为完全无关的原因失效，针对某一种故障模式的修复措施的效果会被一个混合了所有故障的数值来评判好坏。</p>
+<p><strong>核心思路。</strong>综合 27 篇基准、分类体系和审计论文的内容，将故障划分为六大类：工具调用、规划、长程上下文累积、多智能体协同、安全，以及测量有效性。</p>
+<p><strong>研究发现。</strong>故障会随任务长度非线性叠加，额外的辅助机制并不能持续提升可靠性。</p>
+<p><strong>重要意义。</strong>它为 SWE-agent、Claude Code 这类智能体运行框架所防范的故障提供了明确命名，让你可以围绕具体机制展开讨论，而非仅纠结排行榜上的位置。它对测量方式的批评直接指向了包括 SWE-bench 在内的各类排行榜。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.08235" rel="noopener noreferrer" target="_blank"><strong class="reading-name">过度思考</strong></a><span class="reading-subtitle">过度思考的风险：探究智能体任务中的推理-行动困境</span></td>
+<td>2025</td>
+<td>
+<p><strong>背景。</strong>智能体循环中的推理模型有两种推进任务的方式：对已有的状态进行更长时间的思考，或是对环境执行动作并读取返回结果。更长的思维链被广泛认为绝对更优。</p>
+<p><strong>问题。</strong>一个选择推理而非行动的智能体，会用自身对环境的模型替代真实环境，然后基于过时的观测结果制定计划。总体通过率掩盖了这种替代行为，导致这类故障没有明确的名称可供讨论。</p>
+<p><strong>核心思路。</strong>为那些优先选择内部推理而非交互的行动轨迹定义一个过度思考得分，然后衡量该得分的预测能力。</p>
+<p><strong>研究发现。</strong>在 4018 条行动轨迹中，更高的过度思考得分与 SWE-bench Verified 上更低的性能相关联；选择过度思考程度更低的方案可以将性能提升近 30%，同时将计算成本降低 43%。</p>
+<p><strong>重要意义。</strong>更多思考并不一定单调地带来更好的效果，这打破了自由消耗测试时计算资源背后的假设。它还给出了一个成本更低的策略反而更准确的案例，说明推理预算应当被纳入设计考量，而非任由模型使用默认值。</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="note-nav">
+<a href="sep-23.html">← 智能体设计 II：多智能体架构、协同与通信</a> <span class="nav-spacer"></span>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="container">
+<p><a href="https://madsys.seas.harvard.edu/" rel="noopener" target="_blank">MadSys 研究小组</a> · <a href="https://seas.harvard.edu/" rel="noopener" target="_blank">哈佛大学约翰·A·保尔森工程与应用科学学院</a></p>
+<p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" rel="noopener" target="_blank">商标声明</a> · <a href="https://accessibility.harvard.edu/" rel="noopener" target="_blank">无障碍访问</a> · <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" rel="noopener" target="_blank">数字无障碍访问</a> · <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" rel="noopener" target="_blank">隐私声明</a></p>
+<p class="footer-copyright">© 2026 Juncheng Yang</p>
+</div>
+</footer>
+</body>
+</html>
