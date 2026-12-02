@@ -3307,7 +3307,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="324.17" y="171.98" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">64 核服务器 CPU</text>
 <text class="translation" x="74.04" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">并行执行单元</text>
 <text class="translation" x="324.17" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">64 核</text>
-<text class="translation" x="613.32" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">132 个 SM，16,896 个 FP32 核心</text>
+<text class="translation" x="613.32" y="210.04" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">132 SM，16,896 FP32 核心</text>
 <text class="translation" x="74.04" y="248.10" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">在途线程</text>
 <text class="translation" x="613.32" y="248.10" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">270,336 个（每 SM 2,048 个）</text>
 <text class="translation" x="74.04" y="286.16" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">内存带宽</text>
@@ -16272,7 +16272,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="73.24" y="69.37" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">LLM 的计算主要是矩阵乘法，</text>
 <text class="translation" x="73.24" y="116.96" fill="#000000" font-size="43.99" text-anchor="start" data-fit="852" xml:space="preserve">Tensor Core 为它加速</text>
 <text class="translation" x="66.04" y="164.98" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">一条线程束指令：D = A × B + C</text>
-<text class="translation" x="84.04" y="361.54" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">矩阵乘法占 LLM 浮点运算的 99% 以上</text>
+<text class="translation" x="84.04" y="361.54" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">矩阵乘法占 LLM 浮点运算超 99%</text>
 <text class="translation" x="84.04" y="388.20" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">softmax 和归一化用 FP32 核心。</text>
 <text class="translation" x="84.04" y="443.67" fill="#000000" font-size="22.34" text-anchor="start" font-weight="700" xml:space="preserve">一次 MMA = 2,048 次乘加</text>
 <text class="translation" x="84.04" y="470.33" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">每条指令的运算量是一次 FMA 的 64 倍。</text>
@@ -23844,7 +23844,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="102.04" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">为执行单元</text>
 <text class="translation" x="527.26" y="207.46" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">ROCm 和 HIP 提供 CUDA 风格 C++，</text>
 <text class="translation" x="527.26" y="229.08" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">hipify 能转换 CUDA 源码</text>
-<text class="translation" x="527.26" y="256.49" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">PyTorch、vLLM 和 SGLang 都能跑在 ROCm 上</text>
+<text class="translation" x="527.26" y="256.49" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">ROCm 支持 PyTorch、vLLM 和 SGLang</text>
 <text class="translation" x="527.26" y="284.60" fill="#000000" font-size="18.05" text-anchor="start" xml:space="preserve">用 Triton 或 Composable Kernel</text>
 <text class="translation" x="527.26" y="306.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">写自定义内核</text>
 <text class="translation" x="82.03" y="445.43" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">稠密 FP8</text>

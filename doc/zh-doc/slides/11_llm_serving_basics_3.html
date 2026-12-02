@@ -4617,7 +4617,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="106.98" y="201.67" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">早到的请求要等待内核编译、</text>
 <text class="translation" x="106.98" y="225.48" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">惰性加载、GPU 提升频率，</text>
 <text class="translation" x="106.98" y="249.99" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">并面对冷的前缀缓存。</text>
-<text class="translation" x="106.98" y="276.68" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">晚到的请求在逐渐缩小的批次中运行。</text>
+<text class="translation" x="106.98" y="276.68" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve" data-fit="317">后来的请求在逐渐缩小的批次中运行。</text>
 <text class="translation" x="79.97" y="304.09" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">对整个过程取平均会把两者混在一起。</text>
 <text class="translation" x="59.96" y="363.30" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">做法：报告稳态</text>
 <text class="translation" x="59.96" y="387.09" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">性能。</text>
@@ -6446,7 +6446,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="650.33" y="198.62" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">算法贡献</text>
 <text class="translation" x="712.51" y="263.99" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">实现</text>
 <text class="translation" x="840.34" y="263.99" fill="#a51c30" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">算法</text>
-<text class="translation" x="720.71" y="302.05" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">占性能提升的 70%</text>
+<text class="translation" x="730.50" y="302.05" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">占性能提升的 70%</text>
 <text class="translation" x="650.33" y="397.42" fill="#a51c30" font-size="18.05" text-anchor="start" font-weight="700" xml:space="preserve">仅有 30% 的收益来自</text>
 <text class="translation" x="650.33" y="417.62" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">算法本身</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">评测</text>
@@ -10556,9 +10556,9 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="503.26" y="412.61" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">解耦</text>
 <text class="translation" x="503.26" y="434.23" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">在不同 GPU 上执行预填充与解码</text>
 <text class="translation" x="207.98" y="217.09" fill="#000000" font-size="18.05" text-anchor="middle" font-weight="700" xml:space="preserve">预填充</text>
-<text class="translation" x="413.83" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
+<text class="translation" x="401.80" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
 <text class="translation" x="751.26" y="217.09" fill="#000000" font-size="18.05" text-anchor="middle" font-weight="700" xml:space="preserve">预填充</text>
-<text class="translation" x="837.04" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
+<text class="translation" x="825.00" y="217.09" fill="#595959" font-size="18.05" text-anchor="start" xml:space="preserve">时间 →</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">调度</text>
 </svg>
 </section>
@@ -21542,7 +21542,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 </g>
 <text class="translation" x="73.24" y="91.04" fill="#000000" font-size="36.05" text-anchor="start" data-fit="852" font-weight="700" xml:space="preserve">自测：前缀缓存</text>
 <text class="translation" x="88.04" y="160.81" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题 1：两个提示各有 1,000 个 token，只有第 3 个不同。可共享多少 KV？</text>
-<text class="translation" x="88.04" y="209.45" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">答：最多共享前两个 token。每个 token 的 KV 依赖它之前的内容，所以按 16 个 token 做块哈希时无法共享任何完整块。</text>
+<text class="translation" x="88.04" y="198.64" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">答：最多共享前两个 token。每个 token 的 KV 依赖它之前的内容，<tspan x="88.04" dy="21.62">所以按 16 个 token 做块哈希时无法共享任何完整块。</tspan></text>
 <text class="translation" x="88.04" y="285.02" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题 2：为什么提高前缀缓存命中率会和公平调度冲突？</text>
 <text class="translation" x="88.04" y="333.63" fill="#a51c30" font-size="15.86" text-anchor="start" font-weight="700" xml:space="preserve">答：优先服务缓存最多的客户端，可能让其他客户端一直等不到资源。</text>
 <text class="translation" x="88.04" y="409.21" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">问题 3：缓存的前缀结束在块中间。块哈希和基数树，哪个还能复用它？</text>
@@ -22246,7 +22246,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="697.14" y="327.28" fill="#404e5c" font-size="18.02" text-anchor="middle" font-weight="700" xml:space="preserve">把模型切到 4 张 GPU</text>
 <text class="translation" x="697.48" y="447.47" fill="#404e5c" font-size="18.02" text-anchor="middle" xml:space="preserve">每张存 35 GB 权重，剩余空间留给 KV</text>
 <text class="translation" x="86.05" y="415.22" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">粗略估算</text>
-<text class="translation" x="86.05" y="470.01" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">70B bf16 在 H200 上：140 GB ÷ 4.8 TB/s ≈ 29 ms</text>
+<text class="translation" x="86.05" y="470.01" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve" data-fit="375">H200 / 70B BF16：140 GB ÷ 4.8 TB/s ≈ 29 ms</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">并行</text>
 </svg>
 </section>

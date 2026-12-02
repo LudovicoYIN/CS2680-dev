@@ -12303,7 +12303,7 @@ Go1Go/GcOJ2ARqPRaDQajUaj8YT4H++KtSpurAWiAAAAAElFTkSuQmCC"/>
 <text class="translation" x="84.04" y="383.93" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">以其中一行为例</text>
 <text class="translation" x="84.04" y="409.88" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">A 的第 4 行表示第 4 个</text>
 <text class="translation" x="84.04" y="431.53" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">token 从前四个 token</text>
-<text class="translation" x="84.04" y="453.15" fill="#000000" font-size="18.02" text-anchor="start" data-fit="229" xml:space="preserve">各取多少。整行权重之和为 1。</text>
+<text class="translation" x="84.04" y="453.15" fill="#000000" font-size="18.02" text-anchor="start" data-fit="229" xml:space="preserve">取多少，行权重和为 1。</text>
 <text class="translation" x="642.31" y="181.04" fill="#000000" font-size="22.37" text-anchor="start" font-weight="700" xml:space="preserve">变量</text>
 <text class="translation" x="642.31" y="215.65" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">Kᵀ  转置键矩阵，每一列</text>
 <text class="translation" x="642.31" y="237.30" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">对应一个 token</text>
@@ -14065,7 +14065,7 @@ Go1Go/GcOJ2ARqPRaDQajUaj8YT4H++KtSpurAWiAAAAAElFTkSuQmCC"/>
 <text class="translation" x="73.24" y="69.37" fill="#000000" font-size="43.99" text-anchor="start" xml:space="preserve">多头注意力并行计算 64 个注意力头，</text>
 <text class="translation" x="73.24" y="116.96" fill="#000000" font-size="43.99" text-anchor="start" xml:space="preserve">再用 Wₒ 合并各头的结果</text>
 <text class="translation" x="80.04" y="337.26" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">拆分</text>
-<text class="translation" x="80.04" y="358.88" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">将 Q、K、V 拆成 H = 64 个头，</text>
+<text class="translation" x="80.04" y="358.88" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve" data-fit="243">把 Q、K、V 拆成 H = 64 个头，</text>
 <text class="translation" x="80.04" y="381.25" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每头维度 dₖ = 8,192 ÷ 64 = 128</text>
 <text class="translation" x="361.51" y="337.26" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">计算注意力</text>
 <text class="translation" x="361.51" y="358.88" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">各头在自己的 128 维上</text>
@@ -21484,7 +21484,7 @@ Go1Go/GcOJ2ARqPRaDQajUaj8YT4H++KtSpurAWiAAAAAElFTkSuQmCC"/>
 <text class="translation" x="613.84" y="178.04" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">权重（BF16）</text>
 <text class="translation" x="759.62" y="178.04" fill="#a51c30" font-size="18.02" text-anchor="start" data-fit="129" font-weight="700" xml:space="preserve">GFLOPs/token</text>
 <text class="translation" x="239.11" y="231.10" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">全部（稠密）</text>
-<text class="translation" x="239.11" y="283.16" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">8 个中选 2 个</text>
+<text class="translation" x="239.11" y="283.16" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">8 选 2</text>
 <text class="translation" x="239.11" y="335.25" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">全部（稠密）</text>
 <text class="translation" x="239.11" y="387.34" fill="#000000" font-size="20.18" text-anchor="start" data-fit="135" xml:space="preserve">257 选 9</text>
 <text class="translation" x="86.05" y="446.42" fill="#a51c30" font-size="20.18" text-anchor="start" data-fit="795" font-weight="700" xml:space="preserve"><tspan font-weight="700" fill="#a51c30">质量相当，计算量更少：</tspan><tspan font-weight="400" fill="#000000">Mixtral 以约 1/5 的运算量达到 Llama 2 70B 的水平。</tspan></text>
@@ -27605,7 +27605,7 @@ Go1Go/GcOJ2ARqPRaDQajUaj8YT4H++KtSpurAWiAAAAAElFTkSuQmCC"/>
 <text class="translation" x="488.26" y="347.71" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">索引器：少量注意力头，FP8，</text>
 <text class="translation" x="488.26" y="369.34" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">每个 token 的键含 128 个数</text>
 <text class="translation" x="488.26" y="397.46" fill="#000000" font-size="18.02" text-anchor="start" data-fit="375" font-weight="700" xml:space="preserve">主注意力：从全部 n 个 token 中只读 2,048 个</text>
-<text class="translation" x="82.03" y="477.46" fill="#a51c30" font-size="20.21" text-anchor="start" data-fit="815" font-weight="700" xml:space="preserve"><tspan font-weight="700" fill="#a51c30">对推理服务的影响：</tspan><tspan font-weight="400" fill="#000000">每个 token 最多读取 2,048 个既有 token，仍需缓存全部 token 的 KV。</tspan></text>
+<text class="translation" x="82.03" y="477.46" fill="#a51c30" font-size="20.21" text-anchor="start" data-fit="815" font-weight="700" xml:space="preserve"><tspan font-weight="700" fill="#a51c30">对推理服务的影响：</tspan><tspan font-weight="400" fill="#000000">每个 token 最多读取 2,048 个已有 token，仍需缓存全部 KV。</tspan></text>
 <text class="translation" x="581.93" y="163.02" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">深红色：选中的前 k 个 token</text>
 <text class="translation" x="775.23" y="22.22" fill="#ffffff" font-size="15.86" text-anchor="middle" data-fit="342" font-weight="700" xml:space="preserve">进阶内容 · 可略读，或课后自行深入</text>
 </svg>
@@ -28235,7 +28235,7 @@ Go1Go/GcOJ2ARqPRaDQajUaj8YT4H++KtSpurAWiAAAAAElFTkSuQmCC"/>
 <text class="translation" x="80.04" y="366.50" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">加深网络不会</text>
 <text class="translation" x="80.04" y="388.13" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">增加参数量</text>
 <text class="translation" x="361.51" y="323.23" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">推理时深度</text>
-<text class="translation" x="361.51" y="344.86" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">在 35 亿参数的循环深度模型中，</text>
+<text class="translation" x="361.51" y="344.86" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">35 亿参数的循环深度模型中，</text>
 <text class="translation" x="361.51" y="366.50" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">K 越大，推理任务</text>
 <text class="translation" x="361.51" y="388.13" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">表现越好</text>
 <text class="translation" x="642.98" y="323.23" fill="#000000" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">系统取舍</text>
