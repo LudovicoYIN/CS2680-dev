@@ -1,0 +1,30 @@
+.page .title {
+    font-size: 1.75rem;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    break-inside: avoid;
+}
+
+.table-responsive {
+    overflow: visible;
+}
+
+.table-responsive > table {
+    break-inside: auto;
+}
+
+.page :is(h1, h2, h3, h4),
+.readings-table .reading-topic {
+    break-after: avoid;
+}
+
+@media (max-width: 767px) {
+    .readings-table > tbody > tr > td:first-child,
+    .readings-table > tbody > tr > td:nth-child(2) {
+        break-after: avoid;
+    }
+}
