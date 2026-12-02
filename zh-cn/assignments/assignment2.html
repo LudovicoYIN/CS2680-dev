@@ -32,20 +32,20 @@
   <div class="container site-header">
     <nav class="navbar navbar-expand-lg sticky-top" aria-label="课程导航">
       <div class="container-fluid">
-        <a class="navbar-brand" href="../../origin-doc/index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
+        <a class="navbar-brand" href="../index.html"><img class="seas-logo-header" src="../_template/seas-logo.png" alt="哈佛工程与应用科学学院"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切换课程导航">
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarScroll">
           <ul class="navbar-nav">
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../../origin-doc/index.html">首页</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="home" href="../index.html">首页</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="leaderboard" href="https://leaderboard.cs2680.com/">排行榜</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="../../origin-doc/assignments/index.html" aria-current="true">作业</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../../origin-doc/project.html">期末项目</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../../origin-doc/computing/index.html">计算环境</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2 active" data-role="assignments" href="index.html" aria-current="true">作业</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="project" href="../project.html">期末项目</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="computing" href="../computing/index.html">计算环境</a></li>
             <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="blog" href="https://blog.cs2680.com/">博客</a></li>
-            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../../origin-doc/policy.html">课程政策</a></li>
+            <li class="nav-item nav-justified"><a class="nav-link mx-0 mx-xl-2" data-role="policy" href="../policy.html">课程政策</a></li>
           </ul>
         </div>
       </div>
@@ -62,7 +62,7 @@
 
       <div class="col-12 section" id="assignment-2">
         <h1>作业 2：构建智能体运行框架 <span class="para-heading-inline">（10%）</span></h1>
-        <p><strong>发布</strong>：9 月 21 日（周一）· <strong>截止</strong>：10 月 4 日（周日）23:59 · <a href="../../origin-doc/assignments/index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment2.html" hreflang="en">英文原文</a></p>
+        <p><strong>发布</strong>：9 月 21 日（周一）· <strong>截止</strong>：10 月 4 日（周日）23:59 · <a href="index.html">全部五份作业</a> · <a href="../../origin-doc/assignments/assignment2.html" hreflang="en">英文原文</a></p>
         <p class="lead">你将构建一个最小化的编程智能体运行框架 <code>madsLoop</code>，并用 SWE-bench Pro 测试它。智能体就是一个在循环中运行的模型。模型提出工具调用，你的框架执行调用，再把结果反馈给模型。本作业要求你搭建模型 API 之外所需的全部组件。</p>
 
         <div class="tip">
@@ -101,11 +101,12 @@ resp = client.chat.completions.create(
       <li><strong>使用 x86-64 Linux 主机最省事。</strong> 镜像面向 <code>linux/amd64</code> 构建，可以原生运行。</li>
       <li><strong>Apple Silicon（M1–M4）</strong>主机通过模拟运行镜像。在运行脚本的 shell 中设置 <code>PLATFORM_FLAG="--platform linux/amd64"</code>。<code>run_task.sh</code> 会将这个参数传给 <code>docker pull</code> 和 <code>docker run</code>。运行速度会较慢。</li>
       <li><strong>Windows</strong> 用户请使用 WSL 2 和 Docker Desktop 的 WSL 集成，并在 Linux 环境中运行所有操作。</li>
-      <li>想用 Linux 主机的话，可以使用课程集群。参见<a href="../../origin-doc/computing/cluster.html">集群使用说明</a>。</li>
+      <li>想用 Linux 主机的话，可以使用课程集群。参见<a href="../computing/cluster.html">集群使用说明</a>。</li>
     </ul>
         <p>如果搭建环境遇到困难，请联系课程助教。</p>
         <h2 id="part-0">第 0 部分：接口与日志</h2>
         <p>将<a href="../../origin-doc/assignments/assignment2.tar.gz" download>作业 2 起始文件压缩包</a>下载到作业 1 所用的同一个 GitHub 私有仓库的根目录。解压后会生成 <code>assignment2/</code>。将作业 2 的所有文件保存在该目录，并在该目录下运行后续命令。</p>
+        <p><a href="assignment2-starter.html">阅读起始代码附带的中文指南</a></p>
         <pre><code># From your shared course repository:
 tar -xzf assignment2.tar.gz
 cd assignment2</code></pre>
@@ -478,7 +479,7 @@ bash mytest/verify.sh "$IID" "model_patch_$IID.diff"   # 3. apply, run tests, re
         <p>祝你和你的智能体玩得开心！下载起始文件 <a href="../../origin-doc/assignments/assignment2.tar.gz" download><code>assignment2.tar.gz</code></a>，并按照<a href="#part-0">第 0 部分</a>的说明解压。</p>
 
         <div class="note-nav">
-      <a href="../../origin-doc/assignments/assignment1.html">← 作业 1：体验编程智能体</a>
+      <a href="assignment1.html">← 作业 1：体验编程智能体</a>
       <a href="assignment3.html">作业 3：智能体运行框架竞赛 →</a>
     </div>
       </div>
