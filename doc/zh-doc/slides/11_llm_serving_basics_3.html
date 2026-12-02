@@ -4619,8 +4619,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="106.98" y="249.99" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">并面对冷的前缀缓存。</text>
 <text class="translation" x="106.98" y="276.68" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve" data-fit="317">后来的请求在逐渐缩小的批次中运行。</text>
 <text class="translation" x="79.97" y="304.09" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">对整个过程取平均会把两者混在一起。</text>
-<text class="translation" x="59.96" y="363.30" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">做法：报告稳态</text>
-<text class="translation" x="59.96" y="387.09" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">性能。</text>
+<text class="translation" x="59.96" y="363.30" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve"><tspan>做法：</tspan><tspan font-weight="400" fill="#000000">报告稳态性能。</tspan></text>
 <text class="translation" x="462.24" y="162.97" fill="#000000" font-size="20.21" text-anchor="start" font-weight="700" xml:space="preserve">一次测试的吞吐量（千 token/s）</text>
 <text class="translation" x="462.24" y="184.62" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">示意图，横轴单位为秒</text>
 <text class="translation" x="622.99" y="439.42" fill="#595959" font-size="20.18" text-anchor="middle" font-weight="700" xml:space="preserve">预热</text>
@@ -14595,12 +14594,8 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="854.59" y="239.91" fill="#000000" font-size="18.02" text-anchor="middle" xml:space="preserve">20 token</text>
 <text class="translation" x="893.90" y="291.18" fill="#a51c30" font-size="20.18" text-anchor="end" font-weight="700" xml:space="preserve">R1–R4 等待 R0 全部输出完毕</text>
 <text class="translation" x="66.04" y="289.02" fill="#595959" font-size="18.02" text-anchor="start" xml:space="preserve">队首在左，到达顺序 R0 → R4</text>
-<text class="translation" x="88.04" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">按到达顺序服务，是 vLLM 和 SGLang</text>
-<text class="translation" x="88.04" y="396.22" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">的默认策略。一个长任务会拖住后面</text>
-<text class="translation" x="88.04" y="420.03" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">的所有请求。</text>
-<text class="translation" x="511.25" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">最短任务优先，能让平均等待时间</text>
-<text class="translation" x="511.25" y="396.22" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">最短，但需要提前知道每个任务的</text>
-<text class="translation" x="511.25" y="420.03" fill="#000000" font-size="20.18" text-anchor="start" xml:space="preserve">大小。</text>
+<text class="translation" x="88.04" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">vLLM 和 SGLang 默认按到达顺序服务，<tspan x="88.04" dy="24.52">一个长任务会拖住之后的所有请求。</tspan></text>
+<text class="translation" x="511.25" y="371.69" fill="#000000" font-size="20.21" text-anchor="start" xml:space="preserve">最短任务优先能使平均等待时间最短，<tspan x="511.25" dy="24.52">但需要预先知道每个任务的大小。</tspan></text>
 <text class="translation" x="66.04" y="481.48" fill="#a51c30" font-size="20.18" text-anchor="start" font-weight="700" xml:space="preserve">对 LLM，任务大小取决于输出长度，而输出长度要等解码结束才知道。</text>
 <text class="translation" x="97.05" y="20.63" fill="#ffffff" font-size="12.27" text-anchor="start" font-weight="700" xml:space="preserve">调度</text>
 </svg>
@@ -19836,8 +19831,7 @@ main.exact-deck > section { padding: 0; border: 0; aspect-ratio: 1.7773334; }
 <text class="translation" x="66.04" y="387.16" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">预填充工作量：1,000 个提示 token + 50 个问题 token</text>
 <text class="translation" x="66.04" y="414.57" fill="#595959" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">无缓存：3 × 1,050 = 3,150 token</text>
 <text class="translation" x="66.04" y="438.38" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">前缀缓存：1,050 + 50 + 50 = 1,150 token</text>
-<text class="translation" x="610.31" y="174.84" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享前缀来自</text>
-<text class="translation" x="610.31" y="196.46" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">哪些地方</text>
+<text class="translation" x="610.31" y="184" fill="#000000" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">共享前缀来自哪里？</text>
 <text class="translation" x="610.31" y="228.19" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">系统提示：每个请求都会</text>
 <text class="translation" x="610.31" y="249.84" fill="#000000" font-size="18.02" text-anchor="start" xml:space="preserve">重复同一套指令。</text>
 <text class="translation" x="610.31" y="281.57" fill="#a51c30" font-size="18.02" text-anchor="start" font-weight="700" xml:space="preserve">多轮对话：每轮都会</text>
