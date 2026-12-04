@@ -30,5 +30,9 @@
   "window-ties": {
     "fix": "d992be0de9383ddcaae3a24866a2d96b52132b07",
     "pull_request": "https://github.com/more-itertools/more-itertools/pull/1211"
+  },
+  "reverse-values": {
+    "fix": "8a930acd4fa0222af8209ae84806c18f260ee9a3",
+    "pull_request": "https://github.com/more-itertools/more-itertools/pull/1276"
   }
 }

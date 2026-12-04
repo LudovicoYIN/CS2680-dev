@@ -1,0 +1,16 @@
+{
+  "base": {
+    "test_datetime_boundaries": false,
+    "test_empty": true,
+    "test_float_values": false,
+    "test_integer": true,
+    "test_large_lazy": true
+  },
+  "gold": {
+    "test_datetime_boundaries": true,
+    "test_empty": true,
+    "test_float_values": true,
+    "test_integer": true,
+    "test_large_lazy": true
+  }
+}

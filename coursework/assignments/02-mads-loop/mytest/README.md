@@ -107,3 +107,15 @@ python3 measure.py independent --cases-file challenge-cases.json --model-url "$M
 可以拿 `[1, 1.0, 2]`、窗口宽度 2 做手算。前两个值相等，在第二个位置，滚动最小值应该是整数对象；等它移出窗口，第三个位置的最小值才变成浮点数。测试用 `is` 比较返回对象，再把预期结果与同一窗口上的 `min` 或 `max` 对照。
 
 第三道组合排名题还展示了另一种改进。初次模型候选通过 3/4，在原版入口重跑也通过 3/4。将首份候选交给新会话，只提供原题和候选差异，要求它在小规模输入上独立构造行为检查。复核后的候选通过 4/4。可以检查它怎样区分“还要匹配一个合法的 `None`”和“待匹配元素已经用尽”。[复核后的补丁](results/rank-review.diff) · [复核后的独立评分](results/rank-review.json)
+
+### 对照实验 · 浮点范围可以直接从末项往回减吗
+
+手算看起来相同的两种表达式，在浮点运算中可能经过不同的舍入路径。`numeric_range` 的公开要求是反向遍历返回同一批值。把正向结果存成列表并倒序，就得到了小样本的对照答案。另一个边界出现在最早和最晚的日期，计算迭代终点时再向外迈一步就可能溢出。
+
+这道练习取自上游 PR 1276。原件在两项边界检查中失败，空范围、整数和只取一个超大范围的前两项均通过。独立应用上游实现后得到 5/5。可在 `mytest/` 运行以下命令。[练习题面](numeric-cases.json) · [验收结果](results/reverse-values-reference.json) · [上游修复](https://github.com/more-itertools/more-itertools/pull/1276)
+
+```bash
+python3 prepare.py /tmp/reverse-values-build --cases-file numeric-cases.json --build
+bash verify.sh reverse-values
+bash verify.sh reverse-values tasks/reverse-values/gold.diff
+```

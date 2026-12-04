@@ -181,11 +181,43 @@ class WindowTieChecks(unittest.TestCase):
         self.assertEqual(list(running_max([], maxlen=2)), [])
 
 
+class ReverseValuesChecks(unittest.TestCase):
+    def test_float_values(self):
+        from more_itertools import numeric_range
+        for start, stop, step in [(0.1, 1.3, 0.1), (1.2, 0.0, -0.1)]:
+            values = numeric_range(start, stop, step)
+            self.assertEqual(list(reversed(values)), list(values)[::-1])
+
+    def test_datetime_boundaries(self):
+        from datetime import datetime, timedelta
+        from more_itertools import numeric_range
+        for start, days in [(datetime.min, 1), (datetime.max, -1)]:
+            step = timedelta(days=days)
+            values = numeric_range(start, start + 3 * step, step)
+            self.assertEqual(list(reversed(values)), list(values)[::-1])
+
+    def test_empty(self):
+        from more_itertools import numeric_range
+        self.assertEqual(list(reversed(numeric_range(2, 1))), [])
+
+    def test_integer(self):
+        from more_itertools import numeric_range
+        self.assertEqual(list(reversed(numeric_range(9, 1, -3))), [3, 6, 9])
+
+    def test_large_lazy(self):
+        from itertools import islice
+        from more_itertools import numeric_range
+        bound = 10**30
+        values = numeric_range(0, bound)
+        self.assertEqual(list(islice(reversed(values), 2)), [bound-1, bound-2])
+
+
 if __name__ == "__main__":
     groups = {"bucket-validator": BucketChecks, "batch-count": BatchChecks,
               "seekable-zero": SeekChecks, "chain-errors": ChainChecks,
               "bounded-reverse": ReverseChecks, "wide-range": WideRangeChecks,
-              "combination-rank": CombinationRankChecks, "window-ties": WindowTieChecks}
+              "combination-rank": CombinationRankChecks, "window-ties": WindowTieChecks,
+              "reverse-values": ReverseValuesChecks}
     cls = groups[sys.argv[1]]
     outcomes = {}
     for name in unittest.defaultTestLoader.getTestCaseNames(cls):

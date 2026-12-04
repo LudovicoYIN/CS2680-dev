@@ -46,5 +46,11 @@
     "selected_test_files_to_run": "[\"checks.py\"]",
     "fail_to_pass": "[\"test_min_ties\", \"test_max_ties\"]",
     "pass_to_pass": "[\"test_distinct_values\", \"test_empty\"]"
+  },
+  "reverse-values": {
+    "before_repo_set_cmd": "git reset --hard 3ea9b009b19db0e01a83d51cee43e9935c0d657f",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_float_values\", \"test_datetime_boundaries\"]",
+    "pass_to_pass": "[\"test_empty\", \"test_integer\", \"test_large_lazy\"]"
   }
 }

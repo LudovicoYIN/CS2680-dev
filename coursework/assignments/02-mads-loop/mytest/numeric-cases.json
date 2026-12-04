@@ -1,0 +1,11 @@
+{
+  "0": {
+    "instance_id": "reverse-values",
+    "repo": "more-itertools/more-itertools",
+    "base_commit": "3ea9b009b19db0e01a83d51cee43e9935c0d657f",
+    "docker_image": "cs2680-mytest:reverse-values",
+    "problem_statement": "Reversing numeric_range can change the exact floating-point values and can overflow near the endpoints of the datetime domain. Reverse iteration should yield the values of forward iteration in reverse order, including for negative steps and empty ranges, and should produce its first item without materializing the sequence.",
+    "requirements": "",
+    "interface": ""
+  }
+}
