@@ -335,7 +335,7 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
             if not failed and name in {"replace", "create"}:
                 reads_since_edit = 0
                 malformed_edits = 0
-            elif name in {"files", "search", "read"}:
+            elif name in {"files", "search", "read", "coq_lookup"}:
                 reads_since_edit += 1
             logger.tool_result(turn, name, result, failed)
             evidence.append(f"{name} {str(args)[:450]}\n{result}")
