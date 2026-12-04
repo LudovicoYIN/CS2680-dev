@@ -240,3 +240,29 @@ python3 grade_reference.py overfull-hbox /path/to/tb-systems tex-grade \
 国际象棋题只提供一张棋盘图。先试着找出白方的一步将死，再用逐格识别和合法着法枚举核对是否还有第二个答案。课堂参考获得原版宿主奖励 1，教程还保留了通用智能体未交出文件的过程，以及视觉模型两次都漏掉双方国王的原始回复。[从棋盘图找全白方的一步将死](chess-lab/README.md)
 
 WordNet 题演示怎样读 SQL 性能评分。模型把同一查询从 112 秒缩短到约 0.33 秒，完整对照的 500 行和八个列名都吻合，仍只通过 5/6。再根据执行计划延后字符串联接并缩小窗口排名范围，课堂改写通过原版宿主的 6/6。[三个查询版本与逐步复验](sql-lab/README.md)
+
+## 用同一份作业 5 代码接收仓库修复题
+
+作业 5 的第二轮会交给智能体代码仓库。这里选 Navidrome 的换行符问题：Windows 日志应该使用 CRLF，还要正确处理回车和换行分别落在两次写入中的情况。同一问题在[作业 4 的单题实验](../04-mads-serve/README.md)中测过。在作业 5，智能体只看到一个移除了旧提交的工作树，调度器会在交卷时从容器取得最终改动。整个过程沿用作业 5 的入口和 `done()`。
+
+从本作业目录运行以下命令，准备一份独立的宿主目录。只选公开题 24 可以缩短单卡复验时间。程序从源码包恢复的 `src/` 和 `engine/` 与系统题批次相同。
+
+```bash
+A5_LESSON="$PWD"
+lab=$(mktemp -d)
+tar -xzf "$A5_LESSON/../../../doc/origin-doc/assignments/assignment5.tar.gz" -C "$lab"
+cd "$lab/assignment5/starter_code"
+unzip -oq "$A5_LESSON/results/submission.zip"
+python3 - <<'PY'
+import json
+from pathlib import Path
+p = Path("evaluation_scripts/agent_task_input.json")
+case = json.loads(p.read_text())["24"]
+assert case["repo"] == "navidrome/navidrome"
+p.write_text(json.dumps({"24": case}, indent=2))
+Path("dispatcher/student_name.json").write_text(json.dumps({"first_name": "Course", "last_name": "Lab"}))
+PY
+bash evaluation_scripts/prepare_images.sh --tasks a4
+```
+
+原版准备脚本会生成 `cs2680-a5-nohist:<instance_id>` 镜像，并将构建所用的基础镜像和去历史脚本校验值记入镜像标签。本机对该镜像执行 `git rev-list --count --all` 得到 1。配置本章使用的模型代理和密钥后，在刚准备的目录执行 `python3 evaluation_scripts/run_all.py --tasks a4 --limit 1`。读日志时分别确认领题镜像、最后一次源码差异和宿主评分；仅看到模型回答无法证明修复已经进入工作树。
