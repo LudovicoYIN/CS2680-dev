@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "test_empty": true,
+    "test_normal_iter": true,
+    "test_peek_twice": false,
+    "test_truth": false
+  },
+  "gold": {
+    "test_empty": true,
+    "test_normal_iter": true,
+    "test_peek_twice": true,
+    "test_truth": true
+  },
+  "agent": {
+    "test_empty": true,
+    "test_normal_iter": true,
+    "test_peek_twice": true,
+    "test_truth": true
+  },
+  "patch_bytes": 1235,
+  "independent_unittest": [
+    "test_lookahead_after_seek (__main__.ValueChecks.test_lookahead_after_seek) ... ok",
+    "test_none_is_a_valid_item (__main__.ValueChecks.test_none_is_a_valid_item) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 2 tests in 0.000s",
+    "",
+    "OK"
+  ],
+  "patch_sha256": "0bd1d2ed70ffa5bdb0201bc6aa08e583b6278c332050d5137d57862030f4466a",
+  "model": "course-local",
+  "iterations": 22
+}

@@ -7,7 +7,8 @@ import subprocess
 import tarfile
 
 REVISION = "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
-CASES = ("cancel-async-tasks", "log-summary-date-ranges", "largest-eigenval", "distribution-search")
+CASES = ("cancel-async-tasks", "log-summary-date-ranges", "largest-eigenval", "distribution-search",
+         "llm-inference-batching-scheduler", "constraints-scheduling", "multi-source-data-merger", "overfull-hbox")
 
 
 def main():

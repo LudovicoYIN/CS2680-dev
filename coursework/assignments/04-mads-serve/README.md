@@ -83,3 +83,34 @@ python3 decode_benchmark.py --workers 2 --out baseline-pair.json
 此次在同一台 3090 上与其他作业共享推理服务。单客户端顺序发送的 4 个请求全部答对，共输出 1,047 个词元，整批用时 60.86 秒，折合 17.20 词元/秒，首段可见文本的中位等待时间为 9.12 秒。排队时间计入这组数据，要测双槽或推测解码带来的差异，还需在独占服务上重复基线。[逐请求输出和服务端计时](results/decode-shared-baseline.json)
 
 课程提交要求保留原模型和权重，允许使用同一模型自带的多词元预测头。这里的独立 DFlash 草稿权重是 3090 拓展实验，课程排行榜规则排除了这种配置。
+
+### 把真实作业转换成 SGLang 压测
+
+Navidrome 实跑的 19 次模型请求里，输入长度中位数为 5,968 个词元，输出中位数为 39 个。用这两个数字设定压测，可以模拟「读一段较长的仓库上下文、生成一个较短的工具调用」的负载。下面的命令生成合成的维护记录，固定随机种子和输入输出长度。它会发出 1 个预热请求和 10 个计时请求。最大客户端并发设为 2，当前服务有 1 个解码槽。
+
+```bash
+python3 -m venv .bench-env
+source .bench-env/bin/activate
+python -m pip install --no-deps sglang==0.5.6.post2
+python -m pip install aiohttp numpy pybase64 requests datasets pillow tqdm transformers==4.57.6
+python make_bench_data.py maintenance.json
+# 使用对应 GGUF 原模型的 tokenizer.json、tokenizer_config.json 和 config.json 所在目录
+export TOKENIZER_DIR=/path/to/qwen-tokenizer
+BENCH=$(python -c 'from importlib.metadata import distribution; print(distribution("sglang").locate_file("sglang/bench_serving.py"))')
+HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false python "$BENCH" \
+  --backend sglang-oai --base-url http://127.0.0.1:18309 --model course-local \
+  --tokenizer "$TOKENIZER_DIR" --dataset-name random --dataset-path maintenance.json \
+  --random-input-len 5968 --random-output-len 39 --random-range-ratio 1 \
+  --num-prompts 10 --max-concurrency 2 --seed 2680 --warmup-requests 1 \
+  --output-file measured.jsonl
+```
+
+本次客户端通过 SSH 转发访问同一个 llama.cpp 服务。先用中文、Python 代码和带数字的混合文本核对服务端与客户端的分词 ID，三组一致。压测期间，课程智能体也在使用该服务。10 个请求全部完成，整批用时 **548.09 秒**；工具报告 59,680 个输入词元、390 个输出词元。首个词元的中位等待为 **89.39 秒**，首词元之后的每词元中位耗时为 **24.36 毫秒**。整批输出吞吐仅 **0.71 词元/秒**：按整批时间计算的吞吐把排队、长输入处理和解码都算进去了。这个客户端记录无法把等待精确分摊给前两个环节。[测量记录与分词器版本](results/sglang-shared.json) · [SGLang 官方压测说明](https://docs.sglang.io/docs/developer_guide/benchmark_and_profiling)
+
+要做配置之间的独占对照，先为实验留出这张 GPU，再运行以下命令。脚本依次为每种配置启动独立进程，测试单请求与双请求并发，记录启动耗时、显存和逐请求结果，最后重复一次基线。可以从每个子目录的 `server.log` 核对实际启动参数与失败原因。[实验运行器](compare_profiles.py)
+
+```bash
+export LLAMA_SERVER=/path/to/llama-server MODEL=/path/to/target.gguf
+export DRAFT_MODEL=/path/to/compatible-draft.gguf
+python3 compare_profiles.py engine-study
+```

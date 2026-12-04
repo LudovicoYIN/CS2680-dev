@@ -1,5 +1,32 @@
 [
   {
+    "instance_id": "instance_ansible__ansible-f327e65d11bb905ed9f15996024f857a95592629-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+    "base_commit": "f533d46572113655a0a698beab4b38671744a458",
+    "conditions": {
+      "baseline": {
+        "fail_to_pass": {
+          "passed": 0,
+          "total": 4
+        },
+        "pass_to_pass": {
+          "passed": 171,
+          "total": 171
+        }
+      },
+      "agent": {
+        "fail_to_pass": {
+          "passed": 4,
+          "total": 4
+        },
+        "pass_to_pass": {
+          "passed": 171,
+          "total": 171
+        }
+      }
+    },
+    "index": 0
+  },
+  {
     "instance_id": "instance_qutebrowser__qutebrowser-c580ebf0801e5a3ecabc54f327498bb753c6d5f2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
     "base_commit": "0b8cc812fd0b73e296a3f93db02ce5d0b35714fc",
     "conditions": {
@@ -106,5 +133,59 @@
       }
     },
     "index": 5
+  },
+  {
+    "instance_id": "instance_qutebrowser__qutebrowser-21b426b6a20ec1cc5ecad770730641750699757b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "base_commit": "1d9d945349cdffd3094ebe7159894f1128bf4e1c",
+    "conditions": {
+      "baseline": {
+        "fail_to_pass": {
+          "passed": 0,
+          "total": 3
+        },
+        "pass_to_pass": {
+          "passed": 25,
+          "total": 25
+        }
+      },
+      "agent": {
+        "fail_to_pass": {
+          "passed": 2,
+          "total": 3
+        },
+        "pass_to_pass": {
+          "passed": 25,
+          "total": 25
+        }
+      }
+    },
+    "index": 7
+  },
+  {
+    "instance_id": "instance_ansible__ansible-83909bfa22573777e3db5688773bda59721962ad-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+    "base_commit": "b6360dc5e068288dcdf9513dba732f1d823d1dfe",
+    "conditions": {
+      "baseline": {
+        "fail_to_pass": {
+          "passed": 0,
+          "total": 1
+        },
+        "pass_to_pass": {
+          "passed": 149,
+          "total": 149
+        }
+      },
+      "agent": {
+        "fail_to_pass": {
+          "passed": 0,
+          "total": 1
+        },
+        "pass_to_pass": {
+          "passed": 149,
+          "total": 149
+        }
+      }
+    },
+    "index": 8
   }
 ]

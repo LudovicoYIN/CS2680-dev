@@ -183,6 +183,7 @@ def run(root, prompt, log, limit, regression_first=False):
         specs["probe"] = ("Register a standalone unittest.TestCase reproducing the described problem. Use assertions about public behavior.", ["content"])
     tools = [tool_schema(k, v) for k, v in specs.items()]
     probe = None
+    consecutive_reads = 0
     messages = [
         {
             "role": "system",
@@ -231,10 +232,17 @@ def run(root, prompt, log, limit, regression_first=False):
                         "content": "Review the original requirements and the source already located. Make the first concrete edit now if you have the required code. Use replace with the exact old source.",
                     }
                 )
+            available = tools
+            if consecutive_reads >= 6:
+                next_actions = {"probe"} if regression_first and probe is None else {"replace", "create"}
+                available = [tool for tool in tools if tool["function"]["name"] in next_actions]
+                messages.append({"role": "user", "content": "Use the evidence already gathered for one small, concrete change. Preserve the exact source text and indentation." if "probe" not in next_actions else "Use the observed API to write a small behavioral regression now."})
+                record("focus_tools", iteration=iteration, tools=sorted(next_actions))
+                consecutive_reads = 0
             payload = dict(
                 model=model,
                 messages=messages,
-                tools=tools,
+                tools=available,
                 tool_choice="required",
                 temperature=0,
                 max_tokens=3200,
@@ -286,6 +294,7 @@ def run(root, prompt, log, limit, regression_first=False):
             for index, call in enumerate(calls):
                 fn = call["function"]
                 name = fn["name"]
+                consecutive_reads = consecutive_reads + 1 if name in {"files", "read", "search"} else 0
                 raw = fn["arguments"]
                 try:
                     args = json.loads(raw)

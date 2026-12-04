@@ -1,0 +1,43 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index c49cc94..1e7cb1d 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -3099,11 +3099,16 @@ class seekable:
+         else:
+             self._cache = deque([], maxlen)
+         self._index = None
++        self._peeked = _marker
+ 
+     def __iter__(self):
+         return self
+ 
+     def __next__(self):
++        if self._peeked is not _marker:
++            item = self._peeked
++            self._peeked = _marker
++            return item
+         if self._index is not None:
+             try:
+                 item = self._cache[self._index]
+@@ -3125,6 +3130,8 @@ class seekable:
+         return True
+ 
+     def peek(self, default=_marker):
++        if self._peeked is not _marker:
++            return self._peeked
+         try:
+             peeked = next(self)
+         except StopIteration:
+@@ -3133,7 +3140,11 @@ class seekable:
+             return default
+         if self._index is None:
+             self._index = len(self._cache)
+-        self._index -= 1
++        if self._index > 0:
++            self._index -= 1
++        else:
++            self._index = None
++            self._peeked = peeked
+         return peeked
+ 
+     def elements(self):
