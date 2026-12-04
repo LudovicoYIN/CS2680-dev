@@ -1,0 +1,13 @@
+{
+  "assignment": 4,
+  "task_key": "12",
+  "dispatcher_slot": 4,
+  "repository": "internetarchive/openlibrary",
+  "base_commit": "50350d0432e2edf3429552bd9b50e78e662df8eb",
+  "patch_bytes": 4988,
+  "patch_sha256": "e63c4f1bf9ce6e5e4eab56dfbd44263e602071ad6d0ee2b56743e2eb76024155",
+  "task_seconds": 366.459,
+  "agent": {"requests": 32, "first_successful_edit_turn": 5, "input_tokens": 209934, "output_tokens": 3164, "stop_reason": "iteration_limit"},
+  "official_evaluation": {"attempt": 0, "passed": 13, "total": 13, "grading_seconds": 3, "resolved": true},
+  "independent_checks": {"base": {"passed": 0, "total": 3}, "production_patch_only": {"passed": 3, "total": 3}}
+}

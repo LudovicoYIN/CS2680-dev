@@ -145,3 +145,7 @@ sglang-env/bin/python -c 'from importlib.metadata import version; import torch; 
 ```
 
 原生服务实验选用本机已有的 Qwen3.5-4B BF16 权重。两个 safetensors 分片逐字节计算的 SHA-256 都与上游固定版本 `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` 相符。用 `AutoConfig.from_pretrained(..., local_files_only=True)` 读出了 32 层、隐藏维度 2,560；SGLang 参数解析器接受了纯文本模式、4,096 上下文、Triton 注意力和 PyTorch 采样。进程占用显存和服务吞吐另需在独占 GPU 窗口实测。前面表中的首次延迟和吞吐来自 llama.cpp 服务。[固定权重版本](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) · [SGLang 0.5.20](https://pypi.org/project/sglang/0.5.20/)
+
+### 从模型服务到一次真实的目录编辑
+
+在 20 道公开题批次中，OpenLibrary 第 12 题已经单独完成。模型用了 32 次请求修复书目目录的 Markdown 编辑，第一次提交通过原版评分器的 13/13 项检查。跟着实验把「闽南」改成「闽南访谈」，检查作者、页码和含竖线的附注是否还在。只应用生产代码改动，三项自建课堂检查从 0/3 升到 3/3。[可运行的目录编辑实验](toc-lab/README.md)
