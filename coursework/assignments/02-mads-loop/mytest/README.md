@@ -119,3 +119,5 @@ python3 prepare.py /tmp/reverse-values-build --cases-file numeric-cases.json --b
 bash verify.sh reverse-values
 bash verify.sh reverse-values tasks/reverse-values/gold.diff
 ```
+
+在同一个固定版本上运行带回归自测的智能体，生成的补丁也通过 5/5，包括只读取超大范围反向迭代器的前两项。可以先比较模型和上游补丁里的索引是从哪一端开始算的，再运行独立检查。[模型补丁](results/reverse-values-agent.diff) · [原版、上游、模型逐项结果](results/reverse-values-agent.json)

@@ -89,3 +89,16 @@ qutebrowser 第 4 号公开实例还有一个容易误判的结果。模型补�
 | 9 | Proton Mail | 0/9 | 未配置 |
 
 第 6 题的 Go 候选存在语法错误，第 9 题的 TypeScript 导出与调用方不匹配，两者都未执行到目标断言。第 7 题的三项目标中已有两项通过，还保住了全部 25 项已有测试。把这些情况分开看，才能决定下一步是查编译器、补需求还是修回归。[十道题的原版与候选逐项计数](results/public-batch-progress.json)
+
+### 亲手复现第 4 题的启动回归
+
+配置模块重构后，新增接口检查全部通过，老用户启动浏览器却会读到一个当前版本没有的配置项。先把旧版本仓库里已有的启动测试当作最小复现。下面两条命令在 3090 主机上运行，使用课程提供的 qutebrowser 镜像和独立的虚拟显示。运行容器的网络已关闭。
+
+```bash
+# 在本作业目录运行。两次分别启动全新的容器。
+archive=../../../doc/origin-doc/assignments/assignment2.tar.gz
+python3 qt-startup-lab/check_startup.py "$archive"
+python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidate.diff
+```
+
+原版的 `TestEarlyInit.test_config_py_path` 通过，进程以 0 退出。应用首份模型补丁后，同一测试以 1 退出，回溯落在新模块的 `init_envvars()`。它读取 `config.val.qt.platform_theme` 时抛出 `NoOptionError`。这条用例来自固定版本的源码，修复时可以直接把这条诊断交给模型。修复后还需分别重跑 66 项目标检查和 48 项保留检查。[复现脚本](qt-startup-lab/check_startup.py) · [首份模型补丁](qt-startup-lab/first-candidate.diff) · [源码许可](qt-startup-lab/COPYING)
