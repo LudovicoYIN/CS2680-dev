@@ -218,6 +218,18 @@ printf '%s  %s\n' 1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131e
 python3 compare_profiles.py engine-study
 ```
 
+### 把草稿解码带回同一批公开题
+
+要比较整份作业的时间，请创建两个新的二十题目录，两次都按上文相同顺序选题，并从同一份 `results/submission.zip` 恢复 `src/`。先用 `bash serve_3090.sh baseline` 启动目标模型，在另一终端运行第一份原版调度器。等第一批结束，停止自己启动的服务，设置已校验的 `DRAFT_MODEL`，改用 `bash serve_3090.sh draft > draft-server.log 2>&1`。等待服务就绪后再运行第二批。两次都保持 16,384 词元上下文、单槽、模型别名和智能体代码一致。
+
+两份调度器完成后，从本作业目录生成对照。每个 `run_all_results.md` 都应已写出。比较程序核对逐题实例顺序，同时给出整题得分、总时间、逐题时间差和草稿接受率。接受率按每个服务请求实际接受与实际生成的草稿词元数加总。为使记录对应这批作业，草稿服务和日志应由本批任务独占。[对照程序](compare_course_runs.py)
+
+```bash
+python3 ../03-mads-opt/summarize_run.py a4-twenty --traces a4-twenty/madsServe_logs > baseline.json
+python3 ../03-mads-opt/summarize_run.py a4-twenty-draft --traces a4-twenty-draft/madsServe_logs > draft.json
+python3 compare_course_runs.py baseline.json draft.json --draft-log draft-server.log
+```
+
 <a id="native-sglang-check"></a>
 
 ### 原生 SGLang 排障 · 权重加载完，接口为什么仍返回 500
