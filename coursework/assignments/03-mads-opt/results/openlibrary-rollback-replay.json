@@ -1,0 +1,38 @@
+{
+  "case": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "mode": "replay of the model's archived candidate patches with the production Agent and original A3 dispatcher; no inference",
+  "evaluations": [
+    {
+      "attempt": 0,
+      "resolved": false,
+      "failed": 4,
+      "total": 8,
+      "grader_seconds": 4,
+      "bytes": 4693,
+      "sha256": "3949b01ca6f232d3632f6339aec049bf63ecb1ee9f951c66adfc2f2dd9307e7c"
+    },
+    {
+      "attempt": 1,
+      "resolved": false,
+      "failed": 8,
+      "total": 8,
+      "grader_seconds": 4,
+      "bytes": 6953,
+      "sha256": "98602450d9144b510bc1a8be5b19954543d945acf486ddb392c62abd9c784d8c"
+    },
+    {
+      "attempt": 2,
+      "resolved": false,
+      "failed": 4,
+      "total": 8,
+      "grader_seconds": 4,
+      "bytes": 4693,
+      "sha256": "3949b01ca6f232d3632f6339aec049bf63ecb1ee9f951c66adfc2f2dd9307e7c"
+    }
+  ],
+  "final": {
+    "bytes": 4693,
+    "sha256": "3949b01ca6f232d3632f6339aec049bf63ecb1ee9f951c66adfc2f2dd9307e7c"
+  },
+  "official_report": "# Evaluation results\n\n0/1 passed\n\n| task | result | tests failing |\n| --- | --- | --- |\n| 0 | FAIL | 4/8 |"
+}

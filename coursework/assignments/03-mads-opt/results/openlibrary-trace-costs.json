@@ -1,0 +1,46 @@
+{
+  "tools_only": {
+    "requests": 32,
+    "input_tokens": 218854,
+    "output_tokens": 1447,
+    "seconds_between_run_events": 90.0,
+    "first_successful_edit_turn": null,
+    "input_tokens_through_first_edit": null,
+    "tool_results": {
+      "files": 2,
+      "read": 30,
+      "search": 2
+    },
+    "stop_reason": "iteration_limit"
+  },
+  "named_tool_choice": {
+    "requests": 32,
+    "input_tokens": 213709,
+    "output_tokens": 1526,
+    "seconds_between_run_events": 132.0,
+    "first_successful_edit_turn": null,
+    "input_tokens_through_first_edit": null,
+    "tool_results": {
+      "files": 2,
+      "read": 29,
+      "search": 5
+    },
+    "stop_reason": "iteration_limit"
+  },
+  "structured_edit": {
+    "requests": 50,
+    "input_tokens": 302852,
+    "output_tokens": 5720,
+    "seconds_between_run_events": 771.0,
+    "first_successful_edit_turn": 4,
+    "input_tokens_through_first_edit": 8492,
+    "tool_results": {
+      "diff": 2,
+      "files": 4,
+      "read": 36,
+      "replace": 8,
+      "search": 7
+    },
+    "stop_reason": "iteration_limit"
+  }
+}
