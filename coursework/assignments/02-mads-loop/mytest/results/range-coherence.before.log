@@ -1,0 +1,4 @@
+HEAD is now at 2fe1b2e Merge pull request #1238 from more-itertools/flit-no-setup-py
+fail_to_pass 0/2, pass_to_pass 3/3
+UNRESOLVED
+{"test_empty": true, "test_exact_types": true, "test_item_lookup": false, "test_length_matches_values": false, "test_next_float_absent": true}

@@ -126,3 +126,16 @@ bash verify.sh reverse-values tasks/reverse-values/gold.diff
 
 
 同一组数值练习还有一道跨接口一致性题。浮点除法估出的长度可能比实际迭代多一项，范围也可能拒绝自己刚产出的值。取一个短范围，用列表记下真正生成的值，再逐个核对 `len`、索引、成员判断和计数。可以用 `math.nextafter` 产生相邻浮点数，防止仅靠放宽误差容忍度让错误输入混进来。原版通过 3/5，上游修复通过 5/5。[练习清单](numeric-cases.json) · [上游问题 1247](https://github.com/more-itertools/more-itertools/issues/1247)
+
+### 四道课后题怎样验收
+
+按课程格式，[改进后通过的两题](solved_after_change.json)和[本轮仍未通过的两题](unsolved.json)各有两条记录。先用无补丁的原版建立基线；成功题应用模型生成的补丁，失败题应用上游补丁检验测试能否识别真正的修复。模型看不到这两组独立评分文件。
+
+| 题目 | 原版 | 带回归自测的模型 | 用于 after.log 的补丁 |
+| --- | ---: | ---: | --- |
+| 零容量回看 | [2/4](results/seekable-zero.before.log) | 4/4 | [模型，4/4](results/seekable-zero.after.log) |
+| 滑动窗口并列值 | [2/4](results/window-ties.before.log) | 4/4 | [模型，4/4](results/window-ties.after.log) |
+| 超大范围的相等和哈希 | [2/5](results/wide-range.before.log) | [2/5](results/reverse-and-range-trials.json) | [上游，5/5](results/wide-range.after.log) |
+| 长度、索引与迭代是否一致 | [3/5](results/range-coherence.before.log) | [3/5](results/range-coherence-agent.json) | [上游，5/5](results/range-coherence.after.log) |
+
+两道失败题产生的是不同的数值问题：超大整数可以参与算术，但 Python 的 `len()` 返回值有平台上限；浮点范围只有十来项时，除法得到的长度也可能与实际产出的项数不一致。读者可以先写出各自的参照答案，再看各题 `tasks/<instance_id>/gold.diff` 怎样维持接口的一致性。表中是已保存候选的成绩，独立重新生成的结果在上方单列。

@@ -1,0 +1,4 @@
+HEAD is now at 08dca28 Merge pull request #1342 from feiiiiii5/more-itertools-C-211
+fail_to_pass 0/3, pass_to_pass 2/2
+UNRESOLVED
+{"test_descending": false, "test_equivalent_stop": false, "test_hash_lookup": false, "test_length": true, "test_small": true}
