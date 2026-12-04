@@ -8,7 +8,10 @@ import tarfile
 
 REVISION = "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
 CASES = ("cancel-async-tasks", "log-summary-date-ranges", "largest-eigenval", "distribution-search",
-         "llm-inference-batching-scheduler", "constraints-scheduling", "multi-source-data-merger", "overfull-hbox")
+         "llm-inference-batching-scheduler", "constraints-scheduling", "multi-source-data-merger", "overfull-hbox",
+         "prove-plus-comm", "regex-log", "chess-best-move", "raman-fitting", "query-optimize",
+         "sparql-university", "adaptive-rejection-sampler", "bn-fit-modify", "financial-document-processor",
+         "reshard-c4-data", "pytorch-model-cli", "rstan-to-pystan")
 
 
 def main():

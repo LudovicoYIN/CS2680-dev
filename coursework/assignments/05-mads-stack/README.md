@@ -130,3 +130,30 @@ JSON、CSV、Parquet 各有 2 行。把字段和日期统一后，按来源优�
 ### 让排版警告归零
 
 原始 PDF 可以生成，却有七条文本超出版心的警告。保持页面设置和同义词表不动，让编译器逐次检验修改后的断行。课堂参考程序在 82 次编译后找到零警告正文，在原版任务镜像里通过原始测试 4/4。[中文实验与复现命令](typesetting-lab/README.md)
+
+## 用同一套通用智能体跑四项系统任务
+
+这组题分别交付批处理计划、日历、数据文件和排版正文。把它们放进同一批次，可以检查同一个工具接口能否处理不同的输出格式。下面四份课堂参考都用原始题目测试验证过，可在通用智能体交卷后对照，参考程序保存在教程目录。
+
+| 题目 | 实际产物 | 课堂参考程序在原始任务镜像内的测试 |
+| --- | --- | ---: |
+| [推理批处理](numeric-lab/batching.md) | 两份逐请求 JSONL 计划 | 6/6 |
+| [会议排程](calendar-lab/README.md) | 一份含三位参会者的 ICS | 3/3 |
+| [多源合并](data-merge/README.md) | 一张 Parquet 表和一份 JSON 冲突报告 | 3/3 |
+| [LaTeX 排版](typesetting-lab/README.md) | 只替换允许词语后的正文 | 4/4 |
+
+按本章开头取回固定版本的题库。以下准备命令把四份题面和原版宿主评分文件放进新目录。通用智能体只接收题面和该题自己的初始文件，准备脚本不会复制上述解法。
+
+```bash
+python3 prepare_terminal.py terminal-bench-2 tb-systems \
+  llm-inference-batching-scheduler constraints-scheduling multi-source-data-merger overfull-hbox
+```
+
+想进一步检验这个工具接口，可在另一个新目录准备 12 题。这组题包括 Coq 证明、石墨烯拉曼光谱拟合、SQLite 查询优化、贝叶斯网络和票据整理。不同的题需要不同镜像，先按本章步骤核对镜像，再启动原版调度器。
+
+```bash
+python3 prepare_terminal.py terminal-bench-2 tb-math-data \
+  prove-plus-comm regex-log chess-best-move raman-fitting query-optimize sparql-university \
+  adaptive-rejection-sampler bn-fit-modify financial-document-processor reshard-c4-data \
+  pytorch-model-cli rstan-to-pystan
+```
