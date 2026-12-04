@@ -1,0 +1,16 @@
+{
+  "original": {
+    "fastapi": "0.165.1",
+    "opentelemetry_api": "1.46.0",
+    "http_status": 500,
+    "reply": null
+  },
+  "updated": {
+    "fastapi": "0.165.1",
+    "opentelemetry_api": "1.45.0",
+    "http_status": 200,
+    "reply": {
+      "answer": "ok"
+    }
+  }
+}

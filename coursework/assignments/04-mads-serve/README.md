@@ -188,3 +188,42 @@ python3 proxy_timing.py a4-twenty
 # 画图需要 Matplotlib 和可显示中文的字体
 python3 plot_grading.py measured.json measured.png --font /path/to/chinese-font.ttf
 ```
+
+## 两个客户端为什么能更快，也可能等得更久
+
+先预测：模型只有一个解码槽时，把客户端并发数从 1 改到 2，第二个请求多久能看见第一个字？关闭其他课程推理请求，依次启动单槽、双槽、带草稿模型的单槽，再重启单槽基线。每组先预热，再对四组整数生成并逐项校验 JSON。四种配置各测两个客户端并发数，**32 个计时请求全部正确**；每批四个请求都输出 1,047 个词元。[原始回答、分词计数与服务端计时](results/engine-profiles-3090.json)
+
+| 服务配置 | 就绪时整卡显存 | 1 客户端吞吐（词元/秒） | 1 客户端首段等待中位数 | 2 客户端吞吐（词元/秒） | 2 客户端首段等待中位数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 单槽，16,384 上下文 | 16,817 MiB | 41.80 | 0.276 秒 | 41.46 | 6.581 秒 |
+| 双槽，总上下文 32,768 | 17,991 MiB | 41.62 | 0.278 秒 | 68.16 | 0.522 秒 |
+| 单槽，DFlash2 草稿 | 18,949 MiB | 87.06 | 0.331 秒 | 87.32 | 3.292 秒 |
+| 重复单槽基线 | 16,817 MiB | 41.55 | 0.278 秒 | 41.40 | 6.588 秒 |
+
+只有一个槽时，加一个客户端几乎没有改变整批吞吐，排在后面的请求却要等前一个请求释放槽位。双槽下，两个客户端的吞吐比首次单槽基线高约 **64%**，首段等待由 6.581 秒降到 0.522 秒。读表时可以用「总上下文 / 槽数」算出这两种配置给每个槽分配的上下文，均为 16,384。实验机保留了原有桌面进程，每轮加载模型前整卡已使用 517 MiB。
+
+推测解码这一组适合回答另一个问题：输出很规律时，目标模型愿意接受多少草稿词元？在单客户端的四个计时请求里，服务端合计报告 **786 个草稿词元、接受 785 个**。相同结构的输出让这批任务达到 87.06 词元/秒，比首次单槽基线快约 2.08 倍。它仍然只有一个槽，因此双客户端的排队延迟高于双槽。要观察真实代码编辑中的接受率，需要用代码上下文和工具调用重新测量。
+
+### 取得本次实测的草稿权重
+
+实验机对整份 1,143,006,816 字节的 GGUF 重新计算 SHA-256，与 Z Lab 固定版本的 LFS 对象一致。可先完成[目标模型的获取与校验](../../3090-lab.md)，再从本作业目录运行以下命令。[草稿文件固定版本](https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2-GGUF/blob/2d9571f8ce46e151f61c6499c99dee6079e1d610/Qwen3.8-27B-DFlash2-Q4_K_M.gguf)
+
+```bash
+export DRAFT_MODEL="$PWD/Qwen3.8-27B-DFlash2-Q4_K_M.gguf"
+curl -fL --retry 3 -o "$DRAFT_MODEL" \
+  https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2-GGUF/resolve/2d9571f8ce46e151f61c6499c99dee6079e1d610/Qwen3.8-27B-DFlash2-Q4_K_M.gguf
+printf '%s  %s\n' 1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd "$DRAFT_MODEL" | sha256sum --check
+python3 compare_profiles.py engine-study
+```
+
+### 原生 SGLang 排障 · 权重加载完，接口为什么仍返回 500
+
+SGLang 0.5.20 在这张 3090 上完成了 Qwen3.5-4B 的权重加载，加载阶段耗时 3.55 秒，日志报告该阶段显存用量为 8.62 GB。接着 `/model_info` 和 `/v1/models` 连续返回 HTTP 500。调用栈停在 FastAPI 遥测中间件的 `get_logger`：FastAPI 传了位置参数，当前安装的 OpenTelemetry API 要求这些参数使用关键字。
+
+把问题缩成一个只返回 `{"answer":"ok"}` 的本地 FastAPI 路由，同样的 FastAPI 0.165.1 配 OpenTelemetry API 1.46.0 返回 500，换成 1.45.0 返回 200。这个小实验不需要加载模型就能复现依赖问题。重启模型服务时为新进程选择空闲回环端口；原端口刚关闭时再次绑定也可能报地址占用。[HTTP 对照结果](results/sglang-dependency-check.json) · [启动与测量脚本](sglang_3090.py)
+
+```bash
+uv pip install --python sglang-env/bin/python --index-url https://pypi.org/simple \
+  'sglang==0.5.20' 'fastapi==0.165.1' 'opentelemetry-api==1.45.0'
+python3 sglang_3090.py /path/to/Qwen3.5-4B native-study --python sglang-env/bin/python
+```

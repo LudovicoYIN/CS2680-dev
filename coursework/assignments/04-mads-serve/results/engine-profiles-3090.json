@@ -1,0 +1,1113 @@
+{
+  "study": {
+    "target": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "conditions": [
+      {
+        "profile": "baseline",
+        "before": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 517 MiB, 24576 MiB, 56, 117.82 W"
+        ],
+        "measurements": [
+          {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.05008812500091,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.79626014788568,
+            "median_first_visible_s": 0.27633507949940395
+          },
+          {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.25558195299891,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.45618192241564,
+            "median_first_visible_s": 6.581110779001392
+          }
+        ],
+        "startup_s": 9.02270853599839,
+        "loaded": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 16817 MiB, 24576 MiB, 56, 125.87 W"
+        ]
+      },
+      {
+        "profile": "parallel2",
+        "before": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 517 MiB, 24576 MiB, 71, 280.73 W"
+        ],
+        "measurements": [
+          {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.153647044000536,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.624182694800226,
+            "median_first_visible_s": 0.2775395935004781
+          },
+          {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 15.36107967800126,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 68.15927148007819,
+            "median_first_visible_s": 0.5223172629994224
+          }
+        ],
+        "startup_s": 3.004992096000933,
+        "loaded": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 17991 MiB, 24576 MiB, 67, 149.12 W"
+        ]
+      },
+      {
+        "profile": "draft",
+        "before": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 517 MiB, 24576 MiB, 73, 310.21 W"
+        ],
+        "measurements": [
+          {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 12.025716265998199,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 87.06342115856442,
+            "median_first_visible_s": 0.3305460885021603
+          },
+          {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 11.990267893997952,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 87.32081795471007,
+            "median_first_visible_s": 3.292246217499269
+          }
+        ],
+        "startup_s": 4.193157401998178,
+        "loaded": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 18949 MiB, 24576 MiB, 68, 133.42 W"
+        ]
+      },
+      {
+        "profile": "baseline",
+        "before": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 517 MiB, 24576 MiB, 72, 278.99 W"
+        ],
+        "measurements": [
+          {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.201299050997477,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.545477393101265,
+            "median_first_visible_s": 0.27810000750287145
+          },
+          {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.287664352999855,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.40358656238631,
+            "median_first_visible_s": 6.587580836501729
+          }
+        ],
+        "startup_s": 3.004894855999737,
+        "loaded": [
+          "name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]",
+          "NVIDIA GeForce RTX 3090, 595.99.02, 16817 MiB, 24576 MiB, 69, 146.10 W"
+        ]
+      }
+    ]
+  },
+  "request_records": [
+    {
+      "sequence": 1,
+      "profile": "baseline",
+      "runs": [
+        {
+          "summary": {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.05008812500091,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.79626014788568,
+            "median_first_visible_s": 0.27633507949940395
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 0.27613329399900977,
+              "wall_s": 6.207550936996995,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 157.123,
+                "prompt_per_token_ms": 1.354508620689655,
+                "prompt_per_second": 738.2751093092673,
+                "predicted_n": 260,
+                "predicted_ms": 5931.492,
+                "predicted_per_token_ms": 22.901513513513514,
+                "predicted_per_second": 43.66523633514131
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.2765368649997981,
+              "wall_s": 6.219950588001666,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 156.914,
+                "prompt_per_token_ms": 1.352706896551724,
+                "prompt_per_second": 739.258447302344,
+                "predicted_n": 260,
+                "predicted_ms": 5943.651,
+                "predicted_per_token_ms": 22.94845945945946,
+                "predicted_per_second": 43.57590982377666
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 0.2753447229988524,
+              "wall_s": 6.226848995000182,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 156.825,
+                "prompt_per_token_ms": 1.3519396551724137,
+                "prompt_per_second": 739.6779850151444,
+                "predicted_n": 260,
+                "predicted_ms": 5951.304,
+                "predicted_per_token_ms": 22.97800772200772,
+                "predicted_per_second": 43.51987396375652
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 0.2820080359997519,
+              "wall_s": 6.395105940999201,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 119,
+                "prompt_ms": 162.07,
+                "prompt_per_token_ms": 1.3619327731092437,
+                "prompt_per_second": 734.2506324427717,
+                "predicted_n": 267,
+                "predicted_ms": 6113.275,
+                "predicted_per_token_ms": 22.982236842105262,
+                "predicted_per_second": 43.51186557123637
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        },
+        {
+          "summary": {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.25558195299891,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.45618192241564,
+            "median_first_visible_s": 6.581110779001392
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 6.577201583000715,
+              "wall_s": 12.539315343001363,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 107.832,
+                "prompt_per_token_ms": 26.958,
+                "prompt_per_second": 37.09473996587284,
+                "predicted_n": 260,
+                "predicted_ms": 5962.39,
+                "predicted_per_token_ms": 23.02081081081081,
+                "predicted_per_second": 43.4389565258227
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.31272558700220543,
+              "wall_s": 6.268302243002836,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 110.725,
+                "prompt_per_token_ms": 27.68125,
+                "prompt_per_second": 36.12553623842854,
+                "predicted_n": 260,
+                "predicted_ms": 5955.72,
+                "predicted_per_token_ms": 22.995057915057917,
+                "predicted_per_second": 43.48760519299094
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 6.585019975002069,
+              "wall_s": 12.546173761002137,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 108.459,
+                "prompt_per_token_ms": 27.11475,
+                "prompt_per_second": 36.88029577997215,
+                "predicted_n": 260,
+                "predicted_ms": 5961.167,
+                "predicted_per_token_ms": 23.016088803088806,
+                "predicted_per_second": 43.44786851299418
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 6.588701093998679,
+              "wall_s": 12.715641655999207,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 115
+                }
+              },
+              "timings": {
+                "cache_n": 115,
+                "prompt_n": 4,
+                "prompt_ms": 110.024,
+                "prompt_per_token_ms": 27.506,
+                "prompt_per_second": 36.35570420999055,
+                "predicted_n": 267,
+                "predicted_ms": 6126.999,
+                "predicted_per_token_ms": 23.033830827067668,
+                "predicted_per_second": 43.41440238524603
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "profile": "parallel2",
+      "runs": [
+        {
+          "summary": {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.153647044000536,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.624182694800226,
+            "median_first_visible_s": 0.2775395935004781
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 0.27488992600046913,
+              "wall_s": 6.2368273550018785,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 156.645,
+                "prompt_per_token_ms": 1.3503879310344828,
+                "prompt_per_second": 740.5279453541448,
+                "predicted_n": 260,
+                "predicted_ms": 5961.997,
+                "predicted_per_token_ms": 23.019293436293438,
+                "predicted_per_second": 43.441819913696705
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.2776128180012165,
+              "wall_s": 6.252372104998358,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 157.297,
+                "prompt_per_token_ms": 1.356008620689655,
+                "prompt_per_second": 737.4584384953305,
+                "predicted_n": 260,
+                "predicted_ms": 5974.803,
+                "predicted_per_token_ms": 23.06873745173745,
+                "predicted_per_second": 43.348709572516455
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 0.27746636899973964,
+              "wall_s": 6.252061796996713,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 157.166,
+                "prompt_per_token_ms": 1.3548793103448276,
+                "prompt_per_second": 738.0731201404884,
+                "predicted_n": 260,
+                "predicted_ms": 5974.646,
+                "predicted_per_token_ms": 23.06813127413127,
+                "predicted_per_second": 43.34984867722707
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 0.28099321899935603,
+              "wall_s": 6.411822105997999,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 119,
+                "prompt_ms": 163.053,
+                "prompt_per_token_ms": 1.3701932773109244,
+                "prompt_per_second": 729.824044942442,
+                "predicted_n": 267,
+                "predicted_ms": 6130.984,
+                "predicted_per_token_ms": 23.04881203007519,
+                "predicted_per_second": 43.386184012223815
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        },
+        {
+          "summary": {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 15.36107967800126,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 68.15927148007819,
+            "median_first_visible_s": 0.5223172629994224
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 0.4379931809999107,
+              "wall_s": 7.510850864000531,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 130.354,
+                "prompt_per_token_ms": 32.5885,
+                "prompt_per_second": 30.685671325774425,
+                "predicted_n": 260,
+                "predicted_ms": 7072.894,
+                "predicted_per_token_ms": 27.308471042471044,
+                "predicted_per_second": 36.618674053364856
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.4368420890023117,
+              "wall_s": 7.510241332001897,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 203.653,
+                "prompt_per_token_ms": 50.91325,
+                "prompt_per_second": 19.641252522673373,
+                "predicted_n": 260,
+                "predicted_ms": 7073.54,
+                "predicted_per_token_ms": 27.31096525096525,
+                "predicted_per_second": 36.61532980657492
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 0.6066413449989341,
+              "wall_s": 7.680760279999959,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 201.053,
+                "prompt_per_token_ms": 50.26325,
+                "prompt_per_second": 19.895251500848037,
+                "predicted_n": 260,
+                "predicted_ms": 7074.236,
+                "predicted_per_token_ms": 27.31365250965251,
+                "predicted_per_second": 36.61172740066914
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 0.606749624999793,
+              "wall_s": 7.849676188001467,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 115
+                }
+              },
+              "timings": {
+                "cache_n": 115,
+                "prompt_n": 4,
+                "prompt_ms": 128.557,
+                "prompt_per_token_ms": 32.13925,
+                "prompt_per_second": 31.114602860987738,
+                "predicted_n": 267,
+                "predicted_ms": 7242.947,
+                "predicted_per_token_ms": 27.229124060150376,
+                "predicted_per_second": 36.725382637757804
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "profile": "draft",
+      "runs": [
+        {
+          "summary": {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 12.025716265998199,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 87.06342115856442,
+            "median_first_visible_s": 0.3305460885021603
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 0.3295482710018405,
+              "wall_s": 2.9814404749995447,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 207.001,
+                "prompt_per_token_ms": 1.784491379310345,
+                "prompt_per_second": 560.3837662619987,
+                "predicted_n": 260,
+                "predicted_ms": 2651.954,
+                "predicted_per_token_ms": 10.239204633204634,
+                "predicted_per_second": 97.66383579805682,
+                "draft_n": 195,
+                "draft_n_accepted": 195
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.33154390600248007,
+              "wall_s": 2.9895462509994104,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 208.336,
+                "prompt_per_token_ms": 1.796,
+                "prompt_per_second": 556.7928730512249,
+                "predicted_n": 260,
+                "predicted_ms": 2657.947,
+                "predicted_per_token_ms": 10.26234362934363,
+                "predicted_per_second": 97.44362848469139,
+                "draft_n": 195,
+                "draft_n_accepted": 195
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 0.3234730619988113,
+              "wall_s": 2.980847487000574,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 205.114,
+                "prompt_per_token_ms": 1.7682241379310346,
+                "prompt_per_second": 565.5391635870784,
+                "predicted_n": 260,
+                "predicted_ms": 2657.514,
+                "predicted_per_token_ms": 10.260671814671815,
+                "predicted_per_second": 97.45950538736578,
+                "draft_n": 195,
+                "draft_n_accepted": 195
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 0.33238627899845596,
+              "wall_s": 3.0732041650007886,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 119,
+                "prompt_ms": 214.46,
+                "prompt_per_token_ms": 1.8021848739495798,
+                "prompt_per_second": 554.8820292828499,
+                "predicted_n": 267,
+                "predicted_ms": 2740.824,
+                "predicted_per_token_ms": 10.30384962406015,
+                "predicted_per_second": 97.05110579884006,
+                "draft_n": 201,
+                "draft_n_accepted": 200
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        },
+        {
+          "summary": {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 11.990267893997952,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 87.32081795471007,
+            "median_first_visible_s": 3.292246217499269
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 0.317751935999695,
+              "wall_s": 2.977760303998366,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 111.5,
+                "prompt_per_token_ms": 27.875,
+                "prompt_per_second": 35.874439461883405,
+                "predicted_n": 260,
+                "predicted_ms": 2659.956,
+                "predicted_per_token_ms": 10.270100386100387,
+                "predicted_per_second": 97.37003168473463,
+                "draft_n": 195,
+                "draft_n_accepted": 195
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 3.298881104998145,
+              "wall_s": 5.961654499998986,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 111.661,
+                "prompt_per_token_ms": 27.91525,
+                "prompt_per_second": 35.822713391425836,
+                "predicted_n": 260,
+                "predicted_ms": 2662.782,
+                "predicted_per_token_ms": 10.281011583011583,
+                "predicted_per_second": 97.2666932553998,
+                "draft_n": 195,
+                "draft_n_accepted": 195
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 3.2988044300000183,
+              "wall_s": 5.959926868003095,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 109.851,
+                "prompt_per_token_ms": 27.46275,
+                "prompt_per_second": 36.41295937224058,
+                "predicted_n": 260,
+                "predicted_ms": 2661.13,
+                "predicted_per_token_ms": 10.274633204633204,
+                "predicted_per_second": 97.32707534017503,
+                "draft_n": 195,
+                "draft_n_accepted": 195
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 3.2856880049985193,
+              "wall_s": 6.027522139000212,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 115
+                }
+              },
+              "timings": {
+                "cache_n": 115,
+                "prompt_n": 4,
+                "prompt_ms": 111.207,
+                "prompt_per_token_ms": 27.80175,
+                "prompt_per_second": 35.96895878856547,
+                "predicted_n": 267,
+                "predicted_ms": 2741.725,
+                "predicted_per_token_ms": 10.307236842105263,
+                "predicted_per_second": 97.01921235718389,
+                "draft_n": 201,
+                "draft_n_accepted": 200
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "profile": "baseline",
+      "runs": [
+        {
+          "summary": {
+            "workers": 1,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.201299050997477,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.545477393101265,
+            "median_first_visible_s": 0.27810000750287145
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 0.27571027600060916,
+              "wall_s": 6.260380206000264,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 156.788,
+                "prompt_per_token_ms": 1.3516206896551726,
+                "prompt_per_second": 739.8525397351838,
+                "predicted_n": 260,
+                "predicted_ms": 5984.741,
+                "predicted_per_token_ms": 23.107108108108108,
+                "predicted_per_second": 43.276726595185984
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.27665575700302725,
+              "wall_s": 6.2656417970029,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 156.979,
+                "prompt_per_token_ms": 1.3532672413793105,
+                "prompt_per_second": 738.9523439440943,
+                "predicted_n": 260,
+                "predicted_ms": 5989.002,
+                "predicted_per_token_ms": 23.123559845559846,
+                "predicted_per_second": 43.245936468212896
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 0.280556871999579,
+              "wall_s": 6.26019492100022,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 116,
+                "prompt_ms": 157.787,
+                "prompt_per_token_ms": 1.3602327586206897,
+                "prompt_per_second": 735.1682965009791,
+                "predicted_n": 260,
+                "predicted_ms": 5979.592,
+                "predicted_per_token_ms": 23.087227799227797,
+                "predicted_per_second": 43.313991991426846
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 0.27954425800271565,
+              "wall_s": 6.414417342002707,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 119,
+                "prompt_ms": 163.514,
+                "prompt_per_token_ms": 1.3740672268907563,
+                "prompt_per_second": 727.7664297858287,
+                "predicted_n": 267,
+                "predicted_ms": 6134.837,
+                "predicted_per_token_ms": 23.063296992481206,
+                "predicted_per_second": 43.35893520887351
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        },
+        {
+          "summary": {
+            "workers": 2,
+            "correct": 4,
+            "n": 4,
+            "wall_s": 25.287664352999855,
+            "completion_tokens": 1047,
+            "aggregate_output_tokens_s": 41.40358656238631,
+            "median_first_visible_s": 6.587580836501729
+          },
+          "requests": [
+            {
+              "offset": 21,
+              "correct": true,
+              "first_visible_s": 6.592491821000294,
+              "wall_s": 12.568285098997876,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 107.945,
+                "prompt_per_token_ms": 26.98625,
+                "prompt_per_second": 37.05590810134791,
+                "predicted_n": 260,
+                "predicted_ms": 5975.906,
+                "predicted_per_token_ms": 23.07299613899614,
+                "predicted_per_second": 43.340708505120396
+              },
+              "answer": "[\n  {\"id\": 21, \"next\": 22},\n  {\"id\": 22, \"next\": 23},\n  {\"id\": 23, \"next\": 24},\n  {\"id\": 24, \"next\": 25},\n  {\"id\": 25, \"next\": 26},\n  {\"id\": 26, \"next\": 27},\n  {\"id\": 27, \"next\": 28},\n  {\"id\": 28, \"next\": 29},\n  {\"id\": 29, \"next\": 30},\n  {\"id\": 30, \"next\": 31},\n  {\"id\": 31, \"next\": 32},\n  {\"id\": 32, \"next\": 33},\n  {\"id\": 33, \"next\": 34},\n  {\"id\": 34, \"next\": 35},\n  {\"id\": 35, \"next\": 36},\n  {\"id\": 36, \"next\": 37}\n]"
+            },
+            {
+              "offset": 43,
+              "correct": true,
+              "first_visible_s": 0.30997135500001605,
+              "wall_s": 6.28296110500014,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 107.654,
+                "prompt_per_token_ms": 26.9135,
+                "prompt_per_second": 37.156074089211735,
+                "predicted_n": 260,
+                "predicted_ms": 5972.895,
+                "predicted_per_token_ms": 23.06137065637066,
+                "predicted_per_second": 43.36255701799546
+              },
+              "answer": "[\n  {\"id\": 43, \"next\": 44},\n  {\"id\": 44, \"next\": 45},\n  {\"id\": 45, \"next\": 46},\n  {\"id\": 46, \"next\": 47},\n  {\"id\": 47, \"next\": 48},\n  {\"id\": 48, \"next\": 49},\n  {\"id\": 49, \"next\": 50},\n  {\"id\": 50, \"next\": 51},\n  {\"id\": 51, \"next\": 52},\n  {\"id\": 52, \"next\": 53},\n  {\"id\": 53, \"next\": 54},\n  {\"id\": 54, \"next\": 55},\n  {\"id\": 55, \"next\": 56},\n  {\"id\": 56, \"next\": 57},\n  {\"id\": 57, \"next\": 58},\n  {\"id\": 58, \"next\": 59}\n]"
+            },
+            {
+              "offset": 65,
+              "correct": true,
+              "first_visible_s": 6.5919273310028075,
+              "wall_s": 12.566064171001926,
+              "usage": {
+                "completion_tokens": 260,
+                "prompt_tokens": 116,
+                "total_tokens": 376,
+                "prompt_tokens_details": {
+                  "cached_tokens": 112
+                }
+              },
+              "timings": {
+                "cache_n": 112,
+                "prompt_n": 4,
+                "prompt_ms": 107.783,
+                "prompt_per_token_ms": 26.94575,
+                "prompt_per_second": 37.11160387074028,
+                "predicted_n": 260,
+                "predicted_ms": 5974.417,
+                "predicted_per_token_ms": 23.067247104247105,
+                "predicted_per_second": 43.35151028125422
+              },
+              "answer": "[\n  {\"id\": 65, \"next\": 66},\n  {\"id\": 66, \"next\": 67},\n  {\"id\": 67, \"next\": 68},\n  {\"id\": 68, \"next\": 69},\n  {\"id\": 69, \"next\": 70},\n  {\"id\": 70, \"next\": 71},\n  {\"id\": 71, \"next\": 72},\n  {\"id\": 72, \"next\": 73},\n  {\"id\": 73, \"next\": 74},\n  {\"id\": 74, \"next\": 75},\n  {\"id\": 75, \"next\": 76},\n  {\"id\": 76, \"next\": 77},\n  {\"id\": 77, \"next\": 78},\n  {\"id\": 78, \"next\": 79},\n  {\"id\": 79, \"next\": 80},\n  {\"id\": 80, \"next\": 81}\n]"
+            },
+            {
+              "offset": 87,
+              "correct": true,
+              "first_visible_s": 6.583234342000651,
+              "wall_s": 12.718802734998462,
+              "usage": {
+                "completion_tokens": 267,
+                "prompt_tokens": 119,
+                "total_tokens": 386,
+                "prompt_tokens_details": {
+                  "cached_tokens": 115
+                }
+              },
+              "timings": {
+                "cache_n": 115,
+                "prompt_n": 4,
+                "prompt_ms": 107.564,
+                "prompt_per_token_ms": 26.891,
+                "prompt_per_second": 37.18716299133539,
+                "predicted_n": 267,
+                "predicted_ms": 6135.61,
+                "predicted_per_token_ms": 23.066203007518794,
+                "predicted_per_second": 43.35347259685671
+              },
+              "answer": "[\n  {\"id\": 87, \"next\": 88},\n  {\"id\": 88, \"next\": 89},\n  {\"id\": 89, \"next\": 90},\n  {\"id\": 90, \"next\": 91},\n  {\"id\": 91, \"next\": 92},\n  {\"id\": 92, \"next\": 93},\n  {\"id\": 93, \"next\": 94},\n  {\"id\": 94, \"next\": 95},\n  {\"id\": 95, \"next\": 96},\n  {\"id\": 96, \"next\": 97},\n  {\"id\": 97, \"next\": 98},\n  {\"id\": 98, \"next\": 99},\n  {\"id\": 99, \"next\": 100},\n  {\"id\": 100, \"next\": 101},\n  {\"id\": 101, \"next\": 102},\n  {\"id\": 102, \"next\": 103}\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
