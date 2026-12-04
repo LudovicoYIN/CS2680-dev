@@ -1,0 +1,85 @@
+{
+  "initial_overflow_pt": [
+    [
+      5,
+      0.10312
+    ],
+    [
+      5,
+      18.03828
+    ],
+    [
+      7,
+      1.90868
+    ],
+    [
+      7,
+      3.242
+    ],
+    [
+      7,
+      54.68654
+    ],
+    [
+      13,
+      6.07536
+    ],
+    [
+      19,
+      8.4539
+    ]
+  ],
+  "final_overfull": 0,
+  "compilations": 82,
+  "substitutions": [
+    {
+      "line": 5,
+      "original": "curious",
+      "new": "odd"
+    },
+    {
+      "line": 5,
+      "original": "quality",
+      "new": "characteristic"
+    },
+    {
+      "line": 7,
+      "original": "riotous",
+      "new": "wild"
+    },
+    {
+      "line": 7,
+      "original": "successful",
+      "new": "prosperous"
+    },
+    {
+      "line": 7,
+      "original": "flabby",
+      "new": "loose"
+    },
+    {
+      "line": 13,
+      "original": "town",
+      "new": "community"
+    },
+    {
+      "line": 19,
+      "original": "pathfinder",
+      "new": "trailblazer"
+    }
+  ],
+  "task": "overfull-hbox",
+  "image": "alexgshaw/overfull-hbox:20251031",
+  "candidate": "authored teaching reference",
+  "unchanged_inputs": [
+    "main.tex",
+    "synonyms.txt"
+  ],
+  "original_tests_in_task_image": {
+    "passed": 4,
+    "total": 4,
+    "pytest": "8.4.1",
+    "network": "none"
+  },
+  "reference_sha256": "412e954df3e5f11bb7ce2b6c3ee5a2f52fe63202b92888d4b3fd83f85ecbe797"
+}
