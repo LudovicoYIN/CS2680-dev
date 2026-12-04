@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--model-url", required=True, help="OpenAI-compatible /v1 URL reachable from the task container")
     parser.add_argument("--model", default="course-local")
     parser.add_argument("--regression-first", action="store_true")
+    parser.add_argument("--review-patch", type=Path, help="Independently check this earlier model patch in a fresh task container")
     parser.add_argument("--wheels", type=Path, help="offline Linux wheelhouse for the runner's OpenAI SDK dependency")
     args = parser.parse_args()
     rows = json.loads(args.cases.read_text()).values()
@@ -36,12 +37,18 @@ def main():
     work.mkdir()
     shutil.copy2(here.parent / "madsLoop.py", work / "course_loop.py")
     shutil.copy2(here.parent / "docker_env.sh", work / "docker_env.sh")
+    extra_args = []
+    if args.regression_first:
+        extra_args.append("--regression-first")
+    if args.review_patch:
+        shutil.copyfile(args.review_patch, work / "previous.diff")
+        extra_args.extend(["--review-patch", "/madsLoop/previous.diff"])
     (work / "madsLoop.py").write_text(
         "import os, runpy, sys\n"
         f"os.environ['COURSE_BASE_URL'] = {args.model_url!r}\n"
         f"os.environ['COURSE_MODEL'] = {args.model!r}\n"
-        + ("sys.argv.append('--regression-first')\n" if args.regression_first else "")
-        + "runpy.run_path('/madsLoop/course_loop.py', run_name='__main__')\n")
+        f"sys.argv.extend({extra_args!r})\n"
+        "runpy.run_path('/madsLoop/course_loop.py', run_name='__main__')\n")
     script = out / "run_task.sh"
     script.write_bytes(runner)
     derived = None

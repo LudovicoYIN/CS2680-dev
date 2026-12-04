@@ -215,7 +215,7 @@ def run_probe(root, source):
     return result.returncode, (result.stdout + result.stderr)[-3200:]
 
 
-def run(root, prompt, log, limit, regression_first=False):
+def run(root, prompt, log, limit, regression_first=False, review_candidate=False):
     model = os.environ.get("COURSE_MODEL", "qwen3.6-35b-a3b")
     url = (
         os.environ.get("COURSE_BASE_URL", "https://api.cs2680.com/v1").rstrip("/")
@@ -224,6 +224,7 @@ def run(root, prompt, log, limit, regression_first=False):
     headers = {"Content-Type": "application/json"}
     if key := os.environ.get("CS2680_API_KEY"):
         headers["Authorization"] = "Bearer " + key
+    regression_first = regression_first or review_candidate
     specs = dict(SPECS)
     if not (root / "go.mod").is_file():
         del specs["go_check"]
@@ -242,7 +243,16 @@ def run(root, prompt, log, limit, regression_first=False):
 
     if "go_check" in specs:
         messages[0]["content"] += " Use go_check on the edited package to catch build errors, and resolve them before finishing."
-    if regression_first:
+    if review_candidate:
+        messages[0]["content"] += (
+            " An earlier model attempted this task. Independently check its candidate against the original public "
+            "requirements before editing. Start by reviewing the current diff and the public interface. Use probe "
+            "to compare the observable outputs to an independent oracle when the specification names one. "
+            "On small inputs, check all outputs of several varied examples, including one-shot inputs and tie "
+            "behavior when the public interface calls for it. Keep oracle and implementation independent. "
+            "A green independent probe lets you retain a correct candidate. If it fails, repair the candidate "
+            "and rerun the same check before finishing.")
+    elif regression_first:
         messages[0]["content"] += (" Before editing, use probe to run a small unittest derived from the task. "
             "It must expose a failing assertion or an unexpected exception inside the project during a test. When choosing cases, vary the legal input values as well as the options, and exercise interactions between public methods on the same object. The harness reruns those tests when you call done.")
 
@@ -368,10 +378,11 @@ def run(root, prompt, log, limit, regression_first=False):
                         if probe is not None:
                             raise ValueError("The failing regression has already been registered.")
                         code, output = run_probe(root, args["content"])
-                        if code != 3:
+                        if code != 3 and not (review_candidate and code == 0):
                             raise ValueError("Expected an assertion failure or a project exception reached by a test method. " + output)
                         probe = args["content"]
-                        result = "Reproduced the bug. Implement the fix. " + output
+                        result = ("Reproduced the bug. Implement the fix. " if code else
+                                  "The candidate passed your independent check. Review any remaining requirements. ") + output
                     elif regression_first and name in ("replace", "create", "done") and probe is None:
                         raise ValueError("Reproduce the issue with probe before editing the implementation.")
                     else:
@@ -417,6 +428,7 @@ if __name__ == "__main__":
     p.add_argument("-p", required=True)
     p.add_argument("workdir", type=Path)
     p.add_argument("--regression-first", action="store_true", help="Require a failing Python unittest before editing, then rerun it at completion. Use inside an isolated Python task container.")
+    p.add_argument("--review-patch", type=Path, help="Apply this earlier model candidate to a fresh Python checkout and independently check its public behavior.")
     p.add_argument("--log", action="store_true")
     p.add_argument("--max-iterations", type=int, default=24)
     opts = p.parse_args()
@@ -426,7 +438,11 @@ if __name__ == "__main__":
         folder.mkdir(exist_ok=True)
         stream = (folder / (uuid4().hex + ".jsonl")).open("x")
     try:
-        run(opts.workdir.resolve(strict=True), opts.p, stream, opts.max_iterations, opts.regression_first)
+        root = opts.workdir.resolve(strict=True)
+        if opts.review_patch and opts.review_patch.stat().st_size:
+            subprocess.run(["git", "apply", str(opts.review_patch.resolve())], cwd=root, check=True)
+        run(root, opts.p, stream, opts.max_iterations, opts.regression_first,
+            review_candidate=bool(opts.review_patch))
     finally:
         if stream:
             stream.close()

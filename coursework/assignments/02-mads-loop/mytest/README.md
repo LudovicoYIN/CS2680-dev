@@ -75,3 +75,16 @@ bash verify.sh seekable-zero official-run/workspace/model_patch_seekable-zero.di
 ```
 
 `run_course.py` 从课程压缩包逐字提取原版脚本。容器内的入口只设置本地模型地址、模型名和实验开关，再执行同一份智能体；模型工作区挂载入口、智能体实现、环境检查脚本和本题运行输出。原版脚本会检查 OpenAI SDK，断网准备时可加 `--wheels /path/to/linux-wheels`，使用提前下载的兼容 wheel 安装到临时镜像。原始调度输出在 `official-run/runner.log`，候选与每轮模型记录在 `official-run/workspace/`。查看候选后再去评分。[原版运行入口的本地适配](run_course.py) · [评分逻辑](grade_mytest.py)
+
+### 给第一份模型补丁做独立复核
+
+在上面两道题的首次尝试中，组合排名通过 3/4，窗口平局通过 2/4。两份补丁都已修改源码。读者可以先写下怎样用小样本对照 Python 标准库，再让模型自己设计对照用例。以下命令的第二步在全新容器里应用第一步的模型补丁，向新的模型对话提供原始公开题面。它需要实际运行自己编写的检查：如果候选已经过关，可以保留；如果重现缺陷，则保留这份检查直到交卷时重新执行。独立评分仍由另一个干净容器完成。
+
+```bash
+python3 prepare.py /tmp/cs2680-challenges --cases-file challenge-cases.json --build
+python3 measure.py initial --cases-file challenge-cases.json --model-url "$MODEL_URL"
+python3 measure.py independent --cases-file challenge-cases.json --model-url "$MODEL_URL" \
+  --review-from initial
+```
+
+也可以在原版入口加 `--review-patch /path/to/your/agent.diff`，检查自己保留的某个候选。

@@ -27,6 +27,7 @@ def main():
     parser.add_argument("--model", default="course-local")
     parser.add_argument("--case", action="append", help="Run only this instance ID. Repeat to select several.")
     parser.add_argument("--regression-first", action="store_true")
+    parser.add_argument("--review-from", type=Path, help="Run an independent review of each saved model candidate in this trial directory")
     parser.add_argument("--cases-file", type=Path, default=ROOT / "cases.json")
     args = parser.parse_args()
     out = args.out.resolve()
@@ -50,6 +51,10 @@ def main():
                    "-e", f"COURSE_MODEL={args.model}", "--entrypoint", "sh", case["docker_image"],
                    "-ec", 'prompt=$1; shift; python /lab/madsLoop.py --log -p "$prompt" /app "$@" && git -C /app diff > /out/agent.diff',
                    "runner", case["problem_statement"]]
+        if args.review_from:
+            previous = (args.review_from / name / "agent.diff").resolve(strict=True)
+            command[3:3] = ["-v", f"{previous}:/lab/previous.diff:ro"]
+            command.extend(["--review-patch", "/lab/previous.diff"])
         if args.regression_first:
             command.append("--regression-first")
         subprocess.run(command, check=True)
