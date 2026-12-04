@@ -181,6 +181,37 @@ def action(sandbox, name, args, allow_python=False, file_task=False, lookup_mode
     return "Replaced one occurrence."
 
 
+def evidence_notes(evidence):
+    return "\n".join(entry[:220] + (" … " + entry[-160:] if len(entry) > 220 else "")
+                     for entry in evidence[-8:])
+
+
+def complete_with_context_retry(client, messages, instruction, evidence, timeout, **params):
+    """Retry one context-size rejection from the intact task and bounded observations."""
+    started = time.monotonic()
+    try:
+        return client.chat.completions.create(messages=messages, timeout=timeout, **params)
+    except APIError as error:
+        body = getattr(error, "body", None)
+        details = body.get("error", body) if isinstance(body, dict) else {}
+        details = details if isinstance(details, dict) else {}
+        kinds = (details.get("code"), details.get("type"))
+        message = str(details.get("message", error)).lower()
+        recognized = "context_length_exceeded" in kinds or "exceed_context_size_error" in kinds or any(
+            phrase in message for phrase in ("exceeds the available context size", "maximum context length")
+        )
+        remaining = timeout - (time.monotonic() - started)
+        if getattr(error, "status_code", None) != 400 or not recognized or remaining <= 0:
+            raise
+        condensed = [messages[0], {"role": "user", "content": instruction}]
+        if evidence:
+            condensed.append({"role": "user", "content": "Recent workspace observations:\n" + evidence_notes(evidence)})
+        if sum(len(str(m)) for m in condensed) >= sum(len(str(m)) for m in messages):
+            raise
+        messages[:] = condensed
+    return client.chat.completions.create(messages=messages, timeout=remaining, **params)
+
+
 def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options, file_task=False):
     fields = {key: {"type": "string"} for key in ("path", "old", "new")}
     fields["operation"] = {"type": "string", "enum": ["replace", "create"]}
@@ -194,8 +225,8 @@ def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, re
         "For create, old is empty and new is the complete new file. Use an existing directory. "
         "Pick one missing behavior and implement a short, complete edit. Generate large outputs with a compact program."},
         {"role": "user", "content": instruction + ("\nRecent workspace observations:\n" if file_task else "\nRecent repository evidence:\n") + "\n".join(evidence)[-22000:]}]
-    response = client.chat.completions.create(model=model, messages=messages, temperature=0,
-        max_tokens=3200, timeout=remaining, response_format=response_format, **options)
+    response = complete_with_context_retry(client, messages, instruction, evidence, remaining, model=model,
+        temperature=0, max_tokens=3200, response_format=response_format, **options)
     usage = response.usage
     logger.api_request(turn, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens, model)
     try:
@@ -230,8 +261,7 @@ def compact_history(messages, evidence):
             if used > 15000 and start < len(messages):
                 break
             start = index
-    notes = "\n".join(entry[:220] + (" … " + entry[-160:] if len(entry) > 220 else "")
-                      for entry in evidence[-8:])
+    notes = evidence_notes(evidence)
     return [*messages[:2], {"role": "user", "content": "Earlier workspace observations:\n" + notes},
             *messages[start:]]
 
@@ -291,9 +321,8 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
             options["tool_choice"] = {"type": "function", "function": {"name": "coq_lookup"}}
             needs_lookup = False
         try:
-            response = client.chat.completions.create(
-                model=model, messages=messages, tools=tools, temperature=0,
-                max_tokens=2000, timeout=remaining, **options)
+            response = complete_with_context_retry(client, messages, instruction, evidence, remaining,
+                model=model, tools=tools, temperature=0, max_tokens=2000, **options)
         except APIError as error:
             return turn, f"model_api_error_{error.__class__.__name__}"
         usage = response.usage

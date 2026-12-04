@@ -1,0 +1,44 @@
+{
+  "service": "separate CPU-only llama.cpp, zero GPU layers, four threads, 4096-token context",
+  "case": "real archived pixel-statistic outputs rendered as user observations, new filename question",
+  "before_messages": 11,
+  "after_messages": 3,
+  "reply": "chess_board.png",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 76,
+    "total_tokens": 81,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    }
+  },
+  "original_user_retained": true,
+  "edits_replayed": 0,
+  "original_course_rejection": {
+    "request_tokens": 18595,
+    "available_tokens": 16384,
+    "proxy_http_status": 400,
+    "proxy_utc": "21:56:48",
+    "task": "chess-best-move"
+  },
+  "cpu_probe_rejection": {
+    "request_tokens": 15735,
+    "available_tokens": 4096
+  },
+  "negative_controls": [
+    "one successful request",
+    "context error then successful reply",
+    "second rejection propagated",
+    "unrelated HTTP 400 propagated",
+    "authentication error propagated",
+    "original task too large propagated"
+  ],
+  "published_cli_recheck": {
+    "before_messages": 11,
+    "after_messages": 3,
+    "input_tokens": 76,
+    "reply": "chess_board.png"
+  }
+}
