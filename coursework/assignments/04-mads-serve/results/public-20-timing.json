@@ -1,0 +1,30 @@
+{
+  "closed_tasks": 20,
+  "overlapping_task_intervals": false,
+  "first_open_to_last_close_seconds": 6731.678,
+  "completed_chat_responses": 865,
+  "http_status_counts": {
+    "200": 865
+  },
+  "other_chat_log_lines": 0,
+  "sum_completed_request_seconds": 5399.2,
+  "median_completed_request_seconds": 3.9,
+  "p95_nearest_rank_seconds": 18.7,
+  "rollback_public_key_20": [
+    {
+      "attempt": 0,
+      "bytes": 2026,
+      "sha256": "639124b67ce741f537e2f11f3b6b4ece6399d002ee868f3718ca765fda84cdaf"
+    },
+    {
+      "attempt": 1,
+      "bytes": 9025,
+      "sha256": "2bc55b3e13c4cd1d62ec2cb14cce14059f5ca90d29c63718553d2cb8d1f92da5"
+    },
+    {
+      "attempt": 2,
+      "bytes": 2026,
+      "sha256": "639124b67ce741f537e2f11f3b6b4ece6399d002ee868f3718ca765fda84cdaf"
+    }
+  ]
+}

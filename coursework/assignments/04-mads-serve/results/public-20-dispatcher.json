@@ -1,0 +1,627 @@
+{
+  "solved": 7,
+  "total": 20,
+  "tasks_with_closed_intervals": 20,
+  "seconds_first_open_to_last_close": 6731.678,
+  "cases": [
+    {
+      "task": "24",
+      "repository": "navidrome/navidrome",
+      "instance_id": "instance_navidrome__navidrome-9c3b4561652a15846993d477003e111f0df0c585",
+      "solved": true,
+      "patch_bytes": 3397,
+      "patch_sha256": "e480fa82e3d056bdcfcb6e6d17858bfe391498e683d842269ed1c35446ffcef4",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 1,
+          "grading_seconds": 5
+        }
+      ],
+      "task_seconds": 224.998,
+      "agent_trace": {
+        "requests": 30,
+        "input_tokens": 201414,
+        "output_tokens": 3917,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "done"
+      }
+    },
+    {
+      "task": "3",
+      "repository": "flipt-io/flipt",
+      "instance_id": "instance_flipt-io__flipt-05d7234fa582df632f70a7cd10194d61bd7043b9",
+      "solved": false,
+      "patch_bytes": 1885,
+      "patch_sha256": "d18462210a4f4e2b09d84f5eb9bec79e6ce24d347c514d98eb9ecf35533dc86e",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 4,
+          "checks_total": 4,
+          "grading_seconds": 12
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 4,
+          "checks_total": 4,
+          "grading_seconds": 11
+        }
+      ],
+      "task_seconds": 221.025,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 296112,
+        "output_tokens": 3710,
+        "first_successful_edit_turn": 6,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "7",
+      "repository": "gravitational/teleport",
+      "instance_id": "instance_gravitational__teleport-46aa81b1ce96ebb4ebed2ae53fd78cd44a05da6c-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+      "solved": true,
+      "patch_bytes": 3914,
+      "patch_sha256": "1f6a7a75ff12825d76f595cd60a4dbb8ba64a58b65357389705782248c0f8892",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 3,
+          "grading_seconds": 10
+        }
+      ],
+      "task_seconds": 199.669,
+      "agent_trace": {
+        "requests": 32,
+        "input_tokens": 214197,
+        "output_tokens": 3178,
+        "first_successful_edit_turn": 6,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "14",
+      "repository": "qutebrowser/qutebrowser",
+      "instance_id": "instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184",
+      "solved": false,
+      "patch_bytes": 2964,
+      "patch_sha256": "6ce2b832b0cf9fe09a196132551caedf455ab48b54b6d4ab0dd3da2e61ca72e7",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 10,
+          "checks_total": 32,
+          "grading_seconds": 5
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 32,
+          "checks_total": 32,
+          "grading_seconds": 2
+        },
+        {
+          "attempt": 2,
+          "solved": false,
+          "checks_failed": 10,
+          "checks_total": 32,
+          "grading_seconds": 5
+        }
+      ],
+      "task_seconds": 395.119,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 301240,
+        "output_tokens": 5085,
+        "first_successful_edit_turn": 5,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "12",
+      "repository": "internetarchive/openlibrary",
+      "instance_id": "instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+      "solved": true,
+      "patch_bytes": 4988,
+      "patch_sha256": "e63c4f1bf9ce6e5e4eab56dfbd44263e602071ad6d0ee2b56743e2eb76024155",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 13,
+          "grading_seconds": 3
+        }
+      ],
+      "task_seconds": 366.459,
+      "agent_trace": {
+        "requests": 32,
+        "input_tokens": 209934,
+        "output_tokens": 3164,
+        "first_successful_edit_turn": 5,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "22",
+      "repository": "element-hq/element-web",
+      "instance_id": "instance_element-hq__element-web-459df4583e01e4744a52d45446e34183385442d6-vnan",
+      "solved": true,
+      "patch_bytes": 6747,
+      "patch_sha256": "be074879c68db0c3706ba128ad0063050478fb79f0b28cdcc49cc090a80c9737",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 156,
+          "grading_seconds": 19
+        }
+      ],
+      "task_seconds": 144.691,
+      "agent_trace": {
+        "requests": 32,
+        "input_tokens": 179111,
+        "output_tokens": 3045,
+        "first_successful_edit_turn": 3,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "23",
+      "repository": "element-hq/element-web",
+      "instance_id": "instance_element-hq__element-web-fe14847bb9bb07cab1b9c6c54335ff22ca5e516a-vnan",
+      "solved": false,
+      "patch_bytes": 14708,
+      "patch_sha256": "be2e53e66fefbaa1de638816229032cc61e455c3ebff1e94585cba689d378b92",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 1,
+          "checks_total": 108,
+          "grading_seconds": 29
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 1,
+          "checks_total": 108,
+          "grading_seconds": 29
+        }
+      ],
+      "task_seconds": 593.863,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 387285,
+        "output_tokens": 6676,
+        "first_successful_edit_turn": 3,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "15",
+      "repository": "qutebrowser/qutebrowser",
+      "instance_id": "instance_qutebrowser__qutebrowser-394bfaed6544c952c6b3463751abab3176ad4997-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+      "solved": true,
+      "patch_bytes": 9659,
+      "patch_sha256": "ec2563c68628d03d29f5aeaf59daf8efd13219b9edba12d6897141665a77a828",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 70,
+          "grading_seconds": 8
+        }
+      ],
+      "task_seconds": 218.991,
+      "agent_trace": {
+        "requests": 32,
+        "input_tokens": 226331,
+        "output_tokens": 5202,
+        "first_successful_edit_turn": 5,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "16",
+      "repository": "qutebrowser/qutebrowser",
+      "instance_id": "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+      "solved": false,
+      "patch_bytes": 3238,
+      "patch_sha256": "4f910abe1bf97cb55a0ca484e06f6040a2750a143beaa5c7b7be8239c7ff5e36",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 364,
+          "checks_total": 365,
+          "grading_seconds": 22
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 364,
+          "checks_total": 365,
+          "grading_seconds": 22
+        }
+      ],
+      "task_seconds": 247.821,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 341354,
+        "output_tokens": 3319,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "13",
+      "repository": "internetarchive/openlibrary",
+      "instance_id": "instance_internetarchive__openlibrary-f8cc11d9c1575fdba5ac66aee0befca970da8d64-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+      "solved": true,
+      "patch_bytes": 2705,
+      "patch_sha256": "18af7244af80c9c682cb67c38366631780576ae2c0add85d5102a49b14f88454",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 4,
+          "grading_seconds": 4
+        }
+      ],
+      "task_seconds": 43.737,
+      "agent_trace": {
+        "requests": 7,
+        "input_tokens": 26780,
+        "output_tokens": 1205,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "done"
+      }
+    },
+    {
+      "task": "18",
+      "repository": "protonmail/webclients",
+      "instance_id": "instance_protonmail__webclients-c6f65d205c401350a226bb005f42fac1754b0b5b",
+      "solved": false,
+      "patch_bytes": 3168,
+      "patch_sha256": "a8652b3d4e9692bcbc66a9b4261e39d46e5ee22bdff9f54163be98d08b6748db",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 14,
+          "checks_total": 32,
+          "grading_seconds": 113
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 32,
+          "checks_total": 32,
+          "grading_seconds": 116
+        },
+        {
+          "attempt": 2,
+          "solved": false,
+          "checks_failed": 14,
+          "checks_total": 32,
+          "grading_seconds": 111
+        }
+      ],
+      "task_seconds": 489.856,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 275666,
+        "output_tokens": 3001,
+        "first_successful_edit_turn": 9,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "17",
+      "repository": "protonmail/webclients",
+      "instance_id": "instance_protonmail__webclients-caf10ba9ab2677761c88522d1ba8ad025779c492",
+      "solved": false,
+      "patch_bytes": 1558,
+      "patch_sha256": "ab2d35dc84931b1951966e6648d267b619bed65626e79732f027498b48a14394",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 6,
+          "checks_total": 6,
+          "grading_seconds": 98
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 6,
+          "checks_total": 6,
+          "grading_seconds": 93
+        }
+      ],
+      "task_seconds": 486.706,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 306642,
+        "output_tokens": 2793,
+        "first_successful_edit_turn": 3,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "19",
+      "repository": "protonmail/webclients",
+      "instance_id": "instance_protonmail__webclients-2f2f6c311c6128fe86976950d3c0c2db07b03921",
+      "solved": false,
+      "patch_bytes": 2859,
+      "patch_sha256": "12d07e44d618b8a55a3bf41f35a3db3296922b18d3c3ffefeb77138ba6e2c436",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 7,
+          "checks_total": 7,
+          "grading_seconds": 24
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 5,
+          "checks_total": 7,
+          "grading_seconds": 23
+        }
+      ],
+      "task_seconds": 530.103,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 328171,
+        "output_tokens": 5503,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "21",
+      "repository": "ansible/ansible",
+      "instance_id": "instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59",
+      "solved": false,
+      "patch_bytes": 1822,
+      "patch_sha256": "c23e6bfb3d8745bd84a3578d91feeb35fe7f2868c1121b12814c80e73452a5ec",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 8,
+          "checks_total": 74,
+          "grading_seconds": 55
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 8,
+          "checks_total": 74,
+          "grading_seconds": 56
+        }
+      ],
+      "task_seconds": 409.497,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 293574,
+        "output_tokens": 3266,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "1",
+      "repository": "flipt-io/flipt",
+      "instance_id": "instance_flipt-io__flipt-84806a178447e766380cc66b14dee9c6eeb534f4",
+      "solved": false,
+      "patch_bytes": 5462,
+      "patch_sha256": "45e3ef6c9c3074f06c0fa3a7ce3158efa019f6fd95d17e35a5630b90a66c6e7c",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 9,
+          "checks_total": 9,
+          "grading_seconds": 9
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 9,
+          "checks_total": 9,
+          "grading_seconds": 8
+        }
+      ],
+      "task_seconds": 313.472,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 360279,
+        "output_tokens": 4961,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "4",
+      "repository": "gravitational/teleport",
+      "instance_id": "instance_gravitational__teleport-6eaaf3a27e64f4ef4ef855bd35d7ec338cf17460-v626ec2a48416b10a88641359a169d99e935ff037",
+      "solved": false,
+      "patch_bytes": 2998,
+      "patch_sha256": "a1d1dccba0c1e5d669581ce23073228ea67b354d982c96a5d8e39c9ccd127d20",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 3,
+          "checks_total": 3,
+          "grading_seconds": 5
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 3,
+          "checks_total": 3,
+          "grading_seconds": 6
+        }
+      ],
+      "task_seconds": 396.33,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 377424,
+        "output_tokens": 7228,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "2",
+      "repository": "flipt-io/flipt",
+      "instance_id": "instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6",
+      "solved": true,
+      "patch_bytes": 6125,
+      "patch_sha256": "c1223163565ef2ead4b9b94ccb225ff8cf3163e5abaa0359682f4f7a1ef64db8",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 7,
+          "checks_total": 7,
+          "grading_seconds": 14
+        },
+        {
+          "attempt": 1,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 7,
+          "grading_seconds": 14
+        }
+      ],
+      "task_seconds": 342.271,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 358193,
+        "output_tokens": 4956,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "0",
+      "repository": "flipt-io/flipt",
+      "instance_id": "instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+      "solved": false,
+      "patch_bytes": 7138,
+      "patch_sha256": "33e487e73109d965b534c4fe0a20cf19ec7d3bdc277f53a1f553e4cfe523b6fe",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 2,
+          "checks_total": 2,
+          "grading_seconds": 6
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 2,
+          "checks_total": 2,
+          "grading_seconds": 7
+        }
+      ],
+      "task_seconds": 364.927,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 316005,
+        "output_tokens": 4602,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "5",
+      "repository": "gravitational/teleport",
+      "instance_id": "instance_gravitational__teleport-b5d8169fc0a5e43fee2616c905c6d32164654dc6",
+      "solved": false,
+      "patch_bytes": 3915,
+      "patch_sha256": "dd4b81423a5676a230c319aceeefb265c8c70aa16fad63e04f48c4cef19af75b",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 5,
+          "checks_total": 5,
+          "grading_seconds": 6
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 5,
+          "checks_total": 5,
+          "grading_seconds": 7
+        }
+      ],
+      "task_seconds": 278.7,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 306573,
+        "output_tokens": 4401,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "20",
+      "repository": "ansible/ansible",
+      "instance_id": "instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+      "solved": false,
+      "patch_bytes": 2026,
+      "patch_sha256": "639124b67ce741f537e2f11f3b6b4ece6399d002ee868f3718ca765fda84cdaf",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 3,
+          "checks_total": 18,
+          "grading_seconds": 46
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 18,
+          "checks_total": 18,
+          "grading_seconds": 45
+        },
+        {
+          "attempt": 2,
+          "solved": false,
+          "checks_failed": 3,
+          "checks_total": 18,
+          "grading_seconds": 46
+        }
+      ],
+      "task_seconds": 400.91,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 300801,
+        "output_tokens": 6203,
+        "first_successful_edit_turn": 12,
+        "stop_reason": "iteration_limit"
+      }
+    }
+  ]
+}
