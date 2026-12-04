@@ -1,0 +1,13 @@
+{
+  "task": "multi-source-data-merger",
+  "candidate": "authored teaching reference",
+  "image": "alexgshaw/multi-source-data-merger:20251031",
+  "source_rows": {"source_a": 2, "source_b": 2, "source_c": 2},
+  "unique_users": 4,
+  "conflicting_fields": 3,
+  "input_hashes_unchanged": 3,
+  "independent_classroom_checks": {"passed": 1, "total": 1},
+  "original_tests_in_task_image": {"passed": 3, "total": 3, "pytest": "8.4.1", "network": "none"},
+  "tests_sha256": "a070888930cf829aeca039771260b1386bda990ea805f313468d381ba3608ca5",
+  "reference_sha256": "6637a69b5d1eec2cfe89441171504354026b67c1ce4ec950f3bf3f4aa14f3355"
+}
