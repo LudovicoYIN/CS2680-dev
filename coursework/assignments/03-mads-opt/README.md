@@ -33,6 +33,8 @@ python3 evaluation_scripts/run_all.py --limit 1
 
 示例中的 `172.17.0.1:18311` 是实验机 Docker 默认网桥上连接本地 llama.cpp 的入口。先用 `docker network inspect bridge` 查看本机网关，确认代理容器能从该入口访问 `/v1/models`。课程账号采用其指定的密钥及模型环境变量，地址可使用起始代码默认值。本地实验名为 Course Lab。[准备单题工作目录](prepare_case.py) · [课程调度接口的实现](agentic_loop.py)
 
+如果要比较同一份本地 Qwen 权重开关思考模式的效果，请先用 `/v1/models` 确认服务公布的模型名，把它填入 `CS2680_MODEL_STANDARD`。在启动调度器前设置 `export CS2680_ENABLE_THINKING=0` 关闭思考，或设为 `1` 开启。每个设置从单独的新工作目录开始。原版调度器会把该变量传进智能体容器，智能体再通过 `chat_template_kwargs.enable_thinking` 请求服务端使用对应模板。省略变量时，别名 `course-local` 默认关闭思考，其他模型沿用服务端默认值。
+
 ### 沿一次工具调用读日志
 
 模型调用 `search` 时，工具在沙盒内执行固定格式的 `git grep`，只返回有限长度的文本；调用 `read` 时返回带行号的源码。修改分为精确替换和创建新文件，随后可调用 `diff` 检查。每次输入和结果都有对应的日志事件。模型调用单独记录词元数。仓库较大时，前几轮查找会反复出现在后续提示中，实验实现对早期长结果做了截短。[仓库读写工具与模型循环](repository_solver.py)

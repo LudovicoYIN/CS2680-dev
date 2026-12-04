@@ -289,6 +289,12 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
     reads_since_edit = 0
     malformed_edits = 0
     evidence = []
+    thinking = os.environ.get("CS2680_ENABLE_THINKING", "0" if model == "course-local" else None)
+    options = {}
+    if thinking is not None:
+        if thinking not in {"0", "1"}:
+            raise ValueError("CS2680_ENABLE_THINKING must be 0 or 1.")
+        options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": thinking == "1"}}
     for turn in range(start_turn + 1, start_turn + limit + 1):
         remaining = 150 if deadline is None else min(150, deadline - time.monotonic() - 2)
         if remaining <= 0:
@@ -299,9 +305,6 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
                 "Write the most complete result you can now, verify its path with file_info, and use the remaining "
                 "turns to check its behavior and fix specific failures."})
         messages = compact_history(messages, evidence)
-        options = {}
-        if model == "course-local":
-            options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
         if not needs_lookup and (reads_since_edit >= 5 or malformed_edits >= 2):
             try:
                 outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options, file_task)
