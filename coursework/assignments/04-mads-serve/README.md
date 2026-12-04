@@ -189,6 +189,8 @@ python3 proxy_timing.py a4-twenty
 python3 plot_grading.py measured.json measured.png --font /path/to/chinese-font.ttf
 ```
 
+<a id="engine-comparison"></a>
+
 ## 两个客户端为什么能更快，也可能等得更久
 
 先预测：模型只有一个解码槽时，把客户端并发数从 1 改到 2，第二个请求多久能看见第一个字？关闭其他课程推理请求，依次启动单槽、双槽、带草稿模型的单槽，再重启单槽基线。每组先预热，再对四组整数生成并逐项校验 JSON。四种配置各测两个客户端并发数，**32 个计时请求全部正确**；每批四个请求都输出 1,047 个词元。[原始回答、分词计数与服务端计时](results/engine-profiles-3090.json)
@@ -215,6 +217,8 @@ curl -fL --retry 3 -o "$DRAFT_MODEL" \
 printf '%s  %s\n' 1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd "$DRAFT_MODEL" | sha256sum --check
 python3 compare_profiles.py engine-study
 ```
+
+<a id="native-sglang-check"></a>
 
 ### 原生 SGLang 排障 · 权重加载完，接口为什么仍返回 500
 
