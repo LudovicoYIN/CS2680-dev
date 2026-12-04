@@ -144,3 +144,5 @@ python3 prepare_case.py 3 0 author-parse-check --review-call-paths
 cd author-parse-check
 CS2680_CHECK_PYTHON_EDITS=1 python3 evaluation_scripts/run_all.py --limit 1
 ```
+
+这次开启写入前语法检查的实跑从空白工作区开始，耗时 579.165 秒。第 32 轮，工具确实拒绝了同一个第 280 行的意外缩进。重放其余 6 次成功写入，文件都能解析。原版评分从首轮 **0/8** 升至次轮 **4/8**，50 次模型请求后整题仍未通过。这个对照能确认一次具体的错误写入被拦下，也能确认该次运行的次轮多通过四项检查。要估计平均收益，仍需在更多任务和重复运行上比较。[本次逐轮评分与语法诊断](results/python-edit-check.json)
