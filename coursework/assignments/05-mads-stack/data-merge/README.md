@@ -18,7 +18,8 @@
 export TASK_DIR=/path/to/tasks/multi-source-data-merger
 export IMAGE=alexgshaw/multi-source-data-merger:20251031
 mkdir -p wheels
-python3 -m pip download --dest wheels 'pytest==8.4.1'
+docker run --rm -v "$PWD/wheels:/wheels" --entrypoint python "$IMAGE" \
+  -m pip download --dest /wheels 'pytest==8.4.1'
 docker run --rm --network none \
   -v "$PWD:/lesson:ro" -v "$TASK_DIR/tests:/tests:ro" \
   --entrypoint sh "$IMAGE" -ec '
