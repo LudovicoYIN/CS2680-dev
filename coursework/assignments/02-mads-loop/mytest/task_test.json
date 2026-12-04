@@ -1,0 +1,26 @@
+{
+  "bucket-validator": {
+    "before_repo_set_cmd": "",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_false_callable\"]",
+    "pass_to_pass": "[\"test_default_bucket\"]"
+  },
+  "batch-count": {
+    "before_repo_set_cmd": "",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_zero\", \"test_negative\"]",
+    "pass_to_pass": "[\"test_positive\", \"test_omitted\"]"
+  },
+  "seekable-zero": {
+    "before_repo_set_cmd": "",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_peek_twice\", \"test_truth\"]",
+    "pass_to_pass": "[\"test_empty\", \"test_normal_iter\"]"
+  },
+  "chain-errors": {
+    "before_repo_set_cmd": "",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_midstream\"]",
+    "pass_to_pass": "[\"test_scalars\", \"test_not_iterable\"]"
+  }
+}

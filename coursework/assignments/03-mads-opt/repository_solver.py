@@ -29,8 +29,10 @@ def schemas():
     return tools
 
 
-def checked_path(value):
+def checked_path(value, workdir):
     path = PurePosixPath(value)
+    if path.is_absolute() and path.is_relative_to(workdir):
+        path = path.relative_to(workdir)
     if path.is_absolute() or ".." in path.parts or ".git" in path.parts:
         raise ValueError("Choose a path inside the working tree.")
     return str(path)
@@ -42,21 +44,21 @@ def action(sandbox, name, args):
     if name == "done":
         return "Finished."
     if name == "files":
-        output = sandbox.exec("git ls-files", timeout_s=15)["output"]
+        output = sandbox.exec("if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git ls-files; else find . -maxdepth 4 -type f | head -1000; fi", timeout_s=15)["output"]
         return "\n".join(p for p in output.splitlines() if args["query"] in p)[:3200] or "No files."
     if name == "search":
-        path = checked_path(args["directory"])
+        path = checked_path(args["directory"], sandbox.workdir)
         command = shlex.join(["git", "grep", "-n", "-I", "-F", "-e", args["query"], "--", path])
         return sandbox.exec(command + " | head -c 3200", timeout_s=20)["output"] or "No matches."
     if name == "diff":
         return sandbox.exec("git diff --no-ext-diff | head -c 4500", timeout_s=20)["output"] or "Empty diff."
-    path = checked_path(args["path"])
+    path = checked_path(args["path"], sandbox.workdir)
     if name == "create":
         exists = sandbox.exec(shlex.join(["test", "-e", path]), timeout_s=10)
         if exists["exit_code"] != 1:
             raise ValueError("Choose a new file or use replace.")
         sandbox.write_text(path, args["content"])
-        tracked = sandbox.exec(shlex.join(["git", "add", "-N", "--", path]), timeout_s=10)
+        tracked = sandbox.exec("if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then " + shlex.join(["git", "add", "-N", "--", path]) + "; fi", timeout_s=10)
         if tracked["exit_code"]:
             raise ValueError(tracked["output"][:500])
         return "Created file."
@@ -71,12 +73,50 @@ def action(sandbox, name, args):
     return "Replaced one occurrence."
 
 
-def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32):
+def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options):
+    fields = {key: {"type": "string"} for key in ("path", "old", "new")}
+    fields["operation"] = {"type": "string", "enum": ["replace", "create"]}
+    schema = {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+    response_format = {"type": "json_object"}
+    if model == "course-local":
+        response_format = {"type": "json_schema", "json_schema": {"name": "source_edit", "schema": schema}}
+    messages = [{"role": "system", "content":
+        "Submit a concrete source edit using JSON with string fields operation, path, old, new. "
+        "For replace, old must occur exactly once, including indentation. Remove displayed line numbers. "
+        "For create, old is empty and new is the complete new file. Use an existing directory. "
+        "Pick one missing behavior and implement it now."},
+        {"role": "user", "content": instruction + "\nRecent repository evidence:\n" + "\n".join(evidence)[-22000:]}]
+    response = client.chat.completions.create(model=model, messages=messages, temperature=0,
+        max_tokens=3200, timeout=remaining, response_format=response_format, **options)
+    usage = response.usage
+    logger.api_request(turn, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens, model)
+    try:
+        edit = json.loads(response.choices[0].message.content)
+        name = edit["operation"]
+        if name not in ("create", "replace"):
+            raise ValueError("invalid edit operation")
+        args = {"path": edit["path"], "content": edit["new"]} if name == "create" else {
+            "path": edit["path"], "old": edit["old"], "new": edit["new"]}
+    except (ValueError, KeyError, TypeError):
+        return "No edit applied. Expected a JSON source edit."
+    logger.tool_call(turn, name, args)
+    try:
+        result = action(sandbox, name, args)
+        failed = False
+    except (OSError, ValueError, TypeError, KeyError, SandboxPathError) as error:
+        result, failed = str(error), True
+    logger.tool_result(turn, name, result, failed)
+    return f"{name} {args['path']}: {result}"
+
+
+def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32, start_turn=0):
     messages = [
-        {"role": "system", "content": "Resolve the requested repository maintenance task. Search the implementation, read it, then edit as soon as you know the relevant location. Inspect your diff before finishing. Use only the supplied repository tools."},
+        {"role": "system", "content": "Complete the requested task in the workspace. When a file must be created, use create with its full content as soon as the specification is clear. For existing source, search and read before making focused edits. Inspect the output before finishing. Use only the supplied repository tools."},
         {"role": "user", "content": instruction}]
     tools = schemas()
-    for turn in range(1, limit + 1):
+    reads_since_edit = 0
+    evidence = []
+    for turn in range(start_turn + 1, start_turn + limit + 1):
         remaining = 150 if deadline is None else min(150, deadline - time.monotonic() - 2)
         if remaining <= 0:
             return turn - 1, "time_limit"
@@ -87,6 +127,12 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
         options = {}
         if model == "course-local":
             options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+        if reads_since_edit >= 5:
+            outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options)
+            evidence.append(outcome)
+            messages.append({"role": "user", "content": "Edit step: " + outcome + ". Inspect the diff and tackle the next outstanding requirement."})
+            reads_since_edit = 0
+            continue
         response = client.chat.completions.create(
             model=model, messages=messages, tools=tools, temperature=0,
             max_tokens=2000, timeout=remaining, **options)
@@ -113,8 +159,13 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
                 done = done or name == "done"
             except (ValueError, TypeError, KeyError, RuntimeError, OSError, SandboxPathError) as error:
                 result, failed = str(error)[:4500], True
+            if not failed and name in {"replace", "create"}:
+                reads_since_edit = 0
+            elif name in {"files", "search", "read"}:
+                reads_since_edit += 1
             logger.tool_result(turn, name, result, failed)
+            evidence.append(f"{name} {str(args)[:450]}\n{result}")
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
         if done:
             return turn, "done"
-    return limit, "iteration_limit"
+    return start_turn + limit, "iteration_limit"

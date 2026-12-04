@@ -57,3 +57,12 @@ python3 model_bridge.py "$gateway"
 ```
 
 从本目录执行 `python3 ../03-mads-opt/prepare_case.py 4 24 navidrome-lab`，会生成包含一项公开任务的 A4 运行目录。这一题修复 Windows 日志换行，便于把注意力放在模型服务与评分器的配合上。进入该目录，运行 `bash evaluation_scripts/prepare_images.sh`。设置 `A3_API_UPSTREAM=http://<网桥地址>:18311`、`CS2680_MODEL_STANDARD=course-local`、`CS2680_API_KEY=local-only` 后执行 `python3 evaluation_scripts/run_all.py --limit 1`。保留 `run_all_results.md` 和模型侧计时，两者分别回答「补丁通过了吗」和「服务在什么地方节省了时间」。
+
+在 3090 上对这道题做了两次独立运行。模型、引擎配置、起始提交和评分器相同，变化项是智能体何时从读文件转到写补丁。输入词元为每次 API 调用报告的累计值，包含每轮历史。
+
+| 智能体 | 模型请求 | 累计输入词元 | 累计输出词元 | 提交补丁 | 本题官方评分 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 由模型自由选择工具 | 32 | 213,771 | 1,530 | 0 字节 | 0/1 |
+| 为编辑单设结构化请求 | 19 | 111,425 | 1,324 | 1,681 字节 | 1/1 |
+
+这个对照改动了智能体。前面前缀复用实验改动的是服务端缓存策略。将两个实验的测量对象分别记在笔记里，就能解释为什么单题通过率、模型请求数和首字等待时间要分别测量。[课程评分与模型用量](results/navidrome.json)

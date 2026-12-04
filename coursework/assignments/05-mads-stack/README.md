@@ -31,3 +31,9 @@ docker run --rm \
 ```
 
 **练习**　把并发上限改为 1，分别在第一项完成之前和之后取消。记录启动数、清理数、尚未开始的任务数。思考单纯检查程序退出码会漏掉哪些错误。
+
+### 校验单题教学案例，再测试通用框架
+
+同一个 3090 模型在单题示范中加入了异步清理检查。检查限制并发为 1，取消正在运行的任务，然后断言已经启动的工作完成了清理、队列中的下一项还没有开始。课程 dispatcher 对初版给出 0/1，对带单题指导的教学版本给出 1/1。[自检代码](check_cleanup.py) · [初版官方结果](results/async-initial-official.json) · [单题教学版官方结果](results/async-guided-official.json)
+
+课程的跨题实验要求一个通用智能体。运行时将本目录的 `agentic_loop.py`、作业 3 的 `repository_solver.py` 复制到全新的 A5 起始代码 `src/`，由 dispatcher 提供题面、工作目录和截止时间。这个入口依靠现场的文件、指令和工具结果决定改动。上面针对异步取消的教学脚本单独保存在教程目录。[通用 A5 入口](agentic_loop.py) · [通用工作区工具](../03-mads-opt/repository_solver.py)

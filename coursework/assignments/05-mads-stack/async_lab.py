@@ -1,5 +1,6 @@
 """A file-generation exercise for the Terminal-Bench cancel-async-tasks container."""
 import os
+from pathlib import Path
 import time
 
 from openai import OpenAI
@@ -30,7 +31,7 @@ class Agent:
         deadline = time.monotonic() + (budget if budget is not None else 300)
         sandbox = Sandbox(task["sandbox_url"], task["workdir"])
         logger = self.dispatcher.logger(key)
-        messages = [{"role": "system", "content": "Write the complete Python module for the following exercise. Return only the source code. Think carefully about scheduling, signals, cleanup of running jobs, and propagation of errors."},
+        messages = [{"role": "system", "content": "Write the complete Python module for the following exercise. Return only the source code. Use Python 3.13 structured concurrency to preserve async cleanup when the top-level task is cancelled. Use a fixed number of workers on a shared iterator and a TaskGroup. Do not cancel any worker twice."},
                     {"role": "user", "content": instruction}]
         for turn in range(1, 4):
             remaining = deadline - time.monotonic()
@@ -56,6 +57,18 @@ class Agent:
             logger.tool_call(turn, "write_text", {"path": "/app/run.py", "content": source})
             sandbox.write_text("/app/run.py", source + "\n")
             logger.tool_result(turn, "write_text", "Wrote run.py", False)
-            self.dispatcher.done(key, "done", turn)
-            return
+            check = Path(__file__).with_name("check_cleanup.py").read_text()
+            logger.tool_call(turn, "write_text", {"path": "/app/course_check.py", "content": check})
+            sandbox.write_text("/app/course_check.py", check)
+            logger.tool_result(turn, "write_text", "Wrote local behavioral check", False)
+            logger.tool_call(turn, "check", {"command": "python /app/course_check.py"})
+            report = sandbox.exec("python /app/course_check.py", timeout_s=8)
+            failed = bool(report["exit_code"] or report["timed_out"])
+            logger.tool_result(turn, "check", report["output"][:800], failed)
+            if not failed:
+                self.dispatcher.done(key, "done", turn)
+                return
+            messages.extend([{"role": "assistant", "content": source}, {"role": "user", "content":
+                "A local cancellation check failed. A pending job should stay queued; active workers must finish asynchronous cleanup before returning. "
+                + report["output"][-800:] + " Return the corrected module."}])
         self.dispatcher.done(key, "invalid_module", turn)

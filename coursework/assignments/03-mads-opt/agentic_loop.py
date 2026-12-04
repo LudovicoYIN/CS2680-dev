@@ -1,5 +1,6 @@
 """Copy this module and repository_solver.py into the A3 starter src directory."""
 import os
+import time
 
 from openai import OpenAI
 from dispatcher import DispatcherShutdown
@@ -24,7 +25,18 @@ class Agent:
         key = task["task"]
         sandbox = Sandbox(task["sandbox_url"], task["workdir"])
         instruction = "\n".join(str(task.get(k, "")) for k in ("problem_statement", "requirements", "interface"))
-        turns, reason = solve_repository(self.client, self.model, sandbox, instruction, self.dispatcher.logger(key))
+        logger = self.dispatcher.logger(key)
+        budget = task.get("time_limit_s")
+        deadline = time.monotonic() + budget if budget is not None else None
+        turns, reason = solve_repository(self.client, self.model, sandbox, instruction, logger, deadline)
         if self.dispatcher.extract_patch(key):
-            self.dispatcher.evaluate(key)
+            verdict = self.dispatcher.evaluate(key)
+            if verdict["tests_failed"] and (deadline is None or time.monotonic() < deadline - 10):
+                self.dispatcher.continue_task(key)
+                followup = (instruction + "\nReview the existing diff and complete missing requirements. "
+                            + f"The previous patch failed {verdict['tests_failed']} of {verdict['tests_total']} checks.")
+                turns, reason = solve_repository(self.client, self.model, sandbox, followup, logger, deadline,
+                                                 limit=18, start_turn=turns)
+                if self.dispatcher.extract_patch(key):
+                    self.dispatcher.evaluate(key)
         self.dispatcher.done(key, reason, turns)

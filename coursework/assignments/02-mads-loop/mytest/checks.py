@@ -1,0 +1,94 @@
+"""Behavior checks. Run with the candidate checkout as the working directory."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path.cwd()))
+from more_itertools import bucket, constrained_batches, seekable, value_chain
+
+
+class BucketChecks(unittest.TestCase):
+    def test_false_callable(self):
+        class AcceptEven:
+            def __bool__(self):
+                return False
+
+            def __call__(self, key):
+                return key % 2 == 0
+
+        grouped = bucket([3, 4], key=lambda x: x, validator=AcceptEven())
+        self.assertNotIn(3, grouped)
+        self.assertEqual(list(grouped[3]), [])
+        self.assertEqual(list(grouped[4]), [4])
+
+    def test_default_bucket(self):
+        self.assertEqual(list(bucket([1, 2, 1], key=lambda x: x)[1]), [1, 1])
+
+
+class BatchChecks(unittest.TestCase):
+    def test_zero(self):
+        with self.assertRaises(ValueError):
+            list(constrained_batches(["ab"], 10, max_count=0))
+
+    def test_negative(self):
+        with self.assertRaises(ValueError):
+            list(constrained_batches([], 10, max_count=-2))
+
+    def test_positive(self):
+        self.assertEqual(list(constrained_batches(["a", "b", "c"], 8, max_count=2)), [("a", "b"), ("c",)])
+
+    def test_omitted(self):
+        self.assertEqual(list(constrained_batches(["aa", "b", "cc"], 3)), [("aa", "b"), ("cc",)])
+
+
+class SeekChecks(unittest.TestCase):
+    def test_peek_twice(self):
+        stream = seekable(iter("abc"), maxlen=0)
+        self.assertEqual((stream.peek(), stream.peek(), list(stream)), ("a", "a", list("abc")))
+        self.assertEqual(list(stream.elements()), [])
+
+    def test_truth(self):
+        stream = seekable(range(3), maxlen=0)
+        self.assertTrue(stream)
+        self.assertEqual(list(stream), [0, 1, 2])
+
+    def test_empty(self):
+        self.assertFalse(seekable([], maxlen=0))
+
+    def test_normal_iter(self):
+        self.assertEqual(list(seekable(range(4), maxlen=2)), list(range(4)))
+
+
+class ChainChecks(unittest.TestCase):
+    def test_midstream(self):
+        def broken():
+            yield 4
+            raise TypeError("source rejected record")
+        values = value_chain(broken(), 9)
+        self.assertEqual(next(values), 4)
+        with self.assertRaisesRegex(TypeError, "source rejected record"):
+            next(values)
+
+    def test_scalars(self):
+        self.assertEqual(list(value_chain(5, (6, 7), 8)), [5, 6, 7, 8])
+
+    def test_not_iterable(self):
+        class Scalar:
+            def __iter__(self):
+                raise TypeError("scalar")
+        scalar = Scalar()
+        self.assertEqual(list(value_chain(scalar)), [scalar])
+
+
+if __name__ == "__main__":
+    groups = {"bucket-validator": BucketChecks, "batch-count": BatchChecks,
+              "seekable-zero": SeekChecks, "chain-errors": ChainChecks}
+    cls = groups[sys.argv[1]]
+    outcomes = {}
+    for name in unittest.defaultTestLoader.getTestCaseNames(cls):
+        result = unittest.TestResult()
+        cls(name).run(result)
+        outcomes[name] = result.wasSuccessful()
+    print(json.dumps(outcomes))
+    raise SystemExit(0 if all(outcomes.values()) else 1)

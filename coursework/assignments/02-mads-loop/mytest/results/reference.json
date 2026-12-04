@@ -1,0 +1,52 @@
+{
+  "bucket-validator": {
+    "base": {
+      "test_default_bucket": true,
+      "test_false_callable": false
+    },
+    "upstream": {
+      "test_default_bucket": true,
+      "test_false_callable": true
+    }
+  },
+  "batch-count": {
+    "base": {
+      "test_negative": false,
+      "test_omitted": true,
+      "test_positive": true,
+      "test_zero": false
+    },
+    "upstream": {
+      "test_negative": true,
+      "test_omitted": true,
+      "test_positive": true,
+      "test_zero": true
+    }
+  },
+  "seekable-zero": {
+    "base": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": false,
+      "test_truth": false
+    },
+    "upstream": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": true,
+      "test_truth": true
+    }
+  },
+  "chain-errors": {
+    "base": {
+      "test_midstream": false,
+      "test_not_iterable": true,
+      "test_scalars": true
+    },
+    "upstream": {
+      "test_midstream": true,
+      "test_not_iterable": true,
+      "test_scalars": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "task": "Open Library author matching",
+  "conditions": {
+    "tools_only": {
+      "model": "course-local",
+      "requests": 32,
+      "prompt_tokens": 218854,
+      "completion_tokens": 1447,
+      "stop": "iteration_limit",
+      "grader": "# Evaluation results\n\n0/1 passed\n\n| task | result | tests failing |\n| --- | --- | --- |\n| 0 | FAIL | 8/8 |",
+      "patch_bytes": 0
+    },
+    "named_tool_choice": {
+      "model": "course-local",
+      "requests": 32,
+      "prompt_tokens": 213709,
+      "completion_tokens": 1526,
+      "stop": "iteration_limit",
+      "grader": "# Evaluation results\n\n0/1 passed\n\n| task | result | tests failing |\n| --- | --- | --- |\n| 0 | FAIL | 8/8 |",
+      "patch_bytes": 0
+    }
+  }
+}
