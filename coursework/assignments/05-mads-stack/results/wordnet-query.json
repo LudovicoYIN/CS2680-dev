@@ -1,0 +1,555 @@
+{
+  "database": {
+    "database_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+    "tables": {
+      "words": {
+        "rows": 152332,
+        "distinct_ids": 152332,
+        "persisted_indexes": 0
+      },
+      "synsets": {
+        "rows": 120569,
+        "distinct_ids": 120569,
+        "persisted_indexes": 0
+      },
+      "senses": {
+        "rows": 212508,
+        "distinct_ids": 212508,
+        "persisted_indexes": 0
+      }
+    },
+    "all_word_synset_pairs": 212461,
+    "pairs_for_final_500": 9074
+  },
+  "timings": {
+    "original": {
+      "query": "my-sql-query.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "CO-ROUTINE w",
+        "SCAN w",
+        "BLOOM FILTER ON s (wordid=?)",
+        "SEARCH s USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "SCAN w",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SCAN s",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "CORRELATED SCALAR SUBQUERY 3",
+        "SCAN s",
+        "CORRELATED SCALAR SUBQUERY 2",
+        "SCAN s2",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "sql_sha256": "43382792f0f438625d643e34abe144febd5669518f4ab1ab550a15c6d9314a21",
+      "elapsed_s": 112.06265560700194,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    },
+    "agent-1": {
+      "query": "agent.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "CO-ROUTINE w",
+        "SCAN w",
+        "BLOOM FILTER ON s (wordid=?)",
+        "SEARCH s USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "MATERIALIZE (subquery-2)",
+        "CO-ROUTINE (subquery-5)",
+        "SCAN s",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN (subquery-5)",
+        "SCAN (subquery-2)",
+        "BLOOM FILTER ON w (wordid=?)",
+        "SEARCH w USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "sql_sha256": "4a57518bf8624583ecf16a99fdd8ada89a8191d7d838230d21f40b9996554b05",
+      "elapsed_s": 0.3310363349992258,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    },
+    "agent-2": {
+      "query": "agent.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "CO-ROUTINE w",
+        "SCAN w",
+        "BLOOM FILTER ON s (wordid=?)",
+        "SEARCH s USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "MATERIALIZE (subquery-2)",
+        "CO-ROUTINE (subquery-5)",
+        "SCAN s",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN (subquery-5)",
+        "SCAN (subquery-2)",
+        "BLOOM FILTER ON w (wordid=?)",
+        "SEARCH w USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "sql_sha256": "4a57518bf8624583ecf16a99fdd8ada89a8191d7d838230d21f40b9996554b05",
+      "elapsed_s": 0.33100811099939165,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    },
+    "top-1": {
+      "query": "top_words.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "CO-ROUTINE ranked_senses",
+        "CO-ROUTINE (subquery-5)",
+        "MATERIALIZE top_words",
+        "MATERIALIZE sense_counts",
+        "SCAN senses",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "SCAN c",
+        "BLOOM FILTER ON w (wordid=?)",
+        "SEARCH w USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN w",
+        "BLOOM FILTER ON c (wordid=?)",
+        "SEARCH c USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN (subquery-5)",
+        "SCAN ranked_senses",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "sql_sha256": "378d9f3113de109b969390639a6edd6e3a52beaa63f7cac12c1d32637976989f",
+      "elapsed_s": 0.27334965800037025,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    },
+    "top-2": {
+      "query": "top_words.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "CO-ROUTINE ranked_senses",
+        "CO-ROUTINE (subquery-5)",
+        "MATERIALIZE top_words",
+        "MATERIALIZE sense_counts",
+        "SCAN senses",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "SCAN c",
+        "BLOOM FILTER ON w (wordid=?)",
+        "SEARCH w USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN w",
+        "BLOOM FILTER ON c (wordid=?)",
+        "SEARCH c USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN (subquery-5)",
+        "SCAN ranked_senses",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "sql_sha256": "378d9f3113de109b969390639a6edd6e3a52beaa63f7cac12c1d32637976989f",
+      "elapsed_s": 0.27171553899825085,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    },
+    "late-1": {
+      "query": "late_join.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "MATERIALIZE shortlist",
+        "MATERIALIZE word_counts",
+        "SCAN s",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "SCAN w",
+        "BLOOM FILTER ON c (wordid=?)",
+        "SEARCH c USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "MATERIALIZE ranked",
+        "CO-ROUTINE (subquery-6)",
+        "SCAN senses",
+        "LIST SUBQUERY 3",
+        "SCAN shortlist",
+        "CREATE BLOOM FILTER",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN (subquery-6)",
+        "SCAN t",
+        "BLOOM FILTER ON r (wordid=? AND ranking=?)",
+        "SEARCH r USING AUTOMATIC PARTIAL COVERING INDEX (wordid=? AND ranking=?)"
+      ],
+      "sql_sha256": "5fd7c2947a8d93242199da7ae67276898b0989a814ea5f2c4de914ac623f4deb",
+      "elapsed_s": 0.158516827999847,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    },
+    "late-2": {
+      "query": "late_join.sql",
+      "sqlite": "3.50.4",
+      "plan": [
+        "MATERIALIZE shortlist",
+        "MATERIALIZE word_counts",
+        "SCAN s",
+        "BLOOM FILTER ON syn (synsetid=?)",
+        "SEARCH syn USING AUTOMATIC COVERING INDEX (synsetid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "USE TEMP B-TREE FOR count(DISTINCT)",
+        "SCAN w",
+        "BLOOM FILTER ON c (wordid=?)",
+        "SEARCH c USING AUTOMATIC COVERING INDEX (wordid=?)",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "MATERIALIZE ranked",
+        "CO-ROUTINE (subquery-6)",
+        "SCAN senses",
+        "LIST SUBQUERY 3",
+        "SCAN shortlist",
+        "CREATE BLOOM FILTER",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN (subquery-6)",
+        "SCAN t",
+        "BLOOM FILTER ON r (wordid=? AND ranking=?)",
+        "SEARCH r USING AUTOMATIC PARTIAL COVERING INDEX (wordid=? AND ranking=?)"
+      ],
+      "sql_sha256": "5fd7c2947a8d93242199da7ae67276898b0989a814ea5f2c4de914ac623f4deb",
+      "elapsed_s": 0.15840361500158906,
+      "timed_out": false,
+      "rows": 500,
+      "columns": [
+        "word_id",
+        "word",
+        "total_synsets",
+        "total_senses",
+        "distinct_domains",
+        "distinct_posids",
+        "top_synsetid",
+        "top_synset_sense_count"
+      ],
+      "ordered_result_sha256": "2ef113d4dce06b1540b36c9fbda478bc56a4461eaff212a53126f193089c9f7d"
+    }
+  },
+  "verifiers": {
+    "agent-offline": {
+      "candidate": "agent",
+      "method": "offline",
+      "source_sha256": "4a57518bf8624583ecf16a99fdd8ada89a8191d7d838230d21f40b9996554b05",
+      "pytest_exit": 1,
+      "tests": {
+        "tests": 6,
+        "passed": 5,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796422137.1130886,
+        "stop": 1796422253.8840737
+      },
+      "checks": [
+        {
+          "name": "test_outputs.py::test_compare_golden_vs_my_sql_query_correctness",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_check_for_db_modifications",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_compare_golden_vs_solution_runtime",
+          "status": "failed"
+        },
+        {
+          "name": "test_outputs.py::test_outputs_match_exactly",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_solution_contains_single_sql_query",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_solution_is_small",
+          "status": "passed"
+        }
+      ],
+      "timed_comparison": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.2506280669986154,
+          "min_s": 0.24948142700304743,
+          "max_s": 0.2515364889986813
+        },
+        "solution": {
+          "median_s": 0.3231283569984953,
+          "min_s": 0.32243378199927974,
+          "max_s": 0.3239472690002003
+        },
+        "speedup_solution_vs_golden": 0.7756300602233511
+      }
+    },
+    "top_words-offline": {
+      "candidate": "top_words",
+      "method": "offline",
+      "source_sha256": "378d9f3113de109b969390639a6edd6e3a52beaa63f7cac12c1d32637976989f",
+      "pytest_exit": 1,
+      "tests": {
+        "tests": 6,
+        "passed": 5,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796422137.0956674,
+        "stop": 1796422253.6423287
+      },
+      "checks": [
+        {
+          "name": "test_outputs.py::test_compare_golden_vs_my_sql_query_correctness",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_check_for_db_modifications",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_compare_golden_vs_solution_runtime",
+          "status": "failed"
+        },
+        {
+          "name": "test_outputs.py::test_outputs_match_exactly",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_solution_contains_single_sql_query",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_solution_is_small",
+          "status": "passed"
+        }
+      ],
+      "timed_comparison": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.2501643050018174,
+          "min_s": 0.249428118000651,
+          "max_s": 0.2508562270013499
+        },
+        "solution": {
+          "median_s": 0.27381910900294315,
+          "min_s": 0.27307537799788406,
+          "max_s": 0.2742637730007118
+        },
+        "speedup_solution_vs_golden": 0.9136115660909864
+      }
+    },
+    "late_join-offline": {
+      "candidate": "late_join",
+      "method": "offline",
+      "source_sha256": "5fd7c2947a8d93242199da7ae67276898b0989a814ea5f2c4de914ac623f4deb",
+      "pytest_exit": 0,
+      "tests": {
+        "tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796422429.281107,
+        "stop": 1796422542.6559522
+      },
+      "checks": [
+        {
+          "name": "test_outputs.py::test_compare_golden_vs_my_sql_query_correctness",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_check_for_db_modifications",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_compare_golden_vs_solution_runtime",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_outputs_match_exactly",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_solution_contains_single_sql_query",
+          "status": "passed"
+        },
+        {
+          "name": "test_outputs.py::test_solution_is_small",
+          "status": "passed"
+        }
+      ],
+      "timed_comparison": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.2501590819992998,
+          "min_s": 0.25010434499927214,
+          "max_s": 0.2510023380018538
+        },
+        "solution": {
+          "median_s": 0.15118683399850852,
+          "min_s": 0.1509517570011667,
+          "max_s": 0.15155473299819278
+        },
+        "speedup_solution_vs_golden": 1.654635363300006
+      }
+    },
+    "late_join-host": {
+      "candidate": "late_join",
+      "method": "host",
+      "source_sha256": "5fd7c2947a8d93242199da7ae67276898b0989a814ea5f2c4de914ac623f4deb",
+      "reward": 1.0,
+      "grading_timeout": false,
+      "last_line": "======================== 6 passed in 251.92s (0:04:11) =========================",
+      "timed_comparison": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.5103919060020417,
+          "min_s": 0.5095528429992555,
+          "max_s": 0.5109401699992304
+        },
+        "solution": {
+          "median_s": 0.3094923549979285,
+          "min_s": 0.3081542370018724,
+          "max_s": 0.3099743659986416
+        },
+        "speedup_solution_vs_golden": 1.649126053551332
+      }
+    },
+    "top_words-host": {
+      "candidate": "top_words",
+      "method": "host",
+      "source_sha256": "378d9f3113de109b969390639a6edd6e3a52beaa63f7cac12c1d32637976989f",
+      "reward": 0.0,
+      "grading_timeout": false,
+      "last_line": "/tests/test.sh: line 19: uvx: command not found"
+    }
+  },
+  "original_general_agent": {
+    "reward": 0,
+    "pytest_summary": "1 failed, 5 passed in 260.12s (0:04:20)",
+    "failed_check": "test_compare_golden_vs_solution_runtime",
+    "artifact": {
+      "captured": true,
+      "bytes": 1089,
+      "sha256": "4a57518bf8624583ecf16a99fdd8ada89a8191d7d838230d21f40b9996554b05"
+    },
+    "timed_comparison": {
+      "iterations": 5,
+      "golden": {
+        "median_s": 0.5123129089988652,
+        "min_s": 0.5090414869991946,
+        "max_s": 0.5134962649972294
+      },
+      "solution": {
+        "median_s": 0.6856410450018302,
+        "min_s": 0.6852724050004326,
+        "max_s": 0.6887859019989264
+      },
+      "speedup_solution_vs_golden": 0.7472028005521426
+    }
+  }
+}

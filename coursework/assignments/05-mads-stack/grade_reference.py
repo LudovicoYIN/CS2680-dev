@@ -1,9 +1,12 @@
-"""Run one authored teaching reference in its task image, then call the original host verifier."""
+"""Grade a teaching reference or supplied output files in a fresh original task image."""
 import argparse
+import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import tomllib
+
+from prepare_terminal import CASES as PUBLIC_CASES
 
 
 CASES = {
@@ -17,19 +20,34 @@ CASES = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=sorted(CASES))
+    parser.add_argument("case", choices=sorted(PUBLIC_CASES))
     parser.add_argument("lab", type=Path, help="prepared lab containing tasks/ and starter_code/")
     parser.add_argument("out", type=Path, help="new directory for reference and verifier logs")
     parser.add_argument("--portable-python", type=Path, help="Linux CPython directory for images without python3")
+    parser.add_argument("--artifact", nargs=2, action="append", default=[], metavar=("FILE", "TASK_PATH"),
+                        help="grade an existing output file at its absolute task-container path; repeat for multiple files")
     args = parser.parse_args()
+    if not args.artifact and args.case not in CASES:
+        parser.error("Supply the task output using --artifact FILE TASK_PATH.")
+    artifacts = []
+    for local, dest in args.artifact:
+        target = PurePosixPath(dest)
+        if not target.is_absolute() or ".." in target.parts or not target.name:
+            parser.error(f"Expected an absolute task file path: {dest}")
+        source = Path(local).resolve(strict=True)
+        if not source.is_file():
+            parser.error(f"Expected a regular file: {source}")
+        artifacts.append((source, target))
     task = args.lab.resolve(strict=True) / "tasks" / args.case
     with (task / "task.toml").open("rb") as config:
         metadata = tomllib.load(config)
     env = metadata["environment"]
-    script, arguments = CASES[args.case]
-    reference = Path(__file__).resolve().parent / script
     grader = args.lab / "starter_code/evaluation_scripts/grade_tb.sh"
-    mounts = ["-v", f"{reference.resolve(strict=True)}:/classroom/{reference.name}:ro"]
+    mounts = []
+    if not artifacts:
+        script, arguments = CASES[args.case]
+        reference = Path(__file__).resolve().parent / script
+        mounts = ["-v", f"{reference.resolve(strict=True)}:/classroom/{reference.name}:ro"]
     if args.portable_python:
         mounts.extend(["-v", f"{args.portable_python.resolve(strict=True)}:/classroom/python:ro"])
     args.out.mkdir()
@@ -40,14 +58,21 @@ def main():
         workdir = subprocess.check_output(
             ["docker", "inspect", "-f", "{{.Config.WorkingDir}}", container], text=True
         ).strip() or "/"
-        if args.case == "prove-plus-comm":
-            command = ["sh", "-c", "cp /classroom/plus_comm.v . && coqc plus_comm.v"]
-        else:
-            choose_python = 'py=$(command -v python3) || py=/classroom/python/bin/python3; exec "$py" "$@"'
-            command = ["sh", "-c", choose_python, "reference", f"/classroom/{reference.name}", *arguments]
         with (args.out / "reference.log").open("x") as log:
-            subprocess.run(["docker", "exec", "-w", workdir, container, *command], stdout=log, stderr=subprocess.STDOUT,
-                           timeout=metadata["agent"]["timeout_sec"], check=True)
+            if artifacts:
+                for source, target in artifacts:
+                    subprocess.run(["docker", "cp", str(source), f"{container}:{target}"], check=True)
+                    with source.open("rb") as stream:
+                        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                    print(f"{target}  {digest}", file=log)
+            else:
+                if args.case == "prove-plus-comm":
+                    command = ["sh", "-c", "cp /classroom/plus_comm.v . && coqc plus_comm.v"]
+                else:
+                    choose_python = 'py=$(command -v python3) || py=/classroom/python/bin/python3; exec "$py" "$@"'
+                    command = ["sh", "-c", choose_python, "reference", f"/classroom/{reference.name}", *arguments]
+                subprocess.run(["docker", "exec", "-w", workdir, container, *command], stdout=log, stderr=subprocess.STDOUT,
+                               timeout=metadata["agent"]["timeout_sec"], check=True)
         output = args.out.resolve() / "grading"
         verifier = subprocess.run(["bash", grader.resolve(strict=True), container, task / "tests", workdir,
                                   str(int(metadata["verifier"]["timeout_sec"])), output], check=True,
@@ -56,7 +81,8 @@ def main():
         verdict = int(verifier.stdout.strip().splitlines()[-1])
         if verdict != int(reward > 0):
             raise ValueError("Reward and host verifier verdict disagree")
-        result = {"case": args.case, "candidate": "authored teaching reference", "image": env["docker_image"],
+        candidate = "supplied task files" if artifacts else "authored teaching reference"
+        result = {"case": args.case, "candidate": candidate, "image": env["docker_image"],
                   "workdir": workdir, "reward": reward, "solved": bool(verdict),
                   "grading_timeout": (output / "TIMEOUT").is_file()}
         (args.out / "result.json").write_text(json.dumps(result, indent=2) + "\n")

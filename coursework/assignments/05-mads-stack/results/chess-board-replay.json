@@ -73,6 +73,7 @@
     },
     "official_solved": false,
     "input_tokens": 118444,
-    "output_tokens": 1572
+    "output_tokens": 1572,
+    "official_failed_check": "FileNotFoundError: /app/move.txt"
   }
 }
