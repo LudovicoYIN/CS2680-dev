@@ -11,7 +11,7 @@
 - [第 14 讲：运行框架优化分享](../../lectures/14-harness-optimization-sharing/README.md)
 - [第 15 讲：作业 3 反馈](../../lectures/15-assignment-3-feedback/README.md)
 
-想从 TypeScript 前端入手，可以先做 [Element Web 设备与录音实验](element-lab/README.md)。从模型的 52/61 出发，逐项检查设备刷新、断线录音和分片编号，最后在同一原版评分器上复验 61/61。
+想从 TypeScript 前端入手，可以先做 [Element Web 设备与录音实验](element-lab/README.md)。从模型的 52/61 出发，逐项检查设备刷新、断线录音和分片编号，用独立编写的课堂补丁、以及人工定位后生成的模型补丁，分别在同一原版评分器上复验 61/61。
 
 ## 实验一 · 在 Open Library 的隔离环境里处理作者别名
 

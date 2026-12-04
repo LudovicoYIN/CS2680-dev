@@ -56,3 +56,25 @@ cat pro_eval/classroom/reward.txt
 ```bash
 python3 run_checks.py agent.diff model-counter.diff --export model-guided.diff
 ```
+
+## 只剩一项失败时，让模型改哪里？
+
+从上面 58/61 的模型候选继续，每次只给同一份 Qwen3.6-35B-A3B 看一个生产文件、公开题面和在本地 SDK 查到的方法签名。三次请求分别修改设备数据、刷新入口和录音前置检查。新候选通过原版 60/61，课堂通过 4/5。两个录音入口已经能在断线时中止，剩下的原版失败发生在退出一个设备后清理账户数据。[三文件模型候选](model-integrated.diff)
+
+打开课堂失败输出，读到 `TypeError: accountData is not iterable`。此时先回答两个问题：当前变量是从哪里取得的？循环希望从中取出的是键、值，还是键值对？安装版本的 SDK 把 `store.accountData` 声明为 `Record<string, MatrixEvent>`。对 JavaScript 普通对象直接写 `for ... of` 会抛出这里的异常。
+
+| 交给模型的上下文 | 模型实际改了什么 | 原版必过项 | 课堂用例 |
+| --- | --- | ---: | ---: |
+| 三个生产文件分别给出 SDK 导航提示 | 接好刷新与录音入口，直接遍历普通对象 | 60/61 | 4/5 |
+| 给出上面的异常，允许改这个文件 | 改用 `Object.keys`，同时把数据来源换成无参数的 `getAccountData()` | 60/61 | 4/5 |
+| 再提供 SDK 两个成员的准确类型 | 给枚举对象加空值回退，仍调用了错误的 getter | 60/61 | 4/5 |
+| 回到第一行候选，保留已核对的数据来源，只允许替换抛错的循环头 | 保留 `matrixClient.store.accountData`，用 `Object.keys(accountData)` 枚举 | **61/61** | **5/5** |
+
+最后一轮将修改范围限定为一行，模型生成了具体替换，共输出 59 个词元。原版评分器在新容器中给出奖励 1，解析到的全部 153 个测试也都通过。这里包含人工定位和限定修改范围，五道公开题批次的原始成绩仍为 0/5。重复实验时，可以先盖住最后两行表格，分别预测「给出更多类型信息」和「缩小允许编辑的范围」会产生什么结果，再对照实际补丁。[逐次判分、提示校验值和推理用量](model-comparison.json) · [最后的一行修改](model-device-keys.diff)
+
+在本目录运行。第一条命令会显示上述课堂异常。第二条在全新容器中按顺序应用两个补丁，运行五项课堂检查并导出可交原版评分器的完整差异。
+
+```bash
+python3 run_checks.py model-integrated.diff
+python3 run_checks.py model-integrated.diff model-device-keys.diff --export element-model-final.diff
+```

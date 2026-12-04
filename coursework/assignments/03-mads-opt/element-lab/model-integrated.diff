@@ -1,0 +1,134 @@
+diff --git a/src/components/views/settings/devices/useOwnDevices.ts b/src/components/views/settings/devices/useOwnDevices.ts
+index 58f6cef43d..7de6f85915 100644
+--- a/src/components/views/settings/devices/useOwnDevices.ts
++++ b/src/components/views/settings/devices/useOwnDevices.ts
+@@ -35,7 +35,7 @@ import { CryptoEvent } from "matrix-js-sdk/src/crypto";
+ 
+ import MatrixClientContext from "../../../../contexts/MatrixClientContext";
+ import { _t } from "../../../../languageHandler";
+-import { getDeviceClientInformation } from "../../../../utils/device/clientInformation";
++import { getDeviceClientInformation, pruneClientInformation } from "../../../../utils/device/clientInformation";
+ import { DevicesDictionary, ExtendedDevice, ExtendedDeviceAppInfo } from "./types";
+ import { useEventEmitter } from "../../../../hooks/useEventEmitter";
+ import { parseUserAgent } from "../../../../utils/device/parseUserAgent";
+@@ -116,8 +116,8 @@ export type DevicesState = {
+ export const useOwnDevices = (): DevicesState => {
+     const matrixClient = useContext(MatrixClientContext);
+ 
+-    const currentDeviceId = matrixClient.getDeviceId();
+-    const userId = matrixClient.getUserId();
++    const currentDeviceId = matrixClient.getDeviceId() ?? "";
++    const userId = matrixClient.getSafeUserId();
+ 
+     const [devices, setDevices] = useState<DevicesState["devices"]>({});
+     const [pushers, setPushers] = useState<DevicesState["pushers"]>([]);
+@@ -145,6 +145,7 @@ export const useOwnDevices = (): DevicesState => {
+             }
+             const devices = await fetchDevicesWithVerification(matrixClient, userId);
+             setDevices(devices);
++            pruneClientInformation(Object.keys(devices), matrixClient);
+ 
+             const { pushers } = await matrixClient.getPushers();
+             setPushers(pushers);
+diff --git a/src/utils/device/clientInformation.ts b/src/utils/device/clientInformation.ts
+index e97135ab1f..665399e4bc 100644
+--- a/src/utils/device/clientInformation.ts
++++ b/src/utils/device/clientInformation.ts
+@@ -40,8 +40,36 @@ const formatUrl = (): string | undefined => {
+     ].join("");
+ };
+ 
++const CLIENT_INFORMATION_PREFIX = "io.element.matrix_client_information.";
++
+ export const getClientInformationEventType = (deviceId: string): string =>
+-    `io.element.matrix_client_information.${deviceId}`;
++    CLIENT_INFORMATION_PREFIX + deviceId;
++
++/**
++ * Removes client information events for devices that no longer exist.
++ * Iterates through the Matrix client's account data and deletes any client
++ * information entries whose device IDs are not in the list of valid device IDs.
++ */
++export const pruneClientInformation = (
++    validDeviceIds: string[],
++    matrixClient: MatrixClient,
++): void => {
++    if (validDeviceIds.length === 0) {
++        return;
++    }
++
++    const validDeviceIdSet = new Set(validDeviceIds);
++    const accountData = matrixClient.store.accountData;
++
++    for (const [eventType, event] of accountData) {
++        if (eventType.startsWith(CLIENT_INFORMATION_PREFIX)) {
++            const deviceId = eventType.slice(CLIENT_INFORMATION_PREFIX.length);
++            if (!validDeviceIdSet.has(deviceId)) {
++                matrixClient.deleteAccountData(eventType);
++            }
++        }
++    }
++};
+ 
+ /**
+  * Record extra client information for the current device
+diff --git a/src/voice-broadcast/models/VoiceBroadcastRecording.ts b/src/voice-broadcast/models/VoiceBroadcastRecording.ts
+index e0627731eb..3b29f9368d 100644
+--- a/src/voice-broadcast/models/VoiceBroadcastRecording.ts
++++ b/src/voice-broadcast/models/VoiceBroadcastRecording.ts
+@@ -60,7 +60,7 @@ export class VoiceBroadcastRecording
+ {
+     private state: VoiceBroadcastInfoState;
+     private recorder: VoiceBroadcastRecorder;
+-    private sequence = 1;
++    private sequence = 0;
+     private dispatcherRef: string;
+     private chunkEvents = new VoiceBroadcastChunkEvents();
+     private chunkRelationHelper: RelationsHelper;
+@@ -268,7 +268,7 @@ export class VoiceBroadcastRecording
+             event_id: this.infoEvent.getId(),
+         };
+         content["io.element.voice_broadcast_chunk"] = {
+-            sequence: this.sequence++,
++            sequence: ++this.sequence,
+         };
+ 
+         await this.client.sendMessage(this.infoEvent.getRoomId(), content);
+diff --git a/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx b/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx
+index ffc525006d..32529d0db3 100644
+--- a/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx
++++ b/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx
+@@ -21,6 +21,21 @@ import { hasRoomLiveVoiceBroadcast, VoiceBroadcastInfoEventType, VoiceBroadcastR
+ import InfoDialog from "../../components/views/dialogs/InfoDialog";
+ import { _t } from "../../languageHandler";
+ import Modal from "../../Modal";
++import { SyncState } from "matrix-js-sdk/src/sync";
++
++const showConnectionErrorDialog = () => {
++    Modal.createDialog(InfoDialog, {
++        title: _t("Connection error"),
++        description: (
++            <p>{_t("Unfortunately we're unable to start a recording right now. Please try again later.")}</p>
++        ),
++        hasCloseButton: true,
++    });
++};
++
++const isConnectionError = (client: MatrixClient): boolean => {
++    return client.getSyncState() === SyncState.Error;
++};
+ 
+ const showAlreadyRecordingDialog = () => {
+     Modal.createDialog(InfoDialog, {
+@@ -72,6 +87,11 @@ export const checkVoiceBroadcastPreConditions = async (
+     client: MatrixClient,
+     recordingsStore: VoiceBroadcastRecordingsStore,
+ ): Promise<boolean> => {
++    if (isConnectionError(client)) {
++        showConnectionErrorDialog();
++        return false;
++    }
++
+     if (recordingsStore.getCurrent()) {
+         showAlreadyRecordingDialog();
+         return false;
