@@ -110,3 +110,9 @@ python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidat
 ### 一个原有测试转绿，课程评分会跟着升吗？
 
 公开题第 7 题把按网站保存的配置从列表换成有序映射。模型再改一行，恢复了项目原有的调试输出测试；课程目标检查仍为 2/3，保留行为检查仍为 25/25。三次运行同一条测试，再用课程评分复核，就能看见这两个结果为什么要分别记录。[有序配置与调试表示实验](scoped-values-lab/README.md)
+
+### 用课程宿主入口复核全部十份首次候选
+
+把十份首次候选按实例编号重新打包，三个原本为空的补丁也保留为空。课程原版 `make_patches.py` 生成 `patches.json`，原版 `evaluate.sh` 在单个宿主评分进程中调用固定版本的 SWE-bench Pro。两条评分路径对十个实例逐一给出了相同的整题判定：Ansible 集合名校验和 Open Library 两题通过，其余八题未通过。此处重跑评分，没有让模型重新生成答案。[候选校验值、解析器输出计数与最终判分](results/public-ten-host-replay.json)
+
+有两个实例虽然被判为未通过，解析器却没有返回任何测试项。Flipt 的日志停在 Go 构建失败，Proton Mail 的日志记录了 ChromeHeadless 启动错误。排查这类结果时，先看评分目录中的 `madsLoop_stderr.log` 和 `madsLoop_stdout.log`，确认测试有没有启动，再解释目标行为。作业后续的 Flipt 3/3 属于另一份修复候选。
