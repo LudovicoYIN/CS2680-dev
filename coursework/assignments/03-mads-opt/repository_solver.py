@@ -1,5 +1,7 @@
 """Repository editing loop for the CS2680 dispatcher and its Sandbox."""
+import ast
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shlex
 import time
@@ -42,6 +44,24 @@ def checked_path(value, workdir):
     if path.is_absolute() or ".." in path.parts or ".git" in path.parts:
         raise ValueError("Choose a path inside the working tree.")
     return str(path)
+
+
+def check_python_edit(path, candidate, original=None):
+    """Keep a parseable Python module parseable, using the agent interpreter's grammar."""
+    if os.environ.get("CS2680_CHECK_PYTHON_EDITS") != "1" or not path.endswith(".py"):
+        return
+    try:
+        ast.parse(candidate, filename=path)
+    except SyntaxError as error:
+        if original is not None:
+            try:
+                ast.parse(original, filename=path)
+            except SyntaxError:
+                # A legacy dialect or a deliberately incomplete fixture may already fail to parse.
+                return
+        line = (error.text or "").rstrip()
+        raise ValueError(f"Edit not written. {path}:{error.lineno}:{error.offset} "
+                         f"{error.msg}. Proposed line: {line}") from error
 
 
 def action(sandbox, name, args, allow_python=False):
@@ -90,6 +110,7 @@ def action(sandbox, name, args, allow_python=False):
         exists = sandbox.exec(shlex.join(["test", "-e", path]), timeout_s=10)
         if exists["exit_code"] != 1:
             raise ValueError("Choose a new file or use replace.")
+        check_python_edit(path, args["content"])
         sandbox.write_text(path, args["content"])
         tracked = sandbox.exec("if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then " + shlex.join(["git", "add", "-N", "--", path]) + "; fi", timeout_s=10)
         if tracked["exit_code"]:
@@ -102,7 +123,9 @@ def action(sandbox, name, args, allow_python=False):
     old = args["old"]
     if not old or text.count(old) != 1:
         raise ValueError("Choose a unique nonempty old text and preserve indentation.")
-    sandbox.write_text(path, text.replace(old, args["new"], 1))
+    candidate = text.replace(old, args["new"], 1)
+    check_python_edit(path, candidate, text)
+    sandbox.write_text(path, candidate)
     return "Replaced one occurrence."
 
 

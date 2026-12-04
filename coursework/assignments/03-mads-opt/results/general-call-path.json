@@ -36,5 +36,20 @@
         "stop_reason": "iteration_limit"
       }
     }
-  ]
+  ],
+  "classroom_trace_replay": {
+    "python_edits_replayed": 7,
+    "syntax_transitions": [
+      {
+        "turn": 32,
+        "file": "openlibrary/catalog/add_book/load_book.py",
+        "state": "invalid",
+        "diagnostic": {
+          "line": 280,
+          "column": 12,
+          "message": "unexpected indent"
+        }
+      }
+    ]
+  }
 }

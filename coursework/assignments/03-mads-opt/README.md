@@ -129,3 +129,18 @@ python3 prepare_case.py 3 0 author-call-path --review-call-paths
 ```
 
 进入新目录，按本章前面的原版入口启动。模型从原始提交开始，不提供前一节的候选补丁或课堂提示。一次 3090 实测用了 9 分 33 秒、50 次模型请求，两轮评分均为 0/8。课程评分器的错误输出给出了具体原因：最终补丁在 `load_book.py` 第 280 行留下了一个意外缩进，Python 导入时就失败了。在你自己的运行目录打开 `pro_eval/0/run-script-stderr.txt`，先区分测试未能收集与断言失败，再决定要修哪里。该次运行连首次候选也与上面的 4/8 候选不同，所以不能把两次运行的差值归因于调用图。[独立单题运行记录](results/general-call-path.json)
+
+要查出是哪次编辑引入这个错误，把 [audit_python_edits.py](audit_python_edits.py) 放在有 Python 3、Git 和该题原始源码的环境里运行。工具从指定提交读取源码，在内存中按顺序重放模型确实写成功的操作，不会修改工作树。这次共有 7 次成功的 Python 编辑；第 32 轮首次让文件无法解析，直到交卷都没有恢复。这个轮次恰好是首次交卷前最后一次请求。
+
+```bash
+python3 audit_python_edits.py /path/to/agent/run.jsonl --repo /path/to/openlibrary \
+  --revision 0d13e6b4bf80bced6c0946b969b9a1b6963f6bce
+```
+
+另一个独立实验可用 `CS2680_CHECK_PYTHON_EDITS=1` 开启。它在模型写入新的 Python 文件或替换原本可解析的 Python 源码前，先用智能体环境的解释器解析候选文本。有语法错误时，工具返回出错行、列和原因，保留原文件。已有文件在这版解释器里本来就无法解析时允许继续编辑，方便处理老版本语法。运行下方命令时，沿用本章的模型代理和镜像配置。
+
+```bash
+python3 prepare_case.py 3 0 author-parse-check --review-call-paths
+cd author-parse-check
+CS2680_CHECK_PYTHON_EDITS=1 python3 evaluation_scripts/run_all.py --limit 1
+```
