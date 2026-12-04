@@ -133,3 +133,15 @@ Navidrome 这一次从原始调度器打开任务到关闭任务用了 **231.035
 | 11 | 50 | 23 分 20 秒 | 13,033 字节 | 0/7 |
 
 三题都在迭代上限结束。第 11 题留下的补丁最大，却没有通过任何一项检查；第 10 题的补丁最小，通过了三项。复盘时可先在 JSON 中比较每题的输入与输出词元总数，然后查看它何时首次修改源文件。共享服务也承担了其他课程请求，因此单题时间包含排队、工具执行和评分。[计时、模型用量和两轮原始评分](results/package-inventory-dispatcher.json)
+
+### SGLang 服务端 · 准备 3090 的原生运行环境
+
+在 3090 主机新建 Python 3.11 环境，通过 PyPI 安装了课程指定的 SGLang 0.5.20 和 PyTorch 2.13.0+cu130。导入两个库后，PyTorch 读出 CUDA 13.0、Ampere 计算能力 `(8, 6)`。下面的命令可复查安装和 GPU 识别。
+
+```bash
+uv venv sglang-env --python 3.11
+uv pip install --python sglang-env/bin/python --index-url https://pypi.org/simple sglang==0.5.20
+sglang-env/bin/python -c 'from importlib.metadata import version; import torch; print(version("sglang"), torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_capability())'
+```
+
+原生服务实验选用本机已有的 Qwen3.5-4B BF16 权重。两个 safetensors 分片逐字节计算的 SHA-256 都与上游固定版本 `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` 相符。用 `AutoConfig.from_pretrained(..., local_files_only=True)` 读出了 32 层、隐藏维度 2,560；SGLang 参数解析器接受了纯文本模式、4,096 上下文、Triton 注意力和 PyTorch 采样。进程占用显存和服务吞吐另需在独占 GPU 窗口实测。前面表中的首次延迟和吞吐来自 llama.cpp 服务。[固定权重版本](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) · [SGLang 0.5.20](https://pypi.org/project/sglang/0.5.20/)
