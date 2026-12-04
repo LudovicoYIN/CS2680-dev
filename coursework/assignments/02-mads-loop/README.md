@@ -21,6 +21,8 @@ arguments      {"query":"report.py"}
 usage          286 个输入词元，26 个输出词元
 ```
 
+同一份权重随后在 RTX 3090 上以 `-ngl 99 -c 16384 -np 1` 启动，使用同一请求再次返回 `files({"query":"report.py"})`。两次都是 286 个输入词元和 26 个输出词元。请求用时分别为 CPU 6.943 秒、GPU 0.469 秒；这是单次协议检查的墙钟时间。运行下面的启动命令时，在 GPU 上可用上述三个参数替换 CPU 设备与线程参数。[CPU 和 GPU 实际响应](results/course-model-probe.json)
+
 安装本课程使用的 llama.cpp 后，准备权重文件。在 Linux 终端中运行下面的校验和单槽服务。这里用 CPU 复现刚才的工具协议实验，可以与单卡作业分开进行。
 
 ```bash

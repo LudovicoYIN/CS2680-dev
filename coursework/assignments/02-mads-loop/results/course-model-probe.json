@@ -41,5 +41,35 @@
     },
     "seconds": 6.943,
     "model_sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"
+  },
+  "gpu_probe": {
+    "advertised_models": [
+      "qwen3.6-35b-a3b"
+    ],
+    "served_model": "qwen3.6-35b-a3b",
+    "device": "gpu",
+    "requested_options": [
+      "-ngl",
+      "99",
+      "-c",
+      "16384",
+      "-np",
+      "1"
+    ],
+    "function": "files",
+    "arguments": {
+      "query": "report.py"
+    },
+    "finish_reason": "tool_calls",
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 286,
+      "total_tokens": 312,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "seconds": 0.469,
+    "model_sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"
   }
 }
