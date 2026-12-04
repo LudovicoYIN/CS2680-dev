@@ -1,0 +1,153 @@
+{
+  "sglang_version": "0.5.20",
+  "model_directory": "Qwen3.5-4B",
+  "flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "41659",
+    "--dtype",
+    "bfloat16",
+    "--context-length",
+    "4096",
+    "--mem-fraction-static",
+    "0.70",
+    "--language-only",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--attention-backend",
+    "triton",
+    "--sampling-backend",
+    "pytorch"
+  ],
+  "requests": [
+    {
+      "prompt": "What is 17 times 23? Return only the integer.",
+      "expected": "391",
+      "answer": "391",
+      "correct": true,
+      "first_visible_seconds": 0.3038648369984003,
+      "elapsed_seconds": 0.3413021089982067,
+      "usage": {
+        "prompt_tokens": 27,
+        "total_tokens": 31,
+        "completion_tokens": 4,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "prompt": "Reverse the ASCII string 'stressed'. Return just the result.",
+      "expected": "desserts",
+      "answer": "desserts",
+      "correct": true,
+      "first_visible_seconds": 0.036000318999867886,
+      "elapsed_seconds": 0.060980988997471286,
+      "usage": {
+        "prompt_tokens": 25,
+        "total_tokens": 28,
+        "completion_tokens": 3,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "prompt": "Output only the JSON array [2,3,5] without whitespace.",
+      "expected": "[2,3,5]",
+      "answer": "[2,3,5]",
+      "correct": true,
+      "first_visible_seconds": 0.03581347100043786,
+      "elapsed_seconds": 0.12584201199933887,
+      "usage": {
+        "prompt_tokens": 27,
+        "total_tokens": 35,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "gpu_before": [
+    "NVIDIA GeForce RTX 3090, 512 MiB, 24576 MiB"
+  ],
+  "startup_seconds": 37.03514871299922,
+  "advertised_model": "Qwen3.5-4B",
+  "gpu_loaded": [
+    "NVIDIA GeForce RTX 3090, 17350 MiB, 24576 MiB"
+  ],
+  "benchmarks": [
+    {
+      "label": "serial",
+      "max_concurrency": 1,
+      "exit_code": 0,
+      "metrics_file": "bench-serial.jsonl",
+      "metrics": {
+        "dataset_name": "random-ids",
+        "random_input_len": 128,
+        "random_output_len": 16,
+        "random_range_ratio": 1.0,
+        "max_concurrency": 1,
+        "completed": 8,
+        "duration": 1.9324983229998907,
+        "total_input_tokens": 1024,
+        "total_output_tokens": 128,
+        "output_throughput": 66.23550379143447,
+        "request_throughput": 4.139718986964654,
+        "median_ttft_ms": 47.049180499016074,
+        "p95_ttft_ms": 48.46697619996121,
+        "median_e2e_latency_ms": 240.30576450059016
+      }
+    },
+    {
+      "label": "parallel",
+      "max_concurrency": 2,
+      "exit_code": 0,
+      "metrics_file": "bench-parallel.jsonl",
+      "metrics": {
+        "dataset_name": "random-ids",
+        "random_input_len": 128,
+        "random_output_len": 16,
+        "random_range_ratio": 1.0,
+        "max_concurrency": 2,
+        "completed": 8,
+        "duration": 1.3074923669992131,
+        "total_input_tokens": 1024,
+        "total_output_tokens": 128,
+        "output_throughput": 97.89732103275601,
+        "request_throughput": 6.118582564547251,
+        "median_ttft_ms": 78.15276399924187,
+        "p95_ttft_ms": 219.05701599935117,
+        "median_e2e_latency_ms": 274.9148809998587
+      }
+    },
+    {
+      "label": "serial-repeat",
+      "max_concurrency": 1,
+      "exit_code": 0,
+      "metrics_file": "bench-serial-repeat.jsonl",
+      "metrics": {
+        "dataset_name": "random-ids",
+        "random_input_len": 128,
+        "random_output_len": 16,
+        "random_range_ratio": 1.0,
+        "max_concurrency": 1,
+        "completed": 8,
+        "duration": 1.9115162050002255,
+        "total_input_tokens": 1024,
+        "total_output_tokens": 128,
+        "output_throughput": 66.96255028608816,
+        "request_throughput": 4.18515939288051,
+        "median_ttft_ms": 46.31450550004956,
+        "p95_ttft_ms": 48.14701880040956,
+        "median_e2e_latency_ms": 237.85579899958975
+      }
+    }
+  ],
+  "gpu_after": [
+    "NVIDIA GeForce RTX 3090, 512 MiB, 24576 MiB"
+  ],
+  "correct": 3,
+  "benchmark_seed": 2680
+}
