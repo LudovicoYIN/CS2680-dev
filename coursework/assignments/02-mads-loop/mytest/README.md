@@ -46,3 +46,7 @@ python3 prepare.py builds --cases-file extra-cases.json --build
 python3 measure.py base --cases-file extra-cases.json --model-url "$MODEL_URL"
 python3 measure.py probe --cases-file extra-cases.json --regression-first --model-url "$MODEL_URL"
 ```
+
+在零容量回看题上，模型第 6 轮写出了能触发原始故障的测试。第 15、21 轮尝试交卷时，运行器发现这份测试还在失败；第 23 轮才通过。前两版智能体一直做不出的两项回看检查，此时连同另外两项都通过了。再把输入值换成合法的 `None`，会怎样？
+
+额外用两项独立检查比较原版、模型补丁和上游修复。模型用 `None` 同时表示「尚未缓存」和「缓存的值恰好为 None」，连续两次查看 `[None, "next"]` 时仍会丢掉第一项。模型补丁在原先定义的四项上为 4/4，在这两项额外检查中为 1/2；上游修复在额外检查中为 2/2。建议先独立预测三份代码的结果，再打开记录核对。[额外测试](check_seekable_values.py) · [各版本与交卷轨迹](results/seekable-probe-observed.json)

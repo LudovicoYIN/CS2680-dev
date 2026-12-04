@@ -195,7 +195,7 @@ def run(root, prompt, log, limit, regression_first=False):
         messages[0]["content"] += " Use go_check on the edited package to catch build errors, and resolve them before finishing."
     if regression_first:
         messages[0]["content"] += (" Before editing, use probe to run a small unittest derived from the task. "
-            "It must fail an assertion on the original behavior. The harness reruns that same test when you call done.")
+            "It must fail an assertion on the original behavior. When choosing cases, vary the legal input values as well as the options, and exercise interactions between public methods on the same object. The harness reruns those tests when you call done.")
 
     def record(event, **fields):
         if log:

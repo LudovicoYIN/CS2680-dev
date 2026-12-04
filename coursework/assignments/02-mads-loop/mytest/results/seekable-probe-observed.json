@@ -1,0 +1,58 @@
+{
+  "case": "seekable-zero",
+  "original_four": {
+    "baseline": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": false,
+      "test_truth": false
+    },
+    "gold": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": true,
+      "test_truth": true
+    },
+    "agent": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": true,
+      "test_truth": true
+    },
+    "patch_bytes": 1626
+  },
+  "additional_tests": {
+    "baseline": {
+      "exit": 1,
+      "tests": [
+        "test_lookahead_after_seek (__main__.ValueChecks.test_lookahead_after_seek) ... ok",
+        "test_none_is_a_valid_item (__main__.ValueChecks.test_none_is_a_valid_item) ... FAIL"
+      ]
+    },
+    "agent": {
+      "exit": 1,
+      "tests": [
+        "test_lookahead_after_seek (__main__.ValueChecks.test_lookahead_after_seek) ... ok",
+        "test_none_is_a_valid_item (__main__.ValueChecks.test_none_is_a_valid_item) ... FAIL"
+      ]
+    },
+    "upstream": {
+      "exit": 0,
+      "tests": [
+        "test_lookahead_after_seek (__main__.ValueChecks.test_lookahead_after_seek) ... ok",
+        "test_none_is_a_valid_item (__main__.ValueChecks.test_none_is_a_valid_item) ... ok"
+      ]
+    }
+  },
+  "trace_sha256": "caa5fc0e57ec921a580aab003042502100b94113995c8075f4368194293bc34b",
+  "initial_reproduction_turn": [
+    6
+  ],
+  "rejected_done": [
+    15
+  ],
+  "probe_passed": [
+    23
+  ],
+  "iterations": 23
+}

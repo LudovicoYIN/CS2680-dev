@@ -100,7 +100,7 @@ def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, re
         "Submit a concrete source edit using JSON with string fields operation, path, old, new. "
         "For replace, old must occur exactly once, including indentation. Remove displayed line numbers. "
         "For create, old is empty and new is the complete new file. Use an existing directory. "
-        "Pick one missing behavior and implement it now."},
+        "Pick one missing behavior and implement a short, complete edit. Generate large outputs with a compact program."},
         {"role": "user", "content": instruction + "\nRecent repository evidence:\n" + "\n".join(evidence)[-22000:]}]
     response = client.chat.completions.create(model=model, messages=messages, temperature=0,
         max_tokens=3200, timeout=remaining, response_format=response_format, **options)
@@ -125,6 +125,25 @@ def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, re
     return f"{name} {args['path']}: {result}"
 
 
+def compact_history(messages, evidence):
+    """Retain the original task and complete recent model/tool exchanges."""
+    if sum(len(str(message)) for message in messages) <= 30000:
+        return messages
+    start = len(messages)
+    used = 0
+    for index in range(len(messages) - 1, 1, -1):
+        message = messages[index]
+        used += len(str(message))
+        if message["role"] in ("assistant", "user"):
+            if used > 15000 and start < len(messages):
+                break
+            start = index
+    notes = "\n".join(entry[:220] + (" … " + entry[-160:] if len(entry) > 220 else "")
+                      for entry in evidence[-8:])
+    return [*messages[:2], {"role": "user", "content": "Earlier workspace observations:\n" + notes},
+            *messages[start:]]
+
+
 def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32, start_turn=0, allow_python=False):
     messages = [
         {"role": "system", "content": "Complete the requested task in the workspace. When a file must be created, use create with its full content as soon as the specification is clear. For existing source, search and read before making focused edits. Inspect the output before finishing. Use only the supplied repository tools."},
@@ -135,19 +154,17 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
             "and correct your solution before finishing.")
     tools = schemas(allow_python)
     reads_since_edit = 0
+    malformed_edits = 0
     evidence = []
     for turn in range(start_turn + 1, start_turn + limit + 1):
         remaining = 150 if deadline is None else min(150, deadline - time.monotonic() - 2)
         if remaining <= 0:
             return turn - 1, "time_limit"
-        if sum(len(str(m)) for m in messages) > 30000:
-            for older in messages[2:-8]:
-                if older["role"] == "tool" and len(older["content"]) > 350:
-                    older["content"] = older["content"][:300] + "\n[abbreviated]"
+        messages = compact_history(messages, evidence)
         options = {}
         if model == "course-local":
             options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
-        if reads_since_edit >= 5:
+        if reads_since_edit >= 5 or malformed_edits >= 2:
             try:
                 outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options)
             except APIError as error:
@@ -155,6 +172,7 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
             evidence.append(outcome)
             messages.append({"role": "user", "content": "Edit step: " + outcome + ". Inspect the diff and tackle the next outstanding requirement."})
             reads_since_edit = 0
+            malformed_edits = 0
             continue
         try:
             response = client.chat.completions.create(
@@ -179,6 +197,8 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
             except ValueError:
                 args = raw
             if not isinstance(args, dict):
+                if name in {"replace", "create"}:
+                    malformed_edits += 1
                 history_calls[index]["function"]["arguments"] = "{}"
                 logger.tool_call(turn, name, raw)
                 result = "Invalid JSON arguments. Retry with a shorter, complete JSON object."
@@ -194,6 +214,7 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
                 result, failed = str(error)[:4500], True
             if not failed and name in {"replace", "create"}:
                 reads_since_edit = 0
+                malformed_edits = 0
             elif name in {"files", "search", "read"}:
                 reads_since_edit += 1
             logger.tool_result(turn, name, result, failed)

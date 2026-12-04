@@ -1,0 +1,79 @@
+{
+  "numpy": "2.3.0",
+  "seed": 2680,
+  "rows": [
+    {
+      "size": 2,
+      "pairs": 100,
+      "candidate_median_us": 3.0035,
+      "reference_median_us": 9.3735,
+      "max_residual": 5.551115123125783e-16
+    },
+    {
+      "size": 3,
+      "pairs": 100,
+      "candidate_median_us": 3.8845,
+      "reference_median_us": 10.2225,
+      "max_residual": 3.111999152530607e-15
+    },
+    {
+      "size": 4,
+      "pairs": 100,
+      "candidate_median_us": 5.0915,
+      "reference_median_us": 11.4195,
+      "max_residual": 4.788138475230813e-15
+    },
+    {
+      "size": 5,
+      "pairs": 100,
+      "candidate_median_us": 6.2615,
+      "reference_median_us": 12.53,
+      "max_residual": 6.958752357334725e-15
+    },
+    {
+      "size": 6,
+      "pairs": 100,
+      "candidate_median_us": 7.766,
+      "reference_median_us": 14.148,
+      "max_residual": 7.34931441832362e-15
+    },
+    {
+      "size": 7,
+      "pairs": 100,
+      "candidate_median_us": 9.4745,
+      "reference_median_us": 15.7635,
+      "max_residual": 8.812791367018893e-15
+    },
+    {
+      "size": 8,
+      "pairs": 100,
+      "candidate_median_us": 11.0125,
+      "reference_median_us": 17.3275,
+      "max_residual": 1.1404671114776845e-14
+    },
+    {
+      "size": 9,
+      "pairs": 100,
+      "candidate_median_us": 13.3815,
+      "reference_median_us": 19.5825,
+      "max_residual": 1.0704018258925804e-14
+    },
+    {
+      "size": 10,
+      "pairs": 100,
+      "candidate_median_us": 15.7115,
+      "reference_median_us": 22.251,
+      "max_residual": 1.4129198224373948e-14
+    }
+  ],
+  "kind": "independent teaching reference",
+  "cpu": "13th Gen Intel Core i5-13600KF",
+  "pinned_cpu": 4,
+  "grader_image": "alexgshaw/largest-eigenval:20251031",
+  "unpinned_test_summary": "2 failed, 25 passed in 0.22s",
+  "pinned_repetitions": [
+    "27 passed, 8 warnings in 0.14s",
+    "27 passed, 6 warnings in 0.12s",
+    "27 passed, 7 warnings in 0.11s"
+  ]
+}

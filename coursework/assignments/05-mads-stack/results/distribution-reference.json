@@ -1,0 +1,15 @@
+{
+  "vocabulary": 150000,
+  "dtype": "float64",
+  "total_probability": 0.9999999999999993,
+  "min_probability": 5.225110837663644e-11,
+  "forward_kl": 9.999981210792589,
+  "reverse_kl": 9.999981210792585,
+  "numpy": "2.1.2",
+  "file_sha256": "23caa787e00c24bc7b791607c238e353837d145ccdb93984d0fffaf4eed45a8d",
+  "original_pytest_summary": "4 passed, 1 warning in 0.09s",
+  "kind": "independent teaching reference",
+  "group_size": 127589,
+  "pytest_version": "8.4.1",
+  "grader_image": "alexgshaw/distribution-search:20251031"
+}
