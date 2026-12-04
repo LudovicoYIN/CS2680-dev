@@ -22,7 +22,8 @@ class Agent:
                 key = task["task"]
                 sandbox = Sandbox(task["sandbox_url"], task["workdir"])
                 turns, reason = solve_repository(self.client, self.model, sandbox,
-                    task["instruction"], self.dispatcher.logger(key), deadline=deadline, allow_python=True)
+                    task["instruction"], self.dispatcher.logger(key), deadline=deadline,
+                    allow_python=True, file_task=True)
                 self.dispatcher.done(key, reason, turns)
         except DispatcherShutdown:
             return

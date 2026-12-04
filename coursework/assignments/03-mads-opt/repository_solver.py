@@ -3,6 +3,7 @@ import ast
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shlex
 import time
 
@@ -22,9 +23,23 @@ FIELDS = {
 }
 
 
-def schemas(allow_python=False):
+def schemas(allow_python=False, file_task=False, lookup_mode="manual"):
     tools = []
     fields = dict(FIELDS)
+    if file_task:
+        fields.pop("diff")
+        fields.update({
+            "search": ("Find literal text under a workspace directory. Use . for the root.", ["directory", "query"]),
+            "replace": ("Replace exactly one occurrence of old text in a workspace file.", ["path", "old", "new"]),
+            "create": ("Create a workspace file with its complete content.", ["path", "content"]),
+            "compile_document": ("Compile one workspace Coq (.v) or LaTeX (.tex) file using the installed compiler. "
+                                 "Returns diagnostics and leaves compiled files beside the source.", ["path"]),
+        })
+        if lookup_mode != "off":
+            fields["coq_lookup"] = (
+                "Use the installed Coq library to Search for a pattern or Check a name. "
+                "Choose a library imported by the source, or an empty string for the default environment. "
+                "Omit the final period.", ["library", "query"])
     if allow_python:
         fields["file_info"] = ("Check whether a requested output path exists and report its type and size in bytes.", ["path"])
         fields["run_python"] = ("Run a workspace Python program or independent self-check, with no arguments. Returns stdout, stderr, and exit status.", ["path"])
@@ -64,7 +79,40 @@ def check_python_edit(path, candidate, original=None):
                          f"{error.msg}. Proposed line: {line}") from error
 
 
-def action(sandbox, name, args, allow_python=False):
+def action(sandbox, name, args, allow_python=False, file_task=False, lookup_mode="manual"):
+    if file_task and lookup_mode != "off" and name == "coq_lookup" and set(args) == {"library", "query"}:
+        if not isinstance(args["library"], str) or not isinstance(args["query"], str):
+            raise ValueError("The library name and lookup query must be text.")
+        library = args["library"].strip()
+        query = args["query"].strip()
+        if library and not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", library):
+            raise ValueError("Choose one qualified Coq library name.")
+        if (len(query) > 500 or not re.fullmatch(r"(?:Search|Check) [\w .()=+*<>?:,'/\-]+", query)
+                or re.search(r"\.(?!\w)|\(\*|\*\)", query)):
+            raise ValueError("Provide one Search or Check query without its terminating period.")
+        source = (f"Require Import {library}.\n" if library else "") + query + ".\n"
+        report = sandbox.exec(shlex.join(["printf", "%s", source]) + " | coqtop -quiet", timeout_s=15)
+        output = report["output"].strip()
+        if report["exit_code"] or report["timed_out"] or "Error:" in output:
+            raise ValueError("Coq lookup failed: " + output[-1800:])
+        return output[:3600]
+    if file_task and name == "compile_document" and set(args) == {"path"}:
+        path = PurePosixPath(checked_path(args["path"], sandbox.workdir))
+        compilers = {
+            ".v": ["coqc"],
+            ".tex": ["env", "openin_any=p", "openout_any=p", "pdflatex",
+                     "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error"],
+        }
+        if path.suffix not in compilers:
+            raise ValueError("Choose a Coq (.v) or LaTeX (.tex) source.")
+        command = shlex.join([*compilers[path.suffix], "./" + path.name])
+        cwd = str(PurePosixPath(sandbox.workdir) / path.parent)
+        report = sandbox.exec(command, cwd=cwd, timeout_s=40)
+        output = report["output"][-3000:]
+        if report["exit_code"] or report["timed_out"]:
+            hint = " Use coq_lookup to search the installed library for the remaining goal." if path.suffix == ".v" and lookup_mode != "off" else ""
+            raise ValueError(f"Compilation failed: {output}{hint}")
+        return "Compilation succeeded. " + output
     if allow_python and name == "file_info" and set(args) == {"path"}:
         path = checked_path(args["path"], sandbox.workdir)
         command = shlex.join(["stat", "-c", "%F, %s bytes", "--", path])
@@ -133,7 +181,7 @@ def action(sandbox, name, args, allow_python=False):
     return "Replaced one occurrence."
 
 
-def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options):
+def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options, file_task=False):
     fields = {key: {"type": "string"} for key in ("path", "old", "new")}
     fields["operation"] = {"type": "string", "enum": ["replace", "create"]}
     schema = {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
@@ -145,7 +193,7 @@ def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, re
         "For replace, old must occur exactly once, including indentation. Remove displayed line numbers. "
         "For create, old is empty and new is the complete new file. Use an existing directory. "
         "Pick one missing behavior and implement a short, complete edit. Generate large outputs with a compact program."},
-        {"role": "user", "content": instruction + "\nRecent repository evidence:\n" + "\n".join(evidence)[-22000:]}]
+        {"role": "user", "content": instruction + ("\nRecent workspace observations:\n" if file_task else "\nRecent repository evidence:\n") + "\n".join(evidence)[-22000:]}]
     response = client.chat.completions.create(model=model, messages=messages, temperature=0,
         max_tokens=3200, timeout=remaining, response_format=response_format, **options)
     usage = response.usage
@@ -188,15 +236,26 @@ def compact_history(messages, evidence):
             *messages[start:]]
 
 
-def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32, start_turn=0, allow_python=False):
+def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32, start_turn=0,
+                     allow_python=False, file_task=False):
     messages = [
         {"role": "system", "content": "Complete the requested task in the workspace. When a file must be created, use create with its full content as soon as the specification is clear. For existing source, search and read before making focused edits. Inspect the output before finishing. Use only the supplied repository tools."},
         {"role": "user", "content": instruction}]
+    if file_task:
+        messages[0]["content"] = (
+            "Complete the instruction in this task's working directory. Locate its inputs and create the requested "
+            "deliverables at their specified paths. Use the installed compiler for supported document formats. "
+            "Independently check the resulting files and fix any failures before finishing."
+        )
     if allow_python:
         messages[0]["content"] += (" Use run_python to actually generate requested data files or run an independent "
             "behavioral self-check based on the task instructions. Check boundary conditions, inspect failures, "
             "and correct your solution before finishing.")
-    tools = schemas(allow_python)
+    lookup_mode = os.environ.get("CS2680_COQ_LOOKUP_MODE", "manual") if file_task else "off"
+    if lookup_mode not in {"off", "manual", "after-error"}:
+        raise ValueError("CS2680_COQ_LOOKUP_MODE must be off, manual or after-error.")
+    tools = schemas(allow_python, file_task, lookup_mode)
+    needs_lookup = False
     reads_since_edit = 0
     malformed_edits = 0
     evidence = []
@@ -213,16 +272,24 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
         options = {}
         if model == "course-local":
             options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
-        if reads_since_edit >= 5 or malformed_edits >= 2:
+        if not needs_lookup and (reads_since_edit >= 5 or malformed_edits >= 2):
             try:
-                outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options)
+                outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options, file_task)
             except APIError as error:
                 return turn, f"model_api_error_{error.__class__.__name__}"
             evidence.append(outcome)
-            messages.append({"role": "user", "content": "Edit step: " + outcome + ". Inspect the diff and tackle the next outstanding requirement."})
+            review = "Check the resulting output files" if file_task else "Inspect the diff"
+            messages.append({"role": "user", "content": f"Edit step: {outcome}. {review} and tackle the next outstanding requirement."})
             reads_since_edit = 0
             malformed_edits = 0
             continue
+        if needs_lookup:
+            messages.append({"role": "user", "content":
+                "Use the compiler diagnostic to search the installed Coq library before editing again. "
+                "Construct a Search pattern for a useful subexpression with wildcard arguments, or Check a lemma name. "
+                "Choose the library from the source file. Inspect the returned type before using it."})
+            options["tool_choice"] = {"type": "function", "function": {"name": "coq_lookup"}}
+            needs_lookup = False
         try:
             response = client.chat.completions.create(
                 model=model, messages=messages, tools=tools, temperature=0,
@@ -256,11 +323,15 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
                 continue
             logger.tool_call(turn, name, args)
             try:
-                result = action(sandbox, name, args, allow_python=allow_python)[:4500]
+                result = action(sandbox, name, args, allow_python=allow_python, file_task=file_task,
+                                lookup_mode=lookup_mode)[:4500]
                 failed = False
                 done = done or name == "done"
             except (ValueError, TypeError, KeyError, RuntimeError, OSError, SandboxPathError) as error:
                 result, failed = str(error)[:4500], True
+            if (lookup_mode == "after-error" and name == "compile_document" and failed
+                    and str(args.get("path", "")).endswith(".v")):
+                needs_lookup = True
             if not failed and name in {"replace", "create"}:
                 reads_since_edit = 0
                 malformed_edits = 0
