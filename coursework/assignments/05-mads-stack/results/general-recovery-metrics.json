@@ -1,0 +1,109 @@
+{
+  "solved": 1,
+  "total": 3,
+  "tasks_with_grading_row": 3,
+  "wall_seconds": 2863.0,
+  "cases": [
+    {
+      "task": "distribution-search",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 985,
+        "grading_seconds": 378,
+        "pytest_counts": {
+          "failed": 4
+        },
+        "ctrf_summary": {
+          "tests": 4,
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 26,
+          "input_tokens": 237319,
+          "output_tokens": 21695,
+          "tool_results": {
+            "create": 12,
+            "files": 1,
+            "read": 2,
+            "replace": 3,
+            "run_python": 8
+          },
+          "end_reason": "model_api_error_BadRequestError"
+        }
+      }
+    },
+    {
+      "task": "largest-eigenval",
+      "solved": false,
+      "grading": {
+        "ended_by": "time limit",
+        "seconds_open": 900,
+        "grading_seconds": 12,
+        "pytest_counts": {
+          "failed": 3,
+          "passed": 24
+        },
+        "ctrf_summary": {
+          "tests": 3,
+          "passed": 2,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 17,
+          "input_tokens": 58738,
+          "output_tokens": 1872,
+          "tool_results": {
+            "create": 6,
+            "read": 2,
+            "replace": 1,
+            "run_python": 9
+          },
+          "end_reason": "model_api_error_APITimeoutError"
+        }
+      }
+    },
+    {
+      "task": "log-summary-date-ranges",
+      "solved": true,
+      "grading": {
+        "ended_by": "time limit",
+        "seconds_open": 900,
+        "grading_seconds": 50,
+        "pytest_counts": {
+          "passed": 2
+        },
+        "ctrf_summary": {
+          "tests": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 8,
+          "input_tokens": 52009,
+          "output_tokens": 1855,
+          "tool_results": {
+            "create": 2,
+            "files": 1,
+            "read": 3,
+            "run_python": 4
+          },
+          "end_reason": "model_api_error_APITimeoutError"
+        }
+      }
+    }
+  ]
+}

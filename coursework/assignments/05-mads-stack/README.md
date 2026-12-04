@@ -159,3 +159,9 @@ python3 prepare_terminal.py terminal-bench-2 tb-math-data \
 ```
 
 有的任务镜像只安装领域工具。排版题中 `pdflatex` 可用，`PATH` 中却没有 `python3`。通用智能体的 `run_python` 优先选镜像自带的解释器，以便使用题目提供的依赖；找不到时再选调度器为当前 C 库挂载的可移植 CPython。同一段课堂程序在排版题通过 `/opt/agentpy/bin/python3` 算出 55，在合并题通过 `/usr/local/bin/python3` 算出 55，两次都经过同一个受限运行器。
+
+跑完一批后，可用下面的命令从调度器原始输出生成摘要。它会对照整题判分、评分行和奖励文件，按任务记录 pytest 用例计数、CTRF 工具报告和有用量记录的模型回复数。以特征值题为例，pytest 的参数化用例为 24 过、3 败，而 CTRF 按三个函数汇总为 2 过、1 败。两者计数的单位不同，整题均判为失败。[三题实测摘要](results/general-recovery-metrics.json)
+
+```bash
+python3 summarize_terminal.py /path/to/completed/starter_code
+```
