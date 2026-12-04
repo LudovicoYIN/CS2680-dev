@@ -1,0 +1,13 @@
+[
+  {
+    "status": "完成 · 5.1 秒 · 2 轮 · 接口报告费用 0.0023898 USD",
+    "answer": "The batch identifier is **ORCHID-47**."
+  },
+  {
+    "status": "完成 · 2.7 秒 · 1 轮 · 接口报告费用 0.0035802 USD",
+    "answer": "The batch identifier was **ORCHID-47**."
+  },
+  {
+    "invalid_directory": "请求失败 400，请检查工作目录及 CLI 配置"
+  }
+]

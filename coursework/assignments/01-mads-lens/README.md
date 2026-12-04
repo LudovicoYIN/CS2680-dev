@@ -6,3 +6,47 @@
 
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment1.html) · [英文原版](../../../doc/origin-doc/assignments/assignment1.html)
 - [第 05 讲：作业 1 经验分享](../../lectures/05-assignment-1-student-sharing/README.md)
+
+## 动手实验 · 跟踪一次文件读取，再恢复同一会话
+
+**学完后能做什么**　看到模型发出的工具请求，找到对应的执行结果，并解释为什么第二轮能回答第一轮读到的问题。
+
+### 准备一条能核验的线索
+
+在本作业目录打开终端，创建一个小项目。例子中把编号写进文件，第一次提问只给文件名。这样，回答与文件是否一致是可以检查的。
+
+```bash
+mkdir -p demo
+printf '%s\n' 'Temperatures use celsius. Batch identifier is ORCHID-47.' > demo/README.md
+python3 lens.py demo
+```
+
+服务使用 Python 3.9 及以上版本和路径中的 Claude Code CLI。打开浏览器访问 `http://127.0.0.1:8765`。在工作目录栏填 `.`。如果在另一台机器上启动服务，可以用 SSH 本地转发连接该机的回环端口。
+
+### 读懂事件流
+
+发送 `Read README.md with the Read tool and reply with the batch identifier.`。先看名为 Read 的折叠项，再看最终文本。Read 的输入给出文件路径，返回内容带有编号。界面用工具调用 ID 把两条事件配成一组。CLI 按行输出 JSON，浏览器按换行切分数据，因而一条事件即使被拆成两个网络包，也能完整显示。
+
+再发送 `What was the batch identifier? Answer from the previous turn.`。本次 3090 实验首轮用了 5.1 秒、2 轮模型交互，续聊用了 2.7 秒、1 轮。两次都回答了 ORCHID-47。服务从首轮事件中取得 session ID，在第二次启动 CLI 时传给 `--resume`。界面显示的美元数来自 CLI 的估算，本机实验没有测量电费。[浏览器实测记录](results/browser.json) · [会话截图](results/session.png) · [浏览器实录，7 秒](results/walkthrough.webm)
+
+把目录改成 `../` 再发送，浏览器会显示 400。后端解析目录的真实路径，并检查它是否落在启动时指定的练习目录内。这个目录检查只限制启动位置。做不熟悉的项目时，应在独立练习环境中运行 CLI。
+
+### 用 3090 复现本次实验
+
+先按[作业 4 的步骤](../04-mads-serve/README.md)启动本地模型。以下环境变量只作用于这次实验。课程账号模式可直接使用前面的启动命令。
+
+```bash
+export CLAUDE_BIN=/path/to/claude
+export CLAUDE_CONFIG_DIR="$PWD/.claude-lab"
+export ANTHROPIC_BASE_URL=http://127.0.0.1:18309
+export ANTHROPIC_API_KEY=local-only
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export LENS_MODEL=course-local
+python3 lens.py demo
+```
+
+实测 CLI 版本为 2.1.336。第一次试用默认配置时，模型模板拒绝了系统消息的位置，CLI 反复重试。我们在这个本地模型配置中启用 `--bare` 并显式指定简短的系统指令，随后从事件流看到了真正的 Read 调用和返回值。排查时可先在终端使用相同参数，并加上 `--output-format stream-json --verbose` 观察最后一条事件。
+
+**练习**　新建会话，在另一个文件中写入不同编号。尝试在提问中省略文件名，记录这次多了哪些工具调用，再解释耗时变化。[网页实现](lens.html) · [CLI 启动与流式转发](lens.py)
+
+宽屏右侧的工具目录可以直接跳到某次调用，并展开上级节点。页面下方可以选择本地 JSONL 文件回放，文件内容由浏览器读取。演示视频中前两次提问来自实时 CLI，最后的嵌套 Agent → Read 使用合成事件检查展开、跳转和失败状态。

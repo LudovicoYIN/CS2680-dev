@@ -10,3 +10,29 @@
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/8_assignment3.html) · [英文原版](../../../doc/origin-doc/slides/8_assignment3.pdf)
 - [第 14 讲：运行框架优化分享](../../lectures/14-harness-optimization-sharing/README.md)
 - [第 15 讲：作业 3 反馈](../../lectures/15-assignment-3-feedback/README.md)
+
+## 实验一 · 在 Open Library 的隔离环境里处理作者别名
+
+书目记录里，同一位作者可能有多个别名和不同拼写。公开题要求结合别名、姓氏和生卒年判断作者匹配。练习的第一步是找到系统在哪一层匹配作者。智能体进程的当前目录只包含课程运行框架，源代码在另一个容器中。打开两个终端分别观察运行日志与模型请求，可以直接看出这种分工。
+
+### 搭建一次单题实验
+
+本目录内运行以下命令。准备工具会从仓库所附的原始压缩包创建新的实验目录、选取公开题 0 并放入实现。单题运行便于先验证工具和评分器的连接。容器构建、下载依赖和运行评分都在 Linux Docker 主机上进行。
+
+```bash
+python3 prepare_case.py 3 0 openlibrary-lab
+cd openlibrary-lab
+bash evaluation_scripts/prepare_images.sh
+export CS2680_API_KEY=local-only
+export CS2680_MODEL_STANDARD=course-local
+export A3_API_UPSTREAM=http://172.17.0.1:18311
+python3 evaluation_scripts/run_all.py --limit 1
+```
+
+示例中的 `172.17.0.1:18311` 是实验机 Docker 默认网桥上连接本地 llama.cpp 的入口。先用 `docker network inspect bridge` 查看本机网关，确认代理容器能从该入口访问 `/v1/models`。课程账号采用其指定的密钥及模型环境变量，地址可使用起始代码默认值。本地实验名为 Course Lab。[准备单题工作目录](prepare_case.py) · [课程调度接口的实现](agentic_loop.py)
+
+### 沿一次工具调用读日志
+
+模型调用 `search` 时，工具在沙盒内执行固定格式的 `git grep`，只返回有限长度的文本；调用 `read` 时返回带行号的源码。修改分为精确替换和创建新文件，随后可调用 `diff` 检查。每次输入和结果都有对应的日志事件。模型调用单独记录词元数。仓库较大时，前几轮查找会反复出现在后续提示中，实验实现对早期长结果做了截短。[仓库读写工具与模型循环](repository_solver.py)
+
+调度器通过 `extract_patch` 从沙盒取出工作树变更。存在补丁才调用 `evaluate`。查阅 `run_all_results.md` 时，同时看提交的补丁大小、评分用例数以及停止原因。读者可将第一个成功修改之前的读取轮数作为优化指标，然后用同一基线再次运行，观察成本与得分是否同时改善。

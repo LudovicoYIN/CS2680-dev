@@ -9,3 +9,51 @@
 - [原版起始代码包](../../../doc/origin-doc/assignments/assignment4.tar.gz)
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment4.html) · [英文原版](../../../doc/origin-doc/slides/assignment4.pdf)
 - [第 21 讲：推理引擎展示](../../lectures/21-serving-engine-showcase/README.md)
+
+## 单卡实验 · 第一个词为什么会等这么久
+
+模型开始回答前要先处理输入。对于反复携带相同前缀的请求，可以用这段输入的 KV 缓存减少重复计算。这个实验固定模型、提示词、硬件和采样配置，只改变是否允许复用前缀。
+
+### 启动可测量的服务
+
+实测环境为 RTX 3090 24 GiB，驱动 595.99.02，llama.cpp 提交 `d230ddd76`。使用已有的 Qwen3.8-27B UD-Q4_K_M GGUF 权重，文件大小为 16,464,440,224 字节。课程指定的 SGLang、Qwen3.6-35B-A3B NVFP4 和 RTX PRO 4500 构成另一套配置，性能数据分别记录。
+
+```bash
+export MODEL=/path/to/Qwen3.8-27B-UD-Q4_K_M.gguf
+llama-server -m "$MODEL" -ngl 99 -c 16384 -np 1 --jinja \
+  --host 127.0.0.1 --port 18309 --alias course-local
+```
+
+另开终端，在本作业目录执行以下命令。先看到健康状态，再开始测量。
+
+```bash
+curl -fsS http://127.0.0.1:18309/health
+python3 probe.py > baseline.json
+python3 prefix_experiment.py > prefix.json
+```
+
+基础探针使用三道有唯一答案的小题，分别考计算、字符串反转和严格 JSON 格式。各运行三次。实测 9/9 正确，单请求总耗时中位数 0.328 秒。[探针源码](probe.py) · [逐次输出与词元用量](results/baseline.json)
+
+### 做一次只改变一个变量的对照
+
+脚本构造 220 行相同的档案前缀，再追加三道不同的问题。并发槽固定为 1，使请求可命中同一槽位。按关闭、开启、开启、关闭的顺序运行四组，每组先预热一次，再计入三次请求。关闭思考输出并固定采样参数。时钟从发起请求开始，到客户端收到第一段可见文本为止。
+
+| 允许复用前缀 | 正确数 | 首段可见文本等待时间中位数 |
+| --- | ---: | ---: |
+| 关闭 | 6/6 | 2.037 秒 |
+| 开启 | 6/6 | 0.491 秒 |
+
+这组固定负载节省约 1.55 秒。它测量的是单卡、单槽、重复长前缀的等待时间。要判断同样的设置能否加速智能体，还需测量完整任务中的模型调用、工具执行和重试。[对照实验源码](prefix_experiment.py) · [逐次原始数据](results/prefix.json)
+
+**动手验证**　将前缀行数从 220 改为 20，先预测两组等待时间的差值，再重跑实验。如果开启缓存后仍要长时间等待，先检查提示词的开头是否真的逐字相同，以及并发配置是否让请求进入同一槽位。
+
+### 把单条请求换成真正的修复任务
+
+模型服务保持运行时，在另一终端运行下面的网桥转发。参数使用 Docker 默认网桥的实际网关 IP，模型端口沿用本节的 18309，代理容器连接网桥的 18311。需要终止转发时在该终端按 Ctrl+C。[本地转发脚本](model_bridge.py)
+
+```bash
+gateway=$(docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}')
+python3 model_bridge.py "$gateway"
+```
+
+从本目录执行 `python3 ../03-mads-opt/prepare_case.py 4 24 navidrome-lab`，会生成包含一项公开任务的 A4 运行目录。这一题修复 Windows 日志换行，便于把注意力放在模型服务与评分器的配合上。进入该目录，运行 `bash evaluation_scripts/prepare_images.sh`。设置 `A3_API_UPSTREAM=http://<网桥地址>:18311`、`CS2680_MODEL_STANDARD=course-local`、`CS2680_API_KEY=local-only` 后执行 `python3 evaluation_scripts/run_all.py --limit 1`。保留 `run_all_results.md` 和模型侧计时，两者分别回答「补丁通过了吗」和「服务在什么地方节省了时间」。

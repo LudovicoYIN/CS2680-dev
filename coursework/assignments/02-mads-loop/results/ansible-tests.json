@@ -1,0 +1,26 @@
+{
+  "instance_id": "instance_ansible__ansible-f327e65d11bb905ed9f15996024f857a95592629-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "base_commit": "f533d46572113655a0a698beab4b38671744a458",
+  "conditions": {
+    "baseline": {
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 4
+      },
+      "pass_to_pass": {
+        "passed": 171,
+        "total": 171
+      }
+    },
+    "agent": {
+      "fail_to_pass": {
+        "passed": 4,
+        "total": 4
+      },
+      "pass_to_pass": {
+        "passed": 171,
+        "total": 171
+      }
+    }
+  }
+}

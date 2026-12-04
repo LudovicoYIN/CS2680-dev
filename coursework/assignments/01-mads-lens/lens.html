@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mads-Lens · 会话观察台</title>
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:auto;padding:32px 18px;font:16px/1.6 system-ui;color:#272426;background:#faf8f6}h1{font-size:2rem}label{display:block;margin-top:12px}input,textarea{width:100%;padding:10px;font:inherit;border:1px solid #ad9998;border-radius:5px}button{padding:8px 15px;margin:10px 8px 0 0;font:inherit}button[type=submit]{background:#882738;color:white;border:0;border-radius:5px}article,details{background:white;border-left:3px solid #b69c9b;padding:8px 14px;margin:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}summary{cursor:pointer}output{display:block;font-weight:650}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem}
+nav{overflow-wrap:anywhere}nav ul{padding-left:1.2rem}nav:has(#outline:empty){display:none}nav a{color:#782337}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}}
+</style>
+<h1>Mads-Lens 会话观察台</h1><form><label>练习目录下的工作目录<input id="dir" value="."></label>
+<label>任务<textarea id="prompt" rows="3" required></textarea></label>
+<button type="submit">发送</button><button type="button" id="reset">新会话</button></form>
+<output aria-live="polite">等待任务</output><section class="workspace"><main></main><nav aria-label="工具调用目录"><strong>工具调用</strong><ul id="outline"></ul></nav></section>
+<label>回放已有的 JSONL 事件文件<input id="replay" type="file" accept=".jsonl,.ndjson"></label>
+<script>
+const form=document.querySelector('form'), log=document.querySelector('main'), statusLine=document.querySelector('output');
+const tools=new Map(), outline=document.querySelector('#outline'); let session='', lastDir='';
+function node(tag,text,parent){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function render(e){
+  if(e.session_id) session=e.session_id;
+  const parent=tools.get(e.parent_tool_use_id)?.panel || log;
+  for(const part of e.message?.content || []){
+    if(part.type==='text')node('article',part.text,parent);
+    if(part.type==='tool_use'){
+      const panel=node('details','',parent), title=node('summary',part.name+' · 运行中',panel);
+      node('pre',JSON.stringify(part.input,null,2),panel);
+      panel.id='tool-'+tools.size;
+      const ancestor=tools.get(e.parent_tool_use_id);
+      const item=node('li','',ancestor?.children || outline);
+      const link=node('a',part.name,item);link.href='#'+panel.id;
+      link.onclick=()=>{for(let p=panel;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true};
+      const children=node('ul','',item);
+      tools.set(part.id,{panel,title,name:part.name,children});
+    }
+    if(part.type==='tool_result'){
+      const item=tools.get(part.tool_use_id);
+      if(item){item.title.textContent=item.name+(part.is_error?' · 失败':' · 完成');
+        node('pre',typeof part.content==='string'?part.content:JSON.stringify(part.content,null,2),item.panel)}
+    }
+  }
+  if(e.type==='result'){
+    statusLine.textContent=(e.is_error?'失败':'完成')+' · '+(e.duration_ms/1000).toFixed(1)+' 秒 · '+e.num_turns+' 轮 · 接口报告费用 '+(e.total_cost_usd??'未知')+' USD';
+    if(e.is_error)node('pre',e.result||JSON.stringify(e.errors),log);
+  }
+  if(e.type==='lens_error')throw Error(e.message);
+}
+form.onsubmit=async ev=>{
+  ev.preventDefault();const directory=document.querySelector('#dir').value;
+  if(directory!==lastDir)session='';lastDir=directory;
+  const prompt=document.querySelector('#prompt').value;node('h3',prompt,log);
+  const buttons=[...form.querySelectorAll('button'),document.querySelector('#replay')];buttons.forEach(b=>b.disabled=true);statusLine.textContent='运行中';
+  try{
+    const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({directory,prompt,session})});
+    if(!r.ok)throw Error('请求失败 '+r.status+'，请检查工作目录及 CLI 配置');
+    const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let pending='';
+    for(;;){const {done,value}=await reader.read();if(done)break;pending+=value;
+      const lines=pending.split('\n');pending=lines.pop();for(const line of lines)if(line.trim())render(JSON.parse(line))}
+    if(pending.trim())render(JSON.parse(pending));if(statusLine.textContent==='运行中')throw Error('事件流提前结束');
+  }catch(error){statusLine.textContent=error.message}finally{buttons.forEach(b=>b.disabled=false)}
+};
+function reset(){session='';tools.clear();log.replaceChildren();outline.replaceChildren();statusLine.textContent='等待任务'}
+document.querySelector('#reset').onclick=reset;
+document.querySelector('#replay').onchange=async ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  try{
+    const events=(await file.text()).split(/\r?\n/).filter(line=>line.trim()).map(JSON.parse);
+    reset();for(const event of events)render(event);session='';
+    statusLine.textContent='文件回放 · '+statusLine.textContent;
+  }catch(error){statusLine.textContent='回放失败 · '+error.message}
+  ev.target.value='';
+};
+</script></html>

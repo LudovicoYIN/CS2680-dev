@@ -7,3 +7,36 @@
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment2.html) · [英文原版](../../../doc/origin-doc/assignments/assignment2.html)
 - [中文起始代码指南](../../../doc/zh-doc/assignments/assignment2-starter.html)
 - [原版起始代码包](../../../doc/origin-doc/assignments/assignment2.tar.gz)
+
+## 实验一 · 让智能体修复 Ansible 的集合名称校验
+
+Ansible 用「命名空间.集合名」定位集合。这个版本误收了 `def.collection` 等带 Python 保留字的名称。我们的目标是让智能体读发行版本的源码、定位校验逻辑、生成一个补丁，再在独立环境中验收。一次运行结束后，先保存补丁，再打开测试清单。
+
+### 从指定版本开始
+
+准备 Python 3.10+、Git 和已经启动的[本地推理服务](../04-mads-serve/README.md)。在本作业目录运行下面的命令。实验会下载题目指定的 Ansible 版本和模型对话所需的任务说明。每次选择一个新的实验目录。
+
+```bash
+tar -xzf ../../../doc/origin-doc/assignments/assignment2.tar.gz
+export COURSE_BASE_URL=http://127.0.0.1:18309/v1
+export COURSE_MODEL=course-local
+python3 run_ansible_case.py assignment2/evaluation_scripts/agent_task_input.json trial-01
+git -C trial-01/checkout diff --stat
+```
+
+打开 `trial-01/madsLoop_logs/` 下的 JSONL，每条 `api_request` 记录该轮用量，随后是模型发出的 `tool_call` 和程序执行后的 `tool_result`。试着找到第一次成功修改文件的事件，然后回看上一次读取的代码。工具 `replace` 要求旧文本在目标文件中只出现一次，失败时模型会收到原因，可以缩小替换范围再试。[运行入口](run_ansible_case.py) · [智能体循环](madsLoop.py)
+
+### 三次试错留下了什么
+
+首次运行在第 19 轮超过模型的 16,384 词元上下文。第二版限制搜索范围并压缩早期工具结果，走完 24 轮仍然没有改动。另一次开启模型思考，单轮用尽 2,400 个输出词元却没有调用工具。采用范围搜索、精确替换、要求模型调用工具，并在循环中提醒它把已经定位的逻辑改掉后，智能体产生了两份源码文件的变更。它仍然跑到了 32 轮上限，总计消耗 196,352 个输入与输出词元，其中包含每轮重复传入的历史。这个数字能帮助估计处理一题的总开销。
+
+### 分清测试通过和需求覆盖
+
+在官方题目镜像的两个全新容器中，先运行原版代码，再应用同一个智能体补丁。两组都恢复课程指定的测试文件，使用 SWE-bench Pro 的该题测试脚本及解析器。
+
+| 条件 | 本题原先失败的用例 | 原先通过的回归用例 |
+| --- | ---: | ---: |
+| 指定提交原版 | 0 / 4 | 171 / 171 |
+| 应用智能体补丁 | 4 / 4 | 171 / 171 |
+
+补丁在集合名称的两个片段上检查 Python 保留字。人工复核发现，题目还要求提供名为 `is_python_identifier` 的辅助函数，这次生成的补丁没有实现这个命名要求。复盘时可以再选有代表性的 Unicode 标识符，记录实际行为，并逐项对照接口要求。这组实验覆盖了公开题库中的第一题。[容器测试结果](results/ansible-tests.json)

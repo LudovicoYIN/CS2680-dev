@@ -8,3 +8,26 @@
 - [中文起始代码指南](../../../doc/zh-doc/assignments/assignment5-starter.html)
 - [原版起始代码包](../../../doc/origin-doc/assignments/assignment5.tar.gz)
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment5.html) · [英文原版](../../../doc/origin-doc/slides/assignment5.pdf)
+
+## 实验一 · 取消一批异步任务时，谁负责收尾
+
+终端基准有一题要求提交 `/app/run.py`。函数收到一组尚未启动的异步任务和并发上限。调用者按下 Ctrl+C 时，已经启动的任务需要有机会执行自己的清理代码。这一题能区分三个事件：生成源文件、程序能够导入、取消语义符合要求。[固定版本的题目](https://github.com/laude-institute/terminal-bench-2/blob/69671fbaac6d67a7ef0dfec016cc38a64ef7a77c/cancel-async-tasks/instruction.md)
+
+### 先观察一个错误
+
+3090 本地模型通过课程的 dispatcher 取得任务，将代码写进官方容器。11 秒后，它调用了 `done`。保存这份候选代码，在同镜像的全新容器中，用系统 Python 3.13.7、pytest 8.4.1 和题目原有测试重放，6 项通过了 5 项。失败情形中，3 个任务共享 2 个并发名额；收到中断后，预期两条清理记录，实际是零条。可以先猜测最后一个任务处于什么状态，再阅读取消逻辑。[生成代码的智能体](async_lab.py) · [测试对照](results/cancel-async-tests.json)
+
+### 用相同输入验证另一种实现
+
+参考实现只启动 `max_concurrent` 个 worker，共用一个任务迭代器。每个 worker 调用下一份作业前都要等当前作业完成。迭代器的取值和函数调用之间没有 `await`，因此在同一事件循环上不会把同一个作业交给两个 worker。外层使用 `asyncio.TaskGroup`，退出时由任务组等待正在执行的 worker 完成清理。在同一镜像和同一组原始测试中，这份讲解用代码通过 6/6 项。[参考实现](run.py)
+
+要自己重放，先取得固定版本的题目目录，在本作业目录运行下面的命令。第一次执行需要网络安装测试工具。`$TB_TASK` 应当指向 `cancel-async-tasks` 目录。分别挂载两份候选文件，可复用同一条验收命令。
+
+```bash
+docker run --rm \
+  -v "$PWD/run.py:/app/run.py:ro" -v "$TB_TASK/tests:/tests:ro" \
+  --entrypoint bash alexgshaw/cancel-async-tasks:20251031 -c \
+  'pip install -q pytest==8.4.1 && cp /tests/test.py /app/test.py && pytest -p no:cacheprovider -q /tests/test_outputs.py'
+```
+
+**练习**　把并发上限改为 1，分别在第一项完成之前和之后取消。记录启动数、清理数、尚未开始的任务数。思考单纯检查程序退出码会漏掉哪些错误。

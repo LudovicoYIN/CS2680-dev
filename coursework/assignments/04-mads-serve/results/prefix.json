@@ -1,0 +1,220 @@
+{
+  "summary": {
+    "False": {
+      "passed": 6,
+      "n": 6,
+      "median_first_visible_s": 2.0368598785000813
+    },
+    "True": {
+      "passed": 6,
+      "n": 6,
+      "median_first_visible_s": 0.49123510250001345
+    }
+  },
+  "requests": [
+    {
+      "reuse": false,
+      "prompt": "Return only the integer result of 17 * 23.",
+      "answer": "391",
+      "expected": "391",
+      "correct": true,
+      "first_visible_s": 2.027504759999829,
+      "elapsed_s": 2.101734607999788,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 2787,
+        "total_tokens": 2791,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "reuse": false,
+      "prompt": "Reverse the ASCII string 'stressed'. Return just the result.",
+      "answer": "desserts",
+      "expected": "desserts",
+      "correct": true,
+      "first_visible_s": 2.029467457999999,
+      "elapsed_s": 2.080986891000066,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 2786,
+        "total_tokens": 2789,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "reuse": false,
+      "prompt": "Output only the JSON array [2,3,5] without whitespace.",
+      "answer": "[2,3,5]",
+      "expected": "[2,3,5]",
+      "correct": true,
+      "first_visible_s": 2.03055262099997,
+      "elapsed_s": 2.197062595999796,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 2788,
+        "total_tokens": 2796,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "reuse": true,
+      "prompt": "Return only the integer result of 17 * 23.",
+      "answer": "391",
+      "expected": "391",
+      "correct": true,
+      "first_visible_s": 0.48779599900035464,
+      "elapsed_s": 0.5628798239999924,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 2787,
+        "total_tokens": 2791,
+        "prompt_tokens_details": {
+          "cached_tokens": 2272
+        }
+      }
+    },
+    {
+      "reuse": true,
+      "prompt": "Reverse the ASCII string 'stressed'. Return just the result.",
+      "answer": "desserts",
+      "expected": "desserts",
+      "correct": true,
+      "first_visible_s": 0.49466967700027453,
+      "elapsed_s": 0.5459498160003022,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 2786,
+        "total_tokens": 2789,
+        "prompt_tokens_details": {
+          "cached_tokens": 2272
+        }
+      }
+    },
+    {
+      "reuse": true,
+      "prompt": "Output only the JSON array [2,3,5] without whitespace.",
+      "answer": "[2,3,5]",
+      "expected": "[2,3,5]",
+      "correct": true,
+      "first_visible_s": 0.4910577569999077,
+      "elapsed_s": 0.6574068760000955,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 2788,
+        "total_tokens": 2796,
+        "prompt_tokens_details": {
+          "cached_tokens": 2272
+        }
+      }
+    },
+    {
+      "reuse": true,
+      "prompt": "Return only the integer result of 17 * 23.",
+      "answer": "391",
+      "expected": "391",
+      "correct": true,
+      "first_visible_s": 0.48932066399993346,
+      "elapsed_s": 0.5645775489997504,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 2787,
+        "total_tokens": 2791,
+        "prompt_tokens_details": {
+          "cached_tokens": 2272
+        }
+      }
+    },
+    {
+      "reuse": true,
+      "prompt": "Reverse the ASCII string 'stressed'. Return just the result.",
+      "answer": "desserts",
+      "expected": "desserts",
+      "correct": true,
+      "first_visible_s": 0.4914124480001192,
+      "elapsed_s": 0.5425385400003506,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 2786,
+        "total_tokens": 2789,
+        "prompt_tokens_details": {
+          "cached_tokens": 2272
+        }
+      }
+    },
+    {
+      "reuse": true,
+      "prompt": "Output only the JSON array [2,3,5] without whitespace.",
+      "answer": "[2,3,5]",
+      "expected": "[2,3,5]",
+      "correct": true,
+      "first_visible_s": 0.49430778299984013,
+      "elapsed_s": 0.6609216709998691,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 2788,
+        "total_tokens": 2796,
+        "prompt_tokens_details": {
+          "cached_tokens": 2272
+        }
+      }
+    },
+    {
+      "reuse": false,
+      "prompt": "Return only the integer result of 17 * 23.",
+      "answer": "391",
+      "expected": "391",
+      "correct": true,
+      "first_visible_s": 2.044414116000098,
+      "elapsed_s": 2.118782429000021,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 2787,
+        "total_tokens": 2791,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "reuse": false,
+      "prompt": "Reverse the ASCII string 'stressed'. Return just the result.",
+      "answer": "desserts",
+      "expected": "desserts",
+      "correct": true,
+      "first_visible_s": 2.0436669099999563,
+      "elapsed_s": 2.0952816959998017,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 2786,
+        "total_tokens": 2789,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "reuse": false,
+      "prompt": "Output only the JSON array [2,3,5] without whitespace.",
+      "answer": "[2,3,5]",
+      "expected": "[2,3,5]",
+      "correct": true,
+      "first_visible_s": 2.043167136000193,
+      "elapsed_s": 2.210022264000145,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 2788,
+        "total_tokens": 2796,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ]
+}
