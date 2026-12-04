@@ -1,0 +1,30 @@
+{
+  "combination-rank": {
+    "run_task_sha256": "31108545332526b005120d5502ff902a1ec06930ab2a3005a192b2c14d94aacc",
+    "model": "course-local",
+    "candidate_bytes": 526,
+    "candidate_sha256": "613ba99c858d010da32aba18c16ead0a1bcc75fa286c300fb49af8f3f0c276d2",
+    "stop": "done",
+    "turns": 9,
+    "checks": {
+      "test_absent_none": true,
+      "test_empty": true,
+      "test_none_in_rank": false,
+      "test_ordinary": true
+    }
+  },
+  "window-ties": {
+    "run_task_sha256": "31108545332526b005120d5502ff902a1ec06930ab2a3005a192b2c14d94aacc",
+    "model": "course-local",
+    "candidate_bytes": 0,
+    "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stop": "iteration_limit",
+    "turns": 24,
+    "checks": {
+      "test_distinct_values": true,
+      "test_empty": true,
+      "test_max_ties": false,
+      "test_min_ties": false
+    }
+  }
+}
