@@ -102,3 +102,5 @@ python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidat
 ```
 
 原版的 `TestEarlyInit.test_config_py_path` 通过，进程以 0 退出。应用首份模型补丁后，同一测试以 1 退出，回溯落在新模块的 `init_envvars()`。它读取 `config.val.qt.platform_theme` 时抛出 `NoOptionError`。这条用例来自固定版本的源码，修复时可以直接把这条诊断交给模型。修复后还需分别重跑 66 项目标检查和 48 项保留检查。[复现脚本](qt-startup-lab/check_startup.py) · [首份模型补丁](qt-startup-lab/first-candidate.diff) · [源码许可](qt-startup-lab/COPYING)
+
+把这条报错和原题交给同一模型再做一轮，课程目标检查仍为 66/66，保留检查仍为 3/48。同一条启动测试仍报告找不到配置项。两份补丁文件的 SHA-256 不同，但 `git patch-id --stable` 一致；它们修改的代码没有实质变化。复核这种情况时，先比较补丁内容，再考虑是否值得重新运行整批评测。[两份补丁的标识与重测结果](results/qt-native-review.json)

@@ -141,3 +141,5 @@ bash verify.sh reverse-values tasks/reverse-values/gold.diff
 | 长度、索引与迭代是否一致 | [3/5](results/range-coherence.before.log) | [3/5](results/range-coherence-agent.json) | [上游，5/5](results/range-coherence.after.log) |
 
 两道失败题产生的是不同的数值问题：超大整数可以参与算术，但 Python 的 `len()` 返回值有平台上限；浮点范围只有十来项时，除法得到的长度也可能与实际产出的项数不一致。读者可以先写出各自的参照答案，再看各题 `tasks/<instance_id>/gold.diff` 怎样维持接口的一致性。表中是已保存候选的成绩，独立重新生成的结果在上方单列。
+
+四题随后都经过了课程原版 `run_task.sh`。同一脚本的 SHA-256 在四次运行中一致。在课堂的 4、4、5、5 项独立检查上，四份交卷依次通过 **4、4、2、4 项**。最后一题的 4,674 字节补丁修好了长度与实际产出项数的对应关系，仍无法按位置找回每个已产出的浮点值。第二题的通过候选来自对前一次空补丁的独立复核。四项成绩分别保留，方便把每道题的一次真实运行与上表的首次实验对照。[四题原始入口的补丁校验和、终止原因与逐项结果](results/original-four-cases.json)

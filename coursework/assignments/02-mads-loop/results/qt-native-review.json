@@ -1,0 +1,23 @@
+{
+  "original": {
+    "bytes": 21164,
+    "sha256": "ba6f46a74220339461dc35646767295a60b60b5607fce151e0f37723d84de786",
+    "git_patch_id": "cb7cbe78e922354516acd30c2a9a73a591ac7166"
+  },
+  "revised": {
+    "bytes": 21172,
+    "sha256": "60a5b7ab9eac7c4771fe024b0be2b05c221f550d2c3e2f804c8f1aa36e768d33",
+    "git_patch_id": "cb7cbe78e922354516acd30c2a9a73a591ac7166"
+  },
+  "native_recheck": "E   qutebrowser.config.configexc.NoOptionError: No option 'qt.platform_theme'",
+  "independent_grade": {
+    "fail_to_pass": {
+      "passed": 66,
+      "total": 66
+    },
+    "pass_to_pass": {
+      "passed": 3,
+      "total": 48
+    }
+  }
+}
