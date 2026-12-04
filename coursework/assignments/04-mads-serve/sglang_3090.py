@@ -119,6 +119,9 @@ def main():
                 if proc.poll() is not None:
                     raise RuntimeError(f"Server exited with code {proc.returncode}. See server.log.")
                 try:
+                    with urllib.request.urlopen(endpoint + "/health", timeout=5) as health:
+                        if health.status != 200:
+                            raise OSError("The server is still warming up.")
                     model_id = get_json(endpoint + "/v1/models")["data"][0]["id"]
                     break
                 except (OSError, KeyError, IndexError):
