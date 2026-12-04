@@ -1,0 +1,26 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-4a5d2a7d24c9e4c11d3069220c0685b736d5ecde-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "base_commit": "90475fb6c168e8317e22bd5fbe057d98e570a715",
+  "conditions": {
+    "baseline": {
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 1
+      },
+      "pass_to_pass": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "agent": {
+      "fail_to_pass": {
+        "passed": 1,
+        "total": 1
+      },
+      "pass_to_pass": {
+        "passed": 8,
+        "total": 8
+      }
+    }
+  }
+}

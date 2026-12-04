@@ -1,0 +1,36 @@
+{
+  "instance_id": "instance_flipt-io__flipt-2eac0df47b5ecc8bb05002d80383ceb08ab3620a",
+  "base_commit": "01f583bb025dbd60e4210eb9a31a6f859ed150e8",
+  "conditions": {
+    "baseline": {
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 3
+      },
+      "pass_to_pass": {
+        "passed": 0,
+        "total": 0
+      }
+    },
+    "agent": {
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 3
+      },
+      "pass_to_pass": {
+        "passed": 0,
+        "total": 0
+      }
+    }
+  },
+  "baseline_failing_tests": [
+    "TestPing",
+    "TestPing_Existing",
+    "TestPing_SpecifyStateDir"
+  ],
+  "agent_compiler_diagnostics": [
+    "analytics already declared through import of package analytics",
+    "analytics is not a type"
+  ],
+  "agent_patch_bytes": 3699
+}

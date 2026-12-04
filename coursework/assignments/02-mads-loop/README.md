@@ -51,3 +51,11 @@ git -C trial-01/checkout diff --stat
 python3 grade_case.py assignment2/evaluation_scripts /path/to/SWE-bench_Pro-os \
   0 trial-01/agent.patch trial-01-official
 ```
+
+### Go 题中同样的零分，原因可能不同
+
+Flipt 的题目要求更新遥测数据。原版能编译，三项 `TestPing` 系列断言全部失败。模型改了文件后再次运行，成绩仍是 0/3，但 `stderr.log` 里出现了名字冲突：新声明的 `analytics` 和已有的同名导入相撞，测试程序编译失败。定位这类错误要同时看编译器输出和断言结果。这三项没有配套的保留测试。[原版与第一份补丁的评分记录](results/flipt-initial.json)
+
+在安装了 Go 和项目依赖的课程镜像中，智能体现在能用 `go_check` 检查选定包。它运行 `go test -mod=readonly -run '^$' ./相对目录`，关闭模块下载。这个检查能发现命名和类型错误；是否满足题面仍由原始测试决定。
+
+公开题中另一个可复现的通过样例来自 Open Library。原版的目标测试为 0/1，已有测试为 8/8。应用模型生成的补丁后，目标测试变为 1/1，已有测试仍为 8/8。用记录中的实例 ID 定位作业 2 的输入；作业 3 也有 Open Library，两份作业使用了不同实例。[课程测试前后对照](results/openlibrary-public.json)

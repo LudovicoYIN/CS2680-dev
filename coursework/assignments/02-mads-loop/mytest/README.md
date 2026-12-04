@@ -34,3 +34,15 @@ python3 measure.py trial-original --model-url http://172.17.0.1:18311/v1
 初版智能体在 4 道题中完整通过了 3 道。它修复了验证器、单批数量和异常传播；在 `seekable-zero` 上，两项原本通过的检查仍通过，两项检查依然失败。它提交了非空补丁，说明“产生修改”和“修复缺陷”需要分开记录。[初版逐题结果](results/agent-initial.json)
 
 第二版增加了查看差异、新建文件、运行指定 unittest 的工具。按同样的四个起点重跑，仍是 3/4。以零容量迭代器为例，轨迹记录了 3 次测试调用，其中一次跑了 716 项测试并发现两个失败，但智能体没有新建针对本题的回归用例。这解释了为什么“模型实际跑了测试”和“测到了题目要求的边界”是两个不同的检查项。[增加测试工具后的结果](results/agent-with-tests.json)
+
+### 让模型先证明它能重现故障
+
+在原来的四题之外，补充两个来自上游真实修复的练习。第一题用一个在指定位置后抛异常的迭代器，检查反向切片究竟多读了几个值，避免课堂演示卡在无限流。第二题用远超机器整数范围的序列检查比较、哈希与字典查找。两个原版本分别通过 2/4、2/5 项；在新的离线容器中应用各自上游修复后，分别通过 4/4、5/5 项。[题面](extra-cases.json) · [原版与参考修复逐项对照](results/extra-reference.json)
+
+在一次性容器中使用 `--regression-first`，模型先根据题意自编一个 unittest。工具在源码尚未修改时运行它，看到断言失败才允许编辑。提交时在同一工作目录重跑同一份用例。模型自测和评分器的测试分别编写，机器可以记录两者是否一致。下面的两次对照使用同一模型地址和相同的题面。
+
+```bash
+python3 prepare.py builds --cases-file extra-cases.json --build
+python3 measure.py base --cases-file extra-cases.json --model-url "$MODEL_URL"
+python3 measure.py probe --cases-file extra-cases.json --regression-first --model-url "$MODEL_URL"
+```

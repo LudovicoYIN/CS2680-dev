@@ -22,5 +22,17 @@
     "selected_test_files_to_run": "[\"checks.py\"]",
     "fail_to_pass": "[\"test_midstream\"]",
     "pass_to_pass": "[\"test_scalars\", \"test_not_iterable\"]"
+  },
+  "bounded-reverse": {
+    "before_repo_set_cmd": "",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_bounded_reverse\", \"test_reverse_stride\"]",
+    "pass_to_pass": "[\"test_preserves_iteration\", \"test_last_index\"]"
+  },
+  "wide-range": {
+    "before_repo_set_cmd": "",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_equivalent_stop\", \"test_hash_lookup\", \"test_descending\"]",
+    "pass_to_pass": "[\"test_small\", \"test_length\"]"
   }
 }

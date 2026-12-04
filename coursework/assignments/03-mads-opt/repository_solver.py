@@ -4,6 +4,8 @@ from pathlib import Path, PurePosixPath
 import shlex
 import time
 
+from openai import APIError
+
 from .sandbox import SandboxPathError
 
 
@@ -146,14 +148,20 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
         if model == "course-local":
             options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
         if reads_since_edit >= 5:
-            outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options)
+            try:
+                outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options)
+            except APIError as error:
+                return turn, f"model_api_error_{error.__class__.__name__}"
             evidence.append(outcome)
             messages.append({"role": "user", "content": "Edit step: " + outcome + ". Inspect the diff and tackle the next outstanding requirement."})
             reads_since_edit = 0
             continue
-        response = client.chat.completions.create(
-            model=model, messages=messages, tools=tools, temperature=0,
-            max_tokens=2000, timeout=remaining, **options)
+        try:
+            response = client.chat.completions.create(
+                model=model, messages=messages, tools=tools, temperature=0,
+                max_tokens=2000, timeout=remaining, **options)
+        except APIError as error:
+            return turn, f"model_api_error_{error.__class__.__name__}"
         usage = response.usage
         logger.api_request(turn, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens, model)
         message = response.choices[0].message
@@ -172,6 +180,11 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
                 args = raw
             if not isinstance(args, dict):
                 history_calls[index]["function"]["arguments"] = "{}"
+                logger.tool_call(turn, name, raw)
+                result = "Invalid JSON arguments. Retry with a shorter, complete JSON object."
+                logger.tool_result(turn, name, result, True)
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+                continue
             logger.tool_call(turn, name, args)
             try:
                 result = action(sandbox, name, args, allow_python=allow_python)[:4500]

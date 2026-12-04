@@ -25,12 +25,20 @@ def main():
     parser.add_argument("--agent", type=Path, default=ROOT.parent / "madsLoop.py")
     parser.add_argument("--model-url", required=True, help="OpenAI-compatible base URL accessible from Docker bridge")
     parser.add_argument("--model", default="course-local")
+    parser.add_argument("--case", action="append", help="Run only this instance ID. Repeat to select several.")
+    parser.add_argument("--regression-first", action="store_true")
+    parser.add_argument("--cases-file", type=Path, default=ROOT / "cases.json")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir()
     summary = {}
-    for case in json.loads((ROOT / "cases.json").read_text()).values():
+    cases = json.loads(args.cases_file.read_text()).values()
+    if args.case and set(args.case) - {row["instance_id"] for row in cases}:
+        parser.error("Unknown case")
+    for case in cases:
         name = case["instance_id"]
+        if args.case and name not in args.case:
+            continue
         trial = out / name
         trial.mkdir()
         baseline = verify(name)
@@ -40,8 +48,10 @@ def main():
         command = ["docker", "run", "--rm", "-v", f"{args.agent.resolve()}:/lab/madsLoop.py:ro",
                    "-v", f"{trial}:/out", "-w", "/out", "-e", f"COURSE_BASE_URL={args.model_url}",
                    "-e", f"COURSE_MODEL={args.model}", "--entrypoint", "sh", case["docker_image"],
-                   "-ec", 'python /lab/madsLoop.py --log -p "$1" /app && git -C /app diff > /out/agent.diff',
+                   "-ec", 'prompt=$1; shift; python /lab/madsLoop.py --log -p "$prompt" /app "$@" && git -C /app diff > /out/agent.diff',
                    "runner", case["problem_statement"]]
+        if args.regression_first:
+            command.append("--regression-first")
         subprocess.run(command, check=True)
         patch = trial / "agent.diff"
         summary[name] = {"baseline": baseline, "gold": gold, "agent": verify(name, patch), "patch_bytes": patch.stat().st_size}

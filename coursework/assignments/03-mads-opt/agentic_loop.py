@@ -35,8 +35,13 @@ class Agent:
             verdict = self.dispatcher.evaluate(key)
             if verdict["tests_failed"] and (deadline is None or time.monotonic() < deadline - 10):
                 self.dispatcher.continue_task(key)
-                followup = (instruction + "\nReview the existing diff and complete missing requirements. "
-                            + f"The previous patch failed {verdict['tests_failed']} of {verdict['tests_total']} checks.")
+                excerpt = previous_patch[:4800]
+                if len(excerpt) < len(previous_patch):
+                    excerpt += "\n[diff excerpt ends here; inspect the remaining changes in the workspace]"
+                followup = (instruction + f"\nThe previous patch failed {verdict['tests_failed']} of "
+                            f"{verdict['tests_total']} checks. Retain behavior already fixed. Trace the "
+                            "production entry point against the original requirements, including paths "
+                            "not covered by existing tests. Review this previous attempt:\n" + excerpt)
                 turns, reason = solve_repository(self.client, self.model, sandbox, followup, logger, deadline,
                                                  limit=18, start_turn=turns)
                 if self.dispatcher.extract_patch(key):

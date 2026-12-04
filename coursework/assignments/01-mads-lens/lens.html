@@ -24,6 +24,11 @@
   .failed { border-color: #9e302c }
   nav { overflow-wrap: anywhere; margin-top: 12px }
   nav ul { padding-left: 1.2rem; margin-top: 4px }
+  article { white-space: normal }
+  article > :first-child { margin-top: 0 }
+  article > :last-child { margin-bottom: 0 }
+  article table { display: block; overflow-x: auto; border-collapse: collapse }
+  article td, article th { padding: 3px 8px; border: 1px solid #d7cdca }
   nav a { color: #782337 }
   @media (max-width: 700px) { .workspace { grid-template-columns: 1fr } }
 </style>
@@ -42,7 +47,9 @@
 </section>
 <label>回放本地 JSONL 事件文件<input id="replay" type="file" accept=".jsonl,.ndjson"></label>
 <button type="button" id="save" disabled>保存最近一轮事件</button>
+<script src="vendor/markdown-it-15.0.3.min.js"></script>
 <script>
+const markdown = window.markdownit({ html: false }).disable("image");
 const form = document.querySelector('form');
 const log = document.querySelector('main');
 const outline = document.querySelector('#outline');
@@ -88,7 +95,10 @@ function render(event) {
   const host = parent?.panel || current.body;
   const parts = Array.isArray(event.message?.content) ? event.message.content : [];
   for (const part of parts) {
-    if (part.type === 'text') add('article', part.text, host);
+    if (part.type === 'text') {
+      const article = add('article', '', host);
+      article.innerHTML = markdown.render(part.text);
+    }
     if (part.type === 'tool_use') {
       const panel = add('details', '', host, 'call');
       panel.id = 'tool-' + calls.size;

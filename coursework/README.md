@@ -42,8 +42,12 @@
 
 ## 作业
 
-1. [Mads-Lens：观察智能体运行](assignments/01-mads-lens/README.md)
-2. [Mads-Loop：构建智能体循环](assignments/02-mads-loop/README.md)
-3. [Mads-Opt：让每个词元都发挥价值](assignments/03-mads-opt/README.md)
-4. [Mads-Serve：掌握推理引擎](assignments/04-mads-serve/README.md)
-5. [Mads-Stack：优化完整技术栈](assignments/05-mads-stack/README.md)
+| 教程 | 在 3090 上跟做什么 | 可以核对的结果 |
+| --- | --- | --- |
+| [1 · Mads-Lens](assignments/01-mads-lens/README.md) | 追踪文件读取、权限错误和一次中位数修复，展开每次调用的输入和输出。 | 同一份测试由 3/4 变为 4/4。[中文录像](assignments/01-mads-lens/results/lesson-full.mp4) |
+| [2 · Mads-Loop](assignments/02-mads-loop/README.md) | 从题面生成补丁，在干净容器里分别检查目标行为和已有行为。 | Open Library 目标测试从 0/1 变为 1/1，原有 8 项均通过。[评分记录](assignments/02-mads-loop/results/openlibrary-public.json) |
+| [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 用调用轨迹定位反复读取的问题，对比同一任务两次编辑后的评分。 | 在 Open Library 的另一道题上，第一轮通过 4/8，追加编辑后降为 0/8。[逐轮记录](assignments/03-mads-opt/results/openlibrary-retry.json) |
+| [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 部署单卡推理服务，测首字等待，再把智能体接到课程评分器。 | 长前缀复用实验的中位等待由 2.037 秒降到 0.491 秒，Navidrome 公开题通过 1/1。[单题评分](assignments/04-mads-serve/results/navidrome.json) |
+| [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让通用智能体在容器内编写和运行程序，检查异步取消时的清理过程。 | 官方并发题的 6 项测试全部通过。[逐项测试](assignments/05-mads-stack/results/async-general-official.json) |
+
+这些记录对应表中写明的实验和题目。课程整套公开题的分数、隐藏题成绩和排行榜名次分别需要对应的完整评测。

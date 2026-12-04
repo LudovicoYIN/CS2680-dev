@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -35,6 +36,10 @@ SPECS = {
     "test": (
         "Run the specified repository unittest file. Use a relative path to test_*.py.",
         ["path"],
+    ),
+    "go_check": (
+        "Compile one Go package without selecting any tests. Supply its repository-relative directory. Module downloads are disabled.",
+        ["directory"],
     ),
     "done": ("Finish after inspecting the resulting change.", ["summary"]),
 }
@@ -92,6 +97,20 @@ def execute(root, name, args):
         return "\n".join(
             p for p in git(root, "ls-files").splitlines() if args["query"] in p
         )[:4700]
+    if name == "go_check":
+        package = (root / args["directory"]).resolve()
+        if not package.is_relative_to(root) or not package.is_dir():
+            raise ValueError("Choose an existing Go package inside the repository.")
+        relative = package.relative_to(root)
+        result = subprocess.run(
+            ["go", "test", "-mod=readonly", "-run", "^$", "./" + str(relative)],
+            cwd=root, capture_output=True, text=True, timeout=90,
+            env={**os.environ, "GOPROXY": "off", "GOSUMDB": "off", "GOTOOLCHAIN": "local"},
+        )
+        output = (result.stdout + result.stderr)[-3200:]
+        if result.returncode:
+            raise ValueError(output or "Go build failed.")
+        return output
     path = (root / args["path"]).resolve()
     if not path.is_relative_to(root) or ".git" in path.relative_to(root).parts:
         raise ValueError("Choose a file inside the working tree.")
@@ -136,7 +155,19 @@ def execute(root, name, args):
     raise ValueError("Expected a unique nonempty match.")
 
 
-def run(root, prompt, log, limit):
+def run_probe(root, source):
+    """Execute a model-authored unittest separately from the patch and the held-out grader."""
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / "test_behavior.py").write_text(source)
+        result = subprocess.run(
+            [sys.executable, "-B", "-X", f"pycache_prefix={folder}/bytecode",
+             "-m", "unittest", "discover", "-s", folder, "-p", "test_behavior.py"],
+            cwd=root, capture_output=True, text=True, timeout=25,
+        )
+    return result.returncode, (result.stdout + result.stderr)[-3200:]
+
+
+def run(root, prompt, log, limit, regression_first=False):
     model = os.environ.get("COURSE_MODEL", "qwen3.6-35b-a3b")
     url = (
         os.environ.get("COURSE_BASE_URL", "https://api.cs2680.com/v1").rstrip("/")
@@ -145,7 +176,13 @@ def run(root, prompt, log, limit):
     headers = {"Content-Type": "application/json"}
     if key := os.environ.get("CS2680_API_KEY"):
         headers["Authorization"] = "Bearer " + key
-    tools = [tool_schema(k, v) for k, v in SPECS.items()]
+    specs = dict(SPECS)
+    if not (root / "go.mod").is_file():
+        del specs["go_check"]
+    if regression_first:
+        specs["probe"] = ("Register a standalone unittest.TestCase reproducing the described problem. Use assertions about public behavior.", ["content"])
+    tools = [tool_schema(k, v) for k, v in specs.items()]
+    probe = None
     messages = [
         {
             "role": "system",
@@ -153,6 +190,12 @@ def run(root, prompt, log, limit):
         },
         {"role": "user", "content": prompt},
     ]
+
+    if "go_check" in specs:
+        messages[0]["content"] += " Use go_check on the edited package to catch build errors, and resolve them before finishing."
+    if regression_first:
+        messages[0]["content"] += (" Before editing, use probe to run a small unittest derived from the task. "
+            "It must fail an assertion on the original behavior. The harness reruns that same test when you call done.")
 
     def record(event, **fields):
         if log:
@@ -259,12 +302,28 @@ def run(root, prompt, log, limit):
                 )
                 try:
                     if (
-                        name not in SPECS
+                        name not in specs
                         or not isinstance(args, dict)
-                        or set(args) != set(SPECS[name][1])
+                        or set(args) != set(specs[name][1])
                     ):
                         raise ValueError("Invalid tool or arguments.")
-                    result = str(execute(root, name, args))[:4800]
+                    if name == "probe":
+                        if probe is not None:
+                            raise ValueError("The failing regression has already been registered.")
+                        code, output = run_probe(root, args["content"])
+                        if code != 1 or "failures=" not in output or "errors=" in output:
+                            raise ValueError("Expected a failing assertion on the original behavior. " + output)
+                        probe = args["content"]
+                        result = "Reproduced the bug. Implement the fix. " + output
+                    elif regression_first and name in ("replace", "create", "done") and probe is None:
+                        raise ValueError("Reproduce the issue with probe before editing the implementation.")
+                    else:
+                        if regression_first and name == "done":
+                            code, output = run_probe(root, probe)
+                            if code or "Ran 0 tests" in output:
+                                raise ValueError("Your regression still fails. " + output)
+                            record("probe_passed", iteration=iteration, output=output)
+                        result = str(execute(root, name, args))[:4800]
                     failed = False
                     done = done or name == "done"
                 except (
@@ -298,6 +357,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("-p", required=True)
     p.add_argument("workdir", type=Path)
+    p.add_argument("--regression-first", action="store_true", help="Require a failing Python unittest before editing, then rerun it at completion. Use inside an isolated Python task container.")
     p.add_argument("--log", action="store_true")
     p.add_argument("--max-iterations", type=int, default=24)
     opts = p.parse_args()
@@ -307,7 +367,7 @@ if __name__ == "__main__":
         folder.mkdir(exist_ok=True)
         stream = (folder / (uuid4().hex + ".jsonl")).open("x")
     try:
-        run(opts.workdir.resolve(strict=True), opts.p, stream, opts.max_iterations)
+        run(opts.workdir.resolve(strict=True), opts.p, stream, opts.max_iterations, opts.regression_first)
     finally:
         if stream:
             stream.close()

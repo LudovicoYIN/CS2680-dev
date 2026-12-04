@@ -11,12 +11,16 @@ from urllib.parse import urlsplit
 
 class Viewer(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path != "/":
+        if self.path == "/":
+            filename, content_type = "lens.html", "text/html; charset=utf-8"
+        elif self.path == "/vendor/markdown-it-15.0.3.min.js":
+            filename, content_type = "vendor/markdown-it-15.0.3.min.js", "text/javascript; charset=utf-8"
+        else:
             self.send_error(404)
             return
-        body = Path(__file__).with_name("lens.html").read_bytes()
+        body = (Path(__file__).parent / filename).read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.end_headers()
         self.wfile.write(body)
 

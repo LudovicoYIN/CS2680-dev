@@ -13,8 +13,9 @@ def main():
     parser.add_argument("destination", type=Path, help="new or previously staged build directory")
     parser.add_argument("--source", default="https://github.com/more-itertools/more-itertools.git")
     parser.add_argument("--build", action="store_true")
+    parser.add_argument("--cases-file", type=Path, default=ROOT / "cases.json")
     args = parser.parse_args()
-    for case in json.loads((ROOT / "cases.json").read_text()).values():
+    for case in json.loads(args.cases_file.read_text()).values():
         name = case["instance_id"]
         folder = args.destination.resolve() / name
         folder.mkdir(parents=True, exist_ok=True)

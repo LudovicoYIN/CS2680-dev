@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path.cwd()))
-from more_itertools import bucket, constrained_batches, seekable, value_chain
+from more_itertools import bucket, constrained_batches, numeric_range, peekable, seekable, value_chain
 
 
 class BucketChecks(unittest.TestCase):
@@ -81,9 +81,56 @@ class ChainChecks(unittest.TestCase):
         self.assertEqual(list(value_chain(scalar)), [scalar])
 
 
+class ReverseChecks(unittest.TestCase):
+    @staticmethod
+    def prefix(n):
+        yield from range(n)
+        raise AssertionError("The slice read beyond the required prefix")
+
+    def test_bounded_reverse(self):
+        self.assertEqual(peekable(self.prefix(4))[3::-1], [3, 2, 1, 0])
+
+    def test_reverse_stride(self):
+        self.assertEqual(peekable(self.prefix(8))[7::-3], [7, 4, 1])
+
+    def test_preserves_iteration(self):
+        it = peekable(range(9))
+        self.assertEqual(it[3::-2], [3, 1])
+        self.assertEqual(list(it), list(range(9)))
+
+    def test_last_index(self):
+        self.assertEqual(peekable(range(6))[-1::-2], [5, 3, 1])
+
+
+class WideRangeChecks(unittest.TestCase):
+    stop = 12 * 10**25
+
+    def test_equivalent_stop(self):
+        self.assertEqual(numeric_range(3, self.stop, 4), numeric_range(3, self.stop + 2, 4))
+        self.assertNotEqual(numeric_range(3, self.stop, 4), numeric_range(4, self.stop, 4))
+
+    def test_hash_lookup(self):
+        a = numeric_range(0, self.stop, 6)
+        self.assertEqual(hash(a), hash(range(0, self.stop, 6)))
+        self.assertEqual({a: 71}[numeric_range(0, self.stop - 2, 6)], 71)
+
+    def test_descending(self):
+        a = numeric_range(self.stop, 0, -4)
+        self.assertEqual(a, numeric_range(self.stop, 2, -4))
+        self.assertEqual(hash(a), hash(range(self.stop, 0, -4)))
+
+    def test_small(self):
+        self.assertEqual(numeric_range(0, 10, 4), numeric_range(0, 12, 4))
+
+    def test_length(self):
+        with self.assertRaises(OverflowError):
+            len(numeric_range(0, self.stop))
+
+
 if __name__ == "__main__":
     groups = {"bucket-validator": BucketChecks, "batch-count": BatchChecks,
-              "seekable-zero": SeekChecks, "chain-errors": ChainChecks}
+              "seekable-zero": SeekChecks, "chain-errors": ChainChecks,
+              "bounded-reverse": ReverseChecks, "wide-range": WideRangeChecks}
     cls = groups[sys.argv[1]]
     outcomes = {}
     for name in unittest.defaultTestLoader.getTestCaseNames(cls):

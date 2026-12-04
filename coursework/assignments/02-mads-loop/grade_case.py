@@ -33,7 +33,8 @@ def main():
     for label in ("baseline", "agent"):
         out = root / label
         out.mkdir()
-        command = ["set -e", "cd /app", 'test "$(git rev-parse HEAD)" = "$1"']
+        # Some published images have build-time changes to tracked files. Reset only this fresh disposable container.
+        command = ["set -e", "cd /app", 'git reset --hard "$1" >/dev/null', 'test "$(git rev-parse HEAD)" = "$1"']
         if label == "agent" and patch.stat().st_size:
             command.append("git apply /candidate.diff")
         # The official evaluator checks out the held-out test files after applying the candidate.
@@ -41,7 +42,8 @@ def main():
         if setup[:2] != ["git", "checkout"] or "--" not in setup:
             raise ValueError("Unsupported test-restoration command")
         command.extend([shlex.join(setup),
-            'bash /metadata/run_script.sh "$2" > /out/stdout.log 2> /out/stderr.log',
+            'rc=0; bash /metadata/run_script.sh "$2" > /out/stdout.log 2> /out/stderr.log || rc=$?',
+            'echo "$rc" > /out/runner-exit-code',
             'python /metadata/parser.py /out/stdout.log /out/stderr.log /out/output.json'])
         subprocess.run(["docker", "run", "--rm", "--network", "none",
             "-v", f"{scripts}:/metadata:ro", "-v", f"{out}:/out", "-v", f"{patch}:/candidate.diff:ro",
