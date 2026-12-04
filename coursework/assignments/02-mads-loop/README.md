@@ -21,6 +21,34 @@ arguments      {"query":"report.py"}
 usage          286 个输入词元，26 个输出词元
 ```
 
+安装本课程使用的 llama.cpp 后，准备权重文件。在 Linux 终端中运行下面的校验和单槽服务。这里用 CPU 复现刚才的工具协议实验，可以与单卡作业分开进行。
+
+```bash
+weights=Qwen3.6-35B-A3B-Q4_K_M.gguf
+revision=52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a
+curl -fL -C - -o "$weights" "https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF/resolve/$revision/$weights"
+printf '%s  %s\n' f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8 "$weights" | sha256sum -c -
+llama-server -m "$weights" --alias qwen3.6-35b-a3b --jinja \
+  --device none -ngl 0 -c 4096 -np 1 -t 4 -tb 4 --host 127.0.0.1 --port 18435
+```
+
+另开终端，先用 `curl -fsS http://127.0.0.1:18435/health` 检查服务就绪，再发送以下请求。在响应中展开 `choices[0].message.tool_calls[0].function`，将函数名、参数和上面的实测值逐项对照。
+
+```bash
+curl -fsS http://127.0.0.1:18435/v1/chat/completions \
+  -H 'Content-Type: application/json' --data-binary @- <<'JSON' | python3 -m json.tool
+{
+  "model": "qwen3.6-35b-a3b",
+  "messages": [{"role":"user","content":"Call the files tool with query report.py to locate that file in the repository."}],
+  "tools": [{"type":"function","function":{"name":"files","description":"List project paths containing the supplied text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"]}}}],
+  "tool_choice": "required",
+  "temperature": 0,
+  "max_tokens": 128,
+  "chat_template_kwargs": {"enable_thinking": false}
+}
+JSON
+```
+
 在下文的 `prepare_local_batch.py` 命令中，`--model` 应传入实际服务的名字。若部署的是这一节的指定模型，就填 `qwen3.6-35b-a3b`。主机与任务容器对同一服务使用的地址可能不同。
 
 ## 实验一 · 让智能体修复 Ansible 的集合名称校验
