@@ -58,6 +58,15 @@ class Agent:
                                      + probe["output"][:9000]
                                      + "\nTrace one public example through its caller and the helper which actually "
                                        "performs the operation. Check how each argument is interpreted before changing code.")
+                native = Path(__file__).with_name("native_test_probe.py")
+                if native.is_file() and ".py" in previous_patch:
+                    guard = native.with_name("check_program.py").read_text()
+                    command = shlex.join(["python3", "-I", "-B", "-c", native.read_text(), guard])
+                    logger.tool_call(turns, "native_tests", {})
+                    report = sandbox.exec(command, timeout_s=35)
+                    output = report["output"][-4500:]
+                    logger.tool_result(turns, "native_tests", output, bool(report["exit_code"]))
+                    followup += "\nPre-existing workspace test diagnostic:\n" + output
                 turns, reason = solve_repository(self.client, self.model, sandbox, followup, logger, deadline,
                                                  limit=18, start_turn=turns, allow_python=allow_checks)
                 if self.dispatcher.extract_patch(key):

@@ -150,3 +150,15 @@ CS2680_CHECK_PYTHON_EDITS=1 python3 evaluation_scripts/run_all.py --limit 1
 ### 给模型一个运行自检的工具，它会用吗？
 
 在准备目录时加入 `--run-python-checks`，两轮都能调用 `run_python`，初始任务也会提示先写一个能区分新旧行为的小检查。一次从空白工作区开始的作者匹配实验用了 50 次模型请求。工具记录里有 39 次读取、8 次替换、**0 次运行 Python**，两轮原版评分都为 0/8。这里能确认工具出现在模型接口里，也能从实际轨迹确认它一次都没有被调用。[运行与逐类调用计数](results/optional-behavior-check.json)
+
+### 让运行器在第二轮前主动执行一次项目测试
+
+上一组实验的模型做了 8 次替换、0 次 Python 自检。这个对照把检查安排在固定的位置：第一次课程评分后，运行器从 Git 原始提交里找与已改模块同名的测试模块，最多选两个，在当前候选工作树中运行 pytest，再把输出交给第二轮。测试代码在任务容器内受限执行，临时启动脚本会自动删除。如果候选也修改了测试文件，需要另查差异才能解释结果。
+
+```bash
+python3 prepare_case.py 3 0 native-retry --review-call-paths --review-native-tests
+cd native-retry
+CS2680_CHECK_PYTHON_EDITS=1 python3 evaluation_scripts/run_all.py --limit 1
+```
+
+在作者匹配题上，两次从空白工作区开始的实验，首轮都得到**逐字节相同的 5,766 字节补丁**。补丁只改了 `mock_infobase.py`。原版评分均为 0/8。有主动检查的这次，第 32 轮自动选中了未改动的 `test_mock_infobase.py`，其中 4 项有 2 项失败。具体失败的是普通目录查询和作品作者查询；这比只告诉第二轮“失败了八项”多出两个可在本地重现的入口。
