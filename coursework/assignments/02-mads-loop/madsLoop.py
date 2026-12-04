@@ -421,6 +421,17 @@ def run(root, prompt, log, limit, regression_first=False, review_candidate=False
         record("run_end", reason=reason, num_iterations=iteration)
 
 
+def apply_review_candidate(root, patch):
+    # Keep the course runner's unstaged-diff format, including newly created source files.
+    list_untracked = ["git", "ls-files", "--others", "--exclude-standard", "-z"]
+    before = set(subprocess.check_output(list_untracked, cwd=root).split(b"\0"))
+    subprocess.run(["git", "apply", str(patch.resolve())], cwd=root, check=True)
+    after = set(subprocess.check_output(list_untracked, cwd=root).split(b"\0"))
+    created = sorted(after - before)
+    if created:
+        subprocess.run(["git", "--literal-pathspecs", "add", "-N", "--", *created], cwd=root, check=True)
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--run-probe-suite":
         raise SystemExit(grade_probe_suite(Path(sys.argv[2]).resolve()))
@@ -440,7 +451,7 @@ if __name__ == "__main__":
     try:
         root = opts.workdir.resolve(strict=True)
         if opts.review_patch and opts.review_patch.stat().st_size:
-            subprocess.run(["git", "apply", str(opts.review_patch.resolve())], cwd=root, check=True)
+            apply_review_candidate(root, opts.review_patch)
         run(root, opts.p, stream, opts.max_iterations, opts.regression_first,
             review_candidate=bool(opts.review_patch))
     finally:
