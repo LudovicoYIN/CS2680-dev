@@ -56,3 +56,33 @@ bash "$A5_LAB/starter_code/evaluation_scripts/grade_tb.sh" "$c" \
 cat "$out/grading/reward.txt"
 tail -n 2 "$out/grading/verifier/test-stdout.txt"
 ```
+
+## 同一个题面交给模型，五项绿灯能说明什么？
+
+机器上已有 R 后，把原题和函数签名交给本地 Qwen3.6-35B-A3B，让它直接生成 `ars.R`。模型没有看到前面的课堂实现。首个响应写满 4,800 个词元，在测试函数的 `domain = c` 处截断。模型续写了 280 个词元，以 `-10, 10)` 开头。两段拼接后少了左括号。R 解释器在这一行就报告语法错误。把这份原样拼接的候选交给原版宿主仍有 **5/9** 项通过，整题奖励为 0。可以直接运行下面的命令，看哪一层最先发现问题。[模型候选文本](model-candidate.R.txt) · [两次生成用量、R 诊断与原版判分](model-results.json)
+
+```bash
+Rscript -e 'invisible(parse(file="model-candidate.R.txt"))'
+```
+
+再问一个不同的问题：把出错的测试函数去掉，已经生成完整的采样器本身是否正确？从这份文本中单独取出主函数和辅助函数，对两套实现使用同一份黑盒检查。每个分布抽 2,000 个样本，将观测值代入给定区间内归一化的理论累积分布函数。若样本来自目标分布，转换结果应该近似均匀。程序计算经验分布与理论分布的最大差值 D。四项同时检验时，用 DKW 界将总误报概率控制在 1% 以内，本例阈值是 0.04088。[黑盒检查](check_distribution.R) · [Massart 关于 DKW 界的论文](https://doi.org/10.1214/aop/1176990746)
+
+| 目标分布 | 课堂实现的 D | 模型主函数 |
+| --- | ---: | --- |
+| 均值 2、标准差 0.7 的截断正态 | 0.01565 | 在 45 秒内未返回 |
+| Beta(2,5) | 0.02340 | 初始支撑点落在零密度端点，报错 |
+| 速率 1.7 的截断指数 | 0.01458 | 在 45 秒内未返回 |
+| 区间 [2,3] 上的均匀分布 | 0.01996 | 通过，D 为 0.01313 |
+
+在 Linux 工作机运行。每一项单独启动 R，超时会返回状态码 124。提取步骤保留了模型采样算法的原文。
+
+```bash
+sed '/^test <- function()/,$d' model-candidate.R.txt > candidate-functions.R
+for impl in ars.R candidate-functions.R; do
+  for family in normal beta exponential uniform; do
+    timeout 45 Rscript check_distribution.R "$impl" "$family"
+  done
+done
+```
+
+甚至无需等它抽满 2,000 个样本。给模型的包络函数三个节点 −1、0、1，将标准正态的对数密度代入。取 x = −0.5，它返回的「上界」为 −1.41894，实际高度为 −1.04394，**上界低了 0.375**。均匀分布在区间内恰好是水平直线，单靠那个通过的用例就会漏掉这个错误。用同一组点画出上界和真实曲线，比继续增加随机样本更容易定位原因。
