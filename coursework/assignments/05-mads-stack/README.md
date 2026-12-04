@@ -179,7 +179,7 @@ python3 prepare_terminal.py terminal-bench-2 tb-math-data \
 
 | 题目 | 原始评分记录 |
 | --- | --- |
-| adaptive-rejection-sampler | 下载评分所需的 Python 3.13.9 时 TLS 连接中断，未运行 pytest |
+| adaptive-rejection-sampler | 下载评分所需的 Python 3.13.9 时 TLS 连接中断，未运行 pytest。[R 采样实验](ars-lab/README.md)复现了环境差异，课堂实现经原版宿主评分通过 9/9 |
 | bn-fit-modify、sparql-university | 两题的评分脚本均找不到 `uvx`，未运行 pytest。SPARQL 模型产物后来[断网复验通过 2/3](rdf-lab/README.md) |
 | chess-best-move | 0/1，未交出着法文件；可对照[一步将死实验](chess-lab/README.md) |
 | financial-document-processor、pytorch-model-cli、regex-log | 分别为 0/7、0/6、0/1。最后一题可对照[日志正则实验](regex-lab/README.md) |
