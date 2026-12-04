@@ -295,7 +295,8 @@ def run(root, prompt, log, limit, regression_first=False, review_candidate=False
                 next_actions = {"probe"} if regression_first and probe is None else {"replace", "create"}
                 available = [tool for tool in tools if tool["function"]["name"] in next_actions]
                 messages.append({"role": "user", "content": "Use the evidence already gathered for one small, concrete change. Preserve the exact source text and indentation." if "probe" not in next_actions else "Use the observed API to write a small behavioral regression now."})
-                record("focus_tools", iteration=iteration, tools=sorted(next_actions))
+                if log:
+                    print(f"Iteration {iteration}: focusing on {sorted(next_actions)}", file=sys.stderr)
                 consecutive_reads = 0
             payload = dict(
                 model=model,
@@ -390,7 +391,8 @@ def run(root, prompt, log, limit, regression_first=False, review_candidate=False
                             code, output = run_probe(root, probe)
                             if code or "Ran 0 tests" in output:
                                 raise ValueError("Your regression still fails. " + output)
-                            record("probe_passed", iteration=iteration, output=output)
+                            if log:
+                                print(f"Iteration {iteration}: regression probe passed", file=sys.stderr)
                         result = str(execute(root, name, args))[:4800]
                     failed = False
                     done = done or name == "done"

@@ -1,0 +1,117 @@
+{
+  "historical_public_folders": {
+    "logs": 10,
+    "valid": 10,
+    "extra_events": {},
+    "cases": 9
+  },
+  "historical_custom_entrypoints": {
+    "course-a2-entry": {
+      "logs": 4,
+      "matching_schema": 2,
+      "extra_event_counts": {
+        "probe_passed": 1,
+        "focus_tools": 3
+      }
+    },
+    "course-a2-review-entry": {
+      "logs": 2,
+      "matching_schema": 0,
+      "extra_event_counts": {
+        "focus_tools": 2,
+        "probe_passed": 1
+      }
+    },
+    "course-a2-numeric-entry": {
+      "logs": 1,
+      "matching_schema": 0,
+      "extra_event_counts": {
+        "focus_tools": 1
+      }
+    }
+  },
+  "queued_batch": {
+    "frozen_previous_agent_sha256": "2378c394e706e57f35bfe0bf9a240d494c3b003f6c1f0ca8cc9db419f132abe5",
+    "queued_agent_sha256": "22cb9bb985d1ed54a7e61d0ad974aa2fbe2d98e7c2653960c8ccf7598b55be20",
+    "course_evaluator_files_identical": 6,
+    "changed_lines_scope": "route focus and probe diagnostics to stderr",
+    "job_started": false
+  },
+  "classroom": {
+    "nonwritable_fixture": {
+      "device": "CPU, three threads",
+      "cli_exit": 0,
+      "tests_exit": 1,
+      "tests_count": 4,
+      "files_changed": [],
+      "patch_bytes": 0,
+      "log_audit": {
+        "model": "qwen3.6-35b-a3b",
+        "events": {
+          "run_start": 1,
+          "api_request": 14,
+          "tool_call": 15,
+          "tool_result": 15,
+          "run_end": 1
+        },
+        "valid": true,
+        "errors": []
+      },
+      "end_reason": "iteration_limit",
+      "error_tools": {
+        "replace": 8
+      },
+      "tool_calls": {
+        "read": 3,
+        "probe": 1,
+        "replace": 8,
+        "diff": 2,
+        "files": 1
+      },
+      "input_tokens": 38521,
+      "output_tokens": 1852,
+      "log_sha256": "a1a9d639b7884de28a2947056f63ff5bec11e463b18023216f0209c966406666",
+      "previous_test_summary": "FAILED (failures=1)",
+      "final_test_summary": "FAILED (failures=1)",
+      "diagnostic_stderr": ""
+    },
+    "writable_fixture": {
+      "device": "CPU, three threads",
+      "cli_exit": 0,
+      "tests_exit": 0,
+      "tests_count": 4,
+      "files_changed": [
+        "report.py"
+      ],
+      "patch_bytes": 433,
+      "log_audit": {
+        "model": "qwen3.6-35b-a3b",
+        "events": {
+          "run_start": 1,
+          "api_request": 6,
+          "tool_call": 7,
+          "tool_result": 7,
+          "run_end": 1
+        },
+        "valid": true,
+        "errors": []
+      },
+      "end_reason": "done",
+      "error_tools": {},
+      "tool_calls": {
+        "read": 2,
+        "probe": 1,
+        "replace": 1,
+        "diff": 1,
+        "test": 1,
+        "done": 1
+      },
+      "input_tokens": 12294,
+      "output_tokens": 788,
+      "log_sha256": "8423ff1d192d681532af999b90a00c7eedec9f2d42a6f92db5972131fce0f6a8",
+      "previous_test_summary": "FAILED (failures=1)",
+      "final_test_summary": "OK",
+      "diagnostic_stderr": "Iteration 6: regression probe passed"
+    }
+  }
+}

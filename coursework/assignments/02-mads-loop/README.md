@@ -174,3 +174,33 @@ CS2680_API_KEY=local-course bash evaluation_scripts/run_all.sh --workers 1
 示例地址是 3090 主机上的 Docker 网桥转发端口。复跑时换成从自己的任务容器能打开的地址，并确认 `/v1/models` 返回你填入的模型名。`local-course` 是课堂本地端点使用的占位字符串。若已有固定版本的 SWE-bench Pro 宿主评分器，可用 `SWEBENCH_PRO_OS` 指向其目录。运行期间读 `run_logs/task_<编号>.log`，结束后对照 `run_all_results.md` 和 `pro_eval/eval_results.json`。
 
 十个实测任务镜像中，七个已有 Python 3.10 以上的解释器，直接查询就能找到 `course-local`。另外三个镜像分别是两道 Ansible 和一道 Teleport；用原版 `run_task.sh` 跑环境探针，三次都成功引导出 Python 3.12.16，导入 OpenAI SDK 并从容器内查到模型。探针只检查运行环境，十个首份候选的宿主复评分另见前文。[十个镜像、三次引导和原脚本校验值](results/local-runner-preflight.json)
+
+## 日志能交给评分器吗？
+
+`--log` 的输出有六类事件：`run_start`、`api_request`、`api_retry`、`tool_call`、`tool_result`、`run_end`。每一类都有固定字段。运行框架缩小工具范围、回归检查通过等开发诊断可以打印到标准错误。在工具结果事件中保存的文本要与当次追加到消息历史中的文本一致。[原版日志规范](../../../doc/origin-doc/assignments/assignment2.html#0-3-agent-logs-madsloop-logs)
+
+```bash
+python3 audit_log.py /path/to/madsLoop_logs
+python3 -m unittest -v test_log_contract.py
+```
+
+第一条命令读取自己的会话文件，检查事件字段、轮次以及每次工具调用是否有对应结果。第二条使用预设模型回复触发一次 HTTP 503 重试、连续六次读取、注册回归检查、修改和结束；文件读取、编辑和 Python 测试都实际运行。它还逐字核对了一条 4,800 字符的工具结果与随后发送的消息。[检查器](audit_log.py) · [可复现的协议测试](test_log_contract.py)
+
+### 用同一个模型跑一次可核对的修改
+
+把[作业 1 的中位数练习](../01-mads-lens/latency-exercise)复制到一个新目录，初始化 Git 并跟踪其中三个文件。在隔离的练习容器中运行下面的命令。容器需要能访问本章的模型服务，初始 `report.py` 必须对运行智能体的用户可写。代码块中的两个路径请换成实际位置。
+
+```bash
+export COURSE_MODEL=qwen3.6-35b-a3b
+python3 /path/to/madsLoop.py --log --regression-first --max-iterations 14 \
+  -p 'Fix median_seconds in report.py. Average the two middle values for even input. Keep odd and empty behaviors. Run the existing tests and leave them unchanged.' \
+  /path/to/exercise
+python3 /path/to/audit_log.py ./madsLoop_logs
+(cd /path/to/exercise && python3 -m unittest -v)
+```
+
+在 3090 主机上用三个 CPU 线程运行指定模型，最初 4 项测试通过 3 项。模型先读源码和测试，随后自己写了一个能复现错误的检查。正式修复只改动 `report.py`。总计 6 次模型请求、7 对工具调用和结果，最后以 `done` 结束。重新运行原有测试得到 **4/4**。最后的“回归检查通过”出现在标准错误中，JSONL 通过字段检查。[模型补丁](results/log-median-agent.diff) · [两次实跑的用量、结束原因和日志校验值](results/log-schema-3090.json)
+
+第一次搭实验时，复制进去的源码不可写。模型成功复现了问题，替换工具却反复收到权限错误。14 次模型请求后工作区零改动，测试仍为 3/4。改用容器用户在练习目录内复制初始文件后才得到上面的 4/4。这个对照说明为什么需要同时读工具结果、最终补丁和独立测试。
+
+旧版在 7 份自建题入口日志中的 5 份写入过 `focus_tools` 或 `probe_passed`，另外抽查的 10 份公开题日志都符合字段规范。可从结果文件查到各组原始计数。新版本把这两条诊断送往标准错误。
