@@ -1,0 +1,32 @@
+--- a/src/repository_solver.py
++++ b/src/repository_solver.py
+@@ -1,5 +1,6 @@
+ """Repository editing loop for the CS2680 dispatcher and its Sandbox."""
+ import json
++import os
+ from pathlib import Path, PurePosixPath
+ import shlex
+ import time
+@@ -136,6 +137,12 @@
+     tools = schemas(allow_python)
+     reads_since_edit = 0
+     evidence = []
++    thinking = os.environ.get("CS2680_ENABLE_THINKING", "0" if model == "course-local" else None)
++    options = {}
++    if thinking is not None:
++        if thinking not in {"0", "1"}:
++            raise ValueError("CS2680_ENABLE_THINKING must be 0 or 1.")
++        options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": thinking == "1"}}
+     for turn in range(start_turn + 1, start_turn + limit + 1):
+         remaining = 150 if deadline is None else min(150, deadline - time.monotonic() - 2)
+         if remaining <= 0:
+@@ -144,9 +151,6 @@
+             for older in messages[2:-8]:
+                 if older["role"] == "tool" and len(older["content"]) > 350:
+                     older["content"] = older["content"][:300] + "\n[abbreviated]"
+-        options = {}
+-        if model == "course-local":
+-            options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+         if reads_since_edit >= 5:
+             try:
+                 outcome = propose_edit(client, model, sandbox, instruction, evidence, logger, turn, remaining, options)
