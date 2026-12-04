@@ -1,0 +1,19 @@
+{
+  "case": "prove-plus-comm",
+  "candidate": "authored teaching reference",
+  "image": "alexgshaw/prove-plus-comm:20251031",
+  "workdir": "/workspace",
+  "reward": 1.0,
+  "solved": true,
+  "grading_timeout": false,
+  "proof_sha256": "6a4051b7ca80c8db8d0d0de77a57314471714028a73b2cde29f352b502f186b7",
+  "pytest_passed": [
+    "test_proof_file_exists",
+    "test_compiled_proof_exists",
+    "test_proof_contents",
+    "test_compiled_proof_content"
+  ],
+  "pytest_summary": "4 passed in 0.17s",
+  "coq_version": "8.18.0",
+  "manual_assumptions_check": "Closed under the global context"
+}

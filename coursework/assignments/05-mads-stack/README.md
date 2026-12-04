@@ -181,3 +181,5 @@ python3 grade_reference.py overfull-hbox /path/to/tb-systems tex-grade \
 四份课堂参考也分别走过了这个宿主入口。首次运行只有会议排程取得奖励 1。另三题的评分容器下载 uv 0.9.5 失败，日志最后显示找不到 `uvx`，pytest 尚未启动。保持参考程序、原版评分脚本和镜像不变，分别在新容器中重试一次，三题都取得奖励 1。最终四份参考各自有一次完整通过；首次结果为 1/4，不能将重试合成一个通用智能体的 4/4 批次成绩。[原始评分器校验值、各次奖励和 pytest 计数](results/system-reference-host-verifier.json)
 
 四道系统题和十二道扩展题的镜像已在 3090 主机上逐个用 `docker image inspect` 核对，全部是 `linux/amd64`。准备离线实验机时，可用清单中的镜像名和本地配置 ID 对照；Docker 显示的单镜像大小含共享层，不能简单相加当作新增磁盘用量。[16 个镜像的版本与配置 ID](results/system-math-image-inventory.json)
+
+数学题的工作目录随镜像变化。Coq 题把证明放在 `/workspace`。打开原稿，观察 `Qed.` 拒绝未完成的证明，再逐步补上归纳和两个重写引理。课堂参考证明经原始宿主评分 4/4，通过后还可以让 Coq 列出它依赖的公理。[自然数加法交换律实验](proof-lab/README.md)

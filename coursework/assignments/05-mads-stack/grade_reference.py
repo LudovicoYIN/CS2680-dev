@@ -11,6 +11,7 @@ CASES = {
     "multi-source-data-merger": ("data-merge/merge_users.py", []),
     "llm-inference-batching-scheduler": ("numeric-lab/batching.py", ["/app/task_file", "/app/task_file/output_data"]),
     "overfull-hbox": ("typesetting-lab/fit_text.py", []),
+    "prove-plus-comm": ("proof-lab/plus_comm.v", []),
 }
 
 
@@ -28,7 +29,7 @@ def main():
     script, arguments = CASES[args.case]
     reference = Path(__file__).resolve().parent / script
     grader = args.lab / "starter_code/evaluation_scripts/grade_tb.sh"
-    mounts = ["-v", f"{reference.resolve(strict=True)}:/classroom/reference.py:ro"]
+    mounts = ["-v", f"{reference.resolve(strict=True)}:/classroom/{reference.name}:ro"]
     if args.portable_python:
         mounts.extend(["-v", f"{args.portable_python.resolve(strict=True)}:/classroom/python:ro"])
     args.out.mkdir()
@@ -36,13 +37,19 @@ def main():
         "--memory", env["memory"], *mounts, "--entrypoint", "sh", env["docker_image"],
         "-c", "exec sleep infinity"], text=True).strip()
     try:
-        choose_python = 'py=$(command -v python3) || py=/classroom/python/bin/python3; exec "$py" /classroom/reference.py "$@"'
+        workdir = subprocess.check_output(
+            ["docker", "inspect", "-f", "{{.Config.WorkingDir}}", container], text=True
+        ).strip() or "/"
+        if args.case == "prove-plus-comm":
+            command = ["sh", "-c", "cp /classroom/plus_comm.v . && coqc plus_comm.v"]
+        else:
+            choose_python = 'py=$(command -v python3) || py=/classroom/python/bin/python3; exec "$py" "$@"'
+            command = ["sh", "-c", choose_python, "reference", f"/classroom/{reference.name}", *arguments]
         with (args.out / "reference.log").open("x") as log:
-            subprocess.run(["docker", "exec", "-w", "/app", container, "sh", "-c", choose_python,
-                            "reference", *arguments], stdout=log, stderr=subprocess.STDOUT,
+            subprocess.run(["docker", "exec", "-w", workdir, container, *command], stdout=log, stderr=subprocess.STDOUT,
                            timeout=metadata["agent"]["timeout_sec"], check=True)
         output = args.out.resolve() / "grading"
-        verifier = subprocess.run(["bash", grader.resolve(strict=True), container, task / "tests", "/app",
+        verifier = subprocess.run(["bash", grader.resolve(strict=True), container, task / "tests", workdir,
                                   str(int(metadata["verifier"]["timeout_sec"])), output], check=True,
                                   capture_output=True, text=True)
         reward = float((output / "reward.txt").read_text().strip())
@@ -50,7 +57,8 @@ def main():
         if verdict != int(reward > 0):
             raise ValueError("Reward and host verifier verdict disagree")
         result = {"case": args.case, "candidate": "authored teaching reference", "image": env["docker_image"],
-                  "reward": reward, "solved": bool(verdict), "grading_timeout": (output / "TIMEOUT").is_file()}
+                  "workdir": workdir, "reward": reward, "solved": bool(verdict),
+                  "grading_timeout": (output / "TIMEOUT").is_file()}
         (args.out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result))
         return 0 if verdict else 1
