@@ -11,7 +11,10 @@ def main():
     parser.add_argument("assignment", choices=["3", "4"])
     parser.add_argument("key", help="one key or comma-separated keys from agent_task_input.json")
     parser.add_argument("destination", type=Path, help="new lab directory")
+    parser.add_argument("--review-call-paths", action="store_true", help="include Python call sites in the second grading attempt")
     args = parser.parse_args()
+    if args.review_call_paths and args.assignment != "3":
+        parser.error("--review-call-paths applies to the A3 harness")
     package = "assignment" + args.assignment
     here = Path(__file__).resolve().parent
     archive = here.parents[2] / "doc" / "origin-doc" / "assignments" / (package + ".tar.gz")
@@ -40,6 +43,8 @@ def main():
     (root / "dispatcher/student_name.json").write_text(json.dumps({"first_name": "Course", "last_name": "Lab"}))
     for name in ("agentic_loop.py", "repository_solver.py"):
         shutil.copy2(here / name, root / "src" / name)
+    if args.review_call_paths:
+        shutil.copy2(here / "python_call_paths.py", root / "src/python_call_paths.py")
     for task in selected.values():
         print(f"{task['repo']} @ {task['base_commit']}")
     print(root)

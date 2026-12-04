@@ -95,6 +95,28 @@
         "passed": 3,
         "total": 4
       }
+    },
+    {
+      "guidance": "bounded-replacement-block",
+      "requests": 1,
+      "prompt_tokens": 1245,
+      "completion_tokens": 578,
+      "course_checks": {
+        "passed": 6,
+        "total": 8
+      },
+      "existing": {
+        "passed": 20,
+        "total": 20
+      },
+      "lookup": {
+        "passed": 4,
+        "total": 4
+      },
+      "fields": {
+        "passed": 2,
+        "total": 4
+      }
     }
   ],
   "teaching_reference": {

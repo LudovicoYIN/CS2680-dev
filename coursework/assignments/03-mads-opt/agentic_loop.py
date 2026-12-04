@@ -1,6 +1,7 @@
 """Copy this module and repository_solver.py into the A3 starter src directory."""
 import os
 from pathlib import Path
+import shlex
 import time
 
 from openai import OpenAI
@@ -42,6 +43,15 @@ class Agent:
                             f"{verdict['tests_total']} checks. Retain behavior already fixed. Trace the "
                             "production entry point against the original requirements, including paths "
                             "not covered by existing tests. Review this previous attempt:\n" + excerpt)
+                inspector = Path(__file__).with_name("python_call_paths.py")
+                if inspector.is_file() and ".py" in previous_patch:
+                    # The probe parses tracked source in the task sandbox and never imports that code.
+                    probe = sandbox.exec("python3 -c " + shlex.quote(inspector.read_text()), timeout_s=15)
+                    if probe["exit_code"] == 0 and probe["output"].strip():
+                        followup += ("\nPossible call sites (static name matches; inspect definitions to confirm):\n"
+                                     + probe["output"][:9000]
+                                     + "\nTrace one public example through its caller and the helper which actually "
+                                       "performs the operation. Check how each argument is interpreted before changing code.")
                 turns, reason = solve_repository(self.client, self.model, sandbox, followup, logger, deadline,
                                                  limit=18, start_turn=turns)
                 if self.dispatcher.extract_patch(key):
