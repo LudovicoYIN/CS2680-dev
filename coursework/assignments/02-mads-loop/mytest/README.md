@@ -81,6 +81,7 @@ bash verify.sh seekable-zero official-run/workspace/model_patch_seekable-zero.di
 在上面两道题的首次尝试中，组合排名通过 3/4，窗口平局通过 2/4。两份补丁都已修改源码。读者可以先写下怎样用小样本对照 Python 标准库，再让模型自己设计对照用例。以下命令的第二步在全新容器里应用第一步的模型补丁，向新的模型对话提供原始公开题面。它需要实际运行自己编写的检查：如果候选已经过关，可以保留；如果重现缺陷，则保留这份检查直到交卷时重新执行。独立评分仍由另一个干净容器完成。
 
 ```bash
+export MODEL_URL=http://172.17.0.1:18311/v1
 python3 prepare.py /tmp/cs2680-challenges --cases-file challenge-cases.json --build
 python3 measure.py initial --cases-file challenge-cases.json --model-url "$MODEL_URL"
 python3 measure.py independent --cases-file challenge-cases.json --model-url "$MODEL_URL" \
