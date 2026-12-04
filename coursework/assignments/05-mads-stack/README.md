@@ -17,6 +17,8 @@
 | --- | --- | --- |
 | 调用者取消后，正在运行的任务能清理完吗？ | 从下面的异步实验开始，跟完一次编辑和两次评分 | `run.py` 与 6 项测试 |
 | 同一个智能体能交付哪些类型的文件？ | [四道系统题](#用同一套通用智能体跑四项系统任务) | 日历、组批计划、合并表、排版正文 |
+| 为什么找到了日期，评分仍然是零？ | [日志正则实验](regex-lab/README.md) | 两次捕获的返回类型、月份边界和原版评分 |
+| 两个系有 6 人和 5 人，可以算出一个大系吗？ | [大学知识图谱实验](rdf-lab/README.md) | SPARQL 分组、日期边界和跨国任职 |
 | 棋盘能否被抄成合法局面？ | [棋盘识别](chess-lab/README.md) | 两行走法与合法应对枚举 |
 | 查询返回一样的 500 行，为什么还会得零分？ | [SQLite 执行计划](sql-lab/README.md) | 查询、结果指纹、性能对照 |
 | 光谱峰的位置吻合，为什么宽度和背景还会错？ | [石墨烯峰形拟合](raman-lab/README.md) | 严格 JSON、拟合图与残差 |
@@ -178,9 +180,9 @@ python3 prepare_terminal.py terminal-bench-2 tb-math-data \
 | 题目 | 原始评分记录 |
 | --- | --- |
 | adaptive-rejection-sampler | 下载评分所需的 Python 3.13.9 时 TLS 连接中断，未运行 pytest |
-| bn-fit-modify、sparql-university | 两题的评分脚本均找不到 `uvx`，未运行 pytest |
+| bn-fit-modify、sparql-university | 两题的评分脚本均找不到 `uvx`，未运行 pytest。SPARQL 模型产物后来[断网复验通过 2/3](rdf-lab/README.md) |
 | chess-best-move | 0/1，未交出着法文件；可对照[一步将死实验](chess-lab/README.md) |
-| financial-document-processor、pytorch-model-cli、regex-log | 分别为 0/7、0/6、0/1 |
+| financial-document-processor、pytorch-model-cli、regex-log | 分别为 0/7、0/6、0/1。最后一题可对照[日志正则实验](regex-lab/README.md) |
 | prove-plus-comm | 2/4；可用 [Coq 实验](proof-lab/README.md)定位证明与编译产物 |
 | query-optimize | 5/6，性能检查失败；[SQL 实验](sql-lab/README.md)给出各版本的计时 |
 | raman-fitting | 1/3；[拉曼光谱实验](raman-lab/README.md)对照模型输出、原始曲线和拟合参数 |

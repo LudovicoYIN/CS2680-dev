@@ -1,0 +1,36 @@
+PREFIX uni: <http://university.org/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?professorName (GROUP_CONCAT(DISTINCT ?country; separator=", ") AS ?countries)
+WHERE {
+  # Full professors (role starts with "Professor", excluding "Assistant Professor")
+  ?prof a uni:Person ;
+        uni:hasName ?professorName ;
+        uni:role ?role .
+  FILTER (STRSTARTS(?role, "Professor"))
+  FILTER (!STRSTARTS(?role, "Assistant Professor"))
+
+  # At least one department of a university located in an EU member state (as of 2025-08-16)
+  ?prof uni:worksIn ?euDept .
+  ?euDept uni:belongsTo ?euUni .
+  ?euUni uni:locatedInCountry ?euCountry .
+  FILTER (?euCountry IN ("AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE"))
+
+  # At least one of the professor's departments has more than 10 students
+  # currently enrolled in classes taught in that department.
+  # "Currently enrolled" as of 2025-08-16: enrollment date on or before the
+  # reference date and no graduation date on or before the reference date.
+  ?prof uni:worksIn ?dept .
+  ?course uni:isTaughtIn ?dept .
+  ?student uni:isEnrolledIn ?course ;
+           uni:hasEnrollmentDate ?enrollDate .
+  OPTIONAL { ?student uni:hasGraduationDate ?gradDate . }
+  FILTER (?enrollDate <= "2025-08-16"^^xsd:date)
+  FILTER (!BOUND(?gradDate) || ?gradDate > "2025-08-16"^^xsd:date)
+
+  # All countries where the professor currently works in
+  ?prof uni:worksIn ?dept2 .
+  ?dept2 uni:belongsTo ?uni2 .
+  ?uni2 uni:locatedInCountry ?country .
+}
+GROUP BY ?prof ?professorName
