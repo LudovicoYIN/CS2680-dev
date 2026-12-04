@@ -65,6 +65,8 @@ Flipt 的一次重试使用装有 Go 编译器的任务镜像。模型多次读�
 
 公开题中另一个可复现的通过样例来自 Open Library。原版的目标测试为 0/1，已有测试为 8/8。应用模型生成的补丁后，目标测试变为 1/1，已有测试仍为 8/8。用记录中的实例 ID 定位作业 2 的输入；作业 3 也有 Open Library，两份作业使用了不同实例。[课程测试前后对照](results/openlibrary-public.json)
 
+还可以跳过模型生成，只检验同一补丁在课程宿主入口的判分。把候选放到实验目录，并命名为 `model_patch_<instance_id>.diff`，然后运行原版 `python3 evaluation_scripts/make_patches.py` 和 `bash evaluation_scripts/evaluate.sh`。在只选这道题的独立目录里，原来的 1,574 字节补丁得到了 1/1；SWE-bench Pro 解析器记录了 9 项通过，正好对应上面的 1 项目标测试与 8 项保留测试。[宿主判分与补丁校验值](results/openlibrary-host-replay.json)
+
 qutebrowser 第 4 号公开实例还有一个容易误判的结果。模型补丁让目标测试从 0/66 升至 66/66，同时让已有测试从 48/48 掉到 3/48。原来的配置初始化测试出现了实际的 `FAILED`，因此该题整体仍未通过。第 1 号实例的已有测试保持在 191/191，但目标测试仍是 0/11。这两种失败需要采取不同的下一步：前者定位行为回归，后者先找出尚未实现的行为。[十道公开题前后计数](results/public-batch-progress.json)
 
 ### 看一次完整的补丁验收
