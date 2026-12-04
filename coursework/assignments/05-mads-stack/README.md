@@ -62,3 +62,7 @@ python3 evaluation_scripts/run_all.py --tasks tb2
 在日志汇总题上，通用智能体检查了文件名和日志内容，在任务容器里生成分析程序，用 `run_python` 写出 `/app/summary.csv`，又读回了包含表头的 16 行。课程运行器给出零分。打开 `gradings/log-summary-date-ranges/verifier/test-stdout.txt` 后，可以看到安装 uv 时 HTTP/2 下载中断，接着出现 `uvx: command not found`。这一次评分没有执行题目的两个 pytest 用例。
 
 为了查清 CSV 是否正确，从智能体自己的读取事件恢复这 16 行，在同一个官方镜像的新容器里挂入该文件，离线安装题目指定版本的 pytest，执行原始 `test_outputs.py`，两项都通过。保留两种结果，便于后来者区分下载依赖的问题和程序计算的问题。[官方结果、离线测试与文件校验值](results/log-summary-replay.json)
+
+### 通用智能体再做并发取消题
+
+给通用智能体接上容器内的 Python 执行工具后，用同一题面在新容器里重跑。轨迹中出现了 3 次运行 Python 的调用。模型在 310 秒后交卷，官方评分器实际执行了 6 项测试，全部通过，得分 1/1。上次通用版本仅通过 5 项，差在取消过程中的清理。这两次观测能说明新版独立完成过此题；要判断提升有多少来自执行工具，还需在固定条件下重复多次。[评分细目与调用统计](results/async-general-official.json)
