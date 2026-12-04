@@ -51,4 +51,6 @@
 | [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 部署单卡推理服务，测首字等待，再把智能体接到课程评分器。 | 长前缀复用实验的中位等待由 2.037 秒降到 0.491 秒，[Navidrome 通过 1/1](assignments/04-mads-serve/results/navidrome-dispatcher.json)，[书目目录编辑通过 13/13 项检查](assignments/04-mads-serve/toc-lab/README.md)，另一次[三道清单题通过 0/3](assignments/04-mads-serve/results/package-inventory-dispatcher.json)。 · [中文录像](assignments/04-mads-serve/results/serve-walkthrough.mp4) |
 | [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让通用智能体在容器内编写和运行程序，检查异步取消时的清理过程。 | 通用智能体的[并发题 6 项全过](assignments/05-mads-stack/results/async-general-official.json)，[数值与日志批次通过 1/3](assignments/05-mads-stack/results/general-recovery.json)。[四道系统题的课堂参考](assignments/05-mads-stack/README.md#用同一套通用智能体跑四项系统任务)均取得过原版宿主奖励 1。 · [中文录像](assignments/05-mads-stack/results/stack-walkthrough.mp4) |
 
+[作业 3–5 实跑源码包、校验值和离线入口检查](source-packages.md)
+
 这些记录对应表中写明的实验和题目。课程整套公开题的分数、隐藏题成绩和排行榜名次分别需要对应的完整评测。
