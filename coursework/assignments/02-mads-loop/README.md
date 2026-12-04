@@ -8,6 +8,21 @@
 - [中文起始代码指南](../../../doc/zh-doc/assignments/assignment2-starter.html)
 - [原版起始代码包](../../../doc/origin-doc/assignments/assignment2.tar.gz)
 
+## 先核对课程指定的模型
+
+原作业明确要求使用 `qwen3.6-35b-a3b`。本教程早期的十道首份候选补丁使用了 3090 主机已有的 Qwen3.8-27B，整题通过 2/10。想用指定模型复跑，可以使用 ggml-org 发布的 Qwen3.6-35B-A3B Q4_K_M 权重。我们已在实验机上校验全部 20,542,732,576 字节。固定版本和完整 SHA-256 见[校验与真实工具调用记录](results/course-model-probe.json)。[课程模型要求](../../../doc/zh-doc/assignments/assignment2.html) · [固定版本权重](https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF/blob/52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a/Qwen3.6-35B-A3B-Q4_K_M.gguf)
+
+先用一个无需修改源码的小请求检查工具协议。启动服务时令 `--alias qwen3.6-35b-a3b`，请求体用相同的 `model`。在 `tools` 中声明接收字符串 `query` 的 `files` 函数，让模型调用它查找 `report.py`。这次在实验机上用四个 CPU 线程并关闭思考，得到如下结果。它验证模型生成了可解析的工具调用；仓库修复成绩需要随后在原题容器中运行智能体并评测补丁。
+
+```text
+finish_reason  tool_calls
+function       files
+arguments      {"query":"report.py"}
+usage          286 个输入词元，26 个输出词元
+```
+
+在下文的 `prepare_local_batch.py` 命令中，`--model` 应传入实际服务的名字。若部署的是这一节的指定模型，就填 `qwen3.6-35b-a3b`。主机与任务容器对同一服务使用的地址可能不同。
+
 ## 实验一 · 让智能体修复 Ansible 的集合名称校验
 
 Ansible 用「命名空间.集合名」定位集合。这个版本误收了 `def.collection` 等带 Python 保留字的名称。我们的目标是让智能体读发行版本的源码、定位校验逻辑、生成一个补丁，再在独立环境中验收。一次运行结束后，先保存补丁，再打开测试清单。
