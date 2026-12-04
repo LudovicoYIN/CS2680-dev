@@ -1,0 +1,215 @@
+diff --git a/qutebrowser/config/configutils.py b/qutebrowser/config/configutils.py
+index 48d699d8b..a553ce2d5 100644
+--- a/qutebrowser/config/configutils.py
++++ b/qutebrowser/config/configutils.py
+@@ -21,6 +21,7 @@
+ """Utilities and data structures used by various config code."""
+ 
+ 
++import collections
+ import typing
+ 
+ import attr
+@@ -83,10 +84,12 @@ class Values:
+                  opt: 'configdata.Option',
+                  values: typing.MutableSequence = None) -> None:
+         self.opt = opt
+-        self._values = values or []
++        self._vmap = collections.OrderedDict()
++        for scoped in values or []:
++            self._vmap[scoped.pattern] = scoped
+ 
+     def __repr__(self) -> str:
+-        return utils.get_repr(self, opt=self.opt, values=self._values,
++        return utils.get_repr(self, opt=self.opt, values=list(self._vmap.values()),
+                               constructor=True)
+ 
+     def __str__(self) -> str:
+@@ -95,7 +98,7 @@ class Values:
+             return '{}: <unchanged>'.format(self.opt.name)
+ 
+         lines = []
+-        for scoped in self._values:
++        for scoped in self._vmap.values():
+             str_value = self.opt.typ.to_str(scoped.value)
+             if scoped.pattern is None:
+                 lines.append('{} = {}'.format(self.opt.name, str_value))
+@@ -110,11 +113,11 @@ class Values:
+         This yields in "normal" order, i.e. global and then first-set settings
+         first.
+         """
+-        yield from self._values
++        yield from self._vmap.values()
+ 
+     def __bool__(self) -> bool:
+         """Check whether this value is customized."""
+-        return bool(self._values)
++        return bool(self._vmap)
+ 
+     def _check_pattern_support(
+             self, arg: typing.Optional[urlmatch.UrlPattern]) -> None:
+@@ -126,9 +129,8 @@ class Values:
+             pattern: urlmatch.UrlPattern = None) -> None:
+         """Add a value with the given pattern to the list of values."""
+         self._check_pattern_support(pattern)
+-        self.remove(pattern)
+         scoped = ScopedValue(value, pattern)
+-        self._values.append(scoped)
++        self._vmap[pattern] = scoped
+ 
+     def remove(self, pattern: urlmatch.UrlPattern = None) -> bool:
+         """Remove the value with the given pattern.
+@@ -137,17 +139,18 @@ class Values:
+         If no matching pattern was found, False is returned.
+         """
+         self._check_pattern_support(pattern)
+-        old_len = len(self._values)
+-        self._values = [v for v in self._values if v.pattern != pattern]
+-        return old_len != len(self._values)
++        if pattern in self._vmap:
++            del self._vmap[pattern]
++            return True
++        return False
+ 
+     def clear(self) -> None:
+         """Clear all customization for this value."""
+-        self._values = []
++        self._vmap.clear()
+ 
+     def _get_fallback(self, fallback: typing.Any) -> typing.Any:
+         """Get the fallback global/default value."""
+-        for scoped in self._values:
++        for scoped in self._vmap.values():
+             if scoped.pattern is None:
+                 return scoped.value
+ 
+@@ -167,7 +170,7 @@ class Values:
+         """
+         self._check_pattern_support(url)
+         if url is not None:
+-            for scoped in reversed(self._values):
++            for scoped in reversed(list(self._vmap.values())):
+                 if scoped.pattern is not None and scoped.pattern.matches(url):
+                     return scoped.value
+ 
+@@ -189,7 +192,7 @@ class Values:
+         """
+         self._check_pattern_support(pattern)
+         if pattern is not None:
+-            for scoped in reversed(self._values):
++            for scoped in reversed(list(self._vmap.values())):
+                 if scoped.pattern == pattern:
+                     return scoped.value
+ 
+diff --git a/tests/unit/config/test_values_vmap.py b/tests/unit/config/test_values_vmap.py
+new file mode 100644
+index 000000000..366fe6caf
+--- /dev/null
++++ b/tests/unit/config/test_values_vmap.py
+@@ -0,0 +1,106 @@
++# vim: ft=python fileencoding=utf-8 sts=4 sw=4 et:
++
++"""Test that Values uses an OrderedDict (_vmap) for scoped values."""
++
++import collections
++import unittest
++from unittest import mock
++
++from qutebrowser.config import configutils
++from qutebrowser.config import configdata
++from qutebrowser.utils import urlmatch
++
++
++class TestValuesVmap(unittest.TestCase):
++
++    def setUp(self):
++        self.opt = configdata.Option(
++            name='example.option',
++            typ=mock.Mock(),
++            supports_pattern=True,
++            default='default',
++        )
++        self.opt.typ.to_str = lambda v: str(v)
++        self.opt.typ.from_str = lambda s: s
++
++    def test_vmap_is_ordered_dict(self):
++        """Values should initialize _vmap as an OrderedDict."""
++        values = configutils.Values(self.opt)
++        self.assertIsInstance(values._vmap, collections.OrderedDict)
++
++    def test_add_stores_in_vmap(self):
++        """add should store ScopedValue in _vmap keyed by pattern."""
++        values = configutils.Values(self.opt)
++        pattern = urlmatch.UrlPattern('https://example.com')
++        values.add('val1', pattern)
++        self.assertIn(pattern, values._vmap)
++        self.assertEqual(values._vmap[pattern].value, 'val1')
++
++    def test_add_replaces_existing_pattern(self):
++        """Adding a value with an existing pattern should replace it."""
++        values = configutils.Values(self.opt)
++        pattern = urlmatch.UrlPattern('https://example.com')
++        values.add('val1', pattern)
++        values.add('val2', pattern)
++        self.assertEqual(len(values._vmap), 1)
++        self.assertEqual(values._vmap[pattern].value, 'val2')
++
++    def test_iter_yields_from_vmap(self):
++        """__iter__ should yield from _vmap values in insertion order."""
++        values = configutils.Values(self.opt)
++        p1 = urlmatch.UrlPattern('https://a.com')
++        p2 = urlmatch.UrlPattern('https://b.com')
++        values.add('va', p1)
++        values.add('vb', p2)
++        result = list(values)
++        self.assertEqual(len(result), 2)
++        self.assertEqual(result[0].value, 'va')
++        self.assertEqual(result[1].value, 'vb')
++
++    def test_repr_uses_vmap(self):
++        """__repr__ should use _vmap."""
++        values = configutils.Values(self.opt)
++        pattern = urlmatch.UrlPattern('https://example.com')
++        values.add('val1', pattern)
++        r = repr(values)
++        self.assertIn('example.option', r)
++
++    def test_bool(self):
++        """__bool__ should reflect _vmap contents."""
++        values = configutils.Values(self.opt)
++        self.assertFalse(values)
++        pattern = urlmatch.UrlPattern('https://example.com')
++        values.add('val1', pattern)
++        self.assertTrue(values)
++
++    def test_remove(self):
++        """remove should delete from _vmap."""
++        values = configutils.Values(self.opt)
++        pattern = urlmatch.UrlPattern('https://example.com')
++        values.add('val1', pattern)
++        self.assertTrue(values.remove(pattern))
++        self.assertNotIn(pattern, values._vmap)
++        self.assertFalse(values.remove(pattern))
++
++    def test_clear(self):
++        """clear should empty _vmap."""
++        values = configutils.Values(self.opt)
++        pattern = urlmatch.UrlPattern('https://example.com')
++        values.add('val1', pattern)
++        values.clear()
++        self.assertEqual(len(values._vmap), 0)
++
++    def test_init_with_values(self):
++        """Values should accept initial values and store them in _vmap."""
++        p1 = urlmatch.UrlPattern('https://a.com')
++        p2 = urlmatch.UrlPattern('https://b.com')
++        sv1 = configutils.ScopedValue('va', p1)
++        sv2 = configutils.ScopedValue('vb', p2)
++        values = configutils.Values(self.opt, values=[sv1, sv2])
++        self.assertEqual(len(values._vmap), 2)
++        self.assertEqual(values._vmap[p1].value, 'va')
++        self.assertEqual(values._vmap[p2].value, 'vb')
++
++
++if __name__ == '__main__':
++    unittest.main()
