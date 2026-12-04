@@ -144,7 +144,7 @@ uv pip install --python sglang-env/bin/python --index-url https://pypi.org/simpl
 sglang-env/bin/python -c 'from importlib.metadata import version; import torch; print(version("sglang"), torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_capability())'
 ```
 
-原生服务实验选用本机已有的 Qwen3.5-4B BF16 权重。两个 safetensors 分片逐字节计算的 SHA-256 都与上游固定版本 `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` 相符。用 `AutoConfig.from_pretrained(..., local_files_only=True)` 读出了 32 层、隐藏维度 2,560；SGLang 参数解析器接受了纯文本模式、4,096 上下文、Triton 注意力和 PyTorch 采样。进程占用显存和服务吞吐另需在独占 GPU 窗口实测。前面表中的首次延迟和吞吐来自 llama.cpp 服务。[固定权重版本](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) · [SGLang 0.5.20](https://pypi.org/project/sglang/0.5.20/)
+原生服务实验选用本机已有的 Qwen3.5-4B BF16 权重。两个 safetensors 分片逐字节计算的 SHA-256 都与上游固定版本 `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` 相符。用 `AutoConfig.from_pretrained(..., local_files_only=True)` 读出了 32 层、隐藏维度 2,560；SGLang 参数解析器接受了纯文本模式、4,096 上下文、Triton 注意力和 PyTorch 采样。下方的[原生 SGLang 实测](#native-sglang-check)记录了启动后的整卡显存与服务吞吐。前面表中的首次延迟和吞吐来自 llama.cpp 服务。[固定权重版本](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) · [SGLang 0.5.20](https://pypi.org/project/sglang/0.5.20/)
 
 ### 从模型服务到一次真实的目录编辑
 
@@ -228,8 +228,9 @@ SGLang 0.5.20 在这张 3090 上完成了 Qwen3.5-4B 的权重加载，加载阶
 
 ```bash
 uv pip install --python sglang-env/bin/python --index-url https://pypi.org/simple \
-  'sglang==0.5.20' 'fastapi==0.165.1' 'opentelemetry-api==1.45.0'
-python3 sglang_3090.py /path/to/Qwen3.5-4B native-study --python sglang-env/bin/python
+  --no-deps --target ./telemetry-fix 'opentelemetry-api==1.45.0'
+PYTHONPATH="$PWD/telemetry-fix" python3 sglang_3090.py \
+  /path/to/Qwen3.5-4B native-study --python sglang-env/bin/python
 ```
 
 修正遥测依赖后，用 BF16 权重、4096 词元上下文和 Triton 在同一张 3090 重启。服务在 37.04 秒后就绪，整卡已用显存从 512 MiB 增至 17,350 MiB。客户端逐条收集流式正文，核对了乘法 `17 × 23 = 391`、倒写 `stressed` 得到 `desserts`、以及要求紧凑格式的 JSON 数组。三项全部匹配。第一条等了 304 毫秒才看到正文，后两条各约 36 毫秒。
