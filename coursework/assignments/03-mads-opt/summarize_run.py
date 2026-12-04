@@ -6,13 +6,15 @@ import json
 from pathlib import Path
 import re
 
+from analyze_trace import summarize as summarize_trace
+
 
 def rows(path):
     with path.open() as source:
         return list(csv.reader(source, delimiter="\t"))
 
 
-def summarize(root):
+def summarize(root, trace_directory=None):
     verdicts = json.loads((root / "pro_eval/eval_results.json").read_text())
     metadata = json.loads((root / "evaluation_scripts/agent_task_input.json").read_text())
     score = re.search(r"^(\d+)/(\d+) passed$", (root / "run_all_results.md").read_text(), re.MULTILINE)
@@ -47,6 +49,10 @@ def summarize(root):
         start, end = float(start), float(end)
         if end < start or cases[iid]["task_seconds"] is not None:
             raise ValueError(f"Invalid task interval for {iid}")
+        if trace_directory is not None:
+            trace = summarize_trace(trace_directory / slot / "run.jsonl")
+            cases[iid]["agent_trace"] = {field: trace[field] for field in (
+                "requests", "input_tokens", "output_tokens", "first_successful_edit_turn", "stop_reason")}
         cases[iid]["task_seconds"] = round(end - start, 3)
         starts.append(start)
         ends.append(end)
@@ -61,5 +67,6 @@ def summarize(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
+    parser.add_argument("--traces", type=Path, help="optional madsOpt_logs or madsServe_logs directory")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.run_directory), indent=2))
+    print(json.dumps(summarize(args.run_directory, args.traces), indent=2))
