@@ -116,3 +116,18 @@ python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidat
 把十份首次候选按实例编号重新打包，三个原本为空的补丁也保留为空。课程原版 `make_patches.py` 生成 `patches.json`，原版 `evaluate.sh` 在单个宿主评分进程中调用固定版本的 SWE-bench Pro。两条评分路径对十个实例逐一给出了相同的整题判定：Ansible 集合名校验和 Open Library 两题通过，其余八题未通过。此处重跑评分，没有让模型重新生成答案。[候选校验值、解析器输出计数与最终判分](results/public-ten-host-replay.json)
 
 有两个实例虽然被判为未通过，解析器却没有返回任何测试项。Flipt 的日志停在 Go 构建失败，Proton Mail 的日志记录了 ChromeHeadless 启动错误。排查这类结果时，先看评分目录中的 `madsLoop_stderr.log` 和 `madsLoop_stdout.log`，确认测试有没有启动，再解释目标行为。作业后续的 Flipt 3/3 属于另一份修复候选。
+
+### 从课程的十题入口连接自己的模型
+
+课程的 `run_all.sh` 会为每道题启动独立容器，收集补丁并调用宿主评分器。`run_task.sh` 只把 `CS2680_API_KEY` 传入容器。在宿主终端设置的 `COURSE_BASE_URL` 无法随它进入容器。下面的准备脚本把容器能访问的模型地址和模型名写进这一次实验的入口，复制六份原版评测文件，并调用本教程的同一份 `madsLoop.py`。[本地批次准备脚本](prepare_local_batch.py)
+
+```bash
+python3 prepare_local_batch.py a2-ten-local \
+  --base-url http://172.17.0.1:18311/v1 --model course-local
+cd a2-ten-local
+CS2680_API_KEY=local-course bash evaluation_scripts/run_all.sh --workers 1
+```
+
+示例地址是 3090 主机上的 Docker 网桥转发端口。复跑时换成从自己的任务容器能打开的地址，并确认 `/v1/models` 返回你填入的模型名。`local-course` 是课堂本地端点使用的占位字符串。若已有固定版本的 SWE-bench Pro 宿主评分器，可用 `SWEBENCH_PRO_OS` 指向其目录。运行期间读 `run_logs/task_<编号>.log`，结束后对照 `run_all_results.md` 和 `pro_eval/eval_results.json`。
+
+十个实测任务镜像中，七个已有 Python 3.10 以上的解释器，直接查询就能找到 `course-local`。另外三个镜像分别是两道 Ansible 和一道 Teleport；用原版 `run_task.sh` 跑环境探针，三次都成功引导出 Python 3.12.16，导入 OpenAI SDK 并从容器内查到模型。探针只检查运行环境，十个首份候选的宿主复评分另见前文。[十个镜像、三次引导和原脚本校验值](results/local-runner-preflight.json)
