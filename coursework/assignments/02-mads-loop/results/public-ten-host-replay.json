@@ -1,10 +1,8 @@
 {
   "evaluator_revision": "66f92766bba642462d4bbe5479e83f91f9211862",
   "course_scripts_sha256": {
-    "evaluate.sh": "3464c447647ab8df4b9122ccd5d67e1acfc83ec3467551e5d68190a881fe0178",
-    "._evaluate.sh": "c6ee27aeafdba23ce62e02df6fcde3c39be23b131408271702c513fd85c7336b",
     "make_patches.py": "4ce1bc6f061a39e09c21a99874ccce7e5fad307d4a2e59917431978b3a4b41dc",
-    "._make_patches.py": "c6ee27aeafdba23ce62e02df6fcde3c39be23b131408271702c513fd85c7336b"
+    "evaluate.sh": "3464c447647ab8df4b9122ccd5d67e1acfc83ec3467551e5d68190a881fe0178"
   },
   "models_rerun": false,
   "workers": 1,
