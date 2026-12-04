@@ -56,3 +56,9 @@ python3 evaluation_scripts/run_all.py --tasks tb2
 ```
 
 网桥地址应与[作业 4 的本机设置](../04-mads-serve/README.md)一致。这组任务同时涉及并发取消、日志汇总和数值计算。通用智能体可以调用 `run_python` 在任务容器内运行刚生成的程序，用输出检查结果并重新编辑。工具只接收工作目录下的 Python 文件路径，运行时限制 CPU 时间，并在 Linux 进程中禁止新建网络套接字和启动外部可执行文件。[准备工具](prepare_terminal.py) · [执行器](check_program.py)
+
+### 分析一次评分器自身的失败
+
+在日志汇总题上，通用智能体检查了文件名和日志内容，在任务容器里生成分析程序，用 `run_python` 写出 `/app/summary.csv`，又读回了包含表头的 16 行。课程运行器给出零分。打开 `gradings/log-summary-date-ranges/verifier/test-stdout.txt` 后，可以看到安装 uv 时 HTTP/2 下载中断，接着出现 `uvx: command not found`。这一次评分没有执行题目的两个 pytest 用例。
+
+为了查清 CSV 是否正确，从智能体自己的读取事件恢复这 16 行，在同一个官方镜像的新容器里挂入该文件，离线安装题目指定版本的 pytest，执行原始 `test_outputs.py`，两项都通过。保留两种结果，便于后来者区分下载依赖的问题和程序计算的问题。[官方结果、离线测试与文件校验值](results/log-summary-replay.json)

@@ -1,6 +1,7 @@
 """A bounded coding-agent loop. Run inside an isolated exercise checkout."""
 
 import argparse
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 import os
@@ -232,13 +233,14 @@ def run(root, prompt, log, limit):
                 },
             )
             msg = response["choices"][0]["message"]
-            messages.append(msg)
+            history_message = deepcopy(msg)
+            messages.append(history_message)
             calls = msg.get("tool_calls") or []
             if not calls:
                 reason = "no_tool_calls"
                 return
             done = False
-            for call in calls:
+            for index, call in enumerate(calls):
                 fn = call["function"]
                 name = fn["name"]
                 raw = fn["arguments"]
@@ -246,6 +248,9 @@ def run(root, prompt, log, limit):
                     args = json.loads(raw)
                 except ValueError:
                     args = None
+                if not isinstance(args, dict):
+                    # Keep the original arguments in the trace while sending parseable history on the next request.
+                    history_message["tool_calls"][index]["function"]["arguments"] = "{}"
                 record(
                     "tool_call",
                     iteration=iteration,

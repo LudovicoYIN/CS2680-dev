@@ -160,16 +160,18 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
         calls = message.tool_calls or []
         if not calls:
             return turn, "no_tool_calls"
-        messages.append({"role": "assistant", "content": message.content,
-                         "tool_calls": [c.model_dump(exclude_none=True) for c in calls]})
+        history_calls = [call.model_dump(exclude_none=True) for call in calls]
+        messages.append({"role": "assistant", "content": message.content, "tool_calls": history_calls})
         done = False
-        for call in calls:
+        for index, call in enumerate(calls):
             name = call.function.name
             raw = call.function.arguments
             try:
                 args = json.loads(raw)
             except ValueError:
                 args = raw
+            if not isinstance(args, dict):
+                history_calls[index]["function"]["arguments"] = "{}"
             logger.tool_call(turn, name, args)
             try:
                 result = action(sandbox, name, args, allow_python=allow_python)[:4500]
