@@ -1,0 +1,22 @@
+{
+  "cli": "Claude Code 2.1.336",
+  "scenario": "Incorrect temporary classroom key presented to local authenticated llama.cpp endpoint",
+  "previous_status": "Claude Code exited with an error",
+  "observed": {
+    "status": "失败 · 0.1 秒 · 1 轮 · 接口报告费用 0 USD",
+    "article": "Failed to authenticate. API Error: 401 Invalid API Key",
+    "events": [
+      [
+        "result",
+        "success",
+        true
+      ],
+      [
+        "lens_error",
+        null,
+        null
+      ]
+    ],
+    "can_start_again": true
+  }
+}

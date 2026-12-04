@@ -1,0 +1,3 @@
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "Failed to authenticate. API Error: 401 Invalid API Key"}]}}
+{"type": "result", "subtype": "success", "is_error": true, "result": "Failed to authenticate. API Error: 401 Invalid API Key", "duration_ms": 55, "num_turns": 1, "total_cost_usd": 0}
+{"type": "lens_error", "message": "Claude Code exited with an error"}

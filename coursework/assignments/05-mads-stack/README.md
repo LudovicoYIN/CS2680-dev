@@ -171,6 +171,22 @@ python3 prepare_terminal.py terminal-bench-2 tb-math-data \
   pytorch-model-cli rstan-to-pystan
 ```
 
+### 十二道数学与数据题的实跑结果
+
+同一套通用智能体在 RTX 3090 上跑了 47 分 47 秒。原版调度器收齐 12 条评分记录，整题通过 **0/12**。读这组结果时，先看检查有没有启动，再看产物通过了哪些检查。表里的分数是单题的 pytest 用例数。[完整评分、各题轮数与词元记录](results/math-data-agent-official.json)
+
+| 题目 | 原始评分记录 |
+| --- | --- |
+| adaptive-rejection-sampler | 下载评分所需的 Python 3.13.9 时 TLS 连接中断，未运行 pytest |
+| bn-fit-modify、sparql-university | 两题的评分脚本均找不到 `uvx`，未运行 pytest |
+| chess-best-move | 0/1，未交出着法文件；可对照[一步将死实验](chess-lab/README.md) |
+| financial-document-processor、pytorch-model-cli、regex-log | 分别为 0/7、0/6、0/1 |
+| prove-plus-comm | 2/4；可用 [Coq 实验](proof-lab/README.md)定位证明与编译产物 |
+| query-optimize | 5/6，性能检查失败；[SQL 实验](sql-lab/README.md)给出各版本的计时 |
+| raman-fitting | 1/3；[拉曼光谱实验](raman-lab/README.md)对照模型输出、原始曲线和拟合参数 |
+| reshard-c4-data | 评分报 1 个错误，数据集缓存中的配置与所请求的配置不符 |
+| rstan-to-pystan | 1/6 |
+
 有的任务镜像只安装领域工具。排版题中 `pdflatex` 可用，`PATH` 中却没有 `python3`。通用智能体的 `run_python` 优先选镜像自带的解释器，以便使用题目提供的依赖；找不到时再选调度器为当前 C 库挂载的可移植 CPython。同一段课堂程序在排版题通过 `/opt/agentpy/bin/python3` 算出 55，在合并题通过 `/usr/local/bin/python3` 算出 55，两次都经过同一个受限运行器。
 
 跑完一批后，可用下面的命令从调度器原始输出生成摘要。它会对照整题判分、评分行和奖励文件，按任务记录 pytest 用例计数、CTRF 工具报告和有用量记录的模型回复数。以特征值题为例，pytest 的参数化用例为 24 过、3 败，而 CTRF 按三个函数汇总为 2 过、1 败。两者计数的单位不同，整题均判为失败。[三题实测摘要](results/general-recovery-metrics.json)

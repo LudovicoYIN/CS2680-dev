@@ -85,3 +85,9 @@ python3 lens.py demo
 想自己操作，可以把[会话记录节选](results/latency-excerpt.jsonl)下载后拖到页面的文件选择框。节选保留了八组真实调用的参数、结果和错误标记，工作目录和事件 ID 已匿名化。由于只包含节选，页面会显示「事件流无结束记录」。工具结果按原文展示，助手回答支持 Markdown 标题、列表、加粗和代码块。页面随附 markdown-it，可离线回放。
 
 另一次浏览器实测向 3090 发出读取请求并要求用粗体回答。页面中实际生成的 `strong` 元素内容为 `ORCHID-47`，工具目录里有一次 Read。[真实浏览器检查结果](results/markdown-live.json)
+
+## 实验三 · 读懂一次鉴权失败
+
+在 3090 上启动独立的本地模型服务，并让 Claude Code 使用与服务端不同的临时课堂密钥。点击「发送」后，页面记录了模型服务返回的 `401 Invalid API Key`。这次 CLI 的结束事件同时带有 `subtype: success` 和 `is_error: true`。判断这轮任务是否成功，应读取后者。随后到达的进程退出通知只说明 CLI 退出异常，页面需要保留已经收到的错误详情、耗时和轮数。[实跑截图](results/cli-failure.png) · [修复前后状态](results/cli-failure.json)
+
+下载[真实事件节选](results/cli-failure.jsonl)，用「回放本地 JSONL 事件文件」打开。先看回复中的 401，再看结束状态的「失败」和「1 轮」，最后核对「发送」按钮可以再次使用。节选保留了助手回复、结构化结果和进程退出通知。

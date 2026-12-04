@@ -125,11 +125,12 @@ function render(event) {
   }
   if (event.type === 'result') {
     const seconds = Number.isFinite(event.duration_ms) ? (event.duration_ms / 1000).toFixed(1) : '未知';
-    const state = event.is_error ? '失败' : '完成';
+    current.resultIsError = event.is_error === true;
+    const state = current.resultIsError ? '失败' : '完成';
     finish(state + ' · ' + seconds + ' 秒 · ' + (event.num_turns ?? '未知') + ' 轮 · 接口报告费用 ' + (event.total_cost_usd ?? '未知') + ' USD');
     if (event.is_error) add('pre', event.result || JSON.stringify(event.errors), current.body);
   }
-  if (event.type === 'lens_error') throw Error(event.message);
+  if (event.type === 'lens_error' && !current.resultIsError) throw Error(event.message);
 }
 
 function reset() {

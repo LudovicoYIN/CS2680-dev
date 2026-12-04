@@ -1,0 +1,393 @@
+{
+  "solved": 0,
+  "total": 12,
+  "tasks_with_grading_row": 12,
+  "wall_seconds": 2867.0,
+  "cases": [
+    {
+      "task": "adaptive-rejection-sampler",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 180,
+        "grading_seconds": 128,
+        "pytest_counts": null,
+        "ctrf_summary": null,
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 154984,
+          "output_tokens": 6994,
+          "tool_results": {
+            "create": 17,
+            "files": 1,
+            "replace": 2,
+            "run_python": 13
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "bn-fit-modify",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 331,
+        "grading_seconds": 102,
+        "pytest_counts": null,
+        "ctrf_summary": null,
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 237364,
+          "output_tokens": 7585,
+          "tool_results": {
+            "create": 14,
+            "files": 2,
+            "read": 1,
+            "replace": 2,
+            "run_python": 14
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "chess-best-move",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 52,
+        "grading_seconds": 25,
+        "pytest_counts": {
+          "failed": 1
+        },
+        "ctrf_summary": {
+          "tests": 1,
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 18,
+          "input_tokens": 118444,
+          "output_tokens": 1572,
+          "tool_results": {
+            "create": 8,
+            "file_info": 1,
+            "files": 1,
+            "run_python": 9
+          },
+          "end_reason": "model_api_error_BadRequestError"
+        }
+      }
+    },
+    {
+      "task": "financial-document-processor",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 126,
+        "grading_seconds": 192,
+        "pytest_counts": {
+          "failed": 7
+        },
+        "ctrf_summary": {
+          "tests": 7,
+          "passed": 0,
+          "failed": 7,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 238002,
+          "output_tokens": 3731,
+          "tool_results": {
+            "create": 15,
+            "file_info": 1,
+            "files": 2,
+            "run_python": 17
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "prove-plus-comm",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 12,
+        "grading_seconds": 34,
+        "pytest_counts": {
+          "failed": 2,
+          "passed": 2
+        },
+        "ctrf_summary": {
+          "tests": 4,
+          "passed": 2,
+          "failed": 2,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 7,
+          "input_tokens": 11271,
+          "output_tokens": 412,
+          "tool_results": {
+            "create": 1,
+            "done": 1,
+            "read": 1,
+            "replace": 1,
+            "run_python": 3
+          },
+          "end_reason": "done"
+        }
+      }
+    },
+    {
+      "task": "pytorch-model-cli",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 169,
+        "grading_seconds": 166,
+        "pytest_counts": {
+          "failed": 6
+        },
+        "ctrf_summary": {
+          "tests": 6,
+          "passed": 0,
+          "failed": 6,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 204675,
+          "output_tokens": 4441,
+          "tool_results": {
+            "create": 2,
+            "files": 1,
+            "read": 26,
+            "replace": 3,
+            "run_python": 27
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "query-optimize",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 251,
+        "grading_seconds": 287,
+        "pytest_counts": {
+          "failed": 1,
+          "passed": 5
+        },
+        "ctrf_summary": {
+          "tests": 6,
+          "passed": 5,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 159102,
+          "output_tokens": 5084,
+          "tool_results": {
+            "create": 11,
+            "files": 1,
+            "read": 2,
+            "replace": 7,
+            "run_python": 12
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "raman-fitting",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 330,
+        "grading_seconds": 16,
+        "pytest_counts": {
+          "failed": 2,
+          "passed": 1
+        },
+        "ctrf_summary": {
+          "tests": 3,
+          "passed": 1,
+          "failed": 2,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 231306,
+          "output_tokens": 12668,
+          "tool_results": {
+            "create": 11,
+            "files": 1,
+            "read": 4,
+            "replace": 3,
+            "run_python": 13
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "regex-log",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 630,
+        "grading_seconds": 120,
+        "pytest_counts": {
+          "failed": 1
+        },
+        "ctrf_summary": {
+          "tests": 1,
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 68452,
+          "output_tokens": 26172,
+          "tool_results": {
+            "create": 11,
+            "file_info": 3,
+            "files": 13,
+            "read": 6,
+            "replace": 5,
+            "run_python": 1
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "reshard-c4-data",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 275,
+        "grading_seconds": 438,
+        "pytest_counts": {
+          "error": 1
+        },
+        "ctrf_summary": {
+          "tests": 1,
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 198693,
+          "output_tokens": 9601,
+          "tool_results": {
+            "create": 2,
+            "diff": 1,
+            "files": 16,
+            "read": 12,
+            "replace": 5,
+            "run_python": 4
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "rstan-to-pystan",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 188,
+        "grading_seconds": 28,
+        "pytest_counts": {
+          "failed": 5,
+          "passed": 1
+        },
+        "ctrf_summary": {
+          "tests": 6,
+          "passed": 1,
+          "failed": 5,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        },
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 257319,
+          "output_tokens": 6700,
+          "tool_results": {
+            "create": 7,
+            "file_info": 1,
+            "files": 2,
+            "read": 12,
+            "replace": 1,
+            "run_python": 13
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    },
+    {
+      "task": "sparql-university",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 274,
+        "grading_seconds": 108,
+        "pytest_counts": null,
+        "ctrf_summary": null,
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 32,
+          "input_tokens": 208100,
+          "output_tokens": 10410,
+          "tool_results": {
+            "create": 10,
+            "files": 1,
+            "read": 9,
+            "replace": 1,
+            "run_python": 10
+          },
+          "end_reason": "iteration_limit"
+        }
+      }
+    }
+  ]
+}
