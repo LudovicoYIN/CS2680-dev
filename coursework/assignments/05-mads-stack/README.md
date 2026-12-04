@@ -157,3 +157,5 @@ python3 prepare_terminal.py terminal-bench-2 tb-math-data \
   adaptive-rejection-sampler bn-fit-modify financial-document-processor reshard-c4-data \
   pytorch-model-cli rstan-to-pystan
 ```
+
+有的任务镜像只安装领域工具。排版题中 `pdflatex` 可用，`PATH` 中却没有 `python3`。通用智能体的 `run_python` 优先选镜像自带的解释器，以便使用题目提供的依赖；找不到时再选调度器为当前 C 库挂载的可移植 CPython。同一段课堂程序在排版题通过 `/opt/agentpy/bin/python3` 算出 55，在合并题通过 `/usr/local/bin/python3` 算出 55，两次都经过同一个受限运行器。

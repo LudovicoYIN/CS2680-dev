@@ -77,7 +77,11 @@ def action(sandbox, name, args, allow_python=False):
         if not file.endswith(".py"):
             raise ValueError("Choose a Python file.")
         wrapper = Path(__file__).with_name("check_program.py").read_text()
-        command = shlex.join(["python3", "-I", "-B", "-c", wrapper, file])
+        # Some task images ship only their domain toolchain; the dispatcher also mounts CPython.
+        interpreter = ('if command -v python3 >/dev/null 2>&1; then py=python3; '
+                       'elif test -e /lib/ld-musl-x86_64.so.1; then py=/opt/agentpy_musl/bin/python3; '
+                       'else py=/opt/agentpy/bin/python3; fi')
+        command = interpreter + '; exec "$py" ' + shlex.join(["-I", "-B", "-c", wrapper, file])
         report = sandbox.exec(command, timeout_s=20)
         text = report["output"][-3000:]
         if report["exit_code"] or report["timed_out"]:
