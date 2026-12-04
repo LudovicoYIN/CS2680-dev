@@ -10,6 +10,8 @@
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment4.html) · [英文原版](../../../doc/origin-doc/slides/assignment4.pdf)
 - [第 21 讲：推理引擎展示](../../lectures/21-serving-engine-showcase/README.md)
 
+[三分钟中文教学录像](results/serve-walkthrough.mp4)（8 个章节，合成旁白，附中文字幕）。第 4 章展示长前缀复用实验，第 6 章用真实请求长度解释共享服务上的首词延迟，第 7 章回到同一任务的原始评分。
+
 ## 单卡实验 · 第一个词为什么会等这么久
 
 模型开始回答前要先处理输入。对于反复携带相同前缀的请求，可以用这段输入的 KV 缓存减少重复计算。这个实验固定模型、提示词、硬件和采样配置，只改变是否允许复用前缀。
