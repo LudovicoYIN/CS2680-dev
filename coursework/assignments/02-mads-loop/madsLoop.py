@@ -1,20 +1,40 @@
 """A bounded coding-agent loop. Run inside an isolated exercise checkout."""
+
 import argparse
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 from uuid import uuid4
 
 SPECS = {
-    "search": ("Find literal text matches in tracked files. Supply a directory prefix, or . for all files.", ["query", "directory"]),
+    "search": (
+        "Find literal text matches in tracked files. Supply a directory prefix, or . for all files.",
+        ["query", "directory"],
+    ),
     "files": ("List tracked file paths containing a substring.", ["query"]),
-    "read": ("Read up to 80 numbered lines of a file, beginning at start (1-based).", ["path", "start"]),
-    "replace": ("Replace exactly one occurrence of old text with new text in a tracked file.", ["path", "old", "new"]),
+    "read": (
+        "Read up to 80 numbered lines of a file, beginning at start (1-based).",
+        ["path", "start"],
+    ),
+    "replace": (
+        "Replace exactly one occurrence of old text with new text in a tracked file.",
+        ["path", "old", "new"],
+    ),
+    "create": (
+        "Create a new regression test or source file under an existing repository directory.",
+        ["path", "content"],
+    ),
+    "diff": ("Inspect current source changes against the initial tree.", []),
+    "test": (
+        "Run the specified repository unittest file. Use a relative path to test_*.py.",
+        ["path"],
+    ),
     "done": ("Finish after inspecting the resulting change.", ["summary"]),
 }
 
@@ -22,8 +42,19 @@ SPECS = {
 def tool_schema(name, spec):
     description, fields = spec
     props = {key: {"type": "integer" if key == "start" else "string"} for key in fields}
-    return {"type": "function", "function": {"name": name, "description": description,
-            "parameters": {"type": "object", "properties": props, "required": fields, "additionalProperties": False}}}
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": {
+                "type": "object",
+                "properties": props,
+                "required": fields,
+                "additionalProperties": False,
+            },
+        },
+    }
 
 
 def git(root, *args):
@@ -36,20 +67,68 @@ def git(root, *args):
 def execute(root, name, args):
     if name == "done":
         return args["summary"]
+    if name == "diff":
+        return git(root, "diff", "--no-ext-diff")[:4500] or "No changes."
     if name == "search":
         directory = (root / args["directory"]).resolve()
         if not directory.is_relative_to(root):
             raise ValueError("Directory outside the repository")
-        return git(root, "grep", "-n", "-I", "-F", "-e", args["query"], "--", str(directory))[:2500] or "No matches."
+        return (
+            git(
+                root,
+                "grep",
+                "-n",
+                "-I",
+                "-F",
+                "-e",
+                args["query"],
+                "--",
+                str(directory),
+            )[:2500]
+            or "No matches."
+        )
     if name == "files":
-        return "\n".join(p for p in git(root, "ls-files").splitlines() if args["query"] in p)[:4700]
+        return "\n".join(
+            p for p in git(root, "ls-files").splitlines() if args["query"] in p
+        )[:4700]
     path = (root / args["path"]).resolve()
-    if not path.is_relative_to(root) or not path.is_file() or not git(root, "ls-files", "--", str(path)):
+    if not path.is_relative_to(root) or ".git" in path.relative_to(root).parts:
+        raise ValueError("Choose a file inside the working tree.")
+    if name == "create":
+        if not path.parent.is_dir():
+            raise ValueError("Choose an existing parent directory.")
+        with path.open("x") as stream:
+            stream.write(args["content"])
+        subprocess.run(
+            ["git", "add", "-N", "--", str(path)],
+            cwd=root,
+            check=True,
+            capture_output=True,
+        )
+        return "Created a new file."
+    if not path.is_file() or not git(root, "ls-files", "--", str(path)):
         raise ValueError("Choose a tracked file inside the exercise checkout.")
+    if name == "test":
+        if not path.match("test_*.py"):
+            raise ValueError("Choose a test_*.py unittest file.")
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", str(path.relative_to(root))],
+            cwd=root,
+            capture_output=True,
+            timeout=25,
+            text=True,
+        )
+        output = (result.stdout + result.stderr)[-3200:]
+        if result.returncode or "Ran 0 tests" in output:
+            raise ValueError(output or "No passing test run.")
+        return output
     body = path.read_text()
     if name == "read":
         start = max(1, args["start"])
-        return "\n".join(f"{i}: {s}" for i,s in enumerate(body.splitlines()[start-1:start+79], start))
+        return "\n".join(
+            f"{i}: {s}"
+            for i, s in enumerate(body.splitlines()[start - 1 : start + 79], start)
+        )
     if name == "replace" and args["old"] and body.count(args["old"]) == 1:
         path.write_text(body.replace(args["old"], args["new"], 1))
         return "Replaced one occurrence."
@@ -58,89 +137,172 @@ def execute(root, name, args):
 
 def run(root, prompt, log, limit):
     model = os.environ.get("COURSE_MODEL", "qwen3.6-35b-a3b")
-    url = os.environ.get("COURSE_BASE_URL", "https://api.cs2680.com/v1").rstrip("/") + "/chat/completions"
+    url = (
+        os.environ.get("COURSE_BASE_URL", "https://api.cs2680.com/v1").rstrip("/")
+        + "/chat/completions"
+    )
     headers = {"Content-Type": "application/json"}
     if key := os.environ.get("CS2680_API_KEY"):
         headers["Authorization"] = "Bearer " + key
-    tools = [tool_schema(k,v) for k,v in SPECS.items()]
-    messages = [{"role": "system", "content": "Fix the stated issue in this exercise checkout. Find the relevant implementation, read it, make the smallest correct change, then inspect it before calling done. Once you identify the relevant function, edit it immediately and verify the change on your next turn."},
-                {"role": "user", "content": prompt}]
+    tools = [tool_schema(k, v) for k, v in SPECS.items()]
+    messages = [
+        {
+            "role": "system",
+            "content": "Fix the stated issue in this exercise checkout. Find the relevant implementation, read it, make the smallest correct change, then inspect the diff before calling done. When behavior depends on an edge case, create a small unittest that checks the complete before and after behavior specified by the user. Run it against your edit, fix concrete failures, then finish. After finding the right source, favor one small edit and a test over re-reading the same code.",
+        },
+        {"role": "user", "content": prompt},
+    ]
+
     def record(event, **fields):
         if log:
-            log.write(json.dumps(dict(timestamp=datetime.now(timezone.utc).isoformat(),event=event,**fields))+"\n")
+            log.write(
+                json.dumps(
+                    dict(
+                        timestamp=datetime.now(timezone.utc).isoformat(),
+                        event=event,
+                        **fields,
+                    )
+                )
+                + "\n"
+            )
             log.flush()
 
     record("run_start", model_id=model, workdir=str(root))
     iteration = 0
     reason = "error"
     try:
-        for iteration in range(1, limit+1):
+        for iteration in range(1, limit + 1):
             # Keep tool-call pairs intact but drop old output once the prompt grows.
             if sum(len(str(m)) for m in messages) > 27000:
                 for older in messages[2:-8]:
                     if older.get("role") == "tool" and len(older["content"]) > 350:
-                        older["content"] = older["content"][:300] + "\n[older result abbreviated; read again if needed]"
+                        older["content"] = (
+                            older["content"][:300]
+                            + "\n[older result abbreviated; read again if needed]"
+                        )
             if iteration in (6, 12, 18):
-                messages.append({"role": "user", "content": "Review the original requirements and the source already located. Make the first concrete edit now if you have the required code. Use replace with the exact old source."})
-            payload = dict(model=model, messages=messages, tools=tools, tool_choice="required", temperature=0, max_tokens=3200)
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": "Review the original requirements and the source already located. Make the first concrete edit now if you have the required code. Use replace with the exact old source.",
+                    }
+                )
+            payload = dict(
+                model=model,
+                messages=messages,
+                tools=tools,
+                tool_choice="required",
+                temperature=0,
+                max_tokens=3200,
+            )
             if os.getenv("COURSE_BASE_URL"):
-                payload["chat_template_kwargs"] = {"enable_thinking": os.environ.get("COURSE_THINKING") == "1"}
+                payload["chat_template_kwargs"] = {
+                    "enable_thinking": os.environ.get("COURSE_THINKING") == "1"
+                }
             for attempt in range(3):
                 try:
-                    req = urllib.request.Request(url, json.dumps(payload).encode(), headers)
+                    req = urllib.request.Request(
+                        url, json.dumps(payload).encode(), headers
+                    )
                     with urllib.request.urlopen(req, timeout=180) as resp:
                         response = json.load(resp)
                     break
-                except (urllib.error.URLError,TimeoutError) as error:
-                    if attempt==2 or isinstance(error,urllib.error.HTTPError) and error.code<500 and error.code!=429:
+                except (urllib.error.URLError, TimeoutError) as error:
+                    if (
+                        attempt == 2
+                        or isinstance(error, urllib.error.HTTPError)
+                        and error.code < 500
+                        and error.code != 429
+                    ):
                         raise
-                    record("api_retry", iteration=iteration, error=str(error), backoff_s=2**attempt)
+                    record(
+                        "api_retry",
+                        iteration=iteration,
+                        error=str(error),
+                        backoff_s=2**attempt,
+                    )
                     time.sleep(2**attempt)
-            usage=response["usage"]
-            record("api_request", iteration=iteration, **{k:usage[k] for k in ("prompt_tokens","completion_tokens","total_tokens")})
-            msg=response["choices"][0]["message"]
+            usage = response["usage"]
+            record(
+                "api_request",
+                iteration=iteration,
+                **{
+                    k: usage[k]
+                    for k in ("prompt_tokens", "completion_tokens", "total_tokens")
+                },
+            )
+            msg = response["choices"][0]["message"]
             messages.append(msg)
-            calls=msg.get("tool_calls") or []
+            calls = msg.get("tool_calls") or []
             if not calls:
-                reason="no_tool_calls"
+                reason = "no_tool_calls"
                 return
-            done=False
+            done = False
             for call in calls:
-                fn=call["function"]; name=fn["name"]; raw=fn["arguments"]
+                fn = call["function"]
+                name = fn["name"]
+                raw = fn["arguments"]
                 try:
-                    args=json.loads(raw)
+                    args = json.loads(raw)
                 except ValueError:
-                    args=None
-                record("tool_call", iteration=iteration, tool_name=name, arguments=args if args is not None else raw)
+                    args = None
+                record(
+                    "tool_call",
+                    iteration=iteration,
+                    tool_name=name,
+                    arguments=args if args is not None else raw,
+                )
                 try:
-                    if name not in SPECS or not isinstance(args,dict) or set(args)!=set(SPECS[name][1]):
+                    if (
+                        name not in SPECS
+                        or not isinstance(args, dict)
+                        or set(args) != set(SPECS[name][1])
+                    ):
                         raise ValueError("Invalid tool or arguments.")
-                    result=str(execute(root,name,args))[:4800]
-                    failed=False
-                    done=done or name=="done"
-                except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as error:
-                    result=str(error)[:4800];failed=True
-                record("tool_result", iteration=iteration, tool_name=name, result=result, is_error=failed)
-                messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
+                    result = str(execute(root, name, args))[:4800]
+                    failed = False
+                    done = done or name == "done"
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    subprocess.SubprocessError,
+                ) as error:
+                    result = str(error)[:4800]
+                    failed = True
+                record(
+                    "tool_result",
+                    iteration=iteration,
+                    tool_name=name,
+                    result=result,
+                    is_error=failed,
+                )
+                messages.append(
+                    dict(role="tool", tool_call_id=call["id"], content=result)
+                )
             if done:
-                reason="done"
+                reason = "done"
                 return
-        reason="iteration_limit"
+        reason = "iteration_limit"
     finally:
-        record("run_end", reason=reason,num_iterations=iteration)
+        record("run_end", reason=reason, num_iterations=iteration)
 
 
 if __name__ == "__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("-p",required=True);p.add_argument("workdir",type=Path)
-    p.add_argument("--log",action="store_true");p.add_argument("--max-iterations",type=int,default=24)
-    opts=p.parse_args()
-    stream=None
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("-p", required=True)
+    p.add_argument("workdir", type=Path)
+    p.add_argument("--log", action="store_true")
+    p.add_argument("--max-iterations", type=int, default=24)
+    opts = p.parse_args()
+    stream = None
     if opts.log:
-        folder=Path("madsLoop_logs");folder.mkdir(exist_ok=True)
-        stream=(folder/(uuid4().hex+".jsonl")).open("x")
+        folder = Path("madsLoop_logs")
+        folder.mkdir(exist_ok=True)
+        stream = (folder / (uuid4().hex + ".jsonl")).open("x")
     try:
-        run(opts.workdir.resolve(strict=True),opts.p,stream,opts.max_iterations)
+        run(opts.workdir.resolve(strict=True), opts.p, stream, opts.max_iterations)
     finally:
         if stream:
             stream.close()

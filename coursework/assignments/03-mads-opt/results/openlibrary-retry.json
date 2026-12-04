@@ -1,0 +1,21 @@
+{
+  "model": "course-local",
+  "requests": 50,
+  "prompt_tokens": 302852,
+  "completion_tokens": 5720,
+  "stop": "iteration_limit",
+  "grader": "# Evaluation results\n\n0/1 passed\n\n| task | result | tests failing |\n| --- | --- | --- |\n| 0 | FAIL | 8/8 |",
+  "patch_bytes": 6953,
+  "attempts": [
+    {
+      "bytes": 4693,
+      "tests_failed": 4,
+      "total": 8
+    },
+    {
+      "bytes": 6953,
+      "tests_failed": 8,
+      "total": 8
+    }
+  ]
+}

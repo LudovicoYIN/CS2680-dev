@@ -44,3 +44,10 @@ git -C trial-01/checkout diff --stat
 ### 再换四道它没有见过的题
 
 一个补丁通过 Ansible 用例后，还可以改变代码库，再测一次定位和修复能力。我们从 more-itertools 独立构造了四道题，冻结每题修复前的版本，并将上游修复作为校验题目本身的对照。这四个真实修复合计使 6 项原先失败的行为检查转绿，另外 7 项在修复前后都通过。[自建题实验](mytest/README.md)
+
+若已经克隆 `scaleapi/SWE-bench_Pro-os`、拉取题目元数据指定的 Docker 镜像，下面的命令可对自己的补丁做相同的前后评分。评分器在新的输出目录写入两次运行的 stdout、stderr、每个测试的状态和 `summary.json`。本次复现实验使用 SWE-bench Pro 提交 `66f92766bba642462d4bbe5479e83f91f9211862`。[评分工具](grade_case.py)
+
+```bash
+python3 grade_case.py assignment2/evaluation_scripts /path/to/SWE-bench_Pro-os \
+  0 trial-01/agent.patch trial-01-official
+```

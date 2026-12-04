@@ -1,5 +1,6 @@
 """Copy this module and repository_solver.py into the A3 starter src directory."""
 import os
+from pathlib import Path
 import time
 
 from openai import OpenAI
@@ -30,6 +31,7 @@ class Agent:
         deadline = time.monotonic() + budget if budget is not None else None
         turns, reason = solve_repository(self.client, self.model, sandbox, instruction, logger, deadline)
         if self.dispatcher.extract_patch(key):
+            previous_patch = Path(self.dispatcher.patch_path(key)).read_text()
             verdict = self.dispatcher.evaluate(key)
             if verdict["tests_failed"] and (deadline is None or time.monotonic() < deadline - 10):
                 self.dispatcher.continue_task(key)
@@ -38,5 +40,13 @@ class Agent:
                 turns, reason = solve_repository(self.client, self.model, sandbox, followup, logger, deadline,
                                                  limit=18, start_turn=turns)
                 if self.dispatcher.extract_patch(key):
+                    retry = self.dispatcher.evaluate(key)
+                    worse = retry["tests_failed"] > verdict["tests_failed"]
+                else:
+                    worse = True
+                if worse:
+                    # The dispatcher records the latest evaluation. Restore and re-grade the better patch.
+                    self.dispatcher.continue_task(key)
+                    self.dispatcher.submit_patch(key, previous_patch)
                     self.dispatcher.evaluate(key)
         self.dispatcher.done(key, reason, turns)

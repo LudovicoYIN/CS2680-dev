@@ -1,72 +1,202 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mads-Lens · 会话观察台</title>
 <style>
-*{box-sizing:border-box}body{max-width:860px;margin:auto;padding:32px 18px;font:16px/1.6 system-ui;color:#272426;background:#faf8f6}h1{font-size:2rem}label{display:block;margin-top:12px}input,textarea{width:100%;padding:10px;font:inherit;border:1px solid #ad9998;border-radius:5px}button{padding:8px 15px;margin:10px 8px 0 0;font:inherit}button[type=submit]{background:#882738;color:white;border:0;border-radius:5px}article,details{background:white;border-left:3px solid #b69c9b;padding:8px 14px;margin:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}summary{cursor:pointer}output{display:block;font-weight:650}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem}
-nav{overflow-wrap:anywhere}nav ul{padding-left:1.2rem}nav:has(#outline:empty){display:none}nav a{color:#782337}
-@media(max-width:700px){.workspace{grid-template-columns:1fr}}
+  * { box-sizing: border-box }
+  body { max-width: 960px; margin: auto; padding: 28px 20px 60px; font: 16px/1.6 system-ui; color: #272426; background: #faf8f6 }
+  h1 { margin: 0 0 16px; font-size: 2rem }
+  label, output { display: block }
+  label { margin-top: 10px }
+  input, textarea { width: 100%; padding: 9px; font: inherit; border: 1px solid #a89797; border-radius: 5px }
+  button { padding: 7px 14px; margin: 8px 5px 8px 0; font: inherit; cursor: pointer }
+  button[type=submit] { background: #882738; color: white; border: 1px solid #882738; border-radius: 5px }
+  output { font-weight: 650 }
+  output:empty, #session:empty, nav:has(#outline:empty) { display: none }
+  #session { display: block; overflow-wrap: anywhere; color: #594f50 }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 1rem }
+  .turn { padding: 12px 0; border-top: 1px solid #cdbfc0; margin-top: 12px }
+  .events > article, .call { background: white; border-left: 3px solid #b69c9b; padding: 8px 14px; margin: 8px 0 }
+  pre, article { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 }
+  summary { cursor: pointer }
+  .failed { border-color: #9e302c }
+  nav { overflow-wrap: anywhere; margin-top: 12px }
+  nav ul { padding-left: 1.2rem; margin-top: 4px }
+  nav a { color: #782337 }
+  @media (max-width: 700px) { .workspace { grid-template-columns: 1fr } }
 </style>
-<h1>Mads-Lens 会话观察台</h1><form><label>练习目录下的工作目录<input id="dir" value="."></label>
-<label>任务<textarea id="prompt" rows="3" required></textarea></label>
-<button type="submit">发送</button><button type="button" id="reset">新会话</button></form>
-<output aria-live="polite">等待任务</output><section class="workspace"><main></main><nav aria-label="工具调用目录"><strong>工具调用</strong><ul id="outline"></ul></nav></section>
-<label>回放已有的 JSONL 事件文件<input id="replay" type="file" accept=".jsonl,.ndjson"></label>
+</head>
+<body>
+<h1>Mads-Lens 会话观察台</h1>
+<form>
+  <label>练习目录下的工作目录<input id="dir" value="."></label>
+  <label>任务<textarea id="prompt" rows="3" required></textarea></label>
+  <button type="submit">发送</button><button type="button" id="reset">新会话</button>
+</form>
+<output aria-live="polite">等待任务</output><small id="session"></small>
+<section class="workspace">
+  <main></main>
+  <nav aria-label="工具调用目录"><strong>工具调用</strong><ul id="outline"></ul></nav>
+</section>
+<label>回放本地 JSONL 事件文件<input id="replay" type="file" accept=".jsonl,.ndjson"></label>
+<button type="button" id="save" disabled>保存最近一轮事件</button>
 <script>
-const form=document.querySelector('form'), log=document.querySelector('main'), statusLine=document.querySelector('output');
-const tools=new Map(), outline=document.querySelector('#outline'); let session='', lastDir='';
-function node(tag,text,parent){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
-function render(e){
-  if(e.session_id) session=e.session_id;
-  const parent=tools.get(e.parent_tool_use_id)?.panel || log;
-  for(const part of e.message?.content || []){
-    if(part.type==='text')node('article',part.text,parent);
-    if(part.type==='tool_use'){
-      const panel=node('details','',parent), title=node('summary',part.name+' · 运行中',panel);
-      node('pre',JSON.stringify(part.input,null,2),panel);
-      panel.id='tool-'+tools.size;
-      const ancestor=tools.get(e.parent_tool_use_id);
-      const item=node('li','',ancestor?.children || outline);
-      const link=node('a',part.name,item);link.href='#'+panel.id;
-      link.onclick=()=>{for(let p=panel;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true};
-      const children=node('ul','',item);
-      tools.set(part.id,{panel,title,name:part.name,children});
-    }
-    if(part.type==='tool_result'){
-      const item=tools.get(part.tool_use_id);
-      if(item){item.title.textContent=item.name+(part.is_error?' · 失败':' · 完成');
-        node('pre',typeof part.content==='string'?part.content:JSON.stringify(part.content,null,2),item.panel)}
-    }
-  }
-  if(e.type==='result'){
-    statusLine.textContent=(e.is_error?'失败':'完成')+' · '+(e.duration_ms/1000).toFixed(1)+' 秒 · '+e.num_turns+' 轮 · 接口报告费用 '+(e.total_cost_usd??'未知')+' USD';
-    if(e.is_error)node('pre',e.result||JSON.stringify(e.errors),log);
-  }
-  if(e.type==='lens_error')throw Error(e.message);
+const form = document.querySelector('form');
+const log = document.querySelector('main');
+const outline = document.querySelector('#outline');
+const statusLine = document.querySelector('output');
+const sessionLabel = document.querySelector('#session');
+const save = document.querySelector('#save');
+const replay = document.querySelector('#replay');
+const calls = new Map();
+let session = '', directory = '', current, events = [], completed = false;
+
+function add(tag, text, parent, className = '') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  parent.append(element);
+  return element;
 }
-form.onsubmit=async ev=>{
-  ev.preventDefault();const directory=document.querySelector('#dir').value;
-  if(directory!==lastDir)session='';lastDir=directory;
-  const prompt=document.querySelector('#prompt').value;node('h3',prompt,log);
-  const buttons=[...form.querySelectorAll('button'),document.querySelector('#replay')];buttons.forEach(b=>b.disabled=true);statusLine.textContent='运行中';
-  try{
-    const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({directory,prompt,session})});
-    if(!r.ok)throw Error('请求失败 '+r.status+'，请检查工作目录及 CLI 配置');
-    const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let pending='';
-    for(;;){const {done,value}=await reader.read();if(done)break;pending+=value;
-      const lines=pending.split('\n');pending=lines.pop();for(const line of lines)if(line.trim())render(JSON.parse(line))}
-    if(pending.trim())render(JSON.parse(pending));if(statusLine.textContent==='运行中')throw Error('事件流提前结束');
-  }catch(error){statusLine.textContent=error.message}finally{buttons.forEach(b=>b.disabled=false)}
+
+function startTurn(label) {
+  if (current) current.container.open = false;
+  const container = add('details', '', log, 'turn');
+  container.open = true;
+  const title = add('summary', label, container);
+  current = { container, title, label, body: add('div', '', container, 'events') };
+  events = [];
+  completed = false;
+  save.disabled = true;
+}
+
+function finish(status) {
+  statusLine.textContent = status;
+  current.title.textContent = current.label + ' · ' + status;
+  completed = true;
+}
+
+function render(event) {
+  events.push(event);
+  if (event.session_id) {
+    session = event.session_id;
+    sessionLabel.textContent = '会话 ID ' + session;
+  }
+  const parent = calls.get(event.parent_tool_use_id);
+  const host = parent?.panel || current.body;
+  const parts = Array.isArray(event.message?.content) ? event.message.content : [];
+  for (const part of parts) {
+    if (part.type === 'text') add('article', part.text, host);
+    if (part.type === 'tool_use') {
+      const panel = add('details', '', host, 'call');
+      panel.id = 'tool-' + calls.size;
+      const title = add('summary', part.name + ' · 运行中', panel);
+      add('pre', JSON.stringify(part.input, null, 2), panel);
+      const item = add('li', '', parent?.children || outline);
+      const link = add('a', part.name, item);
+      link.href = '#' + panel.id;
+      link.onclick = () => {
+        for (let node = panel; node; node = node.parentElement) {
+          if (node.tagName === 'DETAILS') node.open = true;
+        }
+      };
+      calls.set(part.id, { panel, title, name: part.name, children: add('ul', '', item) });
+    }
+    if (part.type === 'tool_result') {
+      const call = calls.get(part.tool_use_id);
+      if (!call) continue;
+      call.title.textContent = call.name + (part.is_error ? ' · 失败' : ' · 完成');
+      if (part.is_error) call.panel.classList.add('failed');
+      const result = typeof part.content === 'string' ? part.content : JSON.stringify(part.content, null, 2);
+      add('pre', result, call.panel);
+    }
+  }
+  if (event.type === 'result') {
+    const seconds = Number.isFinite(event.duration_ms) ? (event.duration_ms / 1000).toFixed(1) : '未知';
+    const state = event.is_error ? '失败' : '完成';
+    finish(state + ' · ' + seconds + ' 秒 · ' + (event.num_turns ?? '未知') + ' 轮 · 接口报告费用 ' + (event.total_cost_usd ?? '未知') + ' USD');
+    if (event.is_error) add('pre', event.result || JSON.stringify(event.errors), current.body);
+  }
+  if (event.type === 'lens_error') throw Error(event.message);
+}
+
+function reset() {
+  session = '';
+  sessionLabel.textContent = '';
+  events = [];
+  current = null;
+  calls.clear();
+  log.replaceChildren();
+  outline.replaceChildren();
+  save.disabled = true;
+  statusLine.textContent = '等待任务';
+}
+
+form.onsubmit = async event => {
+  event.preventDefault();
+  const selected = document.querySelector('#dir').value;
+  if (selected !== directory) reset();
+  directory = selected;
+  const prompt = document.querySelector('#prompt').value;
+  startTurn(prompt);
+  const controls = [...form.elements, replay];
+  controls.forEach(control => control.disabled = true);
+  statusLine.textContent = '运行中';
+  try {
+    const response = await fetch('/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ directory, prompt, session })
+    });
+    if (!response.ok) throw Error('请求失败 ' + response.status + '，请检查工作目录及 CLI 配置');
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let pending = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const lines = (pending + value).split('\n');
+      pending = lines.pop();
+      for (const line of lines) if (line.trim()) render(JSON.parse(line));
+    }
+    if (pending.trim()) render(JSON.parse(pending));
+    if (!completed) throw Error('事件流结束，未收到结果');
+  } catch (error) {
+    finish(error.message);
+  } finally {
+    controls.forEach(control => control.disabled = false);
+    save.disabled = events.length === 0;
+  }
 };
-function reset(){session='';tools.clear();log.replaceChildren();outline.replaceChildren();statusLine.textContent='等待任务'}
-document.querySelector('#reset').onclick=reset;
-document.querySelector('#replay').onchange=async ev=>{
-  const file=ev.target.files[0];if(!file)return;
-  try{
-    const events=(await file.text()).split(/\r?\n/).filter(line=>line.trim()).map(JSON.parse);
-    reset();for(const event of events)render(event);session='';
-    statusLine.textContent='文件回放 · '+statusLine.textContent;
-  }catch(error){statusLine.textContent='回放失败 · '+error.message}
-  ev.target.value='';
+
+document.querySelector('#reset').onclick = reset;
+replay.onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const rows = (await file.text()).split(/\r?\n/).filter(line => line.trim()).map(JSON.parse);
+    reset();
+    startTurn('文件回放 · ' + file.name);
+    for (const row of rows) render(row);
+    statusLine.textContent = '文件回放 · ' + (completed ? statusLine.textContent : '事件流无结束记录');
+    session = '';
+    save.disabled = events.length === 0;
+  } catch (error) {
+    statusLine.textContent = '回放失败 · ' + error.message;
+  }
+  event.target.value = '';
 };
-</script></html>
+
+save.onclick = () => {
+  const data = events.map(event => JSON.stringify(event)).join('\n') + '\n';
+  const url = URL.createObjectURL(new Blob([data], { type: 'application/x-ndjson' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'mads-lens-turn.jsonl';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+</script>
+</body>
+</html>

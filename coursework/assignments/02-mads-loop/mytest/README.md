@@ -30,3 +30,7 @@ bash verify.sh seekable-zero tasks/seekable-zero/gold.diff
 ```bash
 python3 measure.py trial-original --model-url http://172.17.0.1:18311/v1
 ```
+
+初版智能体在 4 道题中完整通过了 3 道。它修复了验证器、单批数量和异常传播；在 `seekable-zero` 上，两项原本通过的检查仍通过，两项检查依然失败。它提交了非空补丁，说明“产生修改”和“修复缺陷”需要分开记录。[初版逐题结果](results/agent-initial.json)
+
+第二版增加了查看差异、新建文件、运行指定 unittest 的工具。按同样的四个起点重跑，仍是 3/4。以零容量迭代器为例，轨迹记录了 3 次测试调用，其中一次跑了 716 项测试并发现两个失败，但智能体没有新建针对本题的回归用例。这解释了为什么“模型实际跑了测试”和“测到了题目要求的边界”是两个不同的检查项。[增加测试工具后的结果](results/agent-with-tests.json)

@@ -37,3 +37,22 @@ docker run --rm \
 同一个 3090 模型在单题示范中加入了异步清理检查。检查限制并发为 1，取消正在运行的任务，然后断言已经启动的工作完成了清理、队列中的下一项还没有开始。课程 dispatcher 对初版给出 0/1，对带单题指导的教学版本给出 1/1。[自检代码](check_cleanup.py) · [初版官方结果](results/async-initial-official.json) · [单题教学版官方结果](results/async-guided-official.json)
 
 课程的跨题实验要求一个通用智能体。运行时将本目录的 `agentic_loop.py`、作业 3 的 `repository_solver.py` 复制到全新的 A5 起始代码 `src/`，由 dispatcher 提供题面、工作目录和截止时间。这个入口依靠现场的文件、指令和工具结果决定改动。上面针对异步取消的教学脚本单独保存在教程目录。[通用 A5 入口](agentic_loop.py) · [通用工作区工具](../03-mads-opt/repository_solver.py)
+
+### 从干净目录启动跨题实验
+
+在本作业目录运行以下命令。准备脚本从课程固定的 Terminal-Bench 提交中取题面和评分文件。模型运行目录中只有课程起始代码、通用工具与智能体；原始评分用例位于同级的宿主目录，直到评分时才由调度器挂载。
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/laude-institute/terminal-bench-2.git terminal-bench-2
+python3 prepare_terminal.py terminal-bench-2 tb-lab \
+  cancel-async-tasks log-summary-date-ranges largest-eigenval distribution-search
+cd tb-lab/starter_code
+export TERMINAL_BENCH_DIR="$(cd ../tasks && pwd)"
+bash evaluation_scripts/prepare_images.sh --tasks tb2
+export A3_API_UPSTREAM=http://172.17.0.1:18311
+export CS2680_MODEL_STANDARD=course-local
+export CS2680_API_KEY=local-only
+python3 evaluation_scripts/run_all.py --tasks tb2
+```
+
+网桥地址应与[作业 4 的本机设置](../04-mads-serve/README.md)一致。这组任务同时涉及并发取消、日志汇总和数值计算。通用智能体可以调用 `run_python` 在任务容器内运行刚生成的程序，用输出检查结果并重新编辑。工具只接收工作目录下的 Python 文件路径，运行时限制 CPU 时间，并在 Linux 进程中禁止新建网络套接字和启动外部可执行文件。[准备工具](prepare_terminal.py) · [执行器](check_program.py)

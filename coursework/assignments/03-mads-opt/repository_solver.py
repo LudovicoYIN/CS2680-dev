@@ -1,6 +1,6 @@
 """Repository editing loop for the CS2680 dispatcher and its Sandbox."""
 import json
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import shlex
 import time
 
@@ -18,9 +18,12 @@ FIELDS = {
 }
 
 
-def schemas():
+def schemas(allow_python=False):
     tools = []
-    for name, (description, keys) in FIELDS.items():
+    fields = dict(FIELDS)
+    if allow_python:
+        fields["run_python"] = ("Run a workspace Python program or independent self-check, with no arguments. Returns stdout, stderr, and exit status.", ["path"])
+    for name, (description, keys) in fields.items():
         properties = {k: {"type": "integer" if k == "start" else "string"} for k in keys}
         tools.append({"type": "function", "function": {
             "name": name, "description": description, "parameters": {
@@ -38,7 +41,18 @@ def checked_path(value, workdir):
     return str(path)
 
 
-def action(sandbox, name, args):
+def action(sandbox, name, args, allow_python=False):
+    if allow_python and name == "run_python" and set(args) == {"path"}:
+        file = checked_path(args["path"], sandbox.workdir)
+        if not file.endswith(".py"):
+            raise ValueError("Choose a Python file.")
+        wrapper = Path(__file__).with_name("check_program.py").read_text()
+        command = shlex.join(["python3", "-I", "-B", "-c", wrapper, file])
+        report = sandbox.exec(command, timeout_s=20)
+        text = report["output"][-3000:]
+        if report["exit_code"] or report["timed_out"]:
+            raise ValueError(f"Program failed: {text}")
+        return "Program exited successfully. " + text
     if name not in FIELDS or set(args) != set(FIELDS[name][1]):
         raise ValueError("Unknown tool or incorrect arguments.")
     if name == "done":
@@ -109,11 +123,15 @@ def propose_edit(client, model, sandbox, instruction, evidence, logger, turn, re
     return f"{name} {args['path']}: {result}"
 
 
-def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32, start_turn=0):
+def solve_repository(client, model, sandbox, instruction, logger, deadline=None, limit=32, start_turn=0, allow_python=False):
     messages = [
         {"role": "system", "content": "Complete the requested task in the workspace. When a file must be created, use create with its full content as soon as the specification is clear. For existing source, search and read before making focused edits. Inspect the output before finishing. Use only the supplied repository tools."},
         {"role": "user", "content": instruction}]
-    tools = schemas()
+    if allow_python:
+        messages[0]["content"] += (" Use run_python to actually generate requested data files or run an independent "
+            "behavioral self-check based on the task instructions. Check boundary conditions, inspect failures, "
+            "and correct your solution before finishing.")
+    tools = schemas(allow_python)
     reads_since_edit = 0
     evidence = []
     for turn in range(start_turn + 1, start_turn + limit + 1):
@@ -154,7 +172,7 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
                 args = raw
             logger.tool_call(turn, name, args)
             try:
-                result = action(sandbox, name, args)[:4500]
+                result = action(sandbox, name, args, allow_python=allow_python)[:4500]
                 failed = False
                 done = done or name == "done"
             except (ValueError, TypeError, KeyError, RuntimeError, OSError, SandboxPathError) as error:
