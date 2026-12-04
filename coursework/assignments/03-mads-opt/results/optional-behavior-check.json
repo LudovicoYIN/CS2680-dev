@@ -1,0 +1,48 @@
+{
+  "solved": 0,
+  "total": 1,
+  "tasks_with_closed_intervals": 1,
+  "seconds_first_open_to_last_close": 411.884,
+  "cases": [
+    {
+      "task": "0",
+      "repository": "internetarchive/openlibrary",
+      "instance_id": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+      "solved": false,
+      "patch_bytes": 1869,
+      "patch_sha256": "c3ec3a891c0b54a0eedbb998182ee9e413d1976615c0641da6135e80597fea8d",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 8,
+          "checks_total": 8,
+          "grading_seconds": 5
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 8,
+          "checks_total": 8,
+          "grading_seconds": 4
+        }
+      ],
+      "task_seconds": 411.884,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 351683,
+        "output_tokens": 7531,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    }
+  ],
+  "tool_results": {
+    "files": 4,
+    "read": 39,
+    "replace": 8,
+    "search": 4,
+    "diff": 1,
+    "run_python": 0
+  }
+}

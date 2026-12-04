@@ -27,10 +27,16 @@ class Agent:
         key = task["task"]
         sandbox = Sandbox(task["sandbox_url"], task["workdir"])
         instruction = "\n".join(str(task.get(k, "")) for k in ("problem_statement", "requirements", "interface"))
+        allow_checks = Path(__file__).with_name("check_program.py").is_file()
+        if allow_checks:
+            instruction += ("\nCreate and run a short independent Python regression check for the public behavior. "
+                            "Use the project's real entry points and local fixtures. Check your expectation against "
+                            "actual output before and after editing. Preserve existing tests.")
         logger = self.dispatcher.logger(key)
         budget = task.get("time_limit_s")
         deadline = time.monotonic() + budget if budget is not None else None
-        turns, reason = solve_repository(self.client, self.model, sandbox, instruction, logger, deadline)
+        turns, reason = solve_repository(self.client, self.model, sandbox, instruction, logger, deadline,
+                                         allow_python=allow_checks)
         if self.dispatcher.extract_patch(key):
             previous_patch = Path(self.dispatcher.patch_path(key)).read_text()
             verdict = self.dispatcher.evaluate(key)
@@ -53,7 +59,7 @@ class Agent:
                                      + "\nTrace one public example through its caller and the helper which actually "
                                        "performs the operation. Check how each argument is interpreted before changing code.")
                 turns, reason = solve_repository(self.client, self.model, sandbox, followup, logger, deadline,
-                                                 limit=18, start_turn=turns)
+                                                 limit=18, start_turn=turns, allow_python=allow_checks)
                 if self.dispatcher.extract_patch(key):
                     retry = self.dispatcher.evaluate(key)
                     worse = retry["tests_failed"] > verdict["tests_failed"]
