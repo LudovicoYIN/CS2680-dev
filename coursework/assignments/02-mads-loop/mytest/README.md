@@ -93,3 +93,17 @@ python3 measure.py independent --cases-file challenge-cases.json --model-url "$M
 ```
 
 也可以在原版入口加 `--review-patch /path/to/your/agent.diff`，检查自己保留的某个候选。
+
+
+### 两道题从失败到通过
+
+两次实验都使用 3090 上同一模型。初版可以直接编辑和结束；改进版要求模型先在原始代码上写出能重现问题的单元测试，并在结束时重跑。每次独立评分都新建断网容器。表中“初版”和“改进版”是模型实际提交的补丁；原版代码的评分另外保存。[课程格式的两题清单](solved_after_change.json)
+
+| 题目 | 原版 | 初版智能体 | 改进后 | 可以复查的行为 |
+| --- | --- | --- | --- | --- |
+| 零容量回看 | [2/4](results/seekable-zero.before.log) | [2/4](results/seekable-zero.initial-agent.log) | [4/4](results/seekable-zero.after.log) | 连续查看不会吞掉元素。扩展输入为 `None` 后，[这份补丁](results/seekable-domain.diff)也通过了上述两项追加检查。 |
+| 滑动窗口的并列最值 | [2/4](results/window-ties.before.log) | [2/4](results/window-ties.initial-agent.log) | [4/4](results/window-ties.after.log) | 相等的对象可能具有不同的类型。窗口滑动时，最值要保留窗口中最早的那个对象。[模型补丁](results/window-ties.agent.diff) |
+
+可以拿 `[1, 1.0, 2]`、窗口宽度 2 做手算。前两个值相等，在第二个位置，滚动最小值应该是整数对象；等它移出窗口，第三个位置的最小值才变成浮点数。测试用 `is` 比较返回对象，再把预期结果与同一窗口上的 `min` 或 `max` 对照。
+
+第三道组合排名题还展示了另一种改进。初次模型候选通过 3/4，在原版入口重跑也通过 3/4。将首份候选交给新会话，只提供原题和候选差异，要求它在小规模输入上独立构造行为检查。复核后的候选通过 4/4。可以检查它怎样区分“还要匹配一个合法的 `None`”和“待匹配元素已经用尽”。[复核后的补丁](results/rank-review.diff) · [复核后的独立评分](results/rank-review.json)
