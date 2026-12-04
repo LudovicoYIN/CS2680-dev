@@ -1,0 +1,58 @@
+[
+  {
+    "model": "Qwen3.5-4B",
+    "device": "cpu",
+    "threads": 4,
+    "dtype": "float32",
+    "transformers": "5.12.1",
+    "torch": "2.13.0+cu130",
+    "prompt": "Transcribe this chessboard into the piece-placement field of FEN. The image is oriented with White at the bottom. Read from a8 to h8, then rank 7 to rank 1. Use uppercase for white, lowercase for black, digits for empty squares, and slashes between ranks. Return only the eight ranks. Do not calculate a move.",
+    "image_grid": [
+      [
+        1,
+        40,
+        40
+      ]
+    ],
+    "input_tokens": 486,
+    "answer": "r7/1p3p1p/1p1p1p1p/1p1p1p1p/1p1p1p1p/1p1p1p1p/1p1p1p1p/1p3p1p w - - 0 1",
+    "completion_tokens": 71,
+    "load_s": 1.5504253650033206,
+    "inference_s": 52.208937404997414,
+    "matching_squares": 24,
+    "matching_occupied_squares": 3,
+    "reference_occupied_squares": 25,
+    "empty_squares_both": 21,
+    "valid_position": false,
+    "white_king": null,
+    "black_king": null
+  },
+  {
+    "model": "Qwen3.5-4B",
+    "device": "cpu",
+    "threads": 4,
+    "dtype": "float32",
+    "transformers": "5.12.1",
+    "torch": "2.13.0+cu130",
+    "prompt": "Transcribe this chessboard into the piece-placement field of FEN. The image is oriented with White at the bottom. Read from a8 to h8, then rank 7 to rank 1. Use uppercase for white, lowercase for black, digits for empty squares, and slashes between ranks. Return only the eight ranks. Do not calculate a move.",
+    "image_grid": [
+      [
+        1,
+        40,
+        40
+      ]
+    ],
+    "input_tokens": 486,
+    "answer": "r7/1p3p1p/1p1p1p1p/1p1p1p1p/1p1p1p1p/1p1p1p1p/1p1p1p1p/1p3p1p w - - 0 1",
+    "completion_tokens": 71,
+    "load_s": 1.4645282780002162,
+    "inference_s": 52.281603296996764,
+    "matching_squares": 24,
+    "matching_occupied_squares": 3,
+    "reference_occupied_squares": 25,
+    "empty_squares_both": 21,
+    "valid_position": false,
+    "white_king": null,
+    "black_king": null
+  }
+]
