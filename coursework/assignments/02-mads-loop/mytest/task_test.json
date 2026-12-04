@@ -52,5 +52,11 @@
     "selected_test_files_to_run": "[\"checks.py\"]",
     "fail_to_pass": "[\"test_float_values\", \"test_datetime_boundaries\"]",
     "pass_to_pass": "[\"test_empty\", \"test_integer\", \"test_large_lazy\"]"
+  },
+  "range-coherence": {
+    "before_repo_set_cmd": "git reset --hard 2fe1b2eeb9d75f994113fe3ac76d14b6bcd6fb10",
+    "selected_test_files_to_run": "[\"checks.py\"]",
+    "fail_to_pass": "[\"test_item_lookup\", \"test_length_matches_values\"]",
+    "pass_to_pass": "[\"test_next_float_absent\", \"test_exact_types\", \"test_empty\"]"
   }
 }

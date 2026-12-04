@@ -1,0 +1,33 @@
+{
+  "solved": 0,
+  "total": 1,
+  "tasks_with_closed_intervals": 1,
+  "seconds_first_open_to_last_close": 2815.625,
+  "cases": [
+    {
+      "task": "1",
+      "repository": "flipt-io/flipt",
+      "instance_id": "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3",
+      "solved": false,
+      "patch_bytes": 1741,
+      "patch_sha256": "a5609593581cf44686ccaaafa07a8fbff4a3a4e276a9f280678dd158a77d6117",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 2,
+          "checks_total": 2,
+          "grading_seconds": 12
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 2,
+          "checks_total": 2,
+          "grading_seconds": 12
+        }
+      ],
+      "task_seconds": 2815.625
+    }
+  ]
+}

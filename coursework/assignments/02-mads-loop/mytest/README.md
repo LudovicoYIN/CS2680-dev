@@ -121,3 +121,6 @@ bash verify.sh reverse-values tasks/reverse-values/gold.diff
 ```
 
 在同一个固定版本上运行带回归自测的智能体，生成的补丁也通过 5/5，包括只读取超大范围反向迭代器的前两项。可以先比较模型和上游补丁里的索引是从哪一端开始算的，再运行独立检查。[模型补丁](results/reverse-values-agent.diff) · [原版、上游、模型逐项结果](results/reverse-values-agent.json)
+
+
+同一组数值练习还有一道跨接口一致性题。浮点除法估出的长度可能比实际迭代多一项，范围也可能拒绝自己刚产出的值。取一个短范围，用列表记下真正生成的值，再逐个核对 `len`、索引、成员判断和计数。可以用 `math.nextafter` 产生相邻浮点数，防止仅靠放宽误差容忍度让错误输入混进来。原版通过 3/5，上游修复通过 5/5。[练习清单](numeric-cases.json) · [上游问题 1247](https://github.com/more-itertools/more-itertools/issues/1247)

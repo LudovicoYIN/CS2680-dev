@@ -1,0 +1,26 @@
+{
+  "solved": 1,
+  "total": 1,
+  "tasks_with_closed_intervals": 1,
+  "seconds_first_open_to_last_close": 231.035,
+  "cases": [
+    {
+      "task": "24",
+      "repository": "navidrome/navidrome",
+      "instance_id": "instance_navidrome__navidrome-9c3b4561652a15846993d477003e111f0df0c585",
+      "solved": true,
+      "patch_bytes": 1681,
+      "patch_sha256": "2a8ced86230b402ec2ceef17116ff82f7c0c39ece461086d384f5b322a028927",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": true,
+          "checks_failed": 0,
+          "checks_total": 1,
+          "grading_seconds": 3
+        }
+      ],
+      "task_seconds": 231.035
+    }
+  ]
+}

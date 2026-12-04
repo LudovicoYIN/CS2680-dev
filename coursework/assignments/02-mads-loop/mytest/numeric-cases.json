@@ -7,5 +7,14 @@
     "problem_statement": "Reversing numeric_range can change the exact floating-point values and can overflow near the endpoints of the datetime domain. Reverse iteration should yield the values of forward iteration in reverse order, including for negative steps and empty ranges, and should produce its first item without materializing the sequence.",
     "requirements": "",
     "interface": ""
+  },
+  "1": {
+    "instance_id": "range-coherence",
+    "repo": "more-itertools/more-itertools",
+    "base_commit": "2fe1b2eeb9d75f994113fe3ac76d14b6bcd6fb10",
+    "docker_image": "cs2680-mytest:range-coherence",
+    "problem_statement": "numeric_range can disagree with its own forward iteration for inexact steps. Its length and final valid index must match the yielded sequence for positive and negative steps. Every yielded float must be found at its actual index and counted once, while nearby but unequal values must be reported as absent. Retain efficient exact-type behavior and end-exclusive semantics.",
+    "requirements": "",
+    "interface": ""
   }
 }

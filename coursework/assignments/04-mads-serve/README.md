@@ -118,3 +118,6 @@ export LLAMA_SERVER=/path/to/llama-server MODEL=/path/to/target.gguf
 export DRAFT_MODEL=/path/to/compatible-draft.gguf
 python3 compare_profiles.py engine-study
 ```
+
+
+Navidrome 这一次从原始调度器打开任务到关闭任务用了 **231.035 秒**，交卷补丁为 1,681 字节，最终评分 1/1。它包含模型、工具和评分各阶段的时间。要复算自己的完整任务耗时，可在作业 3 目录对作业 4 的运行目录执行 `python3 summarize_run.py /path/to/completed/assignment4`。[调度器时间与最终评分](results/navidrome-dispatcher.json)

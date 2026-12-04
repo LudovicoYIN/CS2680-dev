@@ -34,5 +34,9 @@
   "reverse-values": {
     "fix": "8a930acd4fa0222af8209ae84806c18f260ee9a3",
     "pull_request": "https://github.com/more-itertools/more-itertools/pull/1276"
+  },
+  "range-coherence": {
+    "fix": "dc2664b4a7c66209485c9f5e359137bf4b365eb3",
+    "issue": "https://github.com/more-itertools/more-itertools/issues/1247"
   }
 }

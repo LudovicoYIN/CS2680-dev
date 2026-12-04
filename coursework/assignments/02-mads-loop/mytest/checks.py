@@ -212,12 +212,60 @@ class ReverseValuesChecks(unittest.TestCase):
         self.assertEqual(list(islice(reversed(values), 2)), [bound-1, bound-2])
 
 
+class RangeCoherenceChecks(unittest.TestCase):
+    def test_item_lookup(self):
+        from more_itertools import numeric_range
+        for args in [(0.0, 1.0, 0.1), (1.0, -0.5, -0.1), (0.2, 1.7, 0.15)]:
+            values = numeric_range(*args)
+            for i, item in enumerate(values):
+                self.assertIn(item, values)
+                self.assertEqual(values.index(item), i)
+                self.assertEqual(values.count(item), 1)
+
+    def test_length_matches_values(self):
+        from more_itertools import numeric_range
+        for args in [(-8.732, -13.532, -2.4), (4.51, 10.375, 0.255),
+                     (-69.37276490678778, -29.8339073344664, 4.942357196540172)]:
+            values = numeric_range(*args)
+            emitted = [value for value in values]
+            self.assertEqual(len(values), len(emitted))
+            self.assertEqual(values[-1], emitted[-1])
+            with self.assertRaises(IndexError):
+                values[len(emitted)]
+
+    def test_next_float_absent(self):
+        import math
+        from more_itertools import numeric_range
+        values = numeric_range(0.0, 1.0, 0.1)
+        for item in list(values)[1:]:
+            adjacent = math.nextafter(item, math.inf)
+            self.assertNotIn(adjacent, values)
+            self.assertEqual(values.count(adjacent), 0)
+            with self.assertRaises(ValueError):
+                values.index(adjacent)
+
+    def test_exact_types(self):
+        from decimal import Decimal
+        from more_itertools import numeric_range
+        values = numeric_range(Decimal('0.1'), Decimal('1.0'), Decimal('0.2'))
+        self.assertEqual(values.index(Decimal('0.7')), 3)
+        self.assertNotIn(Decimal('0.99'), values)
+        self.assertEqual(len(values), 5)
+
+    def test_empty(self):
+        from more_itertools import numeric_range
+        values = numeric_range(1.0, 1.0, 0.1)
+        self.assertEqual(len(values), 0)
+        self.assertEqual(values.count(1.0), 0)
+
+
 if __name__ == "__main__":
     groups = {"bucket-validator": BucketChecks, "batch-count": BatchChecks,
               "seekable-zero": SeekChecks, "chain-errors": ChainChecks,
               "bounded-reverse": ReverseChecks, "wide-range": WideRangeChecks,
               "combination-rank": CombinationRankChecks, "window-ties": WindowTieChecks,
-              "reverse-values": ReverseValuesChecks}
+              "reverse-values": ReverseValuesChecks,
+              "range-coherence": RangeCoherenceChecks}
     cls = groups[sys.argv[1]]
     outcomes = {}
     for name in unittest.defaultTestLoader.getTestCaseNames(cls):
