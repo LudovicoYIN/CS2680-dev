@@ -1,0 +1,20 @@
+{
+  "instance_id": "seekable-zero",
+  "original_script_sha256": "31108545332526b005120d5502ff902a1ec06930ab2a3005a192b2c14d94aacc",
+  "model": "course-local",
+  "candidate_bytes": 2697,
+  "candidate_sha256": "5cb0700faceedaa1532f9cfb46dd535e4333f32d34bb20f0ace08b996ddd4c6d",
+  "turns": 24,
+  "stop": "iteration_limit",
+  "original_checks": {
+    "test_empty": true,
+    "test_normal_iter": true,
+    "test_peek_twice": true,
+    "test_truth": true
+  },
+  "additional_unittest": [
+    "test_lookahead_after_seek (__main__.ValueChecks.test_lookahead_after_seek) ... ok",
+    "test_none_is_a_valid_item (__main__.ValueChecks.test_none_is_a_valid_item) ... FAIL"
+  ],
+  "first_run_setup_warning": "docker_env.sh not staged in initial adapter; original runner continued after independently ensuring Git and Python dependencies. The adapter now stages the course lab environment hook."
+}
