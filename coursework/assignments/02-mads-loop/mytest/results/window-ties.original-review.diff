@@ -1,0 +1,22 @@
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index b101aa0..d7c0486 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -1475,7 +1475,7 @@ def _windowed_running_min(iterator, maxlen):
+     for index, value in enumerate(iterator):
+         if sis and sis[0][0] == index - maxlen:
+             sis.popleft()
+-        while sis and not sis[-1][1] < value:  # Remove non-increasing values
++        while sis and sis[-1][1] > value:  # Remove values greater than the new one
+             sis.pop()
+         sis.append((index, value))  # Most recent value at position -1
+         yield sis[0][1]  # Window minimum at position 0
+@@ -1516,7 +1516,7 @@ def _windowed_running_max(iterator, maxlen):
+     for index, value in enumerate(iterator):
+         if sds and sds[0][0] == index - maxlen:
+             sds.popleft()
+-        while sds and not sds[-1][1] > value:  # Remove non-decreasing values
++        while sds and sds[-1][1] < value:  # Remove values less than the new one
+             sds.pop()
+         sds.append((index, value))  # Most recent value at position -1
+         yield sds[0][1]  # Window maximum at position 0
