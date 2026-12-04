@@ -165,3 +165,15 @@ python3 prepare_terminal.py terminal-bench-2 tb-math-data \
 ```bash
 python3 summarize_terminal.py /path/to/completed/starter_code
 ```
+
+### 分开复核参考程序和评分环境
+
+单独执行 `pytest` 可以检查算法。要连课程宿主评分入口一起验证，可在已经备好四题的机器上运行下面的命令。需要宿主 Python 3.11 或更新版本、Docker、原始任务镜像；排版镜像还需通过 `--portable-python` 提供可在其 Linux 环境运行的 CPython。每道题进入一个全新容器，参考程序先生成输出，然后宿主执行原始 `grade_tb.sh`。原版 `test.sh` 会在容器中下载自己的评分依赖，网络与超时也会影响该次奖励。
+
+```bash
+python3 grade_reference.py constraints-scheduling /path/to/tb-systems calendar-grade
+python3 grade_reference.py overfull-hbox /path/to/tb-systems tex-grade \
+  --portable-python /path/to/portable_python
+```
+
+先查 `reference.log` 判断参考程序能否生成文件，再看 `grading/verifier/test-stdout.txt` 查找是否执行到了测试，最后用 `result.json` 核对宿主读到的奖励。每个输出目录都是一次运行，复跑请使用新目录。通用智能体的实验使用上面的原版调度器独立运行。
