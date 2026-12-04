@@ -94,3 +94,24 @@ sha256sum src/first.diff model_patch_0.diff
 ```bash
 python3 summarize_run.py /path/to/completed/assignment3
 ```
+
+### 五道公开题跑完以后，第二轮花在哪里
+
+在同一批次，从打开第一题到关闭最后一题共 **1 小时 56 分 8 秒**。五题都产生了补丁，每题进行了 50 次模型调用、两次独立评分，整题通过 **0/5**。例如 Element Web 通过了 61 项中的 52 项，其余 9 项使整题仍判为失败。
+
+| 公开题与仓库 | 首次成功编辑轮次 | 首轮通过项 | 次轮通过项 | 次轮输入词元 |
+| --- | ---: | ---: | ---: | ---: |
+| 0 · openlibrary | 4 | 4/8 | 4/8 | 122,233 |
+| 1 · flipt | 4 | 0/2 | 0/2 | 118,187 |
+| 2 · vuls | 10 | 0/11 | 0/11 | 152,455 |
+| 3 · teleport | 5 | 0/5 | 0/5 | 130,445 |
+| 4 · element-web | 3 | 52/61 | 52/61 | 110,991 |
+
+在这次运行中，每题的调用轮次都是连续的 1–50。初次编辑最多 32 轮，接续最多 18 轮。因此第 33–50 轮共用了 **90 次请求、634,311 个输入词元、8,328 个输出词元**，占该批输入词元的 **36.4%**。五题两轮通过项数分别持平。成绩只给出数量，无法据此判定两轮通过的是完全相同的一组检查。[完整调度器记录](results/public-five-dispatcher.json) · [按题拆分的次轮用量](results/public-five-retry-tokens.json)
+
+可以在自己的完整运行目录重算。先从评分记录定位首次交卷，再填入对应的轮数；如果首轮提前交卷，分界也要相应提前。
+
+```bash
+python3 summarize_run.py /path/to/assignment3 --traces /path/to/assignment3/madsOpt_logs
+python3 analyze_trace.py /path/to/assignment3/madsOpt_logs/4/run.jsonl --after-turn 32
+```

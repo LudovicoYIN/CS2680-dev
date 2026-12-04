@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 
-def summarize(path):
+def summarize(path, after_turn=None):
     requests = []
     tools = Counter()
     first_edit = None
@@ -29,7 +29,7 @@ def summarize(path):
                     first_edit = event["iteration"]
     if started is None or ended is None:
         raise ValueError(f"{path} needs a complete run_start and run_end pair")
-    return {
+    summary = {
         "requests": len(requests),
         "input_tokens": sum(row[1] for row in requests),
         "output_tokens": sum(row[2] for row in requests),
@@ -41,9 +41,20 @@ def summarize(path):
         "stop_reason": stop_reason,
     }
 
+    if after_turn is not None:
+        if after_turn < 0:
+            raise ValueError("after_turn must be nonnegative")
+        tail = [row for row in requests if row[0] > after_turn]
+        summary["after_turn"] = {
+            "cutoff": after_turn, "requests": len(tail),
+            "input_tokens": sum(row[1] for row in tail), "output_tokens": sum(row[2] for row in tail),
+        }
+    return summary
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path, help="completed madsOpt_logs/<task>/run.jsonl")
+    parser.add_argument("--after-turn", type=int, help="also total model usage after this iteration")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.trace), indent=2))
+    print(json.dumps(summarize(args.trace, args.after_turn), indent=2))

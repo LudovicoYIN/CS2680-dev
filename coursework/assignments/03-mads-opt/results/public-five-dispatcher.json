@@ -1,0 +1,168 @@
+{
+  "solved": 0,
+  "total": 5,
+  "tasks_with_closed_intervals": 5,
+  "seconds_first_open_to_last_close": 6967.606,
+  "cases": [
+    {
+      "task": "0",
+      "repository": "internetarchive/openlibrary",
+      "instance_id": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+      "solved": false,
+      "patch_bytes": 5799,
+      "patch_sha256": "e4e4efb2fe053b6f59df89da5e8045d6524c20ecf925c08c41f943edf4456bd8",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 4,
+          "checks_total": 8,
+          "grading_seconds": 4
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 4,
+          "checks_total": 8,
+          "grading_seconds": 4
+        }
+      ],
+      "task_seconds": 2286.903,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 329041,
+        "output_tokens": 6140,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "1",
+      "repository": "flipt-io/flipt",
+      "instance_id": "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3",
+      "solved": false,
+      "patch_bytes": 1741,
+      "patch_sha256": "a5609593581cf44686ccaaafa07a8fbff4a3a4e276a9f280678dd158a77d6117",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 2,
+          "checks_total": 2,
+          "grading_seconds": 13
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 2,
+          "checks_total": 2,
+          "grading_seconds": 26
+        }
+      ],
+      "task_seconds": 547.631,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 350051,
+        "output_tokens": 5274,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "2",
+      "repository": "future-architect/vuls",
+      "instance_id": "instance_future-architect__vuls-5af1a227339e46c7abf3f2815e4c636a0c01098e",
+      "solved": false,
+      "patch_bytes": 7554,
+      "patch_sha256": "aed8085e6ff73186c68ca190ca1670ea8fa3c645438b8a103e71276f1b4742b7",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 11,
+          "checks_total": 11,
+          "grading_seconds": 28
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 11,
+          "checks_total": 11,
+          "grading_seconds": 23
+        }
+      ],
+      "task_seconds": 1126.35,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 385209,
+        "output_tokens": 5200,
+        "first_successful_edit_turn": 10,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "3",
+      "repository": "gravitational/teleport",
+      "instance_id": "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037",
+      "solved": false,
+      "patch_bytes": 6153,
+      "patch_sha256": "7b1841d56cc116dee2111379aa1a54a592a83222306d3e79309d68c8cceb7229",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 5,
+          "checks_total": 5,
+          "grading_seconds": 5
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 5,
+          "checks_total": 5,
+          "grading_seconds": 5
+        }
+      ],
+      "task_seconds": 1612.601,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 359259,
+        "output_tokens": 5362,
+        "first_successful_edit_turn": 5,
+        "stop_reason": "iteration_limit"
+      }
+    },
+    {
+      "task": "4",
+      "repository": "element-hq/element-web",
+      "instance_id": "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan",
+      "solved": false,
+      "patch_bytes": 2577,
+      "patch_sha256": "bcfbadded16a9bf221d1b98f1bdf77772128d28424c6dce0b0aa1f29de1c6265",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 9,
+          "checks_total": 61,
+          "grading_seconds": 23
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 9,
+          "checks_total": 61,
+          "grading_seconds": 22
+        }
+      ],
+      "task_seconds": 1380.72,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 318848,
+        "output_tokens": 4041,
+        "first_successful_edit_turn": 3,
+        "stop_reason": "iteration_limit"
+      }
+    }
+  ]
+}
