@@ -1,0 +1,70 @@
+{
+  "solved": 0,
+  "total": 1,
+  "tasks_with_closed_intervals": 1,
+  "seconds_first_open_to_last_close": 475.528,
+  "cases": [
+    {
+      "task": "0",
+      "repository": "internetarchive/openlibrary",
+      "instance_id": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+      "solved": false,
+      "patch_bytes": 5958,
+      "patch_sha256": "b2a303a6fead880c0db9ea1460446d2c0e4d8401e1ef5008ed42884a30c4ba22",
+      "evaluations": [
+        {
+          "attempt": 0,
+          "solved": false,
+          "checks_failed": 8,
+          "checks_total": 8,
+          "grading_seconds": 5
+        },
+        {
+          "attempt": 1,
+          "solved": false,
+          "checks_failed": 5,
+          "checks_total": 8,
+          "grading_seconds": 4
+        }
+      ],
+      "task_seconds": 475.528,
+      "agent_trace": {
+        "requests": 50,
+        "input_tokens": 359072,
+        "output_tokens": 7068,
+        "first_successful_edit_turn": 4,
+        "stop_reason": "iteration_limit"
+      }
+    }
+  ],
+  "paired_control": {
+    "run": "optional-behavior-check.json",
+    "first_patch_sha256_for_both": "b0603b02af985c9962612268ed4dae9935f137247115b359f68ee0112cf34c78",
+    "first_patch_bytes": 5766,
+    "first_official_checks_passed_in_both": 0,
+    "official_checks_total": 8,
+    "control_final_passed": 0,
+    "probe_run_final_passed": 3
+  },
+  "native_probe": {
+    "after_iteration": 32,
+    "path": "openlibrary/mocks/tests/test_mock_infobase.py",
+    "test_module_modified_in_first_patch": false,
+    "checks_passed": 2,
+    "checks_total": 4,
+    "failed_tests": [
+      "TestMockSite::test_query",
+      "TestMockSite::test_work_authors"
+    ]
+  },
+  "independent_final_replays_of_same_test_module": {
+    "control": {
+      "passed": 2,
+      "total": 4
+    },
+    "probe_run": {
+      "passed": 2,
+      "total": 4
+    }
+  }
+}
