@@ -1,0 +1,105 @@
+{
+  "zip_sha256": "d93ecb0d23e0b2a289ee70b3ccd8dc3af90bc6519cc5d4df261687c2fe697595",
+  "official_runner_files": {
+    "agent_task_input.json": "f63a10cdb8a6dde9e2c7db9c4eff7b07c947b80de92baa59389a1d7ee8af1a84",
+    "evaluate.sh": "3464c447647ab8df4b9122ccd5d67e1acfc83ec3467551e5d68190a881fe0178",
+    "make_patches.py": "4ce1bc6f061a39e09c21a99874ccce7e5fad307d4a2e59917431978b3a4b41dc",
+    "run_all.sh": "a8c61bd6a6481e6867cdfaa58d150628b0230005ba0d9ed62a7061478d49ce94",
+    "run_task.sh": "31108545332526b005120d5502ff902a1ec06930ab2a3005a192b2c14d94aacc",
+    "task_test.json": "d87473313673f91f85bbcd9f016c360943232e2f6c7c5f920c2bf051d6bacc8c"
+  },
+  "mytest_clean_container_replay": {
+    "seekable-zero": {
+      "no_patch": {
+        "passed": 2,
+        "total": 4,
+        "checks": {
+          "test_empty": true,
+          "test_normal_iter": true,
+          "test_peek_twice": false,
+          "test_truth": false
+        }
+      },
+      "upstream_patch": {
+        "passed": 4,
+        "total": 4,
+        "checks": {
+          "test_empty": true,
+          "test_normal_iter": true,
+          "test_peek_twice": true,
+          "test_truth": true
+        }
+      }
+    },
+    "window-ties": {
+      "no_patch": {
+        "passed": 2,
+        "total": 4,
+        "checks": {
+          "test_distinct_values": true,
+          "test_empty": true,
+          "test_max_ties": false,
+          "test_min_ties": false
+        }
+      },
+      "upstream_patch": {
+        "passed": 4,
+        "total": 4,
+        "checks": {
+          "test_distinct_values": true,
+          "test_empty": true,
+          "test_max_ties": true,
+          "test_min_ties": true
+        }
+      }
+    },
+    "wide-range": {
+      "no_patch": {
+        "passed": 2,
+        "total": 5,
+        "checks": {
+          "test_descending": false,
+          "test_equivalent_stop": false,
+          "test_hash_lookup": false,
+          "test_length": true,
+          "test_small": true
+        }
+      },
+      "upstream_patch": {
+        "passed": 5,
+        "total": 5,
+        "checks": {
+          "test_descending": true,
+          "test_equivalent_stop": true,
+          "test_hash_lookup": true,
+          "test_length": true,
+          "test_small": true
+        }
+      }
+    },
+    "range-coherence": {
+      "no_patch": {
+        "passed": 3,
+        "total": 5,
+        "checks": {
+          "test_empty": true,
+          "test_exact_types": true,
+          "test_item_lookup": false,
+          "test_length_matches_values": false,
+          "test_next_float_absent": true
+        }
+      },
+      "upstream_patch": {
+        "passed": 5,
+        "total": 5,
+        "checks": {
+          "test_empty": true,
+          "test_exact_types": true,
+          "test_item_lookup": true,
+          "test_length_matches_values": true,
+          "test_next_float_absent": true
+        }
+      }
+    }
+  }
+}
