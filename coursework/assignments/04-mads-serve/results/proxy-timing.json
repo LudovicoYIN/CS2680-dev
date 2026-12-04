@@ -1,0 +1,28 @@
+{
+  "navidrome": {
+    "closed_tasks": 1,
+    "overlapping_task_intervals": false,
+    "first_open_to_last_close_seconds": 231.035,
+    "completed_chat_responses": 19,
+    "http_status_counts": {
+      "200": 19
+    },
+    "other_chat_log_lines": 0,
+    "sum_completed_request_seconds": 224.6,
+    "median_completed_request_seconds": 6.6,
+    "p95_nearest_rank_seconds": 60.1
+  },
+  "three_inventory_tasks": {
+    "closed_tasks": 3,
+    "overlapping_task_intervals": false,
+    "first_open_to_last_close_seconds": 3905.35,
+    "completed_chat_responses": 150,
+    "http_status_counts": {
+      "200": 150
+    },
+    "other_chat_log_lines": 0,
+    "sum_completed_request_seconds": 3707.6,
+    "median_completed_request_seconds": 21.0,
+    "p95_nearest_rank_seconds": 64.0
+  }
+}
