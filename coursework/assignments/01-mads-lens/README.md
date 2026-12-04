@@ -91,3 +91,16 @@ python3 lens.py demo
 在 3090 上启动独立的本地模型服务，并让 Claude Code 使用与服务端不同的临时课堂密钥。点击「发送」后，页面记录了模型服务返回的 `401 Invalid API Key`。这次 CLI 的结束事件同时带有 `subtype: success` 和 `is_error: true`。判断这轮任务是否成功，应读取后者。随后到达的进程退出通知只说明 CLI 退出异常，页面需要保留已经收到的错误详情、耗时和轮数。[实跑截图](results/cli-failure.png) · [修复前后状态](results/cli-failure.json)
 
 下载[真实事件节选](results/cli-failure.jsonl)，用「回放本地 JSONL 事件文件」打开。先看回复中的 401，再看结束状态的「失败」和「1 轮」，最后核对「发送」按钮可以再次使用。节选保留了助手回复、结构化结果和进程退出通知。
+
+## 保存可以复核的 Claude Code 会话
+
+课程按工作目录归档 Claude Code 会话。浏览器下载的事件流适合回放一次交互，CLI 项目目录还能保留同一练习的多次运行。下面的命令从实际运行 Claude Code 的练习目录执行，使用 Python 生成对应的目录名，将归档写入当前目录。若为课堂实验单独设置了 `CLAUDE_CONFIG_DIR`，命令会使用该配置。
+
+```bash
+slug=$(python3 -c 'import os, re; print(re.sub(r"[^A-Za-z0-9]", "-", os.getcwd()))')
+projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
+tar -czf assignment1-sessions.tar.gz -C "$projects" "./$slug"
+tar -tzf assignment1-sessions.tar.gz
+```
+
+这次把实时读取、中位数编辑和本地鉴权失败实验合在一份私有归档里。4 个项目目录共有 16 份 JSONL 会话文件。逐一读取归档中的常规文件并与来源的 SHA-256 比对，全部一致。公开教程保留计数和文件摘要，完整归档供本地复核。这里记录的是练习与演示会话。[归档校验记录](results/session-archive-check.json) · [课程原版归档说明](../../../doc/origin-doc/computing/claude-code.html#export)

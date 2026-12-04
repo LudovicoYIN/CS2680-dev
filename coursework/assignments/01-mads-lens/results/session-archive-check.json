@@ -1,0 +1,33 @@
+{
+  "scope": "A1 course exercises and deliberate local authentication failure runs only",
+  "project_folders": 4,
+  "session_jsonl_files": 16,
+  "distinct_session_filenames": 16,
+  "sessions_per_project": [
+    1,
+    1,
+    3,
+    11
+  ],
+  "member_files": 16,
+  "identical_paths_merged": 0,
+  "records_by_type": {
+    "atis-latch": 20,
+    "queue-operation": 42,
+    "user": 47,
+    "attachment": 51,
+    "api-request-shape": 16,
+    "api-request": 73,
+    "tools-used": 12,
+    "assistant": 84,
+    "last-prompt": 24,
+    "cost-state": 20,
+    "mode": 5,
+    "api-request-blob": 2,
+    "system": 30
+  },
+  "bytes_uncompressed": 425841,
+  "archive_bytes": 54786,
+  "archive_sha256": "034daa54931efc9103f2e508affcd942c5a1fe15aebacb08a19a5c488a0168dd",
+  "all_regular_members_match_source_sha256": true
+}
