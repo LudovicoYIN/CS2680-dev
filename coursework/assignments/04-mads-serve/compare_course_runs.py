@@ -62,13 +62,42 @@ def compare(baseline, candidate):
             "cases": cases}
 
 
+def plot_time_saved(result, destination, font):
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    if font:
+        font_manager.fontManager.addfont(font)
+        plt.rcParams["font.family"] = font_manager.FontProperties(fname=font).get_name()
+    else:
+        plt.rcParams["font.family"] = ["Noto Sans CJK SC", "Microsoft YaHei", "Heiti SC", "sans-serif"]
+    cases = sorted(result["cases"], key=lambda c: c["baseline_seconds"] - c["candidate_seconds"])
+    saved = [(c["baseline_seconds"] - c["candidate_seconds"]) / 60 for c in cases]
+    labels = [f"题 {c['task']}" for c in cases]
+    fig, ax = plt.subplots(figsize=(7.5, 1.8 + .26 * len(cases)), layout="constrained")
+    ax.barh(labels, saved, color=["#17756c" if t >= 0 else "#a74b33" for t in saved], height=.62)
+    ax.axvline(0, color="#34434b", lw=1)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#dfe4e4", lw=.8)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("基线用时减去草稿解码用时（分钟）")
+    ax.set_title("启用草稿解码后，每道公开题节省的时间", loc="left", pad=12)
+    fig.savefig(destination, dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--draft-log", type=Path, help="server log dedicated to the speculative cohort")
+    parser.add_argument("--plot", type=Path, help="optional chart of paired task times")
+    parser.add_argument("--font", type=Path, help="optional Chinese font file for the chart")
     args = parser.parse_args()
     result = compare(json.loads(args.baseline.read_text()), json.loads(args.candidate.read_text()))
     if args.draft_log:
         result["draft"] = read_draft_counts(args.draft_log)
+    if args.plot:
+        plot_time_saved(result, args.plot, args.font)
     print(json.dumps(result, indent=2))

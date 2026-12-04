@@ -1,0 +1,13 @@
+{
+  "closed_tasks": 20,
+  "overlapping_task_intervals": false,
+  "first_open_to_last_close_seconds": 4650.556,
+  "completed_chat_responses": 879,
+  "http_status_counts": {
+    "200": 879
+  },
+  "other_chat_log_lines": 0,
+  "sum_completed_request_seconds": 3326.6,
+  "median_completed_request_seconds": 2.0,
+  "p95_nearest_rank_seconds": 10.6
+}
