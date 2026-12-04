@@ -168,7 +168,7 @@ def grade_probe_suite(folder):
             super().__init__(*args)
             self.invalid_errors = []
 
-        def addError(self, test, err):
+        def check_origin(self, test, err, require_project):
             frames = [frame for frame, _ in traceback.walk_tb(err[2])]
             in_test = any(frame.f_code.co_name == getattr(test, "_testMethodName", None)
                           and Path(frame.f_code.co_filename).resolve() == folder / "test_behavior.py"
@@ -176,9 +176,16 @@ def grade_probe_suite(folder):
             in_project = any(Path(frame.f_code.co_filename).is_absolute()
                              and Path(frame.f_code.co_filename).resolve().is_relative_to(root)
                              for frame in frames)
-            if not in_test or not in_project or isinstance(err[1], (ImportError, SyntaxError)):
+            if not in_test or (require_project and (not in_project or isinstance(err[1], (ImportError, SyntaxError)))):
                 self.invalid_errors.append(test.id())
+
+        def addError(self, test, err):
+            self.check_origin(test, err, require_project=True)
             super().addError(test, err)
+
+        def addFailure(self, test, err):
+            self.check_origin(test, err, require_project=False)
+            super().addFailure(test, err)
 
     suite = unittest.defaultTestLoader.discover(str(folder), pattern="test_behavior.py")
     result = unittest.TextTestRunner(resultclass=ProbeResult).run(suite)
@@ -186,11 +193,14 @@ def grade_probe_suite(folder):
         print("Review these tests before retrying: " + ", ".join(result.invalid_errors)
               + ". The exception came from discovery, setup, an import, or outside the project. "
               "Check the public contract and distinguish expected exceptions from new defects.", file=sys.stderr)
+    if result.skipped or result.expectedFailures or result.unexpectedSuccesses:
+        print("The regression needs an executed pass or failure for every check.", file=sys.stderr)
+        return 1
     if not result.testsRun or result.invalid_errors:
         return 1
     if result.failures or result.errors:
         return 3
-    return 0 if result.wasSuccessful() and result.testsRun > len(result.skipped) else 1
+    return 0 if result.wasSuccessful() else 1
 
 
 def run_probe(root, source):
