@@ -5,6 +5,18 @@
 - [`doc/origin-doc/`](../origin-doc/README.md) 存放英文网页、PDF、原始图片和作业压缩包。增加或更新原件时注明采集来源。
 - [`doc/zh-doc/`](index.html) 存放对应的简体中文 HTML。课程首页是 `doc/zh-doc/index.html`，[模板和示例](_template/README.md) 在同一目录下。
 
+## 待汉化课件
+
+课表中有三份加密 PDF。取得可读原件后，按下方步骤生成对应的中文课件，更新首页课表链接，再从本表移除该条。
+
+| 课件 | 英文原件 |
+| --- | --- |
+| 学生分享 II · 运行框架优化 | [assignment3_sharing_protected.pdf](../origin-doc/slides/assignment3_sharing_protected.pdf) |
+| 作业 3 反馈 | [assignment3_feedback_protected.pdf](../origin-doc/slides/assignment3_feedback_protected.pdf) |
+| 学生分享 III · 展示你的推理引擎 | [assignment4_sharing_protected.pdf](../origin-doc/slides/assignment4_sharing_protected.pdf) |
+
+中文阅读索引保留外链论文和视频的原站地址。作业压缩包保留课程发布的起始代码，对应的中文使用说明放在 `assignments/`。
+
 ## 新增或更新译文
 
 1. 先在原件目录定位对应资料。英文 HTML 沿用同一相对路径和文件名。PDF 课件放到 `slides/`，保留原文件名并使用 `.html` 后缀。作业压缩包里的文档沿用 `assignments/assignmentN-starter.html`，从对应的作业页链接。
