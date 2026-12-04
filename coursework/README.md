@@ -47,7 +47,7 @@
 | --- | --- | --- |
 | [1 · Mads-Lens](assignments/01-mads-lens/README.md) | 追踪文件读取、权限错误和一次中位数修复，展开每次调用的输入和输出。 | 同一份测试由 3/4 变为 4/4。[中文录像](assignments/01-mads-lens/results/lesson-full.mp4) |
 | [2 · Mads-Loop](assignments/02-mads-loop/README.md) | 从题面生成补丁，在干净容器里分别检查目标行为和已有行为。 | 十道公开题的首份候选通过 [2/10](assignments/02-mads-loop/results/public-batch-progress.json)。另有[四道自建题的前后评分](assignments/02-mads-loop/mytest/README.md)，包含两道改进后通过和两道失败案例。 · [中文录像](assignments/02-mads-loop/results/loop-walkthrough.mp4) |
-| [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 用调用轨迹定位反复读取的问题，对比同一任务两次编辑后的评分。 | [五道公开题整题通过 0/5](assignments/03-mads-opt/results/public-five-dispatcher.json)。单题回放验证补丁回退后通过项从 0/8 恢复到 4/8。[中文录像](assignments/03-mads-opt/results/rollback-walkthrough.mp4) |
+| [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 用调用轨迹定位反复读取的问题，对比同一任务两次编辑后的评分。 | [五道公开题整题通过 0/5](assignments/03-mads-opt/results/public-five-dispatcher.json)。[作者匹配实验](assignments/03-mads-opt/author-lab/README.md)中，提供调用路径的模型补丁通过 6/8，独立编写的参考补丁通过 8/8。[中文录像](assignments/03-mads-opt/results/rollback-walkthrough.mp4) |
 | [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 部署单卡推理服务，测首字等待，再把智能体接到课程评分器。 | 长前缀复用实验的中位等待由 2.037 秒降到 0.491 秒，[Navidrome 通过 1/1](assignments/04-mads-serve/results/navidrome-dispatcher.json)，另一次[三道清单题通过 0/3](assignments/04-mads-serve/results/package-inventory-dispatcher.json)。 · [中文录像](assignments/04-mads-serve/results/serve-walkthrough.mp4) |
 | [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让通用智能体在容器内编写和运行程序，检查异步取消时的清理过程。 | [并发题 6 项检查全过](assignments/05-mads-stack/results/async-general-official.json)，另一批[数值与日志任务整题通过 1/3](assignments/05-mads-stack/results/general-recovery.json)。 · [中文录像](assignments/05-mads-stack/results/stack-walkthrough.mp4) |
 

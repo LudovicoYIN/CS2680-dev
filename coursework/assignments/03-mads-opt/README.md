@@ -115,3 +115,7 @@ python3 summarize_run.py /path/to/completed/assignment3
 python3 summarize_run.py /path/to/assignment3 --traces /path/to/assignment3/madsOpt_logs
 python3 analyze_trace.py /path/to/assignment3/madsOpt_logs/4/run.jsonl --after-turn 32
 ```
+
+### 跟踪作者查询，完成一道原版评分题
+
+五题批次中，OpenLibrary 两次都只过了 4/8。用两位虚构的同名作者复现后，可以看见同一个目录查询如何先找到错误候选，又错过以该名字为曾用名的作者。给模型实际调用路径后，单题升到 6/8。独立编写的课堂参考补丁在原版评分器通过 8/8，同时通过项目原有的 20 项测试和另外编写的 8 项课堂检查。跟着教程运行三个候选，就能比较测试结果与实际查询轨迹。[作者匹配实验与可运行补丁](author-lab/README.md)

@@ -1,0 +1,125 @@
+{
+  "assignment": 3,
+  "public_task_id": 0,
+  "base_commit": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+  "sha256": {
+    "full-batch.diff": "e4e4efb2fe053b6f59df89da5e8045d6524c20ecf925c08c41f943edf4456bd8",
+    "guided.diff": "28d0e718321fb860e44dbaacf9fcd1320944341b186392fdd9cf17334c669697",
+    "reference.diff": "1854e4de6b861f4d0b767499e10844dceabbcf432fe9ff9f93a76d50714c2aa5"
+  },
+  "full_batch": {
+    "artifact": "full-batch.diff",
+    "course_checks": {
+      "passed": 4,
+      "total": 8
+    },
+    "existing": {
+      "passed": 20,
+      "total": 20
+    },
+    "lookup": {
+      "passed": 3,
+      "total": 4
+    },
+    "full_batch_tasks": {
+      "passed": 0,
+      "total": 5
+    }
+  },
+  "guided_replays": [
+    {
+      "guidance": "function-and-classroom-symptoms",
+      "requests": 1,
+      "prompt_tokens": 2561,
+      "completion_tokens": 1007,
+      "course_checks": {
+        "passed": 4,
+        "total": 8
+      },
+      "lookup": {
+        "passed": 3,
+        "total": 4
+      }
+    },
+    {
+      "guidance": "call-path-source",
+      "requests": 1,
+      "prompt_tokens": 3253,
+      "completion_tokens": 1582,
+      "course_checks": {
+        "passed": 6,
+        "total": 8
+      },
+      "lookup": {
+        "passed": 4,
+        "total": 4
+      },
+      "fields": {
+        "passed": 2,
+        "total": 4
+      },
+      "artifact": "guided.diff"
+    },
+    {
+      "guidance": "stored-record-examples",
+      "requests": 1,
+      "prompt_tokens": 3438,
+      "completion_tokens": 1662,
+      "course_checks": {
+        "passed": 6,
+        "total": 8
+      },
+      "lookup": {
+        "passed": 4,
+        "total": 4
+      },
+      "fields": {
+        "passed": 3,
+        "total": 4
+      }
+    },
+    {
+      "guidance": "observed-query-trace",
+      "requests": 1,
+      "prompt_tokens": 4201,
+      "completion_tokens": 1229,
+      "course_checks": {
+        "passed": 6,
+        "total": 8
+      },
+      "lookup": {
+        "passed": 4,
+        "total": 4
+      },
+      "fields": {
+        "passed": 3,
+        "total": 4
+      }
+    }
+  ],
+  "teaching_reference": {
+    "artifact": "reference.diff",
+    "course_checks": {
+      "passed": 8,
+      "total": 8
+    },
+    "whole_task": {
+      "passed": 1,
+      "total": 1
+    },
+    "existing": {
+      "passed": 20,
+      "total": 20
+    },
+    "lookup": {
+      "passed": 4,
+      "total": 4
+    },
+    "fields": {
+      "passed": 4,
+      "total": 4
+    },
+    "authorship": "independently written teaching reference"
+  },
+  "score_source": "unmodified assignment 3 dispatcher, fresh evaluation containers"
+}

@@ -1,0 +1,152 @@
+diff --git a/openlibrary/catalog/add_book/load_book.py b/openlibrary/catalog/add_book/load_book.py
+index 8dcf682ec..e9bc04d12 100644
+--- a/openlibrary/catalog/add_book/load_book.py
++++ b/openlibrary/catalog/add_book/load_book.py
+@@ -131,73 +131,56 @@ def pick_from_matches(author, match):
+     return min(maybe, key=key_int)
+ 
+ 
+-def find_author(name):
+-    """
+-    Searches OL for an author by name.
+-
+-    :param str name: Author's name
+-    :rtype: list
+-    :return: A list of OL author representations than match name
+-    """
+-
+-    def walk_redirects(obj, seen):
+-        seen.add(obj['key'])
+-        while obj['type']['key'] == '/type/redirect':
+-            assert obj['location'] != obj['key']
+-            obj = web.ctx.site.get(obj['location'])
+-            seen.add(obj['key'])
+-        return obj
++def find_author(author):
++    """Return candidates from the earliest matching tier of the catalog."""
++    def search(field, pattern):
++        query = {'type': '/type/author', field + '~': pattern}
++        records = {}
++        for key in web.ctx.site.things(query):
++            item = web.ctx.site.get(key)
++            visited = set()
++            while item and item.type.key == '/type/redirect':
++                if item['key'] in visited:
++                    break
++                visited.add(item['key'])
++                item = web.ctx.site.get(item['location'])
++            if item and item.type.key == '/type/author':
++                records[item['key']] = item
++        return list(records.values())
++
++    has_years = bool(author.get('birth_date') and author.get('death_date'))
++    def dated(candidates):
++        return [candidate for candidate in candidates
++                if candidate.get('birth_date') and candidate.get('death_date')
++                and author_dates_match(author, candidate)]
+ 
+-    q = {'type': '/type/author', 'name': name}  # FIXME should have no limit
+-    reply = list(web.ctx.site.things(q))
+-    authors = [web.ctx.site.get(k) for k in reply]
+-    if any(a.type.key != '/type/author' for a in authors):
+-        seen = set()
+-        authors = [walk_redirects(a, seen) for a in authors if a['key'] not in seen]
+-    return authors
++    name = author['name']
++    direct = search('name', name)
++    if ', ' in name:
++        direct.extend(search('name', flip_name(name)))
++    if not has_years:
++        return direct
++    if matches := dated(direct):
++        return matches
++    alias_candidates = search('alternate_names', name)
++    for alias in author.get('alternate_names', []):
++        alias_candidates.extend(search('name', alias))
++    if matches := dated(alias_candidates):
++        return matches
++    words = name.split()
++    surname = author.get('surname') or (name.split(',', 1)[0] if ',' in name else words[-1] if words else '')
++    if not surname:
++        return []
++    candidates = search('surname', surname)
++    for pattern in ('* ' + surname, surname + ',*', surname):
++        candidates.extend(search('name', pattern))
++    return dated(candidates)
+ 
+ 
+ def find_entity(author):
+-    """
+-    Looks for an existing Author record in OL by name
+-    and returns it if found.
+-
+-    :param dict author: Author import dict {"name": "Some One"}
+-    :rtype: dict|None
+-    :return: Existing Author record, if one is found
+-    """
+-    name = author['name']
+-    things = find_author(name)
+-    et = author.get('entity_type')
+-    if et and et != 'person':
+-        if not things:
+-            return None
+-        db_entity = things[0]
+-        assert db_entity['type']['key'] == '/type/author'
+-        return db_entity
+-    if ', ' in name:
+-        things += find_author(flip_name(name))
+-    match = []
+-    seen = set()
+-    for a in things:
+-        key = a['key']
+-        if key in seen:
+-            continue
+-        seen.add(key)
+-        orig_key = key
+-        assert a.type.key == '/type/author'
+-        if 'birth_date' in author and 'birth_date' not in a:
+-            continue
+-        if 'birth_date' not in author and 'birth_date' in a:
+-            continue
+-        if not author_dates_match(author, a):
+-            continue
+-        match.append(a)
+-    if not match:
+-        return None
+-    if len(match) == 1:
+-        return match[0]
+-    return pick_from_matches(author, match)
++    """Return the existing record with the lowest numeric key, or None."""
++    candidates = find_author(author)
++    return min(candidates, key=key_int, default=None)
+ 
+ 
+ def remove_author_honorifics(author: dict[str, Any]) -> dict[str, Any]:
+diff --git a/openlibrary/mocks/mock_infobase.py b/openlibrary/mocks/mock_infobase.py
+index 38480ac2a..5d0ec263e 100644
+--- a/openlibrary/mocks/mock_infobase.py
++++ b/openlibrary/mocks/mock_infobase.py
+@@ -4,6 +4,7 @@
+ import datetime
+ import glob
+ import json
++import re
+ import pytest
+ import web
+ 
+@@ -183,10 +184,14 @@ class MockSite:
+         keys = sorted(keys)
+         return keys[offset : offset + limit]
+ 
++    def regex_ilike(self, pattern, text):
++        parts = (re.escape(part) for part in pattern.replace('_', '').split('*'))
++        return re.fullmatch('.*'.join(parts), text, flags=re.IGNORECASE) is not None
++
+     def filter_index(self, index, name, value):
+         operations = {
+             "~": lambda i, value: isinstance(i.value, str)
+-            and i.value.startswith(web.rstrips(value, "*")),
++            and self.regex_ilike(value, i.value),
+             "<": lambda i, value: i.value < value,
+             ">": lambda i, value: i.value > value,
+             "!": lambda i, value: i.value != value,
