@@ -177,3 +177,5 @@ python3 grade_reference.py overfull-hbox /path/to/tb-systems tex-grade \
 ```
 
 先查 `reference.log` 判断参考程序能否生成文件，再看 `grading/verifier/test-stdout.txt` 查找是否执行到了测试，最后用 `result.json` 核对宿主读到的奖励。每个输出目录都是一次运行，复跑请使用新目录。通用智能体的实验使用上面的原版调度器独立运行。
+
+四份课堂参考也分别走过了这个宿主入口。首次运行只有会议排程取得奖励 1。另三题的评分容器下载 uv 0.9.5 失败，日志最后显示找不到 `uvx`，pytest 尚未启动。保持参考程序、原版评分脚本和镜像不变，分别在新容器中重试一次，三题都取得奖励 1。最终四份参考各自有一次完整通过；首次结果为 1/4，不能将重试合成一个通用智能体的 4/4 批次成绩。[原始评分器校验值、各次奖励和 pytest 计数](results/system-reference-host-verifier.json)
