@@ -1,0 +1,39 @@
+diff --git a/src/i18n/strings/en_EN.json b/src/i18n/strings/en_EN.json
+index 952dba4590..ad57e737eb 100644
+--- a/src/i18n/strings/en_EN.json
++++ b/src/i18n/strings/en_EN.json
+@@ -1,4 +1,6 @@
+ {
++    "Connection error": "Connection error",
++    "Unfortunately we're unable to start a recording right now. Please try again later.": "Unfortunately we're unable to start a recording right now. Please try again later.",
+     "This email address is already in use": "This email address is already in use",
+     "This phone number is already in use": "This phone number is already in use",
+     "Use Single Sign On to continue": "Use Single Sign On to continue",
+diff --git a/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx b/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx
+index ffc525006d..640a367b22 100644
+--- a/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx
++++ b/src/voice-broadcast/utils/checkVoiceBroadcastPreConditions.tsx
+@@ -16,6 +16,7 @@ limitations under the License.
+ 
+ import React from "react";
+ import { MatrixClient, Room } from "matrix-js-sdk/src/matrix";
++import { SyncState } from "matrix-js-sdk/src/sync";
+ 
+ import { hasRoomLiveVoiceBroadcast, VoiceBroadcastInfoEventType, VoiceBroadcastRecordingsStore } from "..";
+ import InfoDialog from "../../components/views/dialogs/InfoDialog";
+@@ -72,6 +73,15 @@ export const checkVoiceBroadcastPreConditions = async (
+     client: MatrixClient,
+     recordingsStore: VoiceBroadcastRecordingsStore,
+ ): Promise<boolean> => {
++    if (client.getSyncState() === SyncState.Error) {
++        Modal.createDialog(InfoDialog, {
++            title: _t("Connection error"),
++            description: <p>{_t("Unfortunately we're unable to start a recording right now. Please try again later.")}</p>,
++            hasCloseButton: true,
++        });
++        return false;
++    }
++
+     if (recordingsStore.getCurrent()) {
+         showAlreadyRecordingDialog();
+         return false;
