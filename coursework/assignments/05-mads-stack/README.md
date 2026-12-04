@@ -9,6 +9,8 @@
 - [原版起始代码包](../../../doc/origin-doc/assignments/assignment5.tar.gz)
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment5.html) · [英文原版](../../../doc/origin-doc/slides/assignment5.pdf)
 
+[三分钟中文教学录像](results/stack-walkthrough.mp4)（8 个章节，合成旁白，附中文字幕）。看第 5 章时可以先暂停，写下调用者取消后两个任务各自会进入什么状态，再和第 6 章的评分结果对照。
+
 ## 实验一 · 取消一批异步任务时，谁负责收尾
 
 终端基准有一题要求提交 `/app/run.py`。函数收到一组尚未启动的异步任务和并发上限。调用者按下 Ctrl+C 时，已经启动的任务需要有机会执行自己的清理代码。这一题能区分三个事件：生成源文件、程序能够导入、取消语义符合要求。[固定版本的题目](https://github.com/laude-institute/terminal-bench-2/blob/69671fbaac6d67a7ef0dfec016cc38a64ef7a77c/cancel-async-tasks/instruction.md)
