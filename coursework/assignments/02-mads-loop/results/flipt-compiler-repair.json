@@ -1,0 +1,49 @@
+{
+  "experiment": "second-stage repair of the first model candidate in the Flipt image",
+  "initial_candidate": {
+    "bytes": 3699,
+    "sha256": "838454f7e8d55d85b78ebe52a8ca454f7978b24346a7e4578aa4050a5a0abc08"
+  },
+  "repaired_candidate": {
+    "bytes": 6577,
+    "sha256": "a733c5feb2c1395930c251aad5a66ad8b0eb83dcc298c02dd14db118878c6e29"
+  },
+  "tools": {
+    "diff": 1,
+    "read": 25,
+    "search": 3,
+    "replace": 15,
+    "go_check": 1
+  },
+  "model_stop": "iteration_limit",
+  "model_turns": 32,
+  "compiler_check_turns": [
+    17
+  ],
+  "original_grader": {
+    "instance_id": "instance_flipt-io__flipt-2eac0df47b5ecc8bb05002d80383ceb08ab3620a",
+    "base_commit": "01f583bb025dbd60e4210eb9a31a6f859ed150e8",
+    "conditions": {
+      "baseline": {
+        "fail_to_pass": {
+          "passed": 0,
+          "total": 3
+        },
+        "pass_to_pass": {
+          "passed": 0,
+          "total": 0
+        }
+      },
+      "agent": {
+        "fail_to_pass": {
+          "passed": 3,
+          "total": 3
+        },
+        "pass_to_pass": {
+          "passed": 0,
+          "total": 0
+        }
+      }
+    }
+  }
+}

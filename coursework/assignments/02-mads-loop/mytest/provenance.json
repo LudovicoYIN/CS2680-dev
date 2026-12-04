@@ -22,5 +22,13 @@
   "wide-range": {
     "fix": "c629214760c78c0a2235e896d335cccfb3a64466",
     "source": "https://github.com/more-itertools/more-itertools/commit/c629214760c78c0a2235e896d335cccfb3a64466"
+  },
+  "combination-rank": {
+    "fix": "1b74b56d03bbe0d7496b8431aabe41598850ec0d",
+    "pull_request": "https://github.com/more-itertools/more-itertools/pull/1261"
+  },
+  "window-ties": {
+    "fix": "d992be0de9383ddcaae3a24866a2d96b52132b07",
+    "pull_request": "https://github.com/more-itertools/more-itertools/pull/1211"
   }
 }

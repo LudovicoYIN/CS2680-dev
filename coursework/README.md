@@ -3,6 +3,7 @@
 24 次课按课表顺序编号，5 份作业按原编号排列。
 每个目录的 README 汇集对应的课件、阅读材料或作业说明。作业目录内的 3090 实验从一个可观察的问题出发，给出复现步骤、测试结果和延伸练习。教学组织参考了 Datawhale 的开放课程。[Hello-Agents](https://github.com/datawhalechina/hello-agents)
 
+- [3090 实验环境：从模型启动到容器内发出第一条请求](3090-lab.md)
 - [中文课表](../doc/zh-doc/index.html#schedule) · [英文课表](../doc/origin-doc/index.html#schedule)
 - [中文阅读材料总览](../doc/zh-doc/readings/index.html) · [英文阅读材料总览](../doc/origin-doc/readings/index.html)
 

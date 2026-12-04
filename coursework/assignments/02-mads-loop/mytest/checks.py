@@ -127,10 +127,65 @@ class WideRangeChecks(unittest.TestCase):
             len(numeric_range(0, self.stop))
 
 
+class CombinationRankChecks(unittest.TestCase):
+    def test_none_in_rank(self):
+        from itertools import combinations_with_replacement
+        from more_itertools import combination_with_replacement_index as rank
+        pool = ('a', None, 'b')
+        for size in (1, 2, 3):
+            for i, wanted in enumerate(combinations_with_replacement(pool, size)):
+                self.assertEqual(rank(wanted, iter(pool)), i, wanted)
+
+    def test_absent_none(self):
+        from more_itertools import combination_with_replacement_index as rank
+        for wanted in ((None,), ('a', None)):
+            with self.assertRaises(ValueError):
+                rank(wanted, ('a', 'b'))
+
+    def test_empty(self):
+        from more_itertools import combination_with_replacement_index as rank
+        self.assertEqual(rank((), ('x', 'y')), 0)
+
+    def test_ordinary(self):
+        from more_itertools import combination_with_replacement_index as rank
+        self.assertEqual(rank(('b', 'c'), 'abc'), 4)
+
+
+class WindowTieChecks(unittest.TestCase):
+    def check_window(self, iterator_function, reference):
+        from decimal import Decimal
+        from fractions import Fraction
+        data = [Decimal('4.0'), Fraction(4), 4.0, 2, Decimal('2'), 5]
+        for width in (2, 3, 5):
+            pairs = list(iterator_function(iter(data), maxlen=width))
+            self.assertEqual(len(pairs), len(data))
+            for i, actual in enumerate(pairs):
+                self.assertIs(actual, reference(data[max(0, i-width+1):i+1]))
+
+    def test_min_ties(self):
+        from more_itertools import running_min
+        self.check_window(running_min, min)
+
+    def test_max_ties(self):
+        from more_itertools import running_max
+        self.check_window(running_max, max)
+
+    def test_distinct_values(self):
+        from more_itertools import running_min, running_max
+        self.assertEqual(list(running_min([5, 1, 4, 2], maxlen=2)), [5, 1, 1, 2])
+        self.assertEqual(list(running_max([5, 1, 4, 2], maxlen=2)), [5, 5, 4, 4])
+
+    def test_empty(self):
+        from more_itertools import running_min, running_max
+        self.assertEqual(list(running_min([], maxlen=2)), [])
+        self.assertEqual(list(running_max([], maxlen=2)), [])
+
+
 if __name__ == "__main__":
     groups = {"bucket-validator": BucketChecks, "batch-count": BatchChecks,
               "seekable-zero": SeekChecks, "chain-errors": ChainChecks,
-              "bounded-reverse": ReverseChecks, "wide-range": WideRangeChecks}
+              "bounded-reverse": ReverseChecks, "wide-range": WideRangeChecks,
+              "combination-rank": CombinationRankChecks, "window-ties": WindowTieChecks}
     cls = groups[sys.argv[1]]
     outcomes = {}
     for name in unittest.defaultTestLoader.getTestCaseNames(cls):

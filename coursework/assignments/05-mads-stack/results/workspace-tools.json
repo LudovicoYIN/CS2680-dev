@@ -1,0 +1,24 @@
+{
+  "plain": {
+    "image": "alexgshaw/log-summary-date-ranges:20251031",
+    "checks": {
+      "deep_listing": true,
+      "literal_search": true,
+      "untracked_listing": true,
+      "binary_size": true,
+      "missing_output_detected": true,
+      "plain_diff_explained": true
+    }
+  },
+  "git": {
+    "image": "cs2680-mytest:seekable-zero",
+    "checks": {
+      "deep_listing": true,
+      "literal_search": true,
+      "untracked_listing": true,
+      "binary_size": true,
+      "missing_output_detected": true,
+      "repository_diff_available": true
+    }
+  }
+}

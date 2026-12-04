@@ -155,13 +155,51 @@ def execute(root, name, args):
     raise ValueError("Expected a unique nonempty match.")
 
 
+def grade_probe_suite(folder):
+    """Exit 3 only for a behavioral failure reached during an actual test method."""
+    import traceback
+    import unittest
+
+    root = Path.cwd().resolve()
+    sys.path.insert(0, str(root))
+
+    class ProbeResult(unittest.TextTestResult):
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.invalid_errors = []
+
+        def addError(self, test, err):
+            frames = [frame for frame, _ in traceback.walk_tb(err[2])]
+            in_test = any(frame.f_code.co_name == getattr(test, "_testMethodName", None)
+                          and Path(frame.f_code.co_filename).resolve() == folder / "test_behavior.py"
+                          for frame in frames)
+            in_project = any(Path(frame.f_code.co_filename).is_absolute()
+                             and Path(frame.f_code.co_filename).resolve().is_relative_to(root)
+                             for frame in frames)
+            if not in_test or not in_project or isinstance(err[1], (ImportError, SyntaxError)):
+                self.invalid_errors.append(test.id())
+            super().addError(test, err)
+
+    suite = unittest.defaultTestLoader.discover(str(folder), pattern="test_behavior.py")
+    result = unittest.TextTestRunner(resultclass=ProbeResult).run(suite)
+    if result.invalid_errors:
+        print("Review these tests before retrying: " + ", ".join(result.invalid_errors)
+              + ". The exception came from discovery, setup, an import, or outside the project. "
+              "Check the public contract and distinguish expected exceptions from new defects.", file=sys.stderr)
+    if not result.testsRun or result.invalid_errors:
+        return 1
+    if result.failures or result.errors:
+        return 3
+    return 0 if result.wasSuccessful() and result.testsRun > len(result.skipped) else 1
+
+
 def run_probe(root, source):
     """Execute a model-authored unittest separately from the patch and the held-out grader."""
     with tempfile.TemporaryDirectory() as folder:
         (Path(folder) / "test_behavior.py").write_text(source)
         result = subprocess.run(
             [sys.executable, "-B", "-X", f"pycache_prefix={folder}/bytecode",
-             "-m", "unittest", "discover", "-s", folder, "-p", "test_behavior.py"],
+             str(Path(__file__).resolve()), "--run-probe-suite", folder],
             cwd=root, capture_output=True, text=True, timeout=25,
         )
     return result.returncode, (result.stdout + result.stderr)[-3200:]
@@ -196,7 +234,7 @@ def run(root, prompt, log, limit, regression_first=False):
         messages[0]["content"] += " Use go_check on the edited package to catch build errors, and resolve them before finishing."
     if regression_first:
         messages[0]["content"] += (" Before editing, use probe to run a small unittest derived from the task. "
-            "It must fail an assertion on the original behavior. When choosing cases, vary the legal input values as well as the options, and exercise interactions between public methods on the same object. The harness reruns those tests when you call done.")
+            "It must expose a failing assertion or an unexpected exception inside the project during a test. When choosing cases, vary the legal input values as well as the options, and exercise interactions between public methods on the same object. The harness reruns those tests when you call done.")
 
     def record(event, **fields):
         if log:
@@ -320,8 +358,8 @@ def run(root, prompt, log, limit, regression_first=False):
                         if probe is not None:
                             raise ValueError("The failing regression has already been registered.")
                         code, output = run_probe(root, args["content"])
-                        if code != 1 or "failures=" not in output or "errors=" in output:
-                            raise ValueError("Expected a failing assertion on the original behavior. " + output)
+                        if code != 3:
+                            raise ValueError("Expected an assertion failure or a project exception reached by a test method. " + output)
                         probe = args["content"]
                         result = "Reproduced the bug. Implement the fix. " + output
                     elif regression_first and name in ("replace", "create", "done") and probe is None:
@@ -363,6 +401,8 @@ def run(root, prompt, log, limit, regression_first=False):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--run-probe-suite":
+        raise SystemExit(grade_probe_suite(Path(sys.argv[2]).resolve()))
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("-p", required=True)
     p.add_argument("workdir", type=Path)

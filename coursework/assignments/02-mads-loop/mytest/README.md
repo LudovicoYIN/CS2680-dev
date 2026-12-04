@@ -52,3 +52,26 @@ python3 measure.py probe --cases-file extra-cases.json --regression-first --mode
 额外用两项独立检查比较原版、模型补丁和上游修复。模型用 `None` 同时表示「尚未缓存」和「缓存的值恰好为 None」，连续两次查看 `[None, "next"]` 时仍会丢掉第一项。模型补丁在原先定义的四项上为 4/4，在这两项额外检查中为 1/2；上游修复在额外检查中为 2/2。建议先独立预测三份代码的结果，再打开记录核对。[额外测试](check_seekable_values.py) · [各版本与交卷轨迹](results/seekable-probe-observed.json)
 
 第二次从同一原版重跑，把提示改为“改变合法输入的取值，在同一对象上组合多个公开方法”，仍由模型自己写测试。22 轮后，补丁使用独立哨兵区分“缓存为空”和“缓存的元素是 `None`”。原有四项全过，另起一个断网容器验证，连续两次查看 `None` 和回看后的继续迭代也都通过。第一版和第二版在同样六项上分别通过 5 项和 6 项。这是同一道题的两次生成，单次对照不能证明换提示都会改善。[第二次模型补丁](results/seekable-domain.diff) · [原始四项与独立两项结果](results/seekable-domain.json)
+
+### 自测抛出异常时，先找触发位置
+
+超大范围题暴露了原来验收规则的盲点。同一份模型自测里，有两项比较实际进入了项目的 `__eq__`，调用 `len(self)` 时抛出溢出异常；第三项直接要求 Python 的 `len()` 返回超过 `sys.maxsize` 的值，与保留原行为的题意不符。早期规则遇到 `unittest` 的 `errors` 就把整份报告退回，丢失了这一区别。
+
+运行器现在逐项看异常调用栈：测试方法已经调用项目代码、项目意外抛错时，允许登记这份回归；导入错误、发现阶段失败和在测试代码本身触发的意外异常需要先修正。混合报告会列出应回看的测试名。用同一干净镜像逐一核对了项目内异常、内置函数异常、普通断言失败、通过、坏导入、全部跳过六种情形。可以先为这六种情况预测「已重现／需修正测试／已通过」，再对照 `grade_probe_suite` 的判定。[运行器实现](../madsLoop.py)
+
+### 再做两道会区分“值”和“对象”的练习
+
+第一题要求计算可重复组合的排名。用 `itertools.combinations_with_replacement` 枚举小输入作为独立参照，逐项核对目标函数；池里的 `None` 应和其他值一样参与排序。第二题要求流式最小值和最大值与当前窗口内的 `min`、`max` 选择同一个对象。用数值相等、类型不同的对象构造平局，窗口向前移动时逐步验证对象身份。两道题的原版各通过 2/4，上游修复各通过 4/4。[两道题面](challenge-cases.json) · [上游 PR](provenance.json) · [八道练习的原版与上游修复逐项结果](results/eight-reference-verdicts.json)
+
+### 用课程原版 run_task.sh 跑自己的题
+
+从本目录开始。每个任务的 Dockerfile 都固定了上游起点，可以直接从该任务目录构建。前面的 `prepare.py` 适合预先取回源码再构建。两条路径在组合排名题上均已实跑，容器内的 HEAD 完全相同。评分时新建断网容器，按 `task_test.json` 恢复起始提交、应用候选、运行声明的测试，再分别计数目标用例和保留用例。两组全部通过才输出 `RESOLVED`。
+
+```bash
+docker build -t cs2680-mytest:seekable-zero tasks/seekable-zero
+python3 run_course.py cases.json seekable-zero official-run \
+  --model-url http://172.17.0.1:18311/v1 --regression-first
+bash verify.sh seekable-zero official-run/workspace/model_patch_seekable-zero.diff
+```
+
+`run_course.py` 从课程压缩包逐字提取原版脚本。容器内的入口只设置本地模型地址、模型名和实验开关，再执行同一份智能体；模型工作区挂载入口、智能体实现、环境检查脚本和本题运行输出。原版脚本会检查 OpenAI SDK，断网准备时可加 `--wheels /path/to/linux-wheels`，使用提前下载的兼容 wheel 安装到临时镜像。原始调度输出在 `official-run/runner.log`，候选与每轮模型记录在 `official-run/workspace/`。查看候选后再去评分。[原版运行入口的本地适配](run_course.py) · [评分逻辑](grade_mytest.py)

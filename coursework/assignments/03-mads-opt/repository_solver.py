@@ -10,7 +10,7 @@ from .sandbox import SandboxPathError
 
 
 FIELDS = {
-    "files": ("List up to 60 tracked filenames containing a literal substring.", ["query"]),
+    "files": ("List up to 60 workspace filenames containing a literal substring.", ["query"]),
     "search": ("Find a literal string under a repository directory. Use . for the root.", ["directory", "query"]),
     "read": ("Read 50 lines starting at a one-based line number.", ["path", "start"]),
     "replace": ("Replace exactly one occurrence of old text in a repository file.", ["path", "old", "new"]),
@@ -24,6 +24,7 @@ def schemas(allow_python=False):
     tools = []
     fields = dict(FIELDS)
     if allow_python:
+        fields["file_info"] = ("Check whether a requested output path exists and report its type and size in bytes.", ["path"])
         fields["run_python"] = ("Run a workspace Python program or independent self-check, with no arguments. Returns stdout, stderr, and exit status.", ["path"])
     for name, (description, keys) in fields.items():
         properties = {k: {"type": "integer" if k == "start" else "string"} for k in keys}
@@ -44,6 +45,13 @@ def checked_path(value, workdir):
 
 
 def action(sandbox, name, args, allow_python=False):
+    if allow_python and name == "file_info" and set(args) == {"path"}:
+        path = checked_path(args["path"], sandbox.workdir)
+        command = shlex.join(["stat", "-c", "%F, %s bytes", "--", path])
+        report = sandbox.exec(command, timeout_s=10)
+        if report["exit_code"]:
+            raise ValueError(report["output"][:400] or "Path could not be inspected.")
+        return report["output"].strip()
     if allow_python and name == "run_python" and set(args) == {"path"}:
         file = checked_path(args["path"], sandbox.workdir)
         if not file.endswith(".py"):
@@ -60,14 +68,23 @@ def action(sandbox, name, args, allow_python=False):
     if name == "done":
         return "Finished."
     if name == "files":
-        output = sandbox.exec("if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git ls-files; else find . -maxdepth 4 -type f | head -1000; fi", timeout_s=15)["output"]
-        return "\n".join(p for p in output.splitlines() if args["query"] in p)[:3200] or "No files."
+        listing = ("if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then "
+                   "git ls-files --cached --others --exclude-standard; else find . -type f; fi")
+        select = shlex.join(["grep", "-F", "-e", args["query"]])
+        command = f"{listing} | {select} | head -n 60 | head -c 3200"
+        return sandbox.exec(command, timeout_s=15)["output"] or "No files."
     if name == "search":
         path = checked_path(args["directory"], sandbox.workdir)
-        command = shlex.join(["git", "grep", "-n", "-I", "-F", "-e", args["query"], "--", path])
-        return sandbox.exec(command + " | head -c 3200", timeout_s=20)["output"] or "No matches."
+        arguments = ["-n", "-I", "-F", "-e", args["query"], "--", path]
+        repository = shlex.join(["git", "grep", *arguments])
+        directory = shlex.join(["grep", "-r", *arguments])
+        command = (f"if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then {repository}; "
+                   f"else {directory}; fi | head -c 3200")
+        return sandbox.exec(command, timeout_s=20)["output"] or "No matches."
     if name == "diff":
-        return sandbox.exec("git diff --no-ext-diff | head -c 4500", timeout_s=20)["output"] or "Empty diff."
+        command = ("if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git diff --no-ext-diff | head -c 4500; "
+                   "else echo 'This directory has no Git history. Inspect the requested output file directly.'; fi")
+        return sandbox.exec(command, timeout_s=20)["output"] or "Empty diff."
     path = checked_path(args["path"], sandbox.workdir)
     if name == "create":
         exists = sandbox.exec(shlex.join(["test", "-e", path]), timeout_s=10)
@@ -160,6 +177,11 @@ def solve_repository(client, model, sandbox, instruction, logger, deadline=None,
         remaining = 150 if deadline is None else min(150, deadline - time.monotonic() - 2)
         if remaining <= 0:
             return turn - 1, "time_limit"
+        if allow_python and turn == start_turn + max(1, 3 * limit // 4):
+            messages.append({"role": "user", "content":
+                "You have used three quarters of the available iterations. Re-read the original deliverables. "
+                "Write the most complete result you can now, verify its path with file_info, and use the remaining "
+                "turns to check its behavior and fix specific failures."})
         messages = compact_history(messages, evidence)
         options = {}
         if model == "course-local":

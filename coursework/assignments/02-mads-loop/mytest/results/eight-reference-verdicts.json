@@ -1,0 +1,110 @@
+{
+  "batch-count": {
+    "before": {
+      "test_negative": false,
+      "test_omitted": true,
+      "test_positive": true,
+      "test_zero": false
+    },
+    "after": {
+      "test_negative": true,
+      "test_omitted": true,
+      "test_positive": true,
+      "test_zero": true
+    }
+  },
+  "bounded-reverse": {
+    "before": {
+      "test_bounded_reverse": false,
+      "test_last_index": true,
+      "test_preserves_iteration": true,
+      "test_reverse_stride": false
+    },
+    "after": {
+      "test_bounded_reverse": true,
+      "test_last_index": true,
+      "test_preserves_iteration": true,
+      "test_reverse_stride": true
+    }
+  },
+  "bucket-validator": {
+    "before": {
+      "test_default_bucket": true,
+      "test_false_callable": false
+    },
+    "after": {
+      "test_default_bucket": true,
+      "test_false_callable": true
+    }
+  },
+  "chain-errors": {
+    "before": {
+      "test_midstream": false,
+      "test_not_iterable": true,
+      "test_scalars": true
+    },
+    "after": {
+      "test_midstream": true,
+      "test_not_iterable": true,
+      "test_scalars": true
+    }
+  },
+  "combination-rank": {
+    "before": {
+      "test_absent_none": false,
+      "test_empty": true,
+      "test_none_in_rank": false,
+      "test_ordinary": true
+    },
+    "after": {
+      "test_absent_none": true,
+      "test_empty": true,
+      "test_none_in_rank": true,
+      "test_ordinary": true
+    }
+  },
+  "seekable-zero": {
+    "before": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": false,
+      "test_truth": false
+    },
+    "after": {
+      "test_empty": true,
+      "test_normal_iter": true,
+      "test_peek_twice": true,
+      "test_truth": true
+    }
+  },
+  "wide-range": {
+    "before": {
+      "test_descending": false,
+      "test_equivalent_stop": false,
+      "test_hash_lookup": false,
+      "test_length": true,
+      "test_small": true
+    },
+    "after": {
+      "test_descending": true,
+      "test_equivalent_stop": true,
+      "test_hash_lookup": true,
+      "test_length": true,
+      "test_small": true
+    }
+  },
+  "window-ties": {
+    "before": {
+      "test_distinct_values": true,
+      "test_empty": true,
+      "test_max_ties": false,
+      "test_min_ties": false
+    },
+    "after": {
+      "test_distinct_values": true,
+      "test_empty": true,
+      "test_max_ties": true,
+      "test_min_ties": true
+    }
+  }
+}

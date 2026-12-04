@@ -1,0 +1,22 @@
+{
+  "task": "distribution-search",
+  "mode": "general agent, compacted turn history",
+  "reward": "0.0",
+  "tools": {
+    "files": 1,
+    "run_python": 8,
+    "create": 22,
+    "replace": 2
+  },
+  "successful_python_calls": 4,
+  "stop": "iteration_limit",
+  "turns": 32,
+  "checks": [
+    "FAILED ../tests/test_outputs.py::test_distribution_file_exists - Failed: Dist...",
+    "FAILED ../tests/test_outputs.py::test_distribution_shape - FileNotFoundError:...",
+    "FAILED ../tests/test_outputs.py::test_distribution_validity - FileNotFoundErr...",
+    "FAILED ../tests/test_outputs.py::test_kl_divergences - FileNotFoundError: [Er..."
+  ],
+  "summary": "4 failed in 0.30s",
+  "report": "# Results\n\n0/1 solved\n\nEnd-to-end time: 2294 s (38.2 min), from the run's start to the end of its last task, at most the run's limit: the time the leaderboard ranks.\n\n| k | task | result | ended by | seconds open | notes |\n| --- | --- | --- | --- | --- | --- |\n| 0 | distribution-search | FAIL | done | 2289 |  |"
+}
