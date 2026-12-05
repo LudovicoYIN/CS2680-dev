@@ -1,0 +1,42 @@
+{
+  "solved": 0,
+  "total": 1,
+  "tasks_with_grading_row": 1,
+  "wall_seconds": 1330.0,
+  "cases": [
+    {
+      "task": "24",
+      "solved": false,
+      "grading": {
+        "ended_by": "done",
+        "seconds_open": 1326,
+        "grading_seconds": 3,
+        "pytest_counts": null,
+        "ctrf_summary": null,
+        "grading_timeout": false,
+        "agent": {
+          "responses_with_usage": 26,
+          "input_tokens": 158224,
+          "output_tokens": 2313,
+          "tool_results": {
+            "diff": 1,
+            "file_info": 3,
+            "files": 2,
+            "read": 17,
+            "replace": 3,
+            "run_python": 1
+          },
+          "end_reason": "model_api_error_APITimeoutError"
+        },
+        "instance_id": "instance_navidrome__navidrome-9c3b4561652a15846993d477003e111f0df0c585",
+        "patch_bytes": 2392,
+        "patch_sha256": "10b8ed61cb82f24dd3c49de49ce63af49d183fc53b8981d03a9860fca65e61bc",
+        "host_checks": {
+          "required": 1,
+          "passed_required": 0,
+          "note": ""
+        }
+      }
+    }
+  ]
+}

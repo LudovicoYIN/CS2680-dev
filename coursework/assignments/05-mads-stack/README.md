@@ -269,4 +269,14 @@ bash evaluation_scripts/prepare_images.sh --tasks a4
 原版准备脚本会生成 `cs2680-a5-nohist:<instance_id>` 镜像，并将构建所用的基础镜像和去历史脚本校验值记入镜像标签。本机对该镜像执行 `git rev-list --count --all` 得到 1。配置本章使用的模型代理和密钥后，在刚准备的目录执行 `python3 evaluation_scripts/run_all.py --tasks a4 --limit 1`。读日志时分别确认领题镜像、最后一次源码差异和宿主评分；仅看到模型回答无法证明修复已经进入工作树。
 
 
+### 一份已成功应用的补丁，为什么连换行测试都没有跑到？
+
+在 3090 主机上用四个 CPU 线程运行 Qwen3.6-35B-A3B，本题取得了 26 次带用量的模型响应，累计 158,224 个输入词元和 2,313 个输出词元。最后一次请求超时，智能体退出后，框架仍通过 `done()` 交卷。课程计时 1,330 秒，宿主另用 3 秒评分，必过项为 **0/1**。[单题轨迹摘要与补丁校验值](results/navidrome-repository-round-35b.json)
+
+可以从评分目录倒着查原因。在 `gradings/24/apply.log` 里，两个 Go 文件均成功应用补丁，补丁共 2,392 字节。再查 `gradings/24/run-script-stdout.txt` 和 `run-script-stderr.txt`：编译器发现 `log/formatters.go` 第 13 和 19 行重复声明了 `CRLFWriter`，调用处也无法将 `io.Writer` 转为该类型。因此 `output.json` 中的测试列表为空。比较这三处记录，可以分清模型请求超时、框架完成交卷和 Go 编译失败分别发生在哪一步。
+
+复盘时先在工作树搜索 `CRLFWriter` 的全部声明和调用，画出写入器的构造与使用关系；让日志包编译通过后，再把一组输入拆成两次写入，检查前一段末尾的回车能否与后一段开头的换行配对。可用作业 4 的同题通过记录作对照。
+
+### 换五个仓库复验同一套代码
+
 要让同一份代码处理不同语言的仓库，在新的实验目录将 `keys` 设为 `["24", "7", "12", "14", "22"]`，准备镜像后运行 `python3 evaluation_scripts/run_all.py --tasks a4`。这五题分别检查 Windows 日志换行、终端表格列宽与脚注、Markdown 编辑保留目录元数据、浏览器版本更新提示，以及语音广播播放状态。收齐结果后，运行 `python3 "$A5_LESSON/summarize_terminal.py" "$PWD"`，逐题核对提交的补丁字节数、宿主必过项、模型用量和结束原因。[双轮通用的汇总工具](summarize_terminal.py)
