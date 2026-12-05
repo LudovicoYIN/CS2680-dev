@@ -257,12 +257,16 @@ python3 - <<'PY'
 import json
 from pathlib import Path
 p = Path("evaluation_scripts/agent_task_input.json")
-case = json.loads(p.read_text())["24"]
-assert case["repo"] == "navidrome/navidrome"
-p.write_text(json.dumps({"24": case}, indent=2))
+tasks = json.loads(p.read_text())
+keys = ["24"]
+assert tasks["24"]["repo"] == "navidrome/navidrome"
+p.write_text(json.dumps({key: tasks[key] for key in keys}, indent=2))
 Path("dispatcher/student_name.json").write_text(json.dumps({"first_name": "Course", "last_name": "Lab"}))
 PY
 bash evaluation_scripts/prepare_images.sh --tasks a4
 ```
 
 原版准备脚本会生成 `cs2680-a5-nohist:<instance_id>` 镜像，并将构建所用的基础镜像和去历史脚本校验值记入镜像标签。本机对该镜像执行 `git rev-list --count --all` 得到 1。配置本章使用的模型代理和密钥后，在刚准备的目录执行 `python3 evaluation_scripts/run_all.py --tasks a4 --limit 1`。读日志时分别确认领题镜像、最后一次源码差异和宿主评分；仅看到模型回答无法证明修复已经进入工作树。
+
+
+要让同一份代码处理不同语言的仓库，在新的实验目录将 `keys` 设为 `["24", "7", "12", "14", "22"]`，准备镜像后运行 `python3 evaluation_scripts/run_all.py --tasks a4`。这五题分别检查 Windows 日志换行、终端表格列宽与脚注、Markdown 编辑保留目录元数据、浏览器版本更新提示，以及语音广播播放状态。收齐结果后，运行 `python3 "$A5_LESSON/summarize_terminal.py" "$PWD"`，逐题核对提交的补丁字节数、宿主必过项、模型用量和结束原因。[双轮通用的汇总工具](summarize_terminal.py)

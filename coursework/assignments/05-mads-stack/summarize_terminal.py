@@ -1,7 +1,8 @@
-"""Cross-check a finished Terminal-Bench dispatcher run and export its public numerical evidence."""
+"""Cross-check a completed A5 dispatcher run in Terminal-Bench or repository mode."""
 import argparse
 from collections import Counter
 import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -60,6 +61,9 @@ def summarize(root):
     if tuple(map(int, score.groups())) != (solved, len(verdicts)):
         raise ValueError("Markdown score disagrees with JSON verdicts")
     elapsed = re.search(r"^End-to-end time: ([\d.]+) s\b", markdown, re.MULTILINE)
+    repo_tasks = None
+    if "| k | task key | instance | result |" in markdown:
+        repo_tasks = json.loads((root / "evaluation_scripts/agent_task_input.json").read_text())
     details = {}
     slots = set()
     with (root / "run_logs/results.tsv").open() as source:
@@ -77,6 +81,18 @@ def summarize(root):
                              "pytest_counts": pytest_counts(grade), "ctrf_summary": ctrf_summary(grade),
                              "grading_timeout": (grade / "TIMEOUT").exists(),
                              "agent": agent_activity(root / "madsServe_logs" / slot / "run.jsonl")}
+            if repo_tasks is not None:
+                details[task]["instance_id"] = repo_tasks[task]["instance_id"]
+                patch = root / f"model_patch_{task}.diff"
+                content = patch.read_bytes() if patch.is_file() else None
+                details[task]["patch_bytes"] = len(content) if content is not None else None
+                details[task]["patch_sha256"] = hashlib.sha256(content).hexdigest() if content is not None else None
+                verdict_file = grade / "verdict.json"
+                host = json.loads(verdict_file.read_text()) if verdict_file.is_file() else None
+                if host is not None and int(host["resolved"]) != int(reward):
+                    raise ValueError(f"Host test verdict and dispatcher disagree for {task}")
+                details[task]["host_checks"] = (
+                    {key: host[key] for key in ("required", "passed_required", "note")} if host else None)
     for task, solved_task in verdicts.items():
         if solved_task and task not in details:
             raise ValueError(f"Missing grading row for solved task {task}")
