@@ -7,6 +7,26 @@
 - [中文课表](../doc/zh-doc/index.html#schedule) · [英文课表](../doc/origin-doc/index.html#schedule)
 - [中文阅读材料总览](../doc/zh-doc/readings/index.html) · [英文阅读材料总览](../doc/origin-doc/readings/index.html)
 
+## 作业
+
+先按上面的环境说明完成一次模型请求，再选一行开始。录像展示操作过程，每份教程都附有可以自己运行的代码。
+
+| 教程 | 动手做什么 | 本机实跑结果 | 演示 |
+| --- | --- | --- | --- |
+| [1 · Mads-Lens](assignments/01-mads-lens/README.md) | 在浏览器中追踪读取、续聊和一次工具失败，再让智能体修复中位数计算。 | 同一份回归测试从 3/4 升至 4/4。 | [中文录像](assignments/01-mads-lens/results/lesson-full.mp4) |
+| [2 · Mads-Loop](assignments/02-mads-loop/README.md) | 根据题面生成补丁，在干净容器里分别检查目标行为和已有行为。 | 27B 模型的十道公开题首份候选通过 [2/10](assignments/02-mads-loop/results/public-batch-progress.json)。 | [中文录像](assignments/02-mads-loop/results/loop-walkthrough.mp4) |
+| [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 找出工具轨迹中的反复读取和首次有效编辑，对照每次提交的得分。 | 自主批次整题 [0/5](assignments/03-mads-opt/results/public-five-dispatcher.json)。人工定位后，Element Web 的模型候选从 [52/61 升至 61/61](assignments/03-mads-opt/element-lab/README.md)。 | [中文录像](assignments/03-mads-opt/results/rollback-walkthrough.mp4) |
+| [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 比较两种推理配置下的同一批修复任务，记录速度和整题得分。 | 基线 [7/20，112 分 12 秒](assignments/04-mads-serve/results/public-20-dispatcher.json)。DFlash2 [5/20，77 分 31 秒](assignments/04-mads-serve/README.md#把草稿解码带回同一批公开题)。 | [中文录像](assignments/04-mads-serve/results/serve-walkthrough.mp4) |
+| [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让智能体在隔离容器内交付文件，用原版宿主评分器检查产物。 | 通用智能体的[并发题通过 6 项检查](assignments/05-mads-stack/results/async-general-official.json)。[系统题 1/4](assignments/05-mads-stack/results/systems-agent-official.json)，[数学与数据题 0/12](assignments/05-mads-stack/results/math-data-agent-official.json)。 | [中文录像](assignments/05-mads-stack/results/stack-walkthrough.mp4) |
+
+想追问某项成绩，可以直接打开对应的证据。
+
+- **模型什么时候真正修好了问题？** 作业 2 的四道自建题中，两道在改进后通过，两道仍失败。对照前后日志，再看上游参考补丁能通过哪些用例。作业 3 的作者匹配题中，给出调用路径后模型补丁通过 6/8，课堂参考通过 8/8。[四道自建题](assignments/02-mads-loop/mytest/README.md) · [作者匹配](assignments/03-mads-opt/author-lab/README.md)
+- **短请求更快，整题也更快吗？** 作业 4 双客户端的吞吐从单槽的 41.46 提升到双槽的 68.16 词元/秒。还可以分别检查 Navidrome 的 1/1、书目目录编辑的 13/13 和另一批清单题的 0/3。[推理压测](assignments/04-mads-serve/results/engine-profiles-3090.json) · [Navidrome](assignments/04-mads-serve/results/navidrome-dispatcher.json) · [书目目录](assignments/04-mads-serve/toc-lab/README.md) · [清单题批次](assignments/04-mads-serve/results/package-inventory-dispatcher.json)
+- **零分发生在哪一层？** 作业 5 的数值与日志批次通过 1/3；四道系统题中三道的首次评分未能下载依赖，四份课堂参考各自在原版宿主取得过奖励 1。数学批次里的 SQL 模型候选通过 5/6；R 采样题的独立课堂实现通过 9/9。[数值与日志](assignments/05-mads-stack/results/general-recovery.json) · [系统题](assignments/05-mads-stack/README.md#用同一套通用智能体跑四项系统任务) · [SQL](assignments/05-mads-stack/sql-lab/README.md) · [自适应拒绝采样](assignments/05-mads-stack/ars-lab/README.md)
+
+[作业 2–5 代码包、校验值与入口检查](source-packages.md)
+
 ## 第一部分：大语言模型与智能体
 
 | 讲次 | 日期 | 主题 |
@@ -40,20 +60,6 @@
 | 22 | 11-23 | [高效推理服务：剪枝与量化](lectures/22-pruning-and-quantization/README.md) |
 | 23 | 11-30 | [高效智能体系统：调度与前缀缓存](lectures/23-scheduling-and-prefix-caching/README.md) |
 | 24 | 12-02 | [高效智能体系统：路由与负载均衡](lectures/24-routing-and-load-balancing/README.md) |
-
-## 作业
-
-| 教程 | 在 3090 上跟做什么 | 可以核对的结果 |
-| --- | --- | --- |
-| [1 · Mads-Lens](assignments/01-mads-lens/README.md) | 追踪文件读取、权限错误和一次中位数修复，展开每次调用的输入和输出。 | 同一份测试由 3/4 变为 4/4。[中文录像](assignments/01-mads-lens/results/lesson-full.mp4) |
-| [2 · Mads-Loop](assignments/02-mads-loop/README.md) | 从题面生成补丁，在干净容器里分别检查目标行为和已有行为。 | 十道公开题的首份候选通过 [2/10](assignments/02-mads-loop/results/public-batch-progress.json)。另有[四道自建题的前后评分](assignments/02-mads-loop/mytest/README.md)，包含两道改进后通过和两道失败案例。 · [中文录像](assignments/02-mads-loop/results/loop-walkthrough.mp4) |
-| [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 用调用轨迹定位反复读取的问题，对比同一任务两次编辑后的评分。 | [五道公开题整题通过 0/5](assignments/03-mads-opt/results/public-five-dispatcher.json)。[作者匹配实验](assignments/03-mads-opt/author-lab/README.md)中，提供调用路径的模型补丁通过 6/8，独立编写的参考补丁通过 8/8。[Element Web 实验](assignments/03-mads-opt/element-lab/README.md)从自主模型的 52/61 出发，人工定位后由模型逐步改到 61/61。[中文录像](assignments/03-mads-opt/results/rollback-walkthrough.mp4) |
-| [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 部署单卡推理服务，测首字等待，再把智能体接到课程评分器。 | 原版调度器在 1 小时 52 分内跑完[20 道公开题，整题通过 7/20](assignments/04-mads-serve/results/public-20-dispatcher.json)。[相同 20 题启用 DFlash2](assignments/04-mads-serve/README.md#把草稿解码带回同一批公开题)后用时 1 小时 17 分 31 秒，通过 5/20。[双客户端吞吐由单槽的 41.46 增到双槽的 68.16 词元/秒](assignments/04-mads-serve/results/engine-profiles-3090.json)，[Navidrome 通过 1/1](assignments/04-mads-serve/results/navidrome-dispatcher.json)，[书目目录编辑通过 13/13 项检查](assignments/04-mads-serve/toc-lab/README.md)，另一次[三道清单题通过 0/3](assignments/04-mads-serve/results/package-inventory-dispatcher.json)。 · [中文录像](assignments/04-mads-serve/results/serve-walkthrough.mp4) |
-| [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让通用智能体在容器内编写和运行程序，检查异步取消时的清理过程。 | 通用智能体的[并发题 6 项全过](assignments/05-mads-stack/results/async-general-official.json)，[数值与日志批次通过 1/3](assignments/05-mads-stack/results/general-recovery.json)。[四道系统题的通用智能体通过 1/4](assignments/05-mads-stack/results/systems-agent-official.json)，另三题的评分依赖未能下载。[数学与数据批次 0/12](assignments/05-mads-stack/results/math-data-agent-official.json)，其中 SQL 通过 5/6 项检查。[四道系统题的课堂参考](assignments/05-mads-stack/README.md#用同一套通用智能体跑四项系统任务)均取得过原版宿主奖励 1。 · [中文录像](assignments/05-mads-stack/results/stack-walkthrough.mp4) |
-
-[作业 3–5 实跑源码包、校验值和离线入口检查](source-packages.md)
-
-这些记录对应表中写明的实验和题目。课程整套公开题的分数、隐藏题成绩和排行榜名次分别需要对应的完整评测。
 
 ## 按课程要求准备自己的提交
 
