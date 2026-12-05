@@ -131,6 +131,6 @@ export CLAUDE_CODE_SUBAGENT_MODEL="$LENS_MODEL"
 python3 lens.py demo --reader-demo
 ```
 
-输入「只委派一次，请让 course-reader 读取当前目录的 sample.txt 并返回批次编号。你自己不要读文件。」先展开 Agent，再展开里面的 Read，核对磁盘上的编号。续聊时只问「刚才的编号是什么」，观察工具目录是否多了条目。在这次实跑中，`Read` 的 `parent_tool_use_id` 指向主会话的 Agent 调用，工具结果的 `tool_use_id` 又指向这次 Read。两轮都可以单独在页面中回放。节选保留实际工具参数、结果及耗时，对目录与调用标识做了替换。[首轮父子调用](results/nested-live-turn1.jsonl) · [第二轮续聊](results/nested-live-turn2.jsonl)
+输入「只委派一次，请让 course-reader 读取当前目录的 sample.txt 并返回批次编号。你自己不要读文件。」先展开 Agent，再展开里面的 Read，核对磁盘上的编号。续聊时只问「刚才的编号是什么」，观察工具目录是否多了条目。在这次实跑中，`Read` 的 `parent_tool_use_id` 指向主会话的 Agent 调用，工具结果的 `tool_use_id` 又指向这次 Read。两轮都可以单独在页面中回放。节选保留实际工具参数、结果及耗时，目录与调用标识做了替换。两份记录使用同一个主会话化名，可以对照最后一行的 `session_id`。[首轮父子调用](results/nested-live-turn1.jsonl) · [第二轮续聊](results/nested-live-turn2.jsonl)
 
 如果没看到子调用，先看 CLI 初始化事件的 `tools`。本次使用 Claude Code 2.1.336，启用 `--bare` 时虽然列出了子智能体定义，主智能体实际只有 Read 工具。切到 `--reader-demo` 后才出现 Agent。另一个问题是本地 Qwen 模板要求系统消息排在最前：非精简模式会发送多段系统说明，直接连接时收到了 HTTP 500。随附的适配器把系统说明按原顺序合在请求开头，并流式转发本机模型响应。可从工具目录和实际文件内容验证整条路径。[适配器源码](local_messages.py)
