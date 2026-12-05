@@ -1,6 +1,6 @@
 # 用四个上游缺陷验证编码智能体
 
-四道自建题选自 more-itertools 的真实缺陷。可以用同一套环境独立检查题目是否能复现、上游修复是否有效，以及模型提交的补丁能否解决同一问题。每个试验镜像只含修复前的浅克隆。评分脚本和上游补丁在评分时从容器外单独挂入。
+本页用 more-itertools 的真实缺陷练习评分。先从下面四个入门案例学会运行评分器，再到文末复现作业包收录的四道课后题。可以用同一套环境独立检查题目是否能复现、上游修复是否有效，以及模型提交的补丁能否解决同一问题。每个试验镜像只含修复前的浅克隆。评分脚本和上游补丁在评分时从容器外单独挂入。
 
 | 题目 | 可观察的错误 | 修复前通过 | 上游修复后通过 |
 | --- | --- | ---: | ---: |
@@ -143,3 +143,42 @@ bash verify.sh reverse-values tasks/reverse-values/gold.diff
 两道失败题产生的是不同的数值问题：超大整数可以参与算术，但 Python 的 `len()` 返回值有平台上限；浮点范围只有十来项时，除法得到的长度也可能与实际产出的项数不一致。读者可以先写出各自的参照答案，再看各题 `tasks/<instance_id>/gold.diff` 怎样维持接口的一致性。表中是已保存候选的成绩，独立重新生成的结果在上方单列。
 
 四题随后都经过了课程原版 `run_task.sh`。同一脚本的 SHA-256 在四次运行中一致。在课堂的 4、4、5、5 项独立检查上，四份交卷依次通过 **4、4、2、4 项**。最后一题的 4,674 字节补丁修好了长度与实际产出项数的对应关系，仍无法按位置找回每个已产出的浮点值。第二题的通过候选来自对前一次空补丁的独立复核。四项成绩分别保留，方便把每道题的一次真实运行与上表的首次实验对照。[四题原始入口的补丁校验和、终止原因与逐项结果](results/original-four-cases.json)
+
+## 用作业指定的 35B 模型复核自己的补丁
+
+这项实验把打包的四道课后题交给同一台 RTX 3090 上的 Qwen3.6-35B-A3B。每题先让智能体独立交一次补丁，再启动一个新容器和新模型对话，给它同一题面和自己的首轮补丁。两份候选分别送到断网的独立评分容器。上游修复和评分代码留在模型工作区之外。
+
+| 课后题 | 首轮 | 新会话复核后 | 从两份补丁可以核对什么 |
+| --- | ---: | ---: | --- |
+| 零容量回看 | 2/4 | 4/4 | 复核改动了缓存逻辑，连续查看与真值判断转绿。 |
+| 滑动窗口并列值 | 4/4 | 4/4 | 两次交付的补丁完全相同。 |
+| 超大范围的相等和哈希 | 1/5 | 1/5 | 两次补丁也完全相同。降序、等价终点、字典查找和小范围检查均失败。 |
+| 长度、索引与迭代的一致性 | 4/5 | 4/5 | 复核修改了补丁，仍把相邻的范围外浮点数误判为范围成员。 |
+
+八次生成的 JSONL 均通过智能体轨迹字段检查。可以先隐藏上表，把候选包解压到新目录，从中选一份做独立评分，例如 `bash verify.sh window-ties /tmp/a2-patches/window-ties/review.diff`。已有题目镜像时，这一步只需 Docker。逐项测试结果附有对应补丁的 SHA-256，可核对评分对象。[八次生成和逐项评分](results/required-model-four.json) · [八份原始候选补丁](results/required-model-four-patches.zip)
+
+要自己做一次零容量回看实验，请在本目录执行下面的命令。先按环境教程启动模型并配置容器能访问的模型网桥。命令假定已设置 `WHEELS`，指向存有 OpenAI SDK 和依赖的 Linux wheel 目录；允许原版入口联网安装时可省略两处 `--wheels "$WHEELS"`。
+
+```bash
+python3 prepare.py /tmp/cs2680-four-build --cases-file solved_after_change.json --build
+out=$(mktemp -d)
+model=qwen3.6-35b-a3b
+url=http://172.17.0.1:18311/v1
+python3 run_course.py solved_after_change.json seekable-zero "$out/initial" \
+  --model-url "$url" --model "$model" --wheels "$WHEELS"
+first="$out/initial/workspace/model_patch_seekable-zero.diff"
+bash verify.sh seekable-zero "$first"
+# 评分返回 1 表示至少一项检查失败，可以继续把候选交给新会话。
+python3 run_course.py solved_after_change.json seekable-zero "$out/review" \
+  --model-url "$url" --model "$model" --wheels "$WHEELS" --review-patch "$first"
+bash verify.sh seekable-zero "$out/review/workspace/model_patch_seekable-zero.diff"
+```
+
+**通过四项检查后，还能找出什么反例？** 首轮补丁通过空输入与正常迭代两项；复核后，连续查看和判断迭代器真值也通过了。把输入从三个字母换成 `[None, 1]`，可以检验缓存能否区分“尚无缓存”和“缓存的值就是 None”。在单独的新容器里应用复核补丁后，这段代码实际输出 `(None, 1, [1])`，预期为 `(None, None, [None, 1])`。
+
+```python
+from more_itertools import seekable
+
+items = seekable([None, 1], maxlen=0)
+print((items.peek(), items.peek(), list(items)))
+```
