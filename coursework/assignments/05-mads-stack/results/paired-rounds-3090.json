@@ -1,0 +1,390 @@
+{
+  "run_identity": {
+    "service_identity_sha256": "e38a911c300ec7c1ce914d1b78348be2fabfb2c924f2edecb4a92d033074e2ed",
+    "submission_sha256": "640581055e3c689f38997360a19c5737a4fc06dff286e325c4791bc319d4c9c7",
+    "model_alias": "course-local",
+    "rounds": [
+      {
+        "mode": "tb2",
+        "solved": 1,
+        "total": 4,
+        "wall_seconds": 638.0
+      },
+      {
+        "mode": "a4",
+        "solved": 4,
+        "total": 5,
+        "wall_seconds": 693.0
+      }
+    ]
+  },
+  "service_check": "Compared Linux boot ID, llama-server PID and process start ticks before and after each round; checked the advertised model alias. Both working directories matched all 10 archived src/ and engine/ files before starting.",
+  "systems": {
+    "solved": 1,
+    "total": 4,
+    "tasks_with_grading_row": 4,
+    "wall_seconds": 638.0,
+    "cases": [
+      {
+        "task": "constraints-scheduling",
+        "solved": true,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 240,
+          "grading_seconds": 60,
+          "pytest_counts": {
+            "passed": 3
+          },
+          "ctrf_summary": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0
+          },
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 247835,
+            "output_tokens": 7580,
+            "tool_results": {
+              "create": 2,
+              "diff": 1,
+              "file_info": 8,
+              "read": 27,
+              "replace": 3,
+              "run_python": 4
+            },
+            "end_reason": "iteration_limit"
+          }
+        }
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "solved": false,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 217,
+          "grading_seconds": 320,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 262939,
+            "output_tokens": 6822,
+            "tool_results": {
+              "create": 3,
+              "files": 1,
+              "read": 17,
+              "replace": 5,
+              "run_python": 9
+            },
+            "end_reason": "iteration_limit"
+          }
+        }
+      },
+      {
+        "task": "multi-source-data-merger",
+        "solved": false,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 68,
+          "grading_seconds": 107,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 17,
+            "input_tokens": 51885,
+            "output_tokens": 2527,
+            "tool_results": {
+              "create": 2,
+              "done": 1,
+              "file_info": 2,
+              "files": 6,
+              "read": 4,
+              "run_python": 7
+            },
+            "end_reason": "done"
+          }
+        }
+      },
+      {
+        "task": "overfull-hbox",
+        "solved": false,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 96,
+          "grading_seconds": 361,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": true,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 168049,
+            "output_tokens": 3364,
+            "tool_results": {
+              "create": 12,
+              "files": 3,
+              "read": 6,
+              "replace": 3,
+              "run_python": 12
+            },
+            "end_reason": "iteration_limit"
+          }
+        }
+      }
+    ]
+  },
+  "repositories": {
+    "solved": 4,
+    "total": 5,
+    "tasks_with_grading_row": 5,
+    "wall_seconds": 693.0,
+    "cases": [
+      {
+        "task": "24",
+        "solved": true,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 138,
+          "grading_seconds": 3,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 218786,
+            "output_tokens": 4423,
+            "tool_results": {
+              "create": 3,
+              "diff": 2,
+              "file_info": 1,
+              "files": 2,
+              "read": 15,
+              "replace": 8,
+              "run_python": 3,
+              "search": 5
+            },
+            "end_reason": "iteration_limit"
+          },
+          "instance_id": "instance_navidrome__navidrome-9c3b4561652a15846993d477003e111f0df0c585",
+          "patch_bytes": 5667,
+          "patch_sha256": "1afd410256d2afc4538c0864e59d4ac2e098df90eb52d032574e790faa0df617",
+          "host_checks": {
+            "required": 1,
+            "passed_required": 1,
+            "note": ""
+          }
+        }
+      },
+      {
+        "task": "7",
+        "solved": true,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 149,
+          "grading_seconds": 11,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 220780,
+            "output_tokens": 4440,
+            "tool_results": {
+              "create": 2,
+              "diff": 3,
+              "file_info": 2,
+              "files": 2,
+              "read": 17,
+              "replace": 7,
+              "run_python": 4
+            },
+            "end_reason": "iteration_limit"
+          },
+          "instance_id": "instance_gravitational__teleport-46aa81b1ce96ebb4ebed2ae53fd78cd44a05da6c-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+          "patch_bytes": 5009,
+          "patch_sha256": "c3b36af3f2f861f4273a541093272bd49e019b8022400494d07101a387d72294",
+          "host_checks": {
+            "required": 3,
+            "passed_required": 3,
+            "note": ""
+          }
+        }
+      },
+      {
+        "task": "12",
+        "solved": true,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 137,
+          "grading_seconds": 3,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 215196,
+            "output_tokens": 3732,
+            "tool_results": {
+              "create": 2,
+              "diff": 2,
+              "read": 18,
+              "replace": 5,
+              "run_python": 4,
+              "search": 2
+            },
+            "end_reason": "iteration_limit"
+          },
+          "instance_id": "instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+          "patch_bytes": 5566,
+          "patch_sha256": "14db713c3a1b0e1600099f39a0fedfc6b9162a43f9344928d2dbcb977989d50b",
+          "host_checks": {
+            "required": 13,
+            "passed_required": 13,
+            "note": ""
+          }
+        }
+      },
+      {
+        "task": "14",
+        "solved": false,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 100,
+          "grading_seconds": 4,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 199780,
+            "output_tokens": 2043,
+            "tool_results": {
+              "read": 21,
+              "replace": 5,
+              "search": 8
+            },
+            "end_reason": "iteration_limit"
+          },
+          "instance_id": "instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184",
+          "patch_bytes": 1217,
+          "patch_sha256": "7c3efb46bbac4db9b5246267d35a8d97c64e182767d27e0bc0d32b1fc2c811d1",
+          "host_checks": {
+            "required": 32,
+            "passed_required": 0,
+            "note": ""
+          }
+        }
+      },
+      {
+        "task": "22",
+        "solved": true,
+        "grading": {
+          "ended_by": "done",
+          "seconds_open": 149,
+          "grading_seconds": 21,
+          "pytest_counts": null,
+          "ctrf_summary": null,
+          "grading_timeout": false,
+          "agent": {
+            "responses_with_usage": 32,
+            "input_tokens": 190133,
+            "output_tokens": 3537,
+            "tool_results": {
+              "files": 2,
+              "read": 27,
+              "replace": 8,
+              "search": 10
+            },
+            "end_reason": "iteration_limit"
+          },
+          "instance_id": "instance_element-hq__element-web-459df4583e01e4744a52d45446e34183385442d6-vnan",
+          "patch_bytes": 4814,
+          "patch_sha256": "ce9970433d5854d1aabcf2f2daa6d93fea3bddbb163644cb26ae93d7a11371b5",
+          "host_checks": {
+            "required": 156,
+            "passed_required": 156,
+            "note": ""
+          }
+        }
+      }
+    ]
+  },
+  "systems_tool_history_comparison": {
+    "constraints-scheduling": {
+      "all_calls_equal": true,
+      "all_calls_counts": [
+        45,
+        45
+      ],
+      "file_and_execution_calls_equal": true,
+      "file_and_execution_counts": [
+        9,
+        9
+      ],
+      "file_and_execution_sha256": [
+        "b4eb88faaef6d2e193f5c22b6843e20dac0f04c799029bfd9fe3d0168b5c0bcd",
+        "b4eb88faaef6d2e193f5c22b6843e20dac0f04c799029bfd9fe3d0168b5c0bcd"
+      ]
+    },
+    "llm-inference-batching-scheduler": {
+      "all_calls_equal": true,
+      "all_calls_counts": [
+        35,
+        35
+      ],
+      "file_and_execution_calls_equal": true,
+      "file_and_execution_counts": [
+        17,
+        17
+      ],
+      "file_and_execution_sha256": [
+        "2611a9669c5ec5bd9d4b379c0cecf59827851f4c533352603c8a23c21d75bc02",
+        "2611a9669c5ec5bd9d4b379c0cecf59827851f4c533352603c8a23c21d75bc02"
+      ]
+    },
+    "multi-source-data-merger": {
+      "all_calls_equal": true,
+      "all_calls_counts": [
+        22,
+        22
+      ],
+      "file_and_execution_calls_equal": true,
+      "file_and_execution_counts": [
+        9,
+        9
+      ],
+      "file_and_execution_sha256": [
+        "a82e27e06db0bcf68fabfb4be09079313e73d0f74ddee1a91aec9751d7e89c50",
+        "a82e27e06db0bcf68fabfb4be09079313e73d0f74ddee1a91aec9751d7e89c50"
+      ]
+    },
+    "overfull-hbox": {
+      "all_calls_equal": true,
+      "all_calls_counts": [
+        36,
+        36
+      ],
+      "file_and_execution_calls_equal": true,
+      "file_and_execution_counts": [
+        27,
+        27
+      ],
+      "file_and_execution_sha256": [
+        "81779ddc0eaa60b88c141df196222399ac3caf24942dd7db1967d2b3064078dd",
+        "81779ddc0eaa60b88c141df196222399ac3caf24942dd7db1967d2b3064078dd"
+      ]
+    }
+  },
+  "same_patch_as_separate_repository_round": {
+    "24": true,
+    "7": true,
+    "12": true,
+    "14": true,
+    "22": true
+  }
+}

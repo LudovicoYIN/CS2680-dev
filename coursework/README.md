@@ -17,7 +17,7 @@
 | [2 · Mads-Loop](assignments/02-mads-loop/README.md) | 根据题面生成补丁，在干净容器里分别检查目标行为和已有行为。 | 指定 35B 模型通过 [1/10](assignments/02-mads-loop/results/required-model-ten.json)。早期 27B 批次通过 [2/10](assignments/02-mads-loop/results/public-batch-progress.json)。 | [中文录像](assignments/02-mads-loop/results/loop-walkthrough.mp4) |
 | [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 找出工具轨迹中的反复读取和首次有效编辑，对照每次提交的得分。 | 自主批次整题 [0/5](assignments/03-mads-opt/results/public-five-dispatcher.json)。人工定位后，Element Web 的模型候选从 [52/61 升至 61/61](assignments/03-mads-opt/element-lab/README.md)。 | [中文录像](assignments/03-mads-opt/results/rollback-walkthrough.mp4) |
 | [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 比较两种推理配置下的同一批修复任务，记录速度和整题得分。 | 基线 [7/20，112 分 12 秒](assignments/04-mads-serve/results/public-20-dispatcher.json)。DFlash2 [5/20，77 分 31 秒](assignments/04-mads-serve/README.md#把草稿解码带回同一批公开题)。 | [中文录像](assignments/04-mads-serve/results/serve-walkthrough.mp4) |
-| [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让智能体在隔离容器内交付文件，用原版宿主评分器检查产物。 | 通用智能体的[并发题通过 6 项检查](assignments/05-mads-stack/results/async-general-official.json)。[系统题 1/4](assignments/05-mads-stack/results/systems-agent-official.json)，[数学与数据题 0/12](assignments/05-mads-stack/results/math-data-agent-official.json)，[仓库题 4/5](assignments/05-mads-stack/results/repository-five-3090.json)。 | [中文录像](assignments/05-mads-stack/results/stack-walkthrough.mp4) |
+| [5 · Mads-Stack](assignments/05-mads-stack/README.md) | 让智能体在隔离容器内交付文件，用原版宿主评分器检查产物。 | 通用智能体的[并发题通过 6 项检查](assignments/05-mads-stack/results/async-general-official.json)。[同进程双轮实测：系统题 1/4、仓库题 4/5](assignments/05-mads-stack/results/paired-rounds-3090.json)。另有[数学与数据题 0/12](assignments/05-mads-stack/results/math-data-agent-official.json)。 | [中文录像](assignments/05-mads-stack/results/stack-walkthrough.mp4) |
 
 想追问某项成绩，可以直接打开对应的证据。
 
@@ -69,6 +69,6 @@
 | 2 · 编写循环 | 对一个来自上游的真实缺陷，从相同起点分别运行初版与修改版，再用全新的容器验收。 | 对照两份模型补丁，分别写出目标检查和原有行为检查的通过数。有补丁却拿零分时，先找编译或测试收集错误。[自建题与宿主命令](assignments/02-mads-loop/mytest/README.md) |
 | 3 · 优化运行框架 | 在同一道作者匹配题上恢复得分更高的候选，让调度器再评一次。 | 在三条评分记录中找到 4/8、0/8、4/8，再核对最后一次补丁的 SHA-256 是否回到首份候选。[原版调度器三次评分](assignments/03-mads-opt/results/openlibrary-rollback-replay.json) |
 | 4 · 测量推理服务 | 选同一组输入与同一份权重，分别测单槽、双槽的首词元延迟和吞吐；然后在整题记录中找评分耗时。 | 能解释为什么双并发吞吐提高，单个请求仍可能等得更久。核对作业允许的引擎配置，再解读草稿模型扩展实验。[单卡对照](assignments/04-mads-serve/README.md#engine-comparison) |
-| 5 · 跑完整技术栈 | 在同一模型服务上先交付一道文件任务，再交付一道仓库修复题。每轮用同一个归档包。 | 前一轮查看产物和 `reward.txt`，后一轮查看补丁及 `verdict.json`。用各轮的计时和通过数解释结果。[仓库轮次与评分](assignments/05-mads-stack/README.md#用同一份作业-5-代码接收仓库修复题) |
+| 5 · 跑完整技术栈 | 在同一模型服务上先交付一道文件任务，再交付一道仓库修复题。每轮用同一个归档包。 | 前一轮查看产物和 `reward.txt`，后一轮查看补丁及 `verdict.json`。用各轮的计时和通过数解释结果。[同进程双轮实测](assignments/05-mads-stack/README.md#在同一个模型进程上连续跑两轮) |
 
 五份录像都有中文合成旁白和字幕。教程公开了本机测量、代码和复现步骤；课程账户的隐藏题排名另由教学平台给出。正式修课时，请保留你自己的开发会话；按相应作业要求自行撰写报告或博客、录制演示。作业 3、4 的演示要求本人出镜并用自己的声音讲解。[作业 1](../doc/zh-doc/assignments/assignment1.html) · [作业 2](../doc/zh-doc/assignments/assignment2.html) · [作业 3](../doc/zh-doc/assignments/assignment3.html) · [作业 4](../doc/zh-doc/assignments/assignment4.html) · [作业 5](../doc/zh-doc/assignments/assignment5.html)
