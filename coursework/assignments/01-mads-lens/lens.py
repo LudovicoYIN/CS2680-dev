@@ -39,12 +39,22 @@ class Viewer(BaseHTTPRequestHandler):
                 raise ValueError("工作目录须位于所选练习目录中")
             args = [os.environ.get("CLAUDE_BIN", "claude"), "-p", form["prompt"],
                     "--output-format", "stream-json", "--verbose"]
-            if self.server.forward_subagent_text:
+            if self.server.forward_subagent_text or self.server.reader_demo:
                 args.append("--forward-subagent-text")
             if os.environ.get("LENS_MODEL"):
-                args.extend(["--bare", "--model", os.environ["LENS_MODEL"], "--system-prompt",
+                if not self.server.reader_demo:
+                    args.append("--bare")
+                args.extend(["--model", os.environ["LENS_MODEL"], "--system-prompt",
                              "You are a coding assistant. Use tools when requested."])
-            args.extend(["--allowedTools", "Read,Glob,Grep,Edit,Write"])
+            if self.server.reader_demo:
+                reader = {"course-reader": {"description": "Read a named classroom file and report its contents.",
+                          "prompt": "Use Read once on the requested file. Report only its identifier.",
+                          "tools": ["Read"], "model": "inherit"}}
+                args.extend(["--agents", json.dumps(reader), "--tools", "Agent,Read",
+                             "--allowedTools", "Agent(course-reader),Read", "--permission-mode", "dontAsk",
+                             "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands"])
+            else:
+                args.extend(["--allowedTools", "Read,Glob,Grep,Edit,Write"])
             if form.get("session"):
                 args.extend(["--resume", str(uuid.UUID(form["session"]))])
             process = subprocess.Popen(args, cwd=directory, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -72,9 +82,12 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--forward-subagent-text", action="store_true",
                         help="include nested assistant text from Claude Code versions supporting this flag")
+    parser.add_argument("--reader-demo", action="store_true",
+                        help="enable the read-only course-reader subagent and forward its events")
     options = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", options.port), Viewer)
     server.root = options.root.resolve(strict=True)
     server.forward_subagent_text = options.forward_subagent_text
+    server.reader_demo = options.reader_demo
     server.hosts = {f"localhost:{options.port}", f"127.0.0.1:{options.port}"}
     server.serve_forever()

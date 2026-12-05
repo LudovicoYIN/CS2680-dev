@@ -76,7 +76,7 @@ python3 lens.py demo
 
 ### 从工具记录走到测试结论
 
-[完整中文演示，2 分 36 秒](results/lesson-full.mp4) 配有合成中文旁白、可切换字幕和 7 个章节。前 36 秒展示现场读取、恢复同一个会话和文件回放；随后进入中位数练习。最后 21 秒录下实际点击「发送」、CLI 返回 401，以及打开真实失败事件节选的过程。先暂停视频手算四个数，再跟着记录回答三个问题。
+[完整中文演示，2 分 58 秒](results/lesson-full.mp4) 有 8 个章节、合成中文旁白和可切换字幕。前 25 秒展示文件读取与续聊。第 25 秒至第 59 秒展示主智能体委派读取、子智能体的工具结果和主会话续聊，随后进入中位数练习。最后 21 秒录下实际点击「发送」、CLI 返回 401，以及打开真实失败事件节选的过程。先暂停视频手算四个数，再跟着记录回答三个问题。
 
 1. 第一次 Read 为什么失败？比较两次调用的绝对路径和错误消息，区分找错目录和源码缺失。
 2. Edit 改了哪一行？从目录点开 Edit，把替换前后的公式分别应用到偶数、奇数样本。[编辑截图](results/latency-edit.png)
@@ -103,10 +103,34 @@ tar -czf assignment1-sessions.tar.gz -C "$projects" "./$slug"
 tar -tzf assignment1-sessions.tar.gz
 ```
 
-这次把实时读取、中位数编辑和本地鉴权失败实验合在一份私有归档里。4 个项目目录共有 16 份 JSONL 会话文件。逐一读取归档中的常规文件并与来源的 SHA-256 比对，全部一致。公开教程保留计数和文件摘要，完整归档供本地复核。这里记录的是练习与演示会话。[归档校验记录](results/session-archive-check.json) · [课程原版归档说明](../../../doc/origin-doc/computing/claude-code.html#export)
+这次把实时读取、中位数编辑、本地鉴权失败和真实子智能体实验合在一份私有归档里。5 个项目目录共有 20 份 JSONL 会话文件，其中包括独立的子智能体会话。逐一读取归档中的常规文件并与来源的 SHA-256 比对，全部一致。公开教程保留计数和文件摘要，完整归档供本地复核。这里记录的是练习与演示会话。[归档校验记录](results/session-archive-check.json) · [课程原版归档说明](../../../doc/origin-doc/computing/claude-code.html#export)
 
 ### 子任务结束时，主任务还在运行吗？
 
 观察[课堂构造的七行事件](results/nested-classroom.jsonl)。第三行有一个 `parent_tool_use_id`，指向上一行的 Agent 调用。因此 Read 和子任务的文字应出现在 Agent 卡片内。第五行是带父调用标识的子任务结束通知。主任务的耗时和轮数到第七行才确定。将整份文件加载到页面，展开 Agent 和 Read，可以核对编号 `COURSE-18`、两层调用目录，以及最终显示的 1.2 秒和 2 轮。删除最后两行再回放，页面应该显示「事件流无结束记录」。
 
-在浏览器实测中，使用课堂事件逐段发送，子任务结束后页面继续显示「运行中」，下一次提交仍使用主会话 ID 恢复。这里验证的是界面的事件处理。若要观察自己真实运行中的子任务文本，实验机的 Claude Code 2.1.336 支持 `--forward-subagent-text`，可用 `python3 lens.py demo --forward-subagent-text` 启动观察台。该参数只改变 CLI 的事件转发。课程要求的真实子智能体演示仍需来自实际运行。
+逐段发送这七条构造事件时，子任务结束后页面仍显示「运行中」，下一次提交使用主会话 ID 恢复。这项回归检查也适合在改动页面时重复做。
+
+### 在本地模型上委派一次真实读取
+
+在 [完整演示](results/lesson-full.mp4) 的第二章先看右侧工具目录。主智能体发出 `Agent(course-reader)`，子智能体才调用一次 `Read`。读取结果是 `JADE-2525F1`，与实验文件逐字符一致。随后在原窗口只问「刚才的编号是什么」，1.5 秒后得到同一编号，第二轮工具调用数为零。父、子会话记录里的模型名均为 `course-local`，推理运行在同一台 3090 上。第一轮实测 96.2 秒，包含本地接口重试的时间。视频剪去了等待。
+
+要重做这个实验，先按上文设置 `CLAUDE_BIN`、独立的 `CLAUDE_CONFIG_DIR`、`LENS_MODEL` 和本地 API 密钥。在本作业目录执行下面的命令，新编号会写入文件。保留第一个终端，在第二个终端启动观察台。
+
+```bash
+# 终端一：本地模型监听 18309，临时适配器监听 18790
+mkdir -p demo
+python3 -c 'import secrets; print("Batch identifier: JADE-" + secrets.token_hex(3).upper())' > demo/sample.txt
+python3 local_messages.py --model-port 18309 --port 18790
+```
+
+```bash
+# 终端二：使用同一份本地模型，给子智能体开放 Read
+export ANTHROPIC_BASE_URL=http://127.0.0.1:18790
+export CLAUDE_CODE_SUBAGENT_MODEL="$LENS_MODEL"
+python3 lens.py demo --reader-demo
+```
+
+输入「只委派一次，请让 course-reader 读取当前目录的 sample.txt 并返回批次编号。你自己不要读文件。」先展开 Agent，再展开里面的 Read，核对磁盘上的编号。续聊时只问「刚才的编号是什么」，观察工具目录是否多了条目。在这次实跑中，`Read` 的 `parent_tool_use_id` 指向主会话的 Agent 调用，工具结果的 `tool_use_id` 又指向这次 Read。两轮都可以单独在页面中回放。节选保留实际工具参数、结果及耗时，对目录与调用标识做了替换。[首轮父子调用](results/nested-live-turn1.jsonl) · [第二轮续聊](results/nested-live-turn2.jsonl)
+
+如果没看到子调用，先看 CLI 初始化事件的 `tools`。本次使用 Claude Code 2.1.336，启用 `--bare` 时虽然列出了子智能体定义，主智能体实际只有 Read 工具。切到 `--reader-demo` 后才出现 Agent。另一个问题是本地 Qwen 模板要求系统消息排在最前：非精简模式会发送多段系统说明，直接连接时收到了 HTTP 500。随附的适配器把系统说明按原顺序合在请求开头，并流式转发本机模型响应。可从工具目录和实际文件内容验证整条路径。[适配器源码](local_messages.py)

@@ -1,0 +1,2 @@
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "The batch identifier was **JADE-2525F1**."}]}}
+{"type": "result", "is_error": false, "duration_ms": 1525, "num_turns": 1, "total_cost_usd": 0.0350826, "result": "The batch identifier was **JADE-2525F1**."}

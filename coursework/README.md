@@ -13,7 +13,7 @@
 
 | 教程 | 动手做什么 | 本机实跑结果 | 演示 |
 | --- | --- | --- | --- |
-| [1 · Mads-Lens](assignments/01-mads-lens/README.md) | 在浏览器中追踪读取、续聊和一次工具失败，再让智能体修复中位数计算。 | 同一份回归测试从 3/4 升至 4/4。 | [中文录像](assignments/01-mads-lens/results/lesson-full.mp4) |
+| [1 · Mads-Lens](assignments/01-mads-lens/README.md) | 在浏览器中追踪读取、续聊和一次工具失败，再让智能体修复中位数计算。 | [真实子智能体读取](assignments/01-mads-lens/results/nested-live-turn1.jsonl)后，主会话答对文件编号。中位数测试从 3/4 升至 4/4。 | [中文录像](assignments/01-mads-lens/results/lesson-full.mp4) |
 | [2 · Mads-Loop](assignments/02-mads-loop/README.md) | 根据题面生成补丁，在干净容器里分别检查目标行为和已有行为。 | 指定 35B 模型通过 [1/10](assignments/02-mads-loop/results/required-model-ten.json)。早期 27B 批次通过 [2/10](assignments/02-mads-loop/results/public-batch-progress.json)。 | [中文录像](assignments/02-mads-loop/results/loop-walkthrough.mp4) |
 | [3 · Mads-Opt](assignments/03-mads-opt/README.md) | 找出工具轨迹中的反复读取和首次有效编辑，对照每次提交的得分。 | 自主批次整题 [0/5](assignments/03-mads-opt/results/public-five-dispatcher.json)。人工定位后，Element Web 的模型候选从 [52/61 升至 61/61](assignments/03-mads-opt/element-lab/README.md)。 | [中文录像](assignments/03-mads-opt/results/rollback-walkthrough.mp4) |
 | [4 · Mads-Serve](assignments/04-mads-serve/README.md) | 比较两种推理配置下的同一批修复任务，记录速度和整题得分。 | 基线 [7/20，112 分 12 秒](assignments/04-mads-serve/results/public-20-dispatcher.json)。DFlash2 [5/20，77 分 31 秒](assignments/04-mads-serve/README.md#把草稿解码带回同一批公开题)。 | [中文录像](assignments/04-mads-serve/results/serve-walkthrough.mp4) |
