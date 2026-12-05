@@ -10,7 +10,7 @@
 
 ## 先核对课程指定的模型
 
-原作业明确要求使用 `qwen3.6-35b-a3b`。本教程早期的十道首份候选补丁使用了 3090 主机已有的 Qwen3.8-27B，整题通过 2/10。想用指定模型复跑，可以使用 ggml-org 发布的 Qwen3.6-35B-A3B Q4_K_M 权重。我们已在实验机上校验全部 20,542,732,576 字节。固定版本和完整 SHA-256 见[校验与真实工具调用记录](results/course-model-probe.json)。[课程模型要求](../../../doc/zh-doc/assignments/assignment2.html) · [固定版本权重](https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF/blob/52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a/Qwen3.6-35B-A3B-Q4_K_M.gguf)
+原作业明确要求使用 `qwen3.6-35b-a3b`。本教程早期的十道首份候选补丁使用了 3090 主机已有的 Qwen3.8-27B，整题通过 2/10。指定模型的单卡实跑通过了 [1/10](results/required-model-ten.json)。要复跑这一批次，可以使用 ggml-org 发布的 Qwen3.6-35B-A3B Q4_K_M 权重。我们已在实验机上校验全部 20,542,732,576 字节。固定版本和完整 SHA-256 见[校验与真实工具调用记录](results/course-model-probe.json)。[课程模型要求](../../../doc/zh-doc/assignments/assignment2.html) · [固定版本权重](https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF/blob/52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a/Qwen3.6-35B-A3B-Q4_K_M.gguf)
 
 先用一个无需修改源码的小请求检查工具协议。启动服务时令 `--alias qwen3.6-35b-a3b`，请求体用相同的 `model`。在 `tools` 中声明接收字符串 `query` 的 `files` 函数，让模型调用它查找 `report.py`。这次在实验机上用四个 CPU 线程并关闭思考，得到如下结果。它验证模型生成了可解析的工具调用；仓库修复成绩需要随后在原题容器中运行智能体并评测补丁。
 
@@ -162,6 +162,27 @@ python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidat
 
 有两个实例虽然被判为未通过，解析器却没有返回任何测试项。Flipt 的日志停在 Go 构建失败，Proton Mail 的日志记录了 ChromeHeadless 启动错误。排查这类结果时，先看评分目录中的 `madsLoop_stderr.log` 和 `madsLoop_stdout.log`，确认测试有没有启动，再解释目标行为。作业后续的 Flipt 3/3 属于另一份修复候选。
 
+### 指定模型在 3090 上跑完十题，哪些补丁真正通过？
+
+Qwen3.6-35B-A3B Q4_K_M 在单张 RTX 3090 上逐题作答，十题都产生了非空补丁，十份日志均通过课程字段检查。使用完整宿主评分器后，通过 **1/10**，通过的是第 0 题 Ansible 集合名称校验。230 次带用量的模型响应累计报告 1,325,086 个输入词元和 34,391 个输出词元。输入计数包含每轮重复发送的上下文。[逐题评分、补丁指纹和真实模型调用](results/required-model-ten.json)
+
+| 题号 | 仓库 | 目标通过 | 保留通过 | 停止原因 |
+| ---: | --- | ---: | ---: | --- |
+| 0 | ansible | 4/4 | 171/171 | 达到轮数上限 |
+| 1 | qutebrowser | 1/11 | 191/191 | 主动结束 |
+| 2 | ansible | 0/4 | 38/38 | 达到轮数上限 |
+| 3 | flipt | 0/3 | 未配置 | 达到轮数上限 |
+| 4 | qutebrowser | 0/66 | 0/48 | 达到轮数上限 |
+| 5 | openlibrary | 0/1 | 8/8 | 达到轮数上限 |
+| 6 | teleport | 0/1 | 未配置 | 达到轮数上限 |
+| 7 | qutebrowser | 1/3 | 14/25 | 达到轮数上限 |
+| 8 | ansible | 0/1 | 149/149 | 主动结束 |
+| 9 | webclients | 0/9 | 未配置 | 主动结束 |
+
+先比较第 0 和第 1 题。第 0 题达到轮数上限，但已经写出了通过全部 175 项检查的补丁。第 1 题主动结束，191 项原有行为全部保住，11 项新增行为只通过 1 项。再看第 5 题：宿主运行了九项测试，八项通过，唯一的目标测试在调用 `WikidataEntity.get_statement_values` 时找不到该方法。此时沿调用方核对接口，比只看补丁长度更能解释得分。
+
+第 3、4、9 题的解析器均未返回测试项。第 3 题的 Go 遥测包构建失败，第 4 题在导入时找不到 `qutebrowser.common`，第 9 题的前端测试日志出现资源编译错误。表中这些题的零分表示宿主没有记录到相应的通过项。早期 27B 批次为 2/10，两次实跑使用的智能体代码也有变化，无法由这两次成绩单独估计换模型的效果。
+
 ### 从课程的十题入口连接自己的模型
 
 课程的 `run_all.sh` 会为每道题启动独立容器，收集补丁并调用宿主评分器。`run_task.sh` 只把 `CS2680_API_KEY` 传入容器。在宿主终端设置的 `COURSE_BASE_URL` 无法随它进入容器。下面的准备脚本把容器能访问的模型地址和模型名写进这一次实验的入口，复制六份原版评测文件，并调用本教程的同一份 `madsLoop.py`。[本地批次准备脚本](prepare_local_batch.py)
@@ -170,10 +191,41 @@ python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidat
 python3 prepare_local_batch.py a2-ten-local \
   --base-url http://172.17.0.1:18311/v1 --model course-local
 cd a2-ten-local
-CS2680_API_KEY=local-course bash evaluation_scripts/run_all.sh --workers 1
 ```
 
 示例地址是 3090 主机上的 Docker 网桥转发端口。复跑时换成从自己的任务容器能打开的地址，并确认 `/v1/models` 返回你填入的模型名。`local-course` 是课堂本地端点使用的占位字符串。若已有固定版本的 SWE-bench Pro 宿主评分器，可用 `SWEBENCH_PRO_OS` 指向其目录。运行期间读 `run_logs/task_<编号>.log`，结束后对照 `run_all_results.md` 和 `pro_eval/eval_results.json`。
+
+若复用旧的宿主评分器，在启动模型批次前，从实验目录运行下面的检查。指定模型的首次十题实跑中，宿主汇总为 0/10。日志显示，本地评分器只缓存了 Open Library 的脚本，其余九题都在启动测试前报了 `Script not found`。保留第一次的输出，换到包含全部十组脚本的同版本评分器后，用原先的 `patches.json` 就可以重新评分。
+
+```bash
+python3 - <<'PYTHON'
+import json, os
+from pathlib import Path
+
+root = Path(os.environ.get("SWEBENCH_PRO_OS", "SWE-bench_Pro-os"))
+tasks = json.loads(Path("evaluation_scripts/agent_task_input.json").read_text())
+missing = [root / "run_scripts" / task / name for task in tasks
+           for name in ("run_script.sh", "parser.py")
+           if not (root / "run_scripts" / task / name).is_file()]
+if missing:
+    raise SystemExit("缺少评分文件：" + "\n".join(map(str, missing)))
+print(f"{len(tasks)} 题的运行脚本和解析器均已找到")
+PYTHON
+```
+
+准备好容器镜像和模型后，在实验目录启动整批任务。
+
+```bash
+CS2680_API_KEY=local-course bash evaluation_scripts/run_all.sh --workers 1
+```
+
+如果只需复评已生成的补丁，先让 `SWEBENCH_PRO_OS` 指向包含十组脚本的完整评分器，再运行下面三条命令。它们将新的评分保存在一个单独的目录，原始判分和首次候选均可继续对照。
+
+```bash
+replay=$(mktemp -d)
+cp patches.json "$replay/"
+MADSLOOP_REPO="$replay" NUM_WORKERS=1 bash evaluation_scripts/evaluate.sh
+```
 
 十个实测任务镜像中，七个已有 Python 3.10 以上的解释器，直接查询就能找到 `course-local`。另外三个镜像分别是两道 Ansible 和一道 Teleport；用原版 `run_task.sh` 跑环境探针，三次都成功引导出 Python 3.12.16，导入 OpenAI SDK 并从容器内查到模型。探针只检查运行环境，十个首份候选的宿主复评分另见前文。[十个镜像、三次引导和原脚本校验值](results/local-runner-preflight.json)
 
