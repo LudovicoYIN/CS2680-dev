@@ -19,6 +19,8 @@ def main():
     parser.add_argument("catalog", type=Path, help="terminal-bench-2 Git checkout containing the pinned revision")
     parser.add_argument("destination", type=Path, help="new directory for the agent and the separate verifier inputs")
     parser.add_argument("cases", nargs="+", choices=CASES)
+    parser.add_argument("--frozen-submission", action="store_true",
+                        help="use the archived src/ and engine/ from the four-system-task run")
     args = parser.parse_args()
     catalog = args.catalog.resolve()
     root = args.destination.resolve()
@@ -45,8 +47,11 @@ def main():
             with tar.extractfile(member) as stream, file.open("xb") as out:
                 shutil.copyfileobj(stream, out)
             file.chmod(member.mode & 0o777)
-    for source in (here / "agentic_loop.py", here / "check_program.py", here.parent / "03-mads-opt/repository_solver.py"):
-        shutil.copy2(source, starter / "src" / source.name)
+    if args.frozen_submission:
+        subprocess.run(["unzip", "-oq", str(here / "results/submission.zip")], cwd=starter, check=True)
+    else:
+        for source in (here / "agentic_loop.py", here / "check_program.py", here.parent / "03-mads-opt/repository_solver.py"):
+            shutil.copy2(source, starter / "src" / source.name)
     (starter / "dispatcher/student_name.json").write_text(json.dumps({"first_name": "Course", "last_name": "Lab"}))
     for case in args.cases:
         if not (host_data / case / "tests/test.sh").is_file():

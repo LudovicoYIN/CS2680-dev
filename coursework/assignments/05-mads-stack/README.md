@@ -159,12 +159,16 @@ JSON、CSV、Parquet 各有 2 行。把字段和日期统一后，按来源优�
 | [多源合并](data-merge/README.md) | 一张 Parquet 表和一份 JSON 冲突报告 | 3/3 |
 | [LaTeX 排版](typesetting-lab/README.md) | 只替换允许词语后的正文 | 4/4 |
 
-按本章开头取回固定版本的题库。以下准备命令把四份题面和原版宿主评分文件放进新目录。通用智能体只接收题面和该题自己的初始文件，准备脚本不会复制上述解法。
+按本章开头取回固定版本的题库。要复跑下文的四题成绩，使用 `--frozen-submission`，让准备脚本从当时的 [submission.zip](results/submission.zip) 安装 `src/` 和 `engine/`。四份题面和原版宿主评分文件分别放在 `tb-systems/tasks/` 的任务子目录中。智能体领题时只接收题面和该题自己的初始文件。
 
 ```bash
-python3 prepare_terminal.py terminal-bench-2 tb-systems \
+python3 prepare_terminal.py --frozen-submission terminal-bench-2 tb-systems \
   llm-inference-batching-scheduler constraints-scheduling multi-source-data-merger overfull-hbox
 ```
+
+可以先在解压后的 `tb-systems/starter_code/src/agentic_loop.py` 找到 `solve_repository`，再看同目录的 `repository_solver.py`。历史版本允许查询 Git 差异和运行 Python。省略 `--frozen-submission` 会装入教程当前的实验代码，它在文件任务模式中移除了 `diff`，增加了文档编译等工具。比较两轮时要选定同一份代码。
+
+在 `tb-systems/starter_code/` 内按本章的环境设置运行 `python3 evaluation_scripts/run_all.py --tasks tb2`。待宿主生成 `run_all_results.md` 后，保留模型服务，进入本章末尾准备的仓库题目录，再运行 `python3 evaluation_scripts/run_all.py --tasks a4`。两个目录各自保存评分结果。两次单独实跑的成绩可以对照，课程排行榜的双轮计时需要同一次服务启动下的连续运行。
 
 想进一步检验这个工具接口，可在另一个新目录准备 12 题。这组题包括 Coq 证明、石墨烯拉曼光谱拟合、SQLite 查询优化、贝叶斯网络和票据整理。不同的题需要不同镜像，先按本章步骤核对镜像，再启动原版调度器。
 
@@ -283,14 +287,14 @@ bash evaluation_scripts/prepare_images.sh --tasks a4
 
 要让同一份代码处理不同语言的仓库，在新的实验目录将 `keys` 设为 `["24", "7", "12", "14", "22"]`，准备镜像后运行 `python3 evaluation_scripts/run_all.py --tasks a4`。这五题分别检查 Windows 日志换行、终端表格列宽与脚注、Markdown 编辑保留目录元数据、浏览器版本更新提示，以及语音广播播放状态。收齐结果后，运行 `python3 "$A5_LESSON/summarize_terminal.py" "$PWD"`，逐题核对提交的补丁字节数、宿主必过项、模型用量和结束原因。[双轮通用的汇总工具](summarize_terminal.py)
 
-这一批在 RTX 3090 上使用 Qwen3.8-27B 和四道系统题同一份 `submission.zip`。启动前逐一确认五个镜像的工作树干净、HEAD 等于题目指定提交，每个镜像只有一个可达提交。运行期间从原版 `run_logs/sequence.log` 读到了前四题的宿主反馈。
+这一批在 RTX 3090 上使用 Qwen3.8-27B，五道仓库题通过 **4/5**，从开跑到最后一题交卷用时 **11 分 44 秒**。逐文件核对两次实跑的工作目录，四道系统题与五道仓库题使用的 `src/`、`engine/` 共 10 个文件均与归档一致。五个仓库镜像的工作树干净，HEAD 均等于题目指定提交，每个镜像只有一个可达提交。[原版宿主判分、计时与补丁指纹](results/repository-five-3090.json) · [镜像、源码起点与提交包指纹](results/repository-five-inputs.json)
 
-| 公开题号 | 行为 | 宿主必过项通过数 |
-| ---: | --- | ---: |
-| 24 | Windows 日志换行 | 1/1 |
-| 7 | 终端表格列宽与脚注 | 3/3 |
-| 12 | Markdown 编辑保留目录元数据 | 13/13 |
-| 14 | 浏览器版本更新提示 | 0/32 |
-| 22 | 语音广播播放状态 | 已领题，最终判分待核 |
+| 公开题号 | 行为 | 宿主必过项通过数 | 交卷前用时 |
+| ---: | --- | ---: | ---: |
+| 24 | Windows 日志换行 | 1/1 | 143 秒 |
+| 7 | 终端表格列宽与脚注 | 3/3 | 151 秒 |
+| 12 | Markdown 编辑保留目录元数据 | 13/13 | 140 秒 |
+| 14 | 浏览器版本更新提示 | 0/32 | 101 秒 |
+| 22 | 语音广播播放状态 | 156/156 | 149 秒 |
 
-同一套代码在仓库轮次交出的前三份补丁通过了全部必过项。第 14 题的 32 项均未通过，要解释具体原因，还需查看该题评分目录的编译输出和逐项结果。读取记录时第五题已经开始，随后与实验机的连接中断，本表只引用已经看到的判分。
+五题各有 32 次带用量的响应，均达到轮数上限。可以先遮住通过数，试着只用这个停止原因预测哪题失败。揭开结果后再看第 14 题的 `gradings/14/apply.log`：1,217 字节的补丁已应用到 `configfiles.py`。随后 pytest 在收集测试时尝试访问 `configfiles.VersionChange`，模块没有提供该名称，测试用例实际执行数为零。宿主记录 0/32 的原因在这里。第 22 题同样用满轮数，留下的补丁却通过了全部 156 项检查。
