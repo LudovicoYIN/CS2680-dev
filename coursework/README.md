@@ -61,6 +61,14 @@
 | 23 | 11-30 | [高效智能体系统：调度与前缀缓存](lectures/23-scheduling-and-prefix-caching/README.md) |
 | 24 | 12-02 | [高效智能体系统：路由与负载均衡](lectures/24-routing-and-load-balancing/README.md) |
 
-## 按课程要求准备自己的提交
+## 跟完五次作业后，怎样自己复验
 
-五份教程里的录像配有中文合成旁白，展示的是对应实验。正式交作业时，请按各题说明整理自己的开发会话、写作和演示。作业 1 的演示要求包含一次失败和一次真实子智能体运行。作业 2 可在新目录用课程的 `run_all.sh` 检验入口。作业 3–5 的本机记录可用于解释设计取舍，课程排名由教学平台判定。作业 5 的公开复盘要求本人撰写；可以打开本教程中的逐题轨迹，对照自己的实验，挑一项与预期不同的结果重新验证。[作业 1 要求](../doc/zh-doc/assignments/assignment1.html) · [作业 2 要求](../doc/zh-doc/assignments/assignment2.html) · [作业 5 要求](../doc/zh-doc/assignments/assignment5.html)
+| 作业 | 在自己的练习中做一次 | 用什么判断这一步完成了 |
+| --- | --- | --- |
+| 1 · 观察智能体 | 换一个新编号，只告诉主智能体文件名，让子智能体读取；接着追问编号。 | 首轮在树中找到 Agent 下的 Read 和文件内容，第二轮没有工具调用也能答对。保存两轮记录，同真实录像对照。[本地模型演示](assignments/01-mads-lens/README.md#在本地模型上委派一次真实读取) |
+| 2 · 编写循环 | 对一个来自上游的真实缺陷，从相同起点分别运行初版与修改版，再用全新的容器验收。 | 对照两份模型补丁，分别写出目标检查和原有行为检查的通过数。有补丁却拿零分时，先找编译或测试收集错误。[自建题与宿主命令](assignments/02-mads-loop/mytest/README.md) |
+| 3 · 优化运行框架 | 在同一道作者匹配题上恢复得分更高的候选，让调度器再评一次。 | 在三条评分记录中找到 4/8、0/8、4/8，再核对最后一次补丁的 SHA-256 是否回到首份候选。[原版调度器三次评分](assignments/03-mads-opt/results/openlibrary-rollback-replay.json) |
+| 4 · 测量推理服务 | 选同一组输入与同一份权重，分别测单槽、双槽的首词元延迟和吞吐；然后在整题记录中找评分耗时。 | 能解释为什么双并发吞吐提高，单个请求仍可能等得更久。核对作业允许的引擎配置，再解读草稿模型扩展实验。[单卡对照](assignments/04-mads-serve/README.md#engine-comparison) |
+| 5 · 跑完整技术栈 | 在同一模型服务上先交付一道文件任务，再交付一道仓库修复题。每轮用同一个归档包。 | 前一轮查看产物和 `reward.txt`，后一轮查看补丁及 `verdict.json`。用各轮的计时和通过数解释结果。[仓库轮次与评分](assignments/05-mads-stack/README.md#用同一份作业-5-代码接收仓库修复题) |
+
+五份录像都有中文合成旁白和字幕。教程公开了本机测量、代码和复现步骤；课程账户的隐藏题排名另由教学平台给出。正式修课时，请保留你自己的开发会话；按相应作业要求自行撰写报告或博客、录制演示。作业 3、4 的演示要求本人出镜并用自己的声音讲解。[作业 1](../doc/zh-doc/assignments/assignment1.html) · [作业 2](../doc/zh-doc/assignments/assignment2.html) · [作业 3](../doc/zh-doc/assignments/assignment3.html) · [作业 4](../doc/zh-doc/assignments/assignment4.html) · [作业 5](../doc/zh-doc/assignments/assignment5.html)
