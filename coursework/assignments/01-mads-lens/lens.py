@@ -39,6 +39,8 @@ class Viewer(BaseHTTPRequestHandler):
                 raise ValueError("工作目录须位于所选练习目录中")
             args = [os.environ.get("CLAUDE_BIN", "claude"), "-p", form["prompt"],
                     "--output-format", "stream-json", "--verbose"]
+            if self.server.forward_subagent_text:
+                args.append("--forward-subagent-text")
             if os.environ.get("LENS_MODEL"):
                 args.extend(["--bare", "--model", os.environ["LENS_MODEL"], "--system-prompt",
                              "You are a coding assistant. Use tools when requested."])
@@ -68,8 +70,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--forward-subagent-text", action="store_true",
+                        help="include nested assistant text from Claude Code versions supporting this flag")
     options = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", options.port), Viewer)
     server.root = options.root.resolve(strict=True)
+    server.forward_subagent_text = options.forward_subagent_text
     server.hosts = {f"localhost:{options.port}", f"127.0.0.1:{options.port}"}
     server.serve_forever()

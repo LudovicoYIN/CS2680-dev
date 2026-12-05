@@ -104,3 +104,9 @@ tar -tzf assignment1-sessions.tar.gz
 ```
 
 这次把实时读取、中位数编辑和本地鉴权失败实验合在一份私有归档里。4 个项目目录共有 16 份 JSONL 会话文件。逐一读取归档中的常规文件并与来源的 SHA-256 比对，全部一致。公开教程保留计数和文件摘要，完整归档供本地复核。这里记录的是练习与演示会话。[归档校验记录](results/session-archive-check.json) · [课程原版归档说明](../../../doc/origin-doc/computing/claude-code.html#export)
+
+### 子任务结束时，主任务还在运行吗？
+
+观察[课堂构造的七行事件](results/nested-classroom.jsonl)。第三行有一个 `parent_tool_use_id`，指向上一行的 Agent 调用。因此 Read 和子任务的文字应出现在 Agent 卡片内。第五行是带父调用标识的子任务结束通知。主任务的耗时和轮数到第七行才确定。将整份文件加载到页面，展开 Agent 和 Read，可以核对编号 `COURSE-18`、两层调用目录，以及最终显示的 1.2 秒和 2 轮。删除最后两行再回放，页面应该显示「事件流无结束记录」。
+
+在浏览器实测中，使用课堂事件逐段发送，子任务结束后页面继续显示「运行中」，下一次提交仍使用主会话 ID 恢复。这里验证的是界面的事件处理。若要观察自己真实运行中的子任务文本，实验机的 Claude Code 2.1.336 支持 `--forward-subagent-text`，可用 `python3 lens.py demo --forward-subagent-text` 启动观察台。该参数只改变 CLI 的事件转发。课程要求的真实子智能体演示仍需来自实际运行。
