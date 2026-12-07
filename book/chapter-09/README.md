@@ -30,6 +30,8 @@ print(clients["C28"]["slot"], clients["C28"]["address"])
 
 **动手**　把“下午再联系我”改写成一条带客户 ID、字段名和新值的拟变更。练习函数只返回预览，方便逐项核对。
 
+**延伸阅读**　[Datawhale《Vibe Vibe》第 3.3 节〈用户故事〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#用户故事)从使用者、目标和理由梳理需求。给“更新资料”补上这三项，再检查生成的变更预览能否让办单人认出目标客户。
+
 > 课程出处　[第 9 讲资料](../../coursework/lectures/09-enterprise-agents/README.md) · 客座主题与教材工单练习
 
 ## 9.2 用业务风险解释评分权重

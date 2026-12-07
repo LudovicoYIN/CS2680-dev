@@ -32,13 +32,15 @@
 
 **动手**　换成全部匹配和首词就分歧两种输入。在笔记上另标“贪心”；回到本节的概率例子说明要保持采样分布还需知道哪些概率。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈投机解码〉第 3.4 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第10章_投机解码.md#34-验证方法2随机采样验证保持目标分布)推导随机采样时的接受和修正规则。用本节的小概率表核对一次：草稿被拒以后，剩余概率应当分给哪个词元？
+
 > 课程出处　[中文课件 · 第 8 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8) · [原课 PDF 第 8–20 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8)
 
 ## 19.3 速度收益的账怎么算？
 
 作一个理想化估算：普通解码每个词元 10 毫秒，一轮草稿加验证需 16 毫秒。平均每轮交付 2.4 个词元时，平均代价约 6.67 毫秒/词元；若只能交付 1.2 个，则涨到约 13.33 毫秒。盈亏点在每轮交付 1.6 个。改变并发、草稿长度或输入类型都会改变这些量。
 
-打开[同批二十题实测](../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json)。整批墙钟加速约 1.45 倍，但成功数从 7 变为 5。用 gained 和 lost 看是同一道题变快还是解题集合变了。这个是 DFlash2 课堂扩展的观察，无法仅凭总分推断接受算法有误，也不能据一次批次推断所有负载都能加速。想研究服务端实现，可沿 [Zero-to-SGLang 中文目录](https://github.com/datawhalechina/zero-to-sglang/blob/main/README_zh.md)继续。
+打开[同批二十题实测](../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json)。整批墙钟加速约 1.45 倍，但成功数从 7 变为 5。用 gained 和 lost 看是同一道题变快还是解题集合变了。这个是 DFlash2 课堂扩展的观察，无法仅凭总分推断接受算法有误，也不能据一次批次推断所有负载都能加速。
 
 用真实统计区分“草稿接受率”和“整题通过率”。从仓库根目录运行：
 
@@ -56,6 +58,8 @@ print(r["candidate"]["solved"], "/", r["total"])
 第一行约 0.8952，第二行是 5 / 20。二者都来自同一份记录，却服务于不同问题。接受率的分母是草稿词元；任务分母是仓库题。还要知道每轮提议长度、验证耗时和负载，才能把接受率转成速度预测。
 
 **动手**　数一下每种输入实际提交了多少词，再写出还缺的草稿与验证耗时。仅有正确词元列表时，能核对输出，尚不能报告加速比。在根目录运行 `python3 book/practice/run.py check 19` 核对本章样本。
+
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈投机解码〉第 4.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第10章_投机解码.md#41-比较每个有效输出-token-的成本)把验证开销摊到每个有效输出词元。用这个分母解释草稿何时能省时，再用本章的二十题实测单独核对解题成功数。
 
 > 课程出处　[中文课件 · 第 62 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62) · [原课 PDF 第 62–75 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62)
 

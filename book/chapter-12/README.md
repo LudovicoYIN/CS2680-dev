@@ -47,6 +47,8 @@ def metrics(run):
 
 **动手**　把随书第一条算术请求画成三点。相邻两段分别约 0.304 秒和 0.037 秒，画在图上的长短应该明显不同。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理入门〉第 4 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第2章_推理入门.md#4-prefill与decode)按 prefill 和 decode 拆开一次生成。把两个阶段画在本节的时间线上，再标出客户端何时第一次看见输出。
+
 > 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4) · [原课 PDF 第 4–10 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4)
 
 ## 12.2 为什么推理要留一份 KV？
@@ -59,13 +61,15 @@ def metrics(run):
 
 **动手**　在图上标出 prefill 与后续生成可能发生的位置。服务端排队和网络也会影响首字时间；给仅凭这三个点无法拆开的部分画虚线。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理的核心数据结构：KV Cache〉第 2.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第4章_推理的核心数据结构入门.md#22-kv-cache-如何发挥作用)解释生成下一个词元时怎样复用旧位置的键和值。试在本节的序列末尾添一个词元，标出哪些位置的 KV 已经存在。
+
 > 课程出处　[中文课件 · 第 13 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13) · [原课 PDF 第 13–21 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13)
 
 ## 12.3 权重、临时计算和请求状态分别属于谁？
 
 同一份服务同时处理甲乙两个用户时，二者通常读相同的模型权重；只要输入不同，就需要分别维护相应请求的中间状态。MoE 模型每步可能只激活部分专家，所以每个词元参与计算的参数量可小于总参数量；部署仍要考虑全部所需权重如何驻留或调入。
 
-试给显存不足的三种情况排序检查：模型一装载就失败、短请求可跑但长对话失败、单请求可跑但同时两人失败。第一种先查权重与运行时的固定占用，后两种尤其要看上下文长度和并发槽占用。希望进一步手算 prefill 与 decode 的工作量，可读 [Datawhale 的推理入门](https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/第2章_推理入门.md)。
+试给显存不足的三种情况排序检查：模型一装载就失败、短请求可跑但长对话失败、单请求可跑但同时两人失败。第一种先查权重与运行时的固定占用，后两种尤其要看上下文长度和并发槽占用。
 
 给一次诊断加个对照。模型权重一直驻留，先各跑一个短请求和长请求都成功，再让两条长请求同时驻留时失败。哪些数值得重新量？先记同时活动的序列数、它们的上下文长度和峰值显存。光重新称一遍权重文件，三次都会得到同一个答案。
 

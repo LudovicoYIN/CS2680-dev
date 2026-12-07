@@ -4,6 +4,8 @@
 
 [从第一章开始](chapter-01/README.md) · [3090 实验环境](../coursework/3090-lab.md) · [原课最终课表](https://cs2680.seas.harvard.edu/#schedule)
 
+小节末的「课程出处」可查哈佛原课页码或指定阅读。「延伸阅读」链接到 Datawhale 原教材的具体小节。比如学到 1.2 时，可以先在观察台找到文件回执，有兴趣自己实现这个循环时，再读《Hello-Agents》的 ReAct 小节。
+
 基础要求是能阅读简单的 Python 和终端命令。读课件、回放随书记录、手算以及运行读取 JSON 的 Python 练习都可以在普通电脑上完成。重新生成模型候选和运行引擎压测时，再进入五个实践项目。命令中的仓库根目录是包含 `book/` 和 `coursework/` 的那一级。
 
 第一次打开教材，可以先用浏览器试三道题。它们读取包内保存的实验数据，普通电脑无需启动模型。纸笔读者在对应小节可以找到同一组原始数和核对方法。
@@ -70,10 +72,8 @@
 
 | 项目 | 交付与验收 |
 | --- | --- |
-| [1 · Mads-Lens](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
-| [2 · Mads-Loop](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
-| [3 · Mads-Opt](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/03-mads-opt/README.md) · [中文作业课件](../doc/zh-doc/slides/8_assignment3.html) | 根据工具记录改进运行框架，比较和回放各次候选。 |
-| [4 · Mads-Serve](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/04-mads-serve/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment4.html) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
-| [5 · Mads-Stack](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/05-mads-stack/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment5.html) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
-
-学习路线依据[哈佛 CS2680 原课表](https://cs2680.seas.harvard.edu/#schedule)。要补智能体循环，可读 Datawhale 的 [Hello-Agents 第四章](https://github.com/datawhalechina/hello-agents/tree/main/docs/chapter4)；要沿引擎实现进一步学习缓存与调度，可按 [Zero-to-SGLang 的中文目录](https://github.com/datawhalechina/zero-to-sglang/blob/main/README_zh.md)选读。本书的实验与观测记录来自本仓库的 3090 实跑。
+| [1 · Mads-Lens](../coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
+| [2 · Mads-Loop](../coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
+| [3 · Mads-Opt](../coursework/assignments/03-mads-opt/README.md) · [中文作业课件](../doc/zh-doc/slides/8_assignment3.html) | 根据工具记录改进运行框架，比较和回放各次候选。 |
+| [4 · Mads-Serve](../coursework/assignments/04-mads-serve/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment4.html) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
+| [5 · Mads-Stack](../coursework/assignments/05-mads-stack/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment5.html) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |

@@ -78,6 +78,8 @@ function render(directory) {
     const repoPath = path.relative(root, target).split(path.sep).join('/');
     if (repoPath.startsWith('book/') && path.basename(target) === 'README.md') {
       token.attrSet('href', href.replace(/README\.md(?=#|$)/, 'index.html'));
+    } else if (/^coursework\/assignments\/[^/]+\/README\.md$/.test(repoPath)) {
+      token.attrSet('href', 'https://github.com/LudovicoYIN/CS2680-dev/blob/main/' + repoPath);
     } else if (repoPath.startsWith('book/chapter-01/workshop/')) {
       token.attrSet('data-print-path', repoPath);
     } else if (repoPath.startsWith('doc/zh-doc/slides/')) {

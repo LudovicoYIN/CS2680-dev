@@ -29,6 +29,8 @@ for name, run in json.loads(path.read_text()).items():
 
 **动手**　从 OpenLibrary 的三条路径中圈出真正落盘的首次编辑。轮号缺失的方案单列，不要把缺失填成第 0 轮。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 4.2.4 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/第四章%20智能体经典范式构建.md#424-react-的特点局限性与调试技巧)讨论怎样从动作和观察调试 ReAct 循环。拿本章那条读取 30 次的轨迹练习，找出还需要记录什么，才能解释为什么始终没有成功编辑。
+
 > 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 加密分享课的作业 3 公开替代实验
 
 ## 14.2 干预以后先看最近的可观察变化

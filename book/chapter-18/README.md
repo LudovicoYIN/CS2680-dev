@@ -48,6 +48,8 @@
 
 **动手**　在系统题小结并排填入 4、1、1，分别写上列名。如果复验只选到达测试阶段的题，要在表旁交代选题条件。在根目录运行 `python3 book/practice/run.py check 18` 核对本章样本。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 4.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第5章_Benchmark入门.md#42-运行层面的参数固定)列出运行性能对照时需要固定的参数。给本节的复验记录多写一栏，说明再次测量时哪些配置必须相同。
+
 > 课程出处　[第 18 讲资料](../../coursework/lectures/18-ai-infrastructure/README.md) · 双轮实测与作业 5 复现入口
 
 ### 章末练习　复验该花在哪一步？

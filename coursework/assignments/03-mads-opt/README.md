@@ -77,6 +77,8 @@ Flipt 的第一次准备过程打印了「all images present」，但更早的�
 
 这个练习只需要你自己某次运行保存的两份候选补丁。二者必须基于同一任务的同一起始提交。先猜：如果第一次通过 4 项，第二次一项都没通过，课程最终记哪份？再在新目录执行以下命令。诊断入口按顺序重放候选，生产版的调度逻辑负责提取补丁、评分和回退。
 
+**延伸阅读**　[Datawhale《Vibe Vibe》第 11.1 节〈查看历史〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/11-git-collaboration/01-why-git.md#查看历史ai-到底改了什么)介绍怎样逐次检查代码差异。重放两份候选前，先比对它们相对同一起始提交各自改了哪些行，再看哪份通过了测试。
+
 ```bash
 python3 prepare_case.py 3 0 replay-lab
 cp replay/repository_solver.py replay-lab/src/

@@ -99,6 +99,7 @@ for length in (4096, 8192):
 </code></pre>
 <p>两行是 <code>4096 512 MiB</code> 和 <code>8192 1024 MiB</code>。这里数的是缓存里保存了多少个键和值；不要把注意力计算中成对比较的位置数也乘进去。</p>
 <p><strong>动手</strong>　先只算一个位置的字节数。两份张量 K 和 V、每一层、每一个 KV 头都要算入；乘以 4096 个位置后再除以 1024 的平方。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC4%E7%AB%A0_%E6%8E%A8%E7%90%86%E7%9A%84%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%85%A5%E9%97%A8.md#4-naive-kv-cache-%E6%98%BE%E5%AD%98%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90">Datawhale《Zero-to-SGLang》〈推理的核心数据结构：KV Cache〉第 4 节</a>从张量形状估算 KV 显存。把公式里的量逐项对应到本节的 32 层、8 个 KV 头和 4,096 个位置，看能否独立算出 512 MiB。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/nov-16">本讲指定阅读</a> · 指定阅读 MQA、GQA；第 12 讲的 KV 头</p>
 </blockquote>

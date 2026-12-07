@@ -50,6 +50,8 @@ def main():
                 files.add(target)
             if target in files:
                 return match[0]
+            if relative.match("coursework/assignments/*/README.md"):
+                return "](https://github.com/LudovicoYIN/CS2680-dev/blob/main/" + relative.as_posix() + ")"
             return "](" + ARCHIVE_URL + relative.as_posix() + ")"
 
         markdown[doc] = LINK.sub(packaged_link, doc.read_text(encoding="utf-8"))

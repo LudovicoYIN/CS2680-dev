@@ -32,6 +32,8 @@
 
 **动手**　排练时只提供一轮输入，确认报告仍能独立显示这一轮。请同伴指定另一章做现场变式，例如把第 21 章改成单客户端，再解释结论的适用范围。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 16.4.1 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter16/第十六章%20毕业设计.md#1641-编写-readme-文档)介绍毕业项目 README 应怎样说明运行方法。把本节演示中的输入、启动命令和预期回执写进入口页，请同伴只读这一页复验一次。
+
 > 课程出处　[期末演示要求](https://cs2680.seas.harvard.edu/project)；以下流程为教材练习
 
 ## 24.3 读懂一份双轮成绩，再写自己的局限

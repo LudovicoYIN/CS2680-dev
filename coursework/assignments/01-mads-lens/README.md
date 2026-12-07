@@ -29,6 +29,8 @@ python3 lens.py demo
 
 发送 `Read README.md with the Read tool and reply with the batch identifier.`。先看名为 Read 的折叠项，再看最终文本。Read 的输入给出文件路径，返回内容带有编号。界面用工具调用 ID 把两条事件配成一组。CLI 按行输出 JSON，浏览器按换行切分数据，因而一条事件即使被拆成两个网络包，也能完整显示。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 4.2.2 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/第四章%20智能体经典范式构建.md#422-工具的定义与实现)演示如何定义和执行工具。对照本次读取，在事件流里分别指给同伴看：哪个字段传入文件路径，哪条回执带回了文件内容？
+
 再发送 `What was the batch identifier? Answer from the previous turn.`。本次 3090 实验首轮用了 5.1 秒、2 轮模型交互，续聊用了 2.7 秒、1 轮。两次都回答了 ORCHID-47。服务从首轮事件中取得 session ID，在第二次启动 CLI 时传给 `--resume`。界面显示的美元数来自 CLI 的估算，本机实验没有测量电费。[浏览器实测记录](results/browser.json) · [会话截图](results/session.png) · [浏览器实录，7 秒](results/walkthrough.webm)
 
 把目录改成 `../` 再发送，浏览器会显示 400。后端解析目录的真实路径，并检查它是否落在启动时指定的练习目录内。这个目录检查只限制启动位置。做不熟悉的项目时，应在独立练习环境中运行 CLI。

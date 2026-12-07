@@ -114,9 +114,10 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </blockquote>
 <h2 id="section-3">4.3 上下文装不下整份日志时留什么？</h2>
 <p>设想一个工具吐出两千行测试输出，真正有用的是失败测试名、断言、文件位置和最后的退出状态。把这四项连同可回读的完整日志位置留下，下一轮就能定位。若只保留“测试有问题”，模型会丢失下一步需要的线索；若原样堆入每次输出，同一噪声会在以后多轮重复付费。</p>
-<p>把<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。想亲手实现观察与行动循环，再读 <a href="https://github.com/datawhalechina/hello-agents/tree/main/docs/chapter4">Datawhale 的 ReAct 实例</a>。</p>
+<p>把<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
 <p>试比较下面两份交接摘要。甲写“程序好像有问题，已经改过”；乙写“偶数样本排序后中间是 4 和 8，原实现返回 8，预期 6；已提交替换，等待独立测试”。给下一轮的任务是“决定是否需要再次编辑”。甲几乎迫使它重新搜索整个仓库。乙留下了一个便宜的动作：先跑对应断言，再根据结果决定是否编辑。这就是上下文设计怎样直接改变下一步成本的一个例子。</p>
 <p><strong>动手</strong>　给接手的人写一条精简记录，包含旧输出 8、新输出 6 和对应测试。再换成中间两数相同的输入，解释为什么只测这一组发现不了原错误。在根目录运行 <code>python3 book/practice/run.py check 04</code> 核对本章样本。</p>
+<p><strong>延伸阅读</strong>　在<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#923-%E9%9D%A2%E5%90%91%E9%95%BF%E6%97%B6%E7%A8%8B%E4%BB%BB%E5%8A%A1%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B">Datawhale《Hello-Agents》第 9.2.3 节</a>中可以读到长任务的上下文压缩方法。用本章的三句话摘要试一遍：压缩前后，读者都能找出原来返回 8 的输入吗？</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/4_agent_design_1.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/4_agent_design_1.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41">原课 PDF 第 41–51 页</a></p>
 </blockquote>

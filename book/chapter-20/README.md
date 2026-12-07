@@ -27,6 +27,8 @@ for length in (4096, 8192):
 
 **动手**　先只算一个位置的字节数。两份张量 K 和 V、每一层、每一个 KV 头都要算入；乘以 4096 个位置后再除以 1024 的平方。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理的核心数据结构：KV Cache〉第 4 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第4章_推理的核心数据结构入门.md#4-naive-kv-cache-显存占用分析)从张量形状估算 KV 显存。把公式里的量逐项对应到本节的 32 层、8 个 KV 头和 4,096 个位置，看能否独立算出 512 MiB。
+
 > 课程出处　[本讲指定阅读](https://cs2680.seas.harvard.edu/readings/nov-16) · 指定阅读 MQA、GQA；第 12 讲的 KV 头
 
 ## 20.2 为什么查询头多，缓存仍可能小？

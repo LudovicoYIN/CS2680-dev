@@ -93,9 +93,11 @@ def tools(events):
 
 再运行 `python3 observe.py` 并刷新。首轮应有两张卡：`Agent · 完成` 和 `Read · 完成`。点开 `Read`，在请求参数里找 `/course/demo/sample.txt`，在工具返回里找 `JADE-2525F1`。第二轮有回复而没有工具卡。这次你能用页面回答 1.1 留下的问题了。若只有一张卡，先检查两个字典是否每读一行就被清空了。
 
-原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 [Hello-Agents 第四章，ReAct 小节](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/第四章%20智能体经典范式构建.md)。
+原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。
 
 **卡住时**　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。
+
+**延伸阅读**　想用 Python 实现一次“决定动作、执行工具、取得观察”的循环，可以读[Datawhale《Hello-Agents》第 4.2 节 ReAct](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/第四章%20智能体经典范式构建.md#42-react)。在本节的实录里，哪条消息相当于这次读取的观察？
 
 > 课程出处　[中文课件 · 第 40 页](../../doc/zh-doc/slides/1_intro.html#page=40) · [原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
 

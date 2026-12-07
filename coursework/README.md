@@ -3,7 +3,7 @@
 [按最终课表阅读 24 章教材](../book/README.md) · [第一章](../book/chapter-01/README.md)
 
 以下 24 个资料目录沿用 12 月 1 日保存的课表顺序，5 份作业按原编号排列。
-每个目录的 README 汇集对应的课件、阅读材料或作业说明。作业目录内的 3090 实验从一个可观察的问题出发，给出复现步骤、测试结果和延伸练习。教学组织参考了 Datawhale 的开放课程。[Hello-Agents](https://github.com/datawhalechina/hello-agents)
+每个目录的 README 汇集对应的课件、阅读材料或作业说明。作业目录内的 3090 实验从一个可观察的问题出发，给出复现步骤、测试结果和延伸练习。作业中的「延伸阅读」注明 Datawhale 教材名和具体小节，点击即可阅读原文。
 
 - [3090 实验环境：从模型启动到容器内发出第一条请求](3090-lab.md)
 - [中文课表](../doc/zh-doc/index.html#schedule) · [英文课表](../doc/origin-doc/index.html#schedule)

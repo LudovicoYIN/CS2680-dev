@@ -101,6 +101,7 @@ for name, run in json.loads(path.read_text()).items():
 </code></pre>
 <p>三行分别是 <code>tools_only 32 None</code>、<code>named_tool_choice 32 None</code>、<code>structured_edit 50 4</code>。None 表示运行结束前没有成功编辑；把它当成第 0 轮，会错误地把两次未完成排成最快。</p>
 <p><strong>动手</strong>　从 OpenLibrary 的三条路径中圈出真正落盘的首次编辑。轮号缺失的方案单列，不要把缺失填成第 0 轮。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#424-react-%E7%9A%84%E7%89%B9%E7%82%B9%E5%B1%80%E9%99%90%E6%80%A7%E4%B8%8E%E8%B0%83%E8%AF%95%E6%8A%80%E5%B7%A7">Datawhale《Hello-Agents》第 4.2.4 节</a>讨论怎样从动作和观察调试 ReAct 循环。拿本章那条读取 30 次的轨迹练习，找出还需要记录什么，才能解释为什么始终没有成功编辑。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 加密分享课的作业 3 公开替代实验</p>
 </blockquote>

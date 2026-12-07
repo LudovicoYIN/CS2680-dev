@@ -90,9 +90,10 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 05</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">5.1 从观众的问题倒排演示</h2>
 <p>“界面会显示工具”无法让观众辨别真实执行和静态示意。准备一份只有你知道新编号的文件，请智能体读取。演示时先让观众看见工具处于等待状态，再打开返回值，最后比较回复与本地文件。旧录像可以演示操作顺序，重新抽取的编号可以检验一次新运行。</p>
-<p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">原题</a>的七项页面能力，在自己画的观察台上标出请求输入、实时轨迹、工具结果、状态、续聊、运行统计和调用树分别在哪里。一个“已完成”标签无法同时表示每个工具和整轮会话，最好分别画出来。如果还没设计过交互界面，可参考 <a href="https://github.com/datawhalechina/vibe-vibe/tree/main/docs/Advanced/05-ui-ux">Datawhale Vibe Vibe 的 UI 与 UX 章节</a>，然后回到观察台，标出等待、完成、失败三种状态分别在哪里出现。</p>
+<p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">原题</a>的七项页面能力，在自己画的观察台上标出请求输入、实时轨迹、工具结果、状态、续聊、运行统计和调用树分别在哪里。一个“已完成”标签无法同时表示每个工具和整轮会话，最好分别画出来。</p>
 <p>手边没有模型账号也能先排好画面。打开随书<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮事件记录</a>，先展示 Read 请求和匹配的工具结果，遮住最终回复。问旁边的人“现在能说文件已读到了吗？”让他指出依据，再揭开最终回复。如果他只能指向最后一句话，下一次演示应把工具结果展开得早一点。</p>
 <p><strong>动手</strong>　在完整录像开头先问观众“编号从哪里来”。从 1 开始编号，把事件里的 result_for 和这次读取的 ID 对照，只在首次匹配时记下行号。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#%E9%A1%B5%E9%9D%A2%E5%8E%9F%E5%9E%8B%E4%B8%8E%E4%BA%A4%E4%BA%92%E8%AF%B4%E6%98%8E">Datawhale《Vibe Vibe》第 3.3 节〈页面原型与交互说明〉</a>示范怎样描述用户操作和页面反馈。试给观察台画两个瞬间：读取请求刚发出时显示什么，工具回执到达后又改变什么？</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 原题与录像</p>
 </blockquote>

@@ -95,6 +95,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>动手排列提示：把长期稳定的任务说明放前面，每题不同的数字放后面；再把每次变化的时间戳放开头，比较共同前缀长度。缓存键涉及实际词元、模型和运行配置，肉眼看起来一样的字符串片段还不足以证实命中。</p>
 <p>用四个词元的位置做个检查。若系统缓存的是完整的两词元块，[A,B,C,D] 和 [A,B,C,E] 共享三个词元，却只拥有一个完整的相同块 [A,B]。这只是假设的分块策略；从字符串前缀长度直接推出实际命中块数，会漏掉引擎的分配单位。</p>
 <p><strong>动手</strong>　给两台实例各画一段等待和一段计算。把前缀命中节省的时间体现在计算段，先遮住等待段，预测会选谁。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC8%E7%AB%A0_RadixAttention%E4%B8%8E%E5%89%8D%E7%BC%80%E7%BC%93%E5%AD%98.md#22-prefix-cache-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%8E%9F%E7%90%86">Datawhale《Zero-to-SGLang》〈RadixAttention 与前缀缓存〉第 2.2 节</a>解释相同的前缀怎样复用计算。对照本节的两条输入，圈出首次不同的词元，再判断它之后还能否沿用同一段前缀缓存。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=29">原课 PDF 第 29–36 页</a></p>
 </blockquote>

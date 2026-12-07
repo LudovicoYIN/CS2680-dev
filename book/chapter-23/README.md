@@ -18,6 +18,8 @@
 
 **动手**　给两台实例各画一段等待和一段计算。把前缀命中节省的时间体现在计算段，先遮住等待段，预测会选谁。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈RadixAttention 与前缀缓存〉第 2.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第8章_RadixAttention与前缀缓存.md#22-prefix-cache-的核心原理)解释相同的前缀怎样复用计算。对照本节的两条输入，圈出首次不同的词元，再判断它之后还能否沿用同一段前缀缓存。
+
 > 课程出处　[原课 PDF 第 29–36 页](https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=29)
 
 ## 23.2 读懂一次缓存开关实验

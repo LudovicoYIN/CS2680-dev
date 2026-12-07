@@ -81,6 +81,8 @@ git -C trial-01/checkout diff --stat
 
 在官方题目镜像的两个全新容器中，先运行原版代码，再应用同一个智能体补丁。两组都恢复课程指定的测试文件，使用 SWE-bench Pro 的该题测试脚本及解析器。
 
+**延伸阅读**　[Datawhale《Vibe Vibe》第 9.1 节〈测试金字塔〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/09-testing-automation/01-testing-strategy.md#测试金字塔不是所有测试都一样)比较不同层次的测试。对照 Ansible 的补丁，指出哪项检查只验证函数，哪项能覆盖用户实际触发的行为。
+
 | 条件 | 本题原先失败的用例 | 原先通过的回归用例 |
 | --- | ---: | ---: |
 | 指定提交原版 | 0 / 4 | 171 / 171 |

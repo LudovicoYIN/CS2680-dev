@@ -197,6 +197,8 @@ python3 plot_grading.py measured.json measured.png --font /path/to/chinese-font.
 
 先预测：模型只有一个解码槽时，把客户端并发数从 1 改到 2，第二个请求多久能看见第一个字？关闭其他课程推理请求，依次启动单槽、双槽、带草稿模型的单槽，再重启单槽基线。每组先预热，再对四组整数生成并逐项校验 JSON。四种配置各测两个客户端并发数，**32 个计时请求全部正确**；每批四个请求都输出 1,047 个词元。[原始回答、分词计数与服务端计时](results/engine-profiles-3090.json)
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 3.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第5章_Benchmark入门.md#32-吞吐类指标)区分按请求数和按词元数统计的吞吐。从原始记录取出一批请求的墙钟时间，用 1,047 个输出词元算出吞吐，再从下表读出同组请求的首段等待中位数。
+
 | 服务配置 | 就绪时整卡显存 | 1 客户端吞吐（词元/秒） | 1 客户端首段等待中位数 | 2 客户端吞吐（词元/秒） | 2 客户端首段等待中位数 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 单槽，16,384 上下文 | 16,817 MiB | 41.80 | 0.276 秒 | 41.46 | 6.581 秒 |

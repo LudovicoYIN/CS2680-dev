@@ -18,6 +18,8 @@
 
 **动手**　把首轮和次轮分别写在两张纸条上，每张只留会话标识和本轮调用数。暂时盖住回答文本，看看还有哪个字段能把它们连起来。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 9.2.2 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/第九章%20上下文工程.md#922-上下文检索与智能体式搜索)讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。
+
 > 课程出处　[中文课件 · 第 6 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=6) · [原课 PDF 第 6–10 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6)
 
 ## 2.2 把终端输出变成一轮可恢复的对话

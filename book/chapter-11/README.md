@@ -18,6 +18,8 @@
 
 **动手**　给每行标出 authorized 来自谁，再标出 receipt 来自谁。即使出现成功回执，缺授权的一行仍交给“等待授权”处理，并在笔记里标出异常。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 9.5.1 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/第九章%20上下文工程.md#951-设计理念与安全机制)用只读终端工具说明如何限制文件访问。对照虚构工单，标出哪一层可以拒绝写入，以及哪一行只是附件中的文字。
+
 > 课程出处　[本讲指定阅读](https://cs2680.seas.harvard.edu/readings/oct-14) · 指定阅读与防御性设计练习
 
 ## 11.2 一个工具失败，整项任务怎样结束？

@@ -153,6 +153,7 @@ while waiting or active:
 </code></pre>
 <p>输出的四行是 <code>1 A B</code>、<code>2 B C</code>、<code>3 B C</code>、<code>4 B</code>。输出列的是活动请求的名字，表格另有固定的槽编号。把 C 的长度从 2 改成 4，它会在第 5 步独占设备；这个模型用来检查排班，真实设备还要处理输入、传输和不同长度的计算。</p>
 <p><strong>卡住时</strong>　若 C 提前进了槽，先看当前步是否已到它的到达步；若 B 少执行一步，检查是不是先减一才记活跃列表。用“开头空闲一拍”的输入核对表格有没有保留时间原点。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC6%E7%AB%A0_ContinuousBatching%E4%B8%8E%E8%B0%83%E5%BA%A6.md#31-%E4%BB%8E%E6%95%B4%E6%9D%A1%E8%AF%B7%E6%B1%82%E6%94%B9%E4%B8%BA%E4%B8%80%E6%AC%A1%E8%BF%AD%E4%BB%A3">Datawhale《Zero-to-SGLang》〈连续批处理与调度〉第 3.1 节</a>解释为什么调度器可以逐轮调整参与计算的请求。用这条规则在本节的排班表上圈出新请求首次能补位的那一轮。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
 </blockquote>
@@ -193,6 +194,7 @@ while waiting or active:
 <p>遮住表格右栏，沿着 B 的位置从 1 数到 7。第 5 个位置在哪？先查 B 的块表 <code>[1, 3]</code>，找到物理块 3，再取第一个位置。此时释放 A 的 0、2 两块，B 的映射依然有效。</p>
 <p>在纸上让长度为 7 的请求再长两步。它先用掉末块的最后一个空位，再申请一块。若两个请求共享前缀，增加共享块引用和释放记账；一个请求结束并不意味着另一个请求也放弃该块。试着画出“引用数从 2 到 1”时仍需保留的块。</p>
 <p><strong>动手</strong>　专门试一次第 2 步才有任务的输入。第 1 步应保留一个空列表。结合 KV 块的讨论，讲清逻辑槽位与实际显存占用之间还差什么信息。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC7%E7%AB%A0_PagedKVCache%E4%B8%8E%E6%98%BE%E5%AD%98%E7%AE%A1%E7%90%86.md#32-%E9%80%BB%E8%BE%91%E5%88%B0%E7%89%A9%E7%90%86%E7%9A%84%E6%98%A0%E5%B0%84%E6%9C%BA%E5%88%B6">Datawhale《Zero-to-SGLang》〈分页 KV Cache 与显存管理〉第 3.2 节</a>讲解逻辑块如何找到物理块。试把本节一个物理块移到别处，再指出块表中需要更新的那一项。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
 </blockquote>
@@ -201,6 +203,7 @@ while waiting or active:
 <p>用两张假想卡演练：长请求只有一个，第二个完整副本不会自动加快它；同时有十组相互独立的请求，副本可能显著缩短排队。我们的 3090 记录测的是单卡，能用于验证槽数对照。跨卡通信的成本需要多卡环境另测。</p>
 <p>给两张卡各分配 12 GiB 可用空间。假设权重 18 GiB，完整副本就无法装入任一张卡；理想均分后，每张需要存放 9 GiB 权重，约余 3 GiB。剩余空间能否容下运行时状态还要另算。这个例子先用容量排除了一个方案，之后才值得测量通信时间。</p>
 <p><strong>动手</strong>　把手画排班交给同伴，再给他看观察台的批次吞吐量。分别标注哪些数字是这个调度模型推出来的，哪些来自实测，以及单卡记录能支持怎样的并行结论。在根目录运行 <code>python3 book/practice/run.py check 17</code> 核对本章样本。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC9%E7%AB%A0_%E5%A4%9A%E8%BF%9B%E7%A8%8B%E4%B8%8E%E5%BC%A0%E9%87%8F%E5%B9%B6%E8%A1%8C.md#31-%E9%80%9A%E4%BF%A1%E5%AF%B9%E9%BD%90%E4%BB%BB%E5%8A%A1%E5%90%88%E5%B9%B6%E7%BB%93%E6%9E%9C">Datawhale《Zero-to-SGLang》〈多进程与张量并行〉第 3.1 节</a>解释多卡怎样交换局部计算结果。给本节的两张假想卡各画一个计算节点，再标出需要交换结果的位置。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
 </blockquote>

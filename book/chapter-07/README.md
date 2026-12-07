@@ -18,6 +18,8 @@
 
 **动手**　先替两个项目各写一个不同值。读甲之前遮住项目名，体会为什么只保存“最近一条事实”会让乙的答案跑到甲那里。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 8.2.1 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter8/第八章%20记忆与检索.md#821-记忆系统的工作流程)梳理一条记忆从写入到检索的过程。沿这条路径找一找：如果甲读到了乙的值，应该先检查写入时保存的项目名，还是读取时传入的项目名？
+
 > 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/6_agent_design_3.html#page=5) · [原课 PDF 第 5–15 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5)
 
 ## 7.2 从“记住了”测到“用对了”

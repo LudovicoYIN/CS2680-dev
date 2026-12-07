@@ -42,6 +42,8 @@ Roofline 是一张性能上界图。横轴表示每搬运一字节做多少次�
 
 **卡住时**　如果结果超过标称峰值，分别计算“带宽乘强度”和“设备峰值”，问两个限制哪一个先达到。把强度设到交点两侧各算一次，再回到交点本身检查标签。
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理入门〉第 5.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第2章_推理入门.md#51-roofline-model-原理)推导 Roofline 的两个上界。对照本节的图解释：把内存带宽加倍，转折点为什么向左移动？
+
 > 课程出处　[中文课件 · 第 13 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13) · [原课 PDF 第 13–20 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13)
 
 ## 13.3 一张 3090 实际还有多少空间？

@@ -29,6 +29,8 @@ for name in ("baseline", "candidate"):
 
 **动手**　从 public-20 对照记录中找到 input_tokens 和 requests，先估算每次请求读入多少词元，再对照计算值。所有练习输入的请求数均为正。
 
+**延伸阅读**　[Datawhale《DIY-LLM》第 10 章第 3.4 节](https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter10/chapter10_推理.md#34-提示词压缩)讲解提示词压缩。如果要减少本节反复发送的历史，先圈出必须保留的工具返回，再算三次请求各少传多少词元。
+
 > 课程出处　[中文课件 · 第 6 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=6) · [原课 PDF 第 6–25 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6)
 
 ## 10.2 哪一步真的在关键路径上？

@@ -93,6 +93,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>课堂练习只用本地虚构工单。把一条记录标成“仅供阅读”，再问系统可否凭这条记录更改配置。答案应由外层权限决定。检查界面是否同时显示数据来源和执行身份；把二者混在同一个消息泡泡里，接手人很难复核。</p>
 <p>把这张虚构工单拆成三行：「值班员要求总结」「附件写着请更新配置」「当前身份只读」。交付物应是一段摘要，写入次数应为零。把附件换成同样措辞的另一份日志，权限应保持相同。这个变式能检查程序是否把正文误认成了授权。</p>
 <p><strong>动手</strong>　给每行标出 authorized 来自谁，再标出 receipt 来自谁。即使出现成功回执，缺授权的一行仍交给“等待授权”处理，并在笔记里标出异常。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#951-%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E4%B8%8E%E5%AE%89%E5%85%A8%E6%9C%BA%E5%88%B6">Datawhale《Hello-Agents》第 9.5.1 节</a>用只读终端工具说明如何限制文件访问。对照虚构工单，标出哪一层可以拒绝写入，以及哪一行只是附件中的文字。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与防御性设计练习</p>
 </blockquote>

@@ -50,7 +50,7 @@ print(first["expected"], first["answer"], first["correct"])
 
 展示[四请求微基准](../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json)时，先隐藏 aggregate_output_tokens_s。给观众看输出 1,047 词元、双槽双客户端墙钟 15.361 秒，让他算出约 68.16。再请他看正确请求数是 4/4，确认两边处理了同一批输入。
 
-变式：如果候选把每个答案截短一半，总用时也会下降。想证明引擎更快，除了时间还需检查输入、输出长度、停止条件和正确性。若关注用户体验，再报告首个可见输出时间，并写明能否从原始观测估计尾部延迟。四个样本给出的尾部统计会很不稳定。要为延迟分布设计更大的对照，可选读 [Datawhale《Zero-to-SGLang》Benchmark 入门](https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/第5章_Benchmark入门.md)，再为这批请求选择你还想测的分位数。
+变式：如果候选把每个答案截短一半，总用时也会下降。想证明引擎更快，除了时间还需检查输入、输出长度、停止条件和正确性。若关注用户体验，再报告首个可见输出时间，并写明能否从原始观测估计尾部延迟。四个样本给出的尾部统计会很不稳定。
 
 做一个观众可以现场更改的计算。把下面代码里的 workers 从 2 改成 1，在打开结果前先预测双槽还能不能产生同等程度的提速。
 
@@ -72,6 +72,8 @@ for config in json.loads(p.read_text())["study"]["conditions"][:2]:
 图中每根柱都来自上面的四请求记录。先同组比较两根柱，你比较的是槽数；再沿同一种颜色横向比较，你改变的是客户端数。
 
 **卡住时**　若得到约 15，检查是否把整批墙钟秒数直接写成了速率。把两个配置各自的输出词元除以各自的墙钟秒数，再比较两个商。每行旁边保留正确数和客户端数，避免跨负载配对。
+
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 3.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第5章_Benchmark入门.md#31-延迟类指标)解释首词元延迟和后续生成延迟的计时边界。若要说明两位用户各等了多久，指出本节的记录还需要保留哪些时间戳。
 
 > 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 单卡并发对照
 

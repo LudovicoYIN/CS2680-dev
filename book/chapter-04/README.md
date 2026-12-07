@@ -49,11 +49,13 @@
 
 设想一个工具吐出两千行测试输出，真正有用的是失败测试名、断言、文件位置和最后的退出状态。把这四项连同可回读的完整日志位置留下，下一轮就能定位。若只保留“测试有问题”，模型会丢失下一步需要的线索；若原样堆入每次输出，同一噪声会在以后多轮重复付费。
 
-把[独立测试结果](../../coursework/assignments/01-mads-lens/results/latency-tests.json)压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。想亲手实现观察与行动循环，再读 [Datawhale 的 ReAct 实例](https://github.com/datawhalechina/hello-agents/tree/main/docs/chapter4)。
+把[独立测试结果](../../coursework/assignments/01-mads-lens/results/latency-tests.json)压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。
 
 试比较下面两份交接摘要。甲写“程序好像有问题，已经改过”；乙写“偶数样本排序后中间是 4 和 8，原实现返回 8，预期 6；已提交替换，等待独立测试”。给下一轮的任务是“决定是否需要再次编辑”。甲几乎迫使它重新搜索整个仓库。乙留下了一个便宜的动作：先跑对应断言，再根据结果决定是否编辑。这就是上下文设计怎样直接改变下一步成本的一个例子。
 
 **动手**　给接手的人写一条精简记录，包含旧输出 8、新输出 6 和对应测试。再换成中间两数相同的输入，解释为什么只测这一组发现不了原错误。在根目录运行 `python3 book/practice/run.py check 04` 核对本章样本。
+
+**延伸阅读**　在[Datawhale《Hello-Agents》第 9.2.3 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/第九章%20上下文工程.md#923-面向长时程任务的上下文工程)中可以读到长任务的上下文压缩方法。用本章的三句话摘要试一遍：压缩前后，读者都能找出原来返回 8 的输入吗？
 
 > 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=41) · [原课 PDF 第 41–51 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41)
 

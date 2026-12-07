@@ -179,8 +179,9 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
     return [(call, results.get(key)) for key, call in requests.items()]
 </code></pre>
 <p>再运行 <code>python3 observe.py</code> 并刷新。首轮应有两张卡：<code>Agent · 完成</code> 和 <code>Read · 完成</code>。点开 <code>Read</code>，在请求参数里找 <code>/course/demo/sample.txt</code>，在工具返回里找 <code>JADE-2525F1</code>。第二轮有回复而没有工具卡。这次你能用页面回答 1.1 留下的问题了。若只有一张卡，先检查两个字典是否每读一行就被清空了。</p>
-<p>原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章，ReAct 小节</a>。</p>
+<p>原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。</p>
 <p><strong>卡住时</strong>　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。</p>
+<p><strong>延伸阅读</strong>　想用 Python 实现一次“决定动作、执行工具、取得观察”的循环，可以读<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#42-react">Datawhale《Hello-Agents》第 4.2 节 ReAct</a>。在本节的实录里，哪条消息相当于这次读取的观察？</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=40">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
 </blockquote>

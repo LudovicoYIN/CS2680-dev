@@ -36,6 +36,8 @@ Python 调用很快返回，为什么用户还在等？你将把宿主提交、�
 
 **卡住时**　先把宿主和设备的钟画为两行，只在同一行内取差。若得到 0.1 毫秒作为 GPU 工作时间，回看你选的是 host_return 还是 gpu_end，再去找同一设备上的起点。
 
+**延伸阅读**　[Datawhale《DIY-LLM》第 7 章第 3.1 节](https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter7/chapter7_第七章GPU高性能编程.md#31-基准测试)给出了 GPU 基准测试中的同步计时方法。对照本节的计时边界，指出停止计时前应等哪个操作真正完成。
+
 > 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5) · [原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5)
 
 ## 16.3 是算力不够，还是来回搬运太多？

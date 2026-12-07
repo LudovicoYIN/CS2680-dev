@@ -102,6 +102,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 </code></pre>
 <p>两列分别是每请求平均输入词元、每份成功修复分摊的墙钟秒数。不要再把二者相除去推断模型生成速度：其中一个分母是请求，另一个是成功任务。</p>
 <p><strong>动手</strong>　从 public-20 对照记录中找到 input_tokens 和 requests，先估算每次请求读入多少词元，再对照计算值。所有练习输入的请求数均为正。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter10/chapter10_%E6%8E%A8%E7%90%86.md#34-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8E%8B%E7%BC%A9">Datawhale《DIY-LLM》第 10 章第 3.4 节</a>讲解提示词压缩。如果要减少本节反复发送的历史，先圈出必须保留的工具返回，再算三次请求各少传多少词元。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=6" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/8_agent_design_5.html#page=6">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
 </blockquote>

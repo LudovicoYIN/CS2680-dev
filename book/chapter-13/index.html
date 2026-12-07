@@ -134,6 +134,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><img src="assets/roofline.png" alt="理想设备的性能上界随算术强度从 10 增至 100 TFLOP/s，然后保持水平。"></p>
 <p>图中 A、B、C 来自本节的假设设备。把带宽从 1 改成 2 TB/s，峰值仍为 100 TFLOP/s，新转折点是每字节 50 次运算。B 点向左移，计算峰值的高度保持不变。</p>
 <p><strong>卡住时</strong>　如果结果超过标称峰值，分别计算“带宽乘强度”和“设备峰值”，问两个限制哪一个先达到。把强度设到交点两侧各算一次，再回到交点本身检查标签。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md#51-roofline-model-%E5%8E%9F%E7%90%86">Datawhale《Zero-to-SGLang》〈推理入门〉第 5.1 节</a>推导 Roofline 的两个上界。对照本节的图解释：把内存带宽加倍，转折点为什么向左移动？</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13">原课 PDF 第 13–20 页</a></p>
 </blockquote>

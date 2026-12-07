@@ -86,7 +86,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 2 章　从终端读懂 Claude Code 的工作循环</h1>
 <p>原课 9 月 9 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/02-how-claude-code-works/README.md">本讲课件与阅读</a></p>
-<p>第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/README.md">实验环境说明</a>。</p>
+<p>第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/README.md">实验环境说明</a>。</p>
 <p>终端关掉又打开，怎样找回刚才那次追问？你要为观察台做一张分会话的轮次表，让同一人的两轮保留下来，即使其间插进了别的会话。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 02</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">2.1 模型第一眼能看到什么？</h2>
@@ -94,6 +94,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>看<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
 <p>可以用一句话复核自己的解释：“函数在磁盘上”描述环境，“工具已把函数正文返回给模型”描述本轮输入。中间如果只有一次搜索命中，模型此时可能只看过匹配行；要解释整个函数的行为，还得看完整定义。</p>
 <p><strong>动手</strong>　把首轮和次轮分别写在两张纸条上，每张只留会话标识和本轮调用数。暂时盖住回答文本，看看还有哪个字段能把它们连起来。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#922-%E4%B8%8A%E4%B8%8B%E6%96%87%E6%A3%80%E7%B4%A2%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%8F%E6%90%9C%E7%B4%A2">Datawhale《Hello-Agents》第 9.2.2 节</a>讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/2_agent_use_1.html#page=6" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/2_agent_use_1.html#page=6">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6">原课 PDF 第 6–10 页</a></p>
 </blockquote>

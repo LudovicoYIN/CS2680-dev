@@ -138,6 +138,8 @@ python3 compare_eigen.py
 
 两份请求各有 800 条，却最多只能共用八种张量形状。先从三条请求手算多余的解码步数，再用动态规划切分批次。第一份的填充率从 1.4363 降为 0.0503，第二份从 4.0430 降为 0.1369。两份计划满足公开模型的四项阈值，在官方镜像内通过原始测试 6/6。[完整推导与复现步骤](numeric-lab/batching.md)
 
+**延伸阅读**　[Datawhale《Zero-to-SGLang》〈连续批处理与调度〉第 2.3 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第6章_ContinuousBatching与调度.md#23-不同长度的请求怎样一起计算)说明不同长度的请求怎样一起计算。给本题的三条请求画出填充位置，再检查换一种分组能省掉几步。
+
 ### 同一用户的三份资料该怎样合并
 
 JSON、CSV、Parquet 各有 2 行。把字段和日期统一后，按来源优先级逐字段合并，得到 4 位用户和 3 项冲突。课堂参考程序在原版任务镜像内通过原始测试 3/3，三份输入的校验值均未改变。跟着虚构的「小林」记录手算一次，区分缺失、冲突和格式差异。[练习与原版镜像复现方法](data-merge/README.md)

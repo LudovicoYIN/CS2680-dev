@@ -54,6 +54,8 @@ for row in report["evaluations"]:
 
 在根目录运行 `python3 book/practice/run.py check 15` 核对本章样本。
 
+**延伸阅读**　[Datawhale《Vibe Vibe》第 11.1 节〈回滚〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/11-git-collaboration/01-why-git.md#回滚无限的-ctrlz)说明怎样找回旧版本。对本章的 A、B、A 三次评分，除了分数，哪个字段能证明第三次用回了第一份候选？
+
 > 课程出处　[第 15 讲资料](../../coursework/lectures/15-assignment-3-feedback/README.md) · 作业 3 原版判分
 
 ### 章末练习　给两次评分起准确的名字

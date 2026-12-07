@@ -40,6 +40,8 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 **动手**　先独立判断两组，再把结论合起来。把同一判据用于 baseline 和 agent，写下为什么两行结果不同。
 
+**延伸阅读**　[Datawhale《Hello-Agents》第 12.2.1 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter12/第十二章%20智能体性能评估.md#1221-bfcl-基准介绍)介绍工具调用基准 BFCL。把“调用的函数和参数正确”与“补丁通过仓库测试”分别写成验收条件，看看两种成绩各能说明什么。
+
 > 课程出处　[中文课件 · 第 12 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=12) · [原课 PDF 第 12–24 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12)
 
 ## 8.3 给评测器做一次反向检查

@@ -127,6 +127,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </table>
 <p>假如第二列里的起点放在数据拷贝之后、另一实现却把拷贝计入，再直接报告“实现 A 更快”，就是比较了两段不同的工作。先在两份时间线上用同一种颜色涂出要计入的范围。</p>
 <p><strong>卡住时</strong>　先把宿主和设备的钟画为两行，只在同一行内取差。若得到 0.1 毫秒作为 GPU 工作时间，回看你选的是 host_return 还是 gpu_end，再去找同一设备上的起点。</p>
+<p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter7/chapter7_%E7%AC%AC%E4%B8%83%E7%AB%A0GPU%E9%AB%98%E6%80%A7%E8%83%BD%E7%BC%96%E7%A8%8B.md#31-%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95">Datawhale《DIY-LLM》第 7 章第 3.1 节</a>给出了 GPU 基准测试中的同步计时方法。对照本节的计时边界，指出停止计时前应等哪个操作真正完成。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5">原课 PDF 第 5–10 页</a></p>
 </blockquote>
