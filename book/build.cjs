@@ -6,7 +6,8 @@ const MarkdownIt = require('../coursework/assignments/01-mads-lens/vendor/markdo
 const evidence = require('./evidence.cjs');
 const evidenceScript = fs.readFileSync(path.join(__dirname, 'evidence.js'), 'utf8');
 const root = path.resolve(__dirname, '..');
-const publicFiles = 'https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/';
+const revision = process.env.COURSEBOOK_REVISION || 'main';
+const publicFiles = `https://github.com/LudovicoYIN/CS2680-dev/blob/${revision}/`;
 const css = fs.readFileSync(path.join(__dirname, 'reader.css'), 'utf8');
 const chapterDirs = fs.readdirSync(__dirname, {withFileTypes: true})
   .filter(entry => entry.isDirectory() && entry.name.startsWith('chapter-'))
@@ -79,7 +80,7 @@ function render(directory) {
     if (repoPath.startsWith('book/') && path.basename(target) === 'README.md') {
       token.attrSet('href', href.replace(/README\.md(?=#|$)/, 'index.html'));
     } else if (/^coursework\/assignments\/[^/]+\/README\.md$/.test(repoPath)) {
-      token.attrSet('href', 'https://github.com/LudovicoYIN/CS2680-dev/blob/main/' + repoPath);
+      token.attrSet('href', publicFiles + repoPath);
     } else if (repoPath.startsWith('book/chapter-01/workshop/')) {
       token.attrSet('data-print-path', repoPath);
     } else if (repoPath.startsWith('doc/zh-doc/slides/')) {

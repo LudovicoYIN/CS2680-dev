@@ -4,7 +4,7 @@
 
 ## 课件
 
-- 推理引擎展示：[英文原版 PDF](../../../doc/origin-doc/slides/assignment4_sharing_protected.pdf)（需要课程密码）
+- 推理引擎展示：[英文原版 PDF](https://cs2680.seas.harvard.edu/slides/assignment4_sharing_protected.pdf)（需要课程密码）
 
 ## 阅读材料
 

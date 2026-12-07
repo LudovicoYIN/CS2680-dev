@@ -4,7 +4,7 @@
 
 ## 课件
 
-- Claude Code 的工作原理：[中文版](../../../doc/zh-doc/slides/2_agent_use_1.html) · [英文原版](../../../doc/origin-doc/slides/2_agent_use_1.pdf)
+- Claude Code 的工作原理：[中文版](../../../doc/zh-doc/slides/2_agent_use_1.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf)
 
 ## 阅读材料
 

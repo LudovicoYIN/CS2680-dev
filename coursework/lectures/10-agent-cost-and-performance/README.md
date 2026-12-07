@@ -4,7 +4,7 @@
 
 ## 课件
 
-- 成本与性能：[中文版](../../../doc/zh-doc/slides/8_agent_design_5.html) · [英文原版](../../../doc/origin-doc/slides/8_agent_design_5.pdf)
+- 成本与性能：[中文版](../../../doc/zh-doc/slides/8_agent_design_5.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf)
 
 ## 阅读材料
 

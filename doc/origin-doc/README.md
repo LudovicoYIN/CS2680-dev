@@ -13,7 +13,7 @@
 采集日期为 2026-12-01。目录保留官网的文件结构。
 
 - [离线课程首页](index.html)
-- [课件与作业讲解 PDF](slides/)
+- [课件与作业讲解 PDF（哈佛官网）](https://cs2680.seas.harvard.edu/#schedule)
 - [逐讲阅读材料](readings/index.html)
 - [专题讲义](notes/)
 - [作业说明和官网提供的起始代码](assignments/)

@@ -84,7 +84,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">3.3 子任务还是团队讨论？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 3 章　多个智能体怎样分工</h1>
-<p>原课 9 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/03-multi-agent-use/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/03-multi-agent-use/README.md">本讲课件与阅读</a></p>
 <p>你已经能看懂一次 Read。现在主会话发出的是 Agent，真正读取文件的是子会话。先用一份最小任务理解委派，再决定什么时候值得增加协作者。</p>
 <p>你在屏幕上看到一份子智能体报告。怎样证明文件是它读的？这一章把真实记录画成一张委派图，让另一人沿着边找回文件原文。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 03</code>，可以取到本章的第一份输入。</p>
@@ -94,11 +94,11 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>试排一次具体日程。假设查函数要 3 分钟、查测试要 5 分钟，修改需要等两份结果到齐，再花 2 分钟。顺序做用 10 分钟；两路读取同时开始，修改最早在第 5 分钟开始，第 7 分钟完成。把同时进行的两段相加，是第一次画任务图最容易算错的地方。</p>
 <p><strong>动手</strong>　先画两条彼此独立的读取任务，给它们分配不同 ID，再画一个汇总节点。用箭头区分“谁发起”和“谁先完成”。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=26" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html#page=26">中文课件 · 第 26 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=26" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=26">中文课件 · 第 26 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a></p>
 </blockquote>
 <h2 id="section-2">3.2 从一条委派追到文件内容</h2>
-<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
-<p>把一张纸分为主会话和子会话两栏。将“发起 Agent、读取文件、收到编号、交回报告、回答用户”放到相应位置。遮住子会话时，主会话仍能看到交回的报告；要解释报告从哪里得到编号，必须展开子调用。可对照<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/lesson-full.mp4">录像</a>的 0:25–0:59 验收。</p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
+<p>把一张纸分为主会话和子会话两栏。将“发起 Agent、读取文件、收到编号、交回报告、回答用户”放到相应位置。遮住子会话时，主会话仍能看到交回的报告；要解释报告从哪里得到编号，必须展开子调用。可对照<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">录像</a>的 0:25–0:59 验收。</p>
 <table>
 <thead>
 <tr>
@@ -142,7 +142,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p>打开生成的 <code>my-course/tree.html</code>。收起 Agent 时，Read 应当一起收起；重新展开 Read，其回执里能找到 JADE-2525F1。翻到第二轮，仍能看到回答，这轮没有工具请求。把这两个画面留给第五章，届时要解释“读到了文件”和“主会话收到了报告”为何发生在不同的时刻。</p>
 <p><strong>卡住时</strong>　如果 Read 看起来由主会话直接发起，先盖住时间顺序。第 3 行外层的 parent_tool_use_id 决定 Read 挂到哪里；内层的 id 留给后来的读取回执使用。把两个字段调换再画一次，看看断在哪里。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=31" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html#page=31">中文课件 · 第 31 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=31" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=31">中文课件 · 第 31 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a></p>
 </blockquote>
 <h2 id="section-3">3.3 子任务还是团队讨论？</h2>
 <p>委派一次读取时，给定目标后等待一个返回值就够了。若实现者与审阅者要多次协商接口，通信会从一次请求返回变成多个来回。每个协作者需要知道哪些决定已经生效、谁有最终写入权、怎样判断整项任务完成。只增加参与者不会自动产生这些约定。</p>
@@ -151,7 +151,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p><strong>动手</strong>　把原来的第二条边换成两个平级 Read，共用一个父 ID。检查图上出现两个兄弟节点，并说明用日志行序猜父节点会画错哪里。在根目录运行 <code>python3 book/practice/run.py check 03</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md#622-%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%9B%A2%E9%98%9F">Datawhale《Hello-Agents》第 6.2.2 节</a>用软件开发团队说明不同角色如何协作。对照本章的单次读取委派，想一想：要让另一位智能体审核结果，还要把哪条消息发给谁？</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=38" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html#page=38">中文课件 · 第 38 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38">原课 PDF 第 38–46 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=38" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=38">中文课件 · 第 38 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38">原课 PDF 第 38–46 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　一个子任务的结果配给谁？</h3>
 <p>父任务同时派甲查源码、派乙查测试。乙先回来，甲随后回来。画两条委派边，写下每条回执至少要带哪个标识才能不串线。</p>

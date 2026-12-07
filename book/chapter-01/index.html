@@ -85,7 +85,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-4">1.4 动手还原一次运行</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第一章　从一次模型回答，到一个智能体系统</h1>
-<p>原课 9 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/01-course-intro/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/01-course-intro/README.md">本讲课件与阅读</a></p>
 <p>对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。<a href="workshop/preview.html" data-print-path="book/chapter-01/workshop/preview.html">看成品的两轮回放</a></p>
 <p>同一个编号在两轮回答里都出现了，它第一次是从哪儿来的？先在观察台里找到那一次读取，再制作一张状态卡，说明整轮是完成、失败，还是记录不全。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 01</code>，可以取到本章的第一份输入。</p>
@@ -112,7 +112,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>若终端提示找不到 <code>observe.py</code>，先确认当前目录里能看到它和 <code>work.py</code>。若提示找不到 JSONL，请解压整个包并保留两个顶层文件夹的位置。</p>
 <p><strong>动手</strong>　先在首轮里圈出两次工具请求，在次轮里圈出编号。记下为什么两轮都给了同一个编号，工具请求数却不同。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=36" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=36">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=36" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=36">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
 </blockquote>
 
 <h2 id="section-2">1.2 谁决定读文件，谁真正执行了读取？</h2>
@@ -159,7 +159,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </table>
 <section class="evidence-lab" aria-label="用原始记录练习" hidden><script type="application/json">{"kind":"trace","turns":[[{"line":1,"kind":"tool_use","id":"call-reader","summary":"Agent · Read sample.txt batch ID"},{"line":2,"kind":"text","id":"","summary":"Read the file /course/demo/sample.txt. It should contain a batch identifie…"},{"line":3,"kind":"tool_use","id":"call-read","summary":"Read · /course/demo/sample.txt"},{"line":4,"kind":"tool_result","id":"call-read","summary":"1 │ Batch identifier: JADE-2525F1"},{"line":5,"kind":"text","id":"","summary":"Batch identifier: **JADE-2525F1** Note: The identifier is in the form \"JAD…"},{"line":6,"kind":"tool_result","id":"call-reader","summary":"Batch identifier: **JADE-2525F1**"},{"line":7,"kind":"text","id":"","summary":"The child agent read the file and reported the batch identifier: **JADE-25…"},{"line":8,"kind":"result","id":"","summary":"The child agent read the file and reported the batch identifier: **JADE-25…"}],[{"line":1,"kind":"text","id":"","summary":"The batch identifier was **JADE-2525F1**."},{"line":2,"kind":"result","id":"","summary":"The batch identifier was **JADE-2525F1**."}]]}</script></section>
 
-<p>拿<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">实际运行记录</a>检验这张图。先看第 3 行，Read 的参数指出要读取 <code>/course/demo/sample.txt</code>；再看第 4 行，返回文本里第一次出现 <code>JADE-2525F1</code>。这两行为什么能配成一对？请求的 <code>id</code> 和返回的 <code>tool_use_id</code> 相同，都是 <code>call-read</code>。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。</p>
+<p>拿<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">实际运行记录</a>检验这张图。先看第 3 行，Read 的参数指出要读取 <code>/course/demo/sample.txt</code>；再看第 4 行，返回文本里第一次出现 <code>JADE-2525F1</code>。这两行为什么能配成一对？请求的 <code>id</code> 和返回的 <code>tool_use_id</code> 相同，都是 <code>call-read</code>。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。</p>
 <p>试着把手指停在图 2 的文件工具上。假如这时磁盘返回“找不到文件”，框架仍能把错误送回模型；下一条合理动作是核对路径。对照运行记录时，请先分清这次拿到的是内容还是错误，再判断模型有没有依据报告编号。</p>
 <p><strong>给同一页加上可以展开的工具。</strong> 保留上一节的 <code>answer</code>，把 <code>work.py</code> 里的 <code>tools</code> 换成下面的函数。它把请求和回执分别按编号收集，再把匹配的两条交给页面画成同一张卡。还没收到回执时，第二项为 <code>None</code>，页面会显示“尚无回执”。</p>
 <pre><code class="language-python">def tools(events):
@@ -183,10 +183,10 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>卡住时</strong>　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。</p>
 <p><strong>延伸阅读</strong>　想用 Python 实现一次“决定动作、执行工具、取得观察”的循环，可以读<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#42-react">Datawhale《Hello-Agents》第 4.2 节 ReAct</a>。在本节的实录里，哪条消息相当于这次读取的观察？</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=40">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=40">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
 </blockquote>
 <h2 id="section-3">1.3 回答正确以后，还要衡量什么？</h2>
-<p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
+<p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
 <table>
 <thead>
 <tr>
@@ -212,7 +212,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </tbody>
 </table>
 <p>能从中读出的结论是：这一次追问少了工具读取，端到端用时也更短。要估计读取本身用了多久，还得记录工具开始和返回的时间。直接把 5.1 减去 2.7，会把两次请求的提示长度、推理和调度差异一起算进去。CLI 显示的美元估算也不能用作这张卡的实际电费。</p>
-<p><strong>再看一次失败。</strong> 我们给本地模型服务传入了错误的练习凭据。<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>的最后几行同时出现了 <code>subtype: &quot;success&quot;</code>、<code>is_error: true</code> 和 HTTP 401。要是界面只读取第一个字段，就会把失败标成成功。检查错误标记和结果正文，才能看到这一轮在鉴权处就已经终止。</p>
+<p><strong>再看一次失败。</strong> 我们给本地模型服务传入了错误的练习凭据。<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>的最后几行同时出现了 <code>subtype: &quot;success&quot;</code>、<code>is_error: true</code> 和 HTTP 401。要是界面只读取第一个字段，就会把失败标成成功。检查错误标记和结果正文，才能看到这一轮在鉴权处就已经终止。</p>
 <p><strong>你会在哪里加一只秒表？</strong> 假如最想知道的是“读文件慢不慢”，就记下运行框架开始执行 Read 和收到对应结果的时刻，两者相减。想知道“用户等了多久”，则从提交到这一轮结束计时。只测 GPU 推理会漏掉工具和等待时间；只量整轮又很难找出最慢的一步。先给指标起一个不会误解的名字，再定起止点。</p>
 <p><strong>让时间和错误出现在正确的位置。</strong> 在同一个 <code>work.py</code> 中替换 <code>outcome</code>，保留前两节的两个函数。它返回“整轮状态、整轮毫秒数”。工具是否成功，仍由各自的回执决定。</p>
 <pre><code class="language-python">def outcome(events):
@@ -227,22 +227,22 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>接着运行 <code>python3 observe.py --case failure</code>，刷新同一个页面。应当只剩一轮，状态为<strong>失败</strong>，整轮 <strong>0.055 秒</strong>，正文包含 <code>401 Invalid API Key</code>。如果仍显示完成，打开这份 JSONL 的 result 行，对照 <code>subtype</code> 与 <code>is_error</code>。如果两轮旧回复仍在，确认终端刚写入的路径与浏览器打开的 report.html 相同。</p>
 <p><strong>动手</strong>　在状态卡上加一栏“整轮状态”。只有 result 事件的 is_error 能在这组输入里决定完成或失败；没有这行时填“未知”。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
 </blockquote>
 <h2 id="section-4">1.4 动手还原一次运行</h2>
-<p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
+<p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
 <p><strong>这一次不改代码，换输入验收自己的程序。</strong> 在刚才的终端运行 <code>python3 observe.py --case repair</code>，刷新观察台。先保留自己的判断，再展开下方证据。你应当看到八张工具卡；文件只节选了工具事件，所以整轮状态未知，时间留空。若显示“整轮完成”，请回查你在没有 result 时返回了什么。</p>
 <ol>
 <li>找出最早失败的 Read。比较那次请求和后来成功请求的文件路径。第一次失败能说明源码不存在吗？</li>
 <li>找到 Edit 和 Bash 的结果。只看这两条，你愿意在验收意见上写“文件已修改”还是“测试已通过”？写出两条结论各自需要的证据。</li>
-<li>运行 <code>python3 observe.py --case repair --with-tests</code>，刷新后页面末尾会多出“独立终端的测试记录”。这是附加的另一份文件。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试输出</a>。计算输入 <code>[2, 4, 16, 8]</code> 的中位数，再看是哪项测试从红变绿。现在用一句话修订开头的汇报，交代谁完成了验证。</li>
+<li>运行 <code>python3 observe.py --case repair --with-tests</code>，刷新后页面末尾会多出“独立终端的测试记录”。这是附加的另一份文件。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试输出</a>。计算输入 <code>[2, 4, 16, 8]</code> 的中位数，再看是哪项测试从红变绿。现在用一句话修订开头的汇报，交代谁完成了验证。</li>
 </ol>
 <p><strong>完成后核对。</strong> 前两个 Read 收到权限错误，改到练习目录后读取成功。节选里先后发出了三次 Read，结果再陆续返回。按相邻两行配对就会认错文件。<code>call-6</code> 的 Edit 已执行；<code>call-7</code> 的 Bash 因需要批准而未完成。独立终端的测试显示原先偶数样本算成 8，修改后得到 6，四项测试全部通过。可以据此写下：“智能体修改了文件，独立终端验证了修复。”只拿到会话节选时，最后半句仍待核实。</p>
 <p><strong>带走自己的作品。</strong> 程序也接受其他同格式的 JSONL。在同一目录试 <code>python3 observe.py --log ../../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl</code>，应只有一轮追问，没有工具卡。换成你自己的文件时，用引号括住路径；每个文件代表一轮。生成的 <code>report.html</code> 内含样式和所选记录，可以复制到别处继续阅读。若要对照实现，可另存参考输出：<code>python3 observe.py --reference --case repair --output reference-report.html</code>。</p>
-<p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
+<p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
 <p><strong>动手</strong>　用截断在工具请求后的样本核对你的状态卡。即使已经看到一次工具调用，仍应得到 [1, &quot;未知&quot;]。把这个反例写在观察台截图旁。在根目录运行 <code>python3 book/practice/run.py check 01</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=43" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=43">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=43" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=43">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　哪一轮需要重新读文件？</h3>
 <p>假设第一轮读到编号 A，随后有人把文件改成 B。第二轮问“你刚才读到什么”，第三轮问“磁盘上现在是什么”。给两轮分别写一个答案，并说出你要在记录里查什么。</p>

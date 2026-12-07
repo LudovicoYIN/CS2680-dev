@@ -4,7 +4,7 @@
 
 ## 课件
 
-- GPU 简介：[中文版](../../../doc/zh-doc/slides/10_llm_serving_basics_2a.html) · [英文原版](../../../doc/origin-doc/slides/10_llm_serving_basics_2a.pdf)
+- GPU 简介：[中文版](../../../doc/zh-doc/slides/10_llm_serving_basics_2a.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf)
 
 ## 阅读材料
 

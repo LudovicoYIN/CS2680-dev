@@ -8,7 +8,7 @@
 
 第一章观察台的 `work.py` 是读者起点，`reference.py` 保存按正文完成后的函数。在仓库根目录运行 `python3 book/chapter-01/workshop/observe.py --reference --output book/chapter-01/workshop/preview.html` 可更新成品预览。改动教材代码后，用新解压的包依次完成 1.1–1.4，再用第 12、17、23 章的代码扩展同一份 work.py。
 
-24 章离线阅读包从仓库根目录用 `python3 book/package.py /路径/CS2680-coursebook-offline.zip` 生成。先运行 HTML 构建。包内保留 Markdown、HTML、配图、正文引用的运行证据和中位数练习。读者解压后从 `book/index.html` 开始。包内随附已汉化的幻灯片、其英文 PDF 和显示这些课件所需的资源。中文 HTML 的 #page=N 按 PDF 物理页序定位。新增原课 PDF、Datawhale 延伸阅读和完整作业工程也可通过正文的线上链接查看。
+24 章离线阅读包从仓库根目录用 `python3 book/package.py /路径/CS2680-coursebook-offline.zip` 生成。先运行 HTML 构建。包内保留 Markdown、HTML、配图、正文引用的运行证据和中位数练习。读者解压后从 `book/index.html` 开始。包内随附已汉化的幻灯片和显示这些课件所需的资源。英文 PDF 通过哈佛官网链接查阅。中文 HTML 的 #page=N 按 PDF 物理页序定位。新增原课 PDF、Datawhale 延伸阅读和完整作业工程也可通过正文的线上链接查看。
 
 v0.1.0 的离线包包含目录与第一章的 MD 和 HTML、正文引用的截图、实录和实验记录。解压后从 `book/index.html` 开始；引用的原课、延伸阅读和五份实践教程链接到线上。课程原件及代码也可以通过 GitHub Release 附带的仓库源码包取得。
 
@@ -21,3 +21,7 @@ v0.1.0 的离线包包含目录与第一章的 MD 和 HTML、正文引用的截�
 已有 Playwright 和 Chromium 的维护环境可运行 `node book/tests/test_reading.cjs 解压目录` 断网走完三处互动练习及独立试读单；系统 Chrome 可用 `CHROME_BIN` 指定。学习者只需要浏览器。
 
 第 3 章的函数会通过 `--tree` 接入观察台；第 5 章从同一份实录用 `--through` 定格证据。更新调用树预览时，将 `python3 book/practice/run.py example 03` 的输出保存到临时 Python 文件，再运行 `observe.py --reference --tree 临时文件.py --output book/chapter-01/workshop/tree.html`（从仓库根目录使用观察台脚本的完整路径）。
+
+## 发布教程
+
+在 GitHub 发布包含教材工作流的 Release 后，Actions 会从该版本的提交重建 HTML、运行离线练习测试，并把整本中文 PDF 和离线阅读 ZIP 上传到该 Release。ZIP 内的入口是 `book/index.html`，中文课件支持离线阅读。查英文原件时通过课件里的链接访问哈佛官网。构建或上传失败时，在 Actions 中查看本次「生成中文教材」运行并重试。

@@ -4,7 +4,7 @@
 
 ## 课件
 
-- 多智能体协作：[中文版](../../../doc/zh-doc/slides/3_agent_use_2.html) · [英文原版](../../../doc/origin-doc/slides/3_agent_use_2.pdf)
+- 多智能体协作：[中文版](../../../doc/zh-doc/slides/3_agent_use_2.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf)
 
 ## 阅读材料
 

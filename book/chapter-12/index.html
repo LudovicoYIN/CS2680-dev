@@ -84,7 +84,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">12.3 权重、临时计算和请求状态分别属于谁？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 12 章　一句提示怎样变成第一个词元？</h1>
-<p>原课 10 月 19 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/12-llm-serving-intro/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 19 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/12-llm-serving-intro/README.md">本讲课件与阅读</a></p>
 <p>前半篇把模型当作一个会返回结果的服务。从本章开始，跟着同一条请求穿过服务内部。先追第一个可见字符，再研究哪些状态得保留到下一步。</p>
 <p>用户先看到一个字，过一会儿才看到句号。你将把一条 3090 请求还原成三个客户端时刻，算出两段等待，再指出哪些问题需要服务端另行计时。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 12</code>，可以取到本章的第一份输入。</p>
@@ -95,7 +95,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <section class="evidence-lab" aria-label="用原始记录练习" hidden><script type="application/json">{"kind":"time","model":"Qwen3.5-4B","rows":[{"prompt":"What is 17 times 23? Return only the integer.","first":0.3038648369984003,"end":0.3413021089982067},{"prompt":"Reverse the ASCII string 'stressed'. Return just the result.","first":0.036000318999867886,"end":0.060980988997471286},{"prompt":"Output only the JSON array [2,3,5] without whitespace.","first":0.03581347100043786,"end":0.12584201199933887}]}</script></section>
 
 <p>纸笔核对时，将“第一次显示”重新设为零。第二题从这一刻等到结束约 25 毫秒。比较两行时可以说算术题的首次可见更晚；要把差距归因给排队或某个 GPU 算子，还须补服务端观测。</p>
-<p>读<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>第一题。17×23 的答案是 391，首个可见输出约 0.304 秒，整个请求约 0.341 秒。相减约 0.037 秒，是首次看见输出后到结束的剩余时间。想从这两个数计算设备每步耗时，还缺少服务端时间戳及流式分块边界。</p>
+<p>读<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>第一题。17×23 的答案是 391，首个可见输出约 0.304 秒，整个请求约 0.341 秒。相减约 0.037 秒，是首次看见输出后到结束的剩余时间。想从这两个数计算设备每步耗时，还缺少服务端时间戳及流式分块边界。</p>
 <pre><code class="language-text">发出请求 → 等待调度 → prefill 处理已有词元 → 采出首个输出 → 继续 decode → 收到结束
 |────────────────── 用户等第一段可见内容 ──────────────────|
 |─────────────────────────────── 用户等完整回答 ───────────────────────────────|
@@ -113,7 +113,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动手</strong>　把随书第一条算术请求画成三点。相邻两段分别约 0.304 秒和 0.037 秒，画在图上的长短应该明显不同。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md#4-prefill%E4%B8%8Edecode">Datawhale《Zero-to-SGLang》〈推理入门〉第 4 节</a>按 prefill 和 decode 拆开一次生成。把两个阶段画在本节的时间线上，再标出客户端何时第一次看见输出。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a></p>
 </blockquote>
 <h2 id="section-2">12.2 为什么推理要留一份 KV？</h2>
 <p>在因果注意力中，当前词元的查询向量要与过去位置的键比较，得到的权重再作用于值。前三个位置处理完后，新来第四个位置。过去三个位置不能看见未来，已有的键和值仍可复用。画四个方格，用箭头标出第四个查询能读取的列；现在只需追加第四个位置的键值。</p>
@@ -122,7 +122,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动手</strong>　在图上标出 prefill 与后续生成可能发生的位置。服务端排队和网络也会影响首字时间；给仅凭这三个点无法拆开的部分画虚线。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC4%E7%AB%A0_%E6%8E%A8%E7%90%86%E7%9A%84%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%85%A5%E9%97%A8.md#22-kv-cache-%E5%A6%82%E4%BD%95%E5%8F%91%E6%8C%A5%E4%BD%9C%E7%94%A8">Datawhale《Zero-to-SGLang》〈推理的核心数据结构：KV Cache〉第 2.2 节</a>解释生成下一个词元时怎样复用旧位置的键和值。试在本节的序列末尾添一个词元，标出哪些位置的 KV 已经存在。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13">原课 PDF 第 13–21 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13">原课 PDF 第 13–21 页</a></p>
 </blockquote>
 <h2 id="section-3">12.3 权重、临时计算和请求状态分别属于谁？</h2>
 <p>同一份服务同时处理甲乙两个用户时，二者通常读相同的模型权重；只要输入不同，就需要分别维护相应请求的中间状态。MoE 模型每步可能只激活部分专家，所以每个词元参与计算的参数量可小于总参数量；部署仍要考虑全部所需权重如何驻留或调入。</p>
@@ -131,7 +131,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>卡住时</strong>　把起点从 0 秒移到 10 秒，令三个时刻为 10、10.4、10.7。只要算的是时长，挪动整条时间线就不应改变输出。观察台显示四请求的中位时间，请与单请求结果分别标注。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 12</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22">原课 PDF 第 22–26 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22">原课 PDF 第 22–26 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　把两只秒表分开</h3>
 <p>教学例子里，客户端在 0 秒发出请求，0.40 秒看到第一段，0.70 秒接收完。算首次可见时间及后续时长。如果只记录了这三点，能直接算 prefill 用时吗？</p>

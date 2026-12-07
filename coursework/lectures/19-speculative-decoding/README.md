@@ -4,7 +4,7 @@
 
 ## 课件
 
-- 推测解码：[中文版](../../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html) · [英文原版](../../../doc/origin-doc/slides/12_llm_serving_spec_decoding.pdf)
+- 推测解码：[中文版](../../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf)
 
 ## 阅读材料
 

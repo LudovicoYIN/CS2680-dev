@@ -4,7 +4,7 @@
 
 ## 课件
 
-- 记忆与可靠性：[中文版](../../../doc/zh-doc/slides/6_agent_design_3.html) · [英文原版](../../../doc/origin-doc/slides/6_agent_design_3.pdf)
+- 记忆与可靠性：[中文版](../../../doc/zh-doc/slides/6_agent_design_3.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf)
 
 ## 阅读材料
 

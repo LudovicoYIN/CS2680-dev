@@ -1,6 +1,7 @@
 """Package the reading edition, keeping the exercises runnable offline."""
 
 import argparse
+import os
 import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -8,7 +9,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 BOOK = Path(__file__).resolve().parent
 ROOT = BOOK.parent
 LAB = ROOT / "coursework/assignments/01-mads-lens"
-ARCHIVE_URL = "https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/"
+REVISION = os.environ.get("COURSEBOOK_REVISION", "main")
+ARCHIVE_URL = f"https://github.com/LudovicoYIN/CS2680-dev/blob/{REVISION}/"
 LINK = re.compile(r"\]\(([^)]+)\)")
 
 
@@ -33,8 +35,6 @@ def main():
     files.update(p for p in (slides / "assets").rglob("*") if p.is_file() and not p.name.startswith("."))
     for name in ("slides.js", "course.css", "assignment-slides.css", "seas-logo.png"):
         files.add(slides.parent / "_template" / name)
-    for deck in slides.glob("*.html"):
-        files.add(ROOT / "doc/origin-doc/slides" / deck.with_suffix(".pdf").name)
 
     markdown = {}
     for doc in sorted(p for p in files if p.suffix == ".md"):
@@ -50,8 +50,6 @@ def main():
                 files.add(target)
             if target in files:
                 return match[0]
-            if relative.match("coursework/assignments/*/README.md"):
-                return "](https://github.com/LudovicoYIN/CS2680-dev/blob/main/" + relative.as_posix() + ")"
             return "](" + ARCHIVE_URL + relative.as_posix() + ")"
 
         markdown[doc] = LINK.sub(packaged_link, doc.read_text(encoding="utf-8"))

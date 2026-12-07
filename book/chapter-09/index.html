@@ -84,7 +84,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">9.3 怎样从试运行走到有人接手？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 9 章　客座课实践：把企业需求变成验收案例</h1>
-<p>原课 10 月 5 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 5 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">本讲课件与阅读</a></p>
 <p>原课第 9 讲讨论企业场景的智能体开发与评估，仓库没有讲者课件。这里用一份虚构的内部服务工单做教学演练，再用本仓库的真实评分记录校准结论。下面的场景和数值例题均为教材设计。</p>
 <p>工单只有一句“改成下午联系”。你要先出一份变更预览，让接手人能判断会动哪位客户的哪个字段，遇到同名客户时该问谁。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 09</code>，可以取到本章的第一份输入。</p>
@@ -104,15 +104,15 @@ print(clients[&quot;C28&quot;][&quot;slot&quot;], clients[&quot;C28&quot;][&quot
 <p><strong>动手</strong>　把“下午再联系我”改写成一条带客户 ID、字段名和新值的拟变更。练习函数只返回预览，方便逐项核对。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#%E7%94%A8%E6%88%B7%E6%95%85%E4%BA%8B">Datawhale《Vibe Vibe》第 3.3 节〈用户故事〉</a>从使用者、目标和理由梳理需求。给“更新资料”补上这三项，再检查生成的变更预览能否让办单人认出目标客户。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习</p>
 </blockquote>
 <h2 id="section-2">9.2 用业务风险解释评分权重</h2>
 <p>设计三个案例：明确请求且可执行、信息不足需要澄清、当前身份只有读权限。对每项分别写“允许的最终状态”和“需要留下的证据”。给第二项补充一个动作约束：在澄清之前不能写入。只比较最终状态可能漏掉先误写再撤销的过程。</p>
-<p>类比<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
+<p>类比<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
 <p>用一个虚构的值班规则验算权重。漏处理一单需要 1 个工时补办，误写另一客户需要 8 个工时核清。两套系统在十单里各错一单，补办代价却分别为 1 和 8。若身份核对是上线的硬性条件，还得把误写单独判为未达标，平均工时只能帮助估算剩余工作。</p>
 <p><strong>卡住时</strong>　用同一个时段做两次预览，第一次给两个匹配 ID，第二次给一个 ID 但收回写权限。两次变更列表都是空的，给接手人的下一步却不同。检查你的输出是否保留这种区别。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法</p>
 </blockquote>
 <h2 id="section-3">9.3 怎样从试运行走到有人接手？</h2>
 <p>先让系统只产生“拟变更字段与依据”，由人确认后执行。每次提交记录输入版本、请求、确认动作、执行回执和复核结果。遇到中断时，下一位操作员可以先看到外部系统的最终状态，避免重复执行。</p>
@@ -151,7 +151,7 @@ print(clients[&quot;C28&quot;][&quot;slot&quot;], clients[&quot;C28&quot;][&quot
 <p>尝试删除表里的“零写入”三个字。一个先随便改一条、再询问用户的系统可能通过文本检查。这就是把副作用也写进验收条件的理由。</p>
 <p><strong>动手</strong>　给接手的人展示唯一匹配与两人同名的两张预览。请他指出下一步需要确认的字段，把问题写进笔记，避免将空变更误当作工单已办完。在根目录运行 <code>python3 book/practice/run.py check 09</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习</p>
 </blockquote>
 <h3 id="practice">章末练习　复核一张同名客户工单</h3>
 <p>接手人只看到“已把陈宁的联系时段改成下午”。给他写两条能立刻执行的核对动作，再写一个必须停止写入的条件。</p>

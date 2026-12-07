@@ -4,7 +4,7 @@
 
 ## 课件
 
-- 多智能体架构：[中文版](../../../doc/zh-doc/slides/5_agent_design_2.html) · [英文原版](../../../doc/origin-doc/slides/5_agent_design_2.pdf)
+- 多智能体架构：[中文版](../../../doc/zh-doc/slides/5_agent_design_2.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf)
 
 ## 阅读材料
 
