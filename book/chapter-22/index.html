@@ -31,7 +31,7 @@ pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);whit
 ol{padding-left:1.5em}
 li{margin:.4em 0}
 @media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
-@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统中文实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
@@ -105,7 +105,7 @@ print(codes, restored)
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf#page=9">原课 PDF 第 9–21 页</a></p>
 </blockquote>
 <h2 id="section-2">22.2 文件大小与运行时显存差多少？</h2>
-<p>在<a href="../../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
+<p>在<a href="../../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
 <p>即使文件能放入 24 GiB，模型运行时仍要容纳 KV、工作缓冲和框架开销。先记录空闲与加载后的全卡显存，再在相同上下文上限发一个真实请求。若失败发生在长输入时，不能只用磁盘上的文件大小解释。优先分开记录加载失败和推理过程中分配失败。</p>
 <p>把文件大小除以两个不同的单位：用十进制十亿字节算约 20.54 GB，用 1,073,741,824 字节算约 19.13 GiB。同一个文件在两个工具里显示出不同的数字，先核对单位再排查权重版本。</p>
 <p><strong>卡住时</strong>　把 9 移到单独一组后，逐组重算尺度。如果恢复结果毫无变化，查是否仍在全体权重上只取了一次最大绝对值。再加入全零组，确认恢复结果是零而不会发生除零。</p>

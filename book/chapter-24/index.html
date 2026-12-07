@@ -31,7 +31,7 @@ pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);whit
 ol{padding-left:1.5em}
 li{margin:.4em 0}
 @media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
-@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统中文实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
@@ -90,7 +90,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 24</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">24.1 海报标题能回答哪个问题？</h2>
 <p>“我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。</p>
-<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
+<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
 <p>海报上可直接放一句有条件的结果：“在单张 3090、两个客户端、同一组四个请求上，一槽用 25.256 秒，两槽用 15.361 秒，两组都答对四题。”遮住后半句，请听众指出核对它所需的两个字段。一个是整批墙钟时间，一个是正确数；只给每秒词元数就缺了任务质量。</p>
 <p><strong>动手</strong>　可以请同伴从<a href="../tryout/index.html">独立试读单</a>挑一道换数据的题，由你现场解释。先为海报选一个具体问题，例如“同一套系统在两类任务上各完成几题”。给两轮各留一行，暂时遮住结论，先写清分母和单位。</p>
 <blockquote>
@@ -107,7 +107,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习</p>
 </blockquote>
 <h2 id="section-3">24.3 读懂一份双轮成绩，再写自己的局限</h2>
-<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
+<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
 <p>在结业报告里交付三段能被检验的文字：用工具结果证明一次动作；用成对测量比较一项改变；写出一个当前证据还回答不了的问题和最小补测方案。最后让读者遮住你的结论，只拿输入、候选指纹与评分记录重算。若两人分数不同，先核对分母和计时边界。这是从课件走到独立系统实验的最后一步。</p>
 <p>最后亲手从总表读出两行可复核的报告。先把系统题和仓库题的分母分别写在纸上，再运行下面这段离线代码。</p>
 <pre><code class="language-python">import json

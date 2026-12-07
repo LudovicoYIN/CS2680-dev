@@ -7,7 +7,8 @@ const evidence = require('./reader/evidence.cjs');
 const evidenceScript = fs.readFileSync(path.join(__dirname, 'reader/evidence.js'), 'utf8');
 const root = path.resolve(__dirname, '..');
 const revision = process.env.COURSEBOOK_REVISION || 'main';
-const publicFiles = `https://github.com/LudovicoYIN/CS2680-dev/blob/${revision}/`;
+const repository = process.env.GITHUB_REPOSITORY || 'LudovicoYIN/cs2680-zh';
+const publicFiles = `https://github.com/${repository}/blob/${revision}/`;
 const css = fs.readFileSync(path.join(__dirname, 'reader/reader.css'), 'utf8');
 const chapterDirs = fs.readdirSync(__dirname, {withFileTypes: true})
   .filter(entry => entry.isDirectory() && entry.name.startsWith('chapter-'))
@@ -171,7 +172,7 @@ const volumeStyle = `
 }`;
 const wholeBook = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS2680 现代 AI 系统实践教程 · 全书</title><style>${css}
+<title>CS2680 现代 AI 系统中文实践教程 · 全书</title><style>${css}
 ${volumeStyle}</style></head>
 <body class="volume"><header><div class="bar"><a href="index.html">返回教材目录</a><button type="button" onclick="window.print()">整本打印 / 存为 PDF</button></div></header>
 <main>${articles.join('\n')}</main><script>${printLinks}</script></body></html>\n`;

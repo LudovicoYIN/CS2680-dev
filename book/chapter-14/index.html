@@ -31,7 +31,7 @@ pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);whit
 ol{padding-left:1.5em}
 li{margin:.4em 0}
 @media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
-@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统中文实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
@@ -84,12 +84,12 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">14.3 给同学一张能复验的结果卡</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 14 章　分享课实践：智能体在哪里白白消耗了轮数？</h1>
-<p>原课 10 月 26 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 26 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">本讲课件与阅读</a></p>
 <p>当讲分享 PDF 需要课程密码。本章使用我们自己的作业 3 对照记录组织一场诊断练习。目标是在调整提示或工具前，先找到一处能被测量的问题。</p>
 <p>面对几十轮智能体日志，同伴想知道哪种改动最先让工具真正完成编辑。你要给他一张能向上追到原始轮次、向下接到最终评分的结果卡。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 14</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">14.1 把无效循环从日志里挑出来</h2>
-<p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
+<p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
 <p>拿 named_tool_choice 做第二次观察。仍然 32 次请求，仍无成功编辑。把“知道有哪些工具”和“能形成并执行编辑”画成两个独立节点，决定下一轮要在哪个节点加观测。一次没有补丁的运行已经能用来排除部分猜测。</p>
 <p>直接从随书记录提取两列。观察哪一行真的产生过成功编辑，然后再回去猜造成差异的原因。</p>
 <pre><code class="language-python">import json
@@ -103,7 +103,7 @@ for name, run in json.loads(path.read_text()).items():
 <p><strong>动手</strong>　从 OpenLibrary 的三条路径中圈出真正落盘的首次编辑。轮号缺失的方案单列，不要把缺失填成第 0 轮。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#424-react-%E7%9A%84%E7%89%B9%E7%82%B9%E5%B1%80%E9%99%90%E6%80%A7%E4%B8%8E%E8%B0%83%E8%AF%95%E6%8A%80%E5%B7%A7">Datawhale《Hello-Agents》第 4.2.4 节</a>讨论怎样从动作和观察调试 ReAct 循环。拿本章那条读取 30 次的轨迹练习，找出还需要记录什么，才能解释为什么始终没有成功编辑。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 加密分享课的作业 3 公开替代实验</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 加密分享课的作业 3 公开替代实验</p>
 </blockquote>
 <h2 id="section-2">14.2 干预以后先看最近的可观察变化</h2>
 <p>同一记录里的 structured_edit 在第 4 轮首次成功编辑，至此输入累计 8,492 词元。它最终跑了 50 次请求。把“首次有效编辑提前”与“整题成功”分别写成两条可证伪的主张。前一条从工具结果可检查，后一条必须读宿主判分。</p>
@@ -142,14 +142,14 @@ for name, run in json.loads(path.read_text()).items():
 <p>给同一份报告画两行，一行写“第一次成功编辑在第 4 轮”，一行写“这次编辑修复了用户问题”。第一行可在工具记录中打勾；第二行要到评分端去找证据。假设第 4 轮改的是注释，第一行照样成立。这就是把过程指标和最终行为分开检查的理由。</p>
 <p><strong>卡住时</strong>　一组方案的首次编辑轮号里有空值。先将无编辑者单列，再从余下各行选最早一轮；在同一行读取累计词元。两列各自取最小值，可能拼出并不存在的运行。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 作业 3 的结构化编辑对照</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 作业 3 的结构化编辑对照</p>
 </blockquote>
 <h2 id="section-3">14.3 给同学一张能复验的结果卡</h2>
-<p>请不看总结，读取<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三份归档候选的判分</a>，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。</p>
+<p>请不看总结，读取<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三份归档候选的判分</a>，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。</p>
 <p>用“做了什么改动、直接测到什么、还需要测什么”写三句话。检查别人能否只凭你给的指纹在结果文件里找到同一份候选。以此作为分享结束条件，比展示一长串工具日志更容易让听众复核。</p>
 <p><strong>动手</strong>　为演示卡写上“第 4 轮，累计 8492 个输入词元”，旁边留一格给最终评分。若全部缺失，卡片返回 None，并说明你会去查哪类工具记录。在根目录运行 <code>python3 book/practice/run.py check 14</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 分享练习与调度器回放</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 分享练习与调度器回放</p>
 </blockquote>
 <h3 id="practice">章末练习　给一个优化主张找反例</h3>
 <p>“第一次成功编辑提前了，所以整题一定做得更好。”从随书轨迹挑一个能核对的过程量，再造一个让后半句话失效的情形。</p>

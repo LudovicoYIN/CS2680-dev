@@ -31,7 +31,7 @@ pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);whit
 ol{padding-left:1.5em}
 li{margin:.4em 0}
 @media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
-@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统中文实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
@@ -100,7 +100,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=29">原课 PDF 第 29–36 页</a></p>
 </blockquote>
 <h2 id="section-2">23.2 读懂一次缓存开关实验</h2>
-<p>打开<a href="../../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">完整请求记录</a>。不复用时中位首个可见输出约 2.037 秒，复用时约 0.491 秒，两组分别 6/6 正确。按这次中位数计算约少等 1.546 秒，比例约 4.15。分母是首个可见输出用时，没有测得整项工作都缩短相同比例。</p>
+<p>打开<a href="../../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">完整请求记录</a>。不复用时中位首个可见输出约 2.037 秒，复用时约 0.491 秒，两组分别 6/6 正确。按这次中位数计算约少等 1.546 秒，比例约 4.15。分母是首个可见输出用时，没有测得整项工作都缩短相同比例。</p>
 <p>检查记录中的第一题 17×23、预期答案及首个可见时刻，然后自己取六条记录的中位数。若将复用组第一条冷启动也混入某个热缓存专测，应在两种口径分别说明。换一个模型、上下文长度或并发设置时重新测；命中率也要与在线请求分布一起解释。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
@@ -140,7 +140,7 @@ for reuse in (False, True):
 </blockquote>
 <h2 id="section-5">23.5 工具等待时，谁保留工作目录？</h2>
 <p>模型服务处理词元，工具在另一套环境里读写文件。一个任务可能在等待外部工具时长时间不发模型请求，此时它的 KV 占着设备空间，工作目录也可能占着内存与磁盘。只迁移模型请求并不会把先前编辑的文件一起迁走。给一个暂停中的任务列出三类状态：可从历史重算的 KV、必须保留的文件差异、需要关联回来的工具执行回执。</p>
-<p>若两台机器都准备接手，先确认快照或差异已持久保存，再记录最后完成的调用，恢复后用文件指纹核对起点。将等待时间和恢复成本都算入迁移决策。作业 5 的<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮报告</a>把模型服务身份与工作目录归档分别核对，正好可借来理解这两条边界。</p>
+<p>若两台机器都准备接手，先确认快照或差异已持久保存，再记录最后完成的调用，恢复后用文件指纹核对起点。将等待时间和恢复成本都算入迁移决策。作业 5 的<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮报告</a>把模型服务身份与工作目录归档分别核对，正好可借来理解这两条边界。</p>
 <p>假设要恢复到“工具刚写完结果文件，模型尚未阅读”的时刻。只带 KV 到新机器时，工具文件在哪里？只带工作目录时，下一轮请求从哪段会话继续？给快照同时记下文件指纹、会话位置和最后完成的工具调用，再让下一次读取核对文件内容。这样能够判断恢复点有没有跨过同一动作两次。</p>
 <p><strong>动手</strong>　给路由单补一句交接说明：换实例处理下一次请求时，需要怎样取得先前工具产生的文件？仅凭这两个秒数无法知道工作目录是否还可用。在根目录运行 <code>python3 book/practice/run.py check 23</code> 核对本章样本。</p>
 <blockquote>

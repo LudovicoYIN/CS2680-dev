@@ -31,7 +31,7 @@ pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);whit
 ol{padding-left:1.5em}
 li{margin:.4em 0}
 @media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
-@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统中文实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
@@ -84,7 +84,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 11 章　把安全与改进写进运行框架</h1>
-<p>原课 10 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/11-agent-safety-and-harnesses/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 14 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/11-agent-safety-and-harnesses/README.md">本讲课件与阅读</a></p>
 <p>本讲有指定阅读，仓库没有公开逐页课件。我们从一次只读请求和一次需要批准的命令出发，设计最小权限、可复核的变更与回退。</p>
 <p>界面说“已经完成”，你手上却只有一条获准执行的请求。你要给每一步标出授权与回执，让接手人知道该等、该复核，还是已经结束。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 11</code>，可以取到本章的第一份输入。</p>
@@ -98,7 +98,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与防御性设计练习</p>
 </blockquote>
 <h2 id="section-2">11.2 一个工具失败，整项任务怎样结束？</h2>
-<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
+<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
 <p>写三个规则并手工走一遍：只读动作允许、获准范围内的写入记录差异、超出范围的动作停下来。用“一条命令未获批”检查页面能否解释发生了什么。无需为了显示绿灯而扩大整个会话的权限。</p>
 <p>给观察台填四个格子：文件改动已写入、工具尝试运行测试、授权未取得、测试结论未知。现在交给另一人执行已获准的独立测试，只有最后一格会因结果而更新。保留这个顺序，事后读者就不会把别人的测试算到模型头上。</p>
 <p><strong>卡住时</strong>　先在纸上分别写下 receipt 为 None 和 False 的两行，给两行同样的授权。前者还没收到结果，后者已经收到失败回执。若输出一样，检查是否用同一个真假判断吃掉了两种状态。</p>
@@ -107,7 +107,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </blockquote>
 <h2 id="section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</h2>
 <p>设想框架提议把重试次数从一次增加到三次。先把它当成候选配置，在固定任务与预算上比较成功率、额外用量、失败类型，再决定是否启用。若用开发样例挑参数，还要留另一组任务检验泛化。把所有改进写回全局，会使后续对照失去稳定基线。</p>
-<p>对比<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
+<p>对比<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
 <p>假设有两种更新，甲增加一项格式校验，乙同时更换模型、放宽工具权限并延长预算。即使乙得分更高，也很难判定原因。把更新拆成三个可独立撤销的候选，优先测试不扩大权限的那项。验收表除了成功数，再留一列“超出授权的动作数”。如果这列大于零，先隔离问题并恢复旧版本；把更高得分当成自动启用理由会越过原本的权限边界。</p>
 <p><strong>动手</strong>　选一个等待中的动作和一个失败动作，分别写下接手人要查的第一份记录。把状态单作为回退前的证据，避免重复执行已完成的动作。在根目录运行 <code>python3 book/practice/run.py check 11</code> 核对本章样本。</p>
 <blockquote>

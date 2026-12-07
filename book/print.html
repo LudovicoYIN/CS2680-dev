@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS2680 现代 AI 系统实践教程 · 全书</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+<title>CS2680 现代 AI 系统中文实践教程 · 全书</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
 *{box-sizing:border-box}
 html{scroll-padding-top:1.2rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -31,7 +31,7 @@ pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);whit
 ol{padding-left:1.5em}
 li{margin:.4em 0}
 @media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
-@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统中文实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
@@ -88,9 +88,9 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   .volume article + article > h1{margin-top:10mm;border-top:3px solid #155541;padding-top:4mm;break-after:avoid}
 }</style></head>
 <body class="volume"><header><div class="bar"><a href="index.html">返回教材目录</a><button type="button" onclick="window.print()">整本打印 / 存为 PDF</button></div></header>
-<main><article id="contents"><h1>CS2680 现代 AI 系统实践教程</h1>
+<main><article id="contents"><h1>CS2680 现代 AI 系统中文实践教程</h1>
 <p>从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节按哈佛 CS2680 的课堂顺序编排。第一章从同一份工作文件开始，分四节做出离线会话观察台。第 3 章给观察台接上自己画的调用树，第 5 章用同一份实录排练演示；第 12、17、23 章再沿用这个程序分析服务请求。可以直接从第一章的两次真实回答开始，跟着截图、运行记录和例题学习。有译本的小节优先链接到中文课件的对应页，旁边保留英文原件。其余小节附上原课页码或指定材料，方便回到英文原图或原题。各章最后留一道换输入的练习。网页版可以先自己作答，再点开参考解答。</p>
-<p><a href="#chapter-01">从第一章开始</a> · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/3090-lab.md">3090 实验环境</a> · <a href="https://cs2680.seas.harvard.edu/#schedule">原课最终课表</a></p>
+<p><a href="#chapter-01">从第一章开始</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/3090-lab.md">3090 实验环境</a> · <a href="https://cs2680.seas.harvard.edu/#schedule">原课最终课表</a></p>
 <p>小节末的「课程出处」可查哈佛原课页码或指定阅读。「延伸阅读」链接到 Datawhale 原教材的具体小节。比如学到 1.2 时，可以先在观察台找到文件回执，有兴趣自己实现这个循环时，再读《Hello-Agents》的 ReAct 小节。</p>
 <p>基础要求是能阅读简单的 Python 和终端命令。读课件、回放随书记录、手算以及运行读取 JSON 的 Python 练习都可以在普通电脑上完成。重新生成模型候选和运行引擎压测时，再进入五个实践项目。命令中的仓库根目录是包含 <code>book/</code> 和 <code>coursework/</code> 的那一级。</p>
 <p>第一次打开教材，可以先用浏览器试三道题。它们读取包内保存的实验数据，普通电脑无需启动模型。纸笔读者在对应小节可以找到同一组原始数和核对方法。</p>
@@ -276,30 +276,30 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/README.md">1 · Mads-Lens</a></td>
+<td><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/README.md">1 · Mads-Lens</a></td>
 <td>搭建观察台，展示工具结果、真实父子调用与会话恢复。</td>
 </tr>
 <tr>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/README.md">2 · Mads-Loop</a></td>
+<td><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/02-mads-loop/README.md">2 · Mads-Loop</a></td>
 <td>实现能修改仓库的循环，在干净的环境里检查补丁。</td>
 </tr>
 <tr>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/README.md">3 · Mads-Opt</a> · <a href="../doc/zh-doc/slides/8_assignment3.html" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/8_assignment3.html">中文作业课件</a></td>
+<td><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/README.md">3 · Mads-Opt</a> · <a href="../doc/zh-doc/slides/8_assignment3.html" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/8_assignment3.html">中文作业课件</a></td>
 <td>根据工具记录改进运行框架，比较和回放各次候选。</td>
 </tr>
 <tr>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/README.md">4 · Mads-Serve</a> · <a href="../doc/zh-doc/slides/assignment4.html" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/assignment4.html">中文作业课件</a></td>
+<td><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/README.md">4 · Mads-Serve</a> · <a href="../doc/zh-doc/slides/assignment4.html" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/assignment4.html">中文作业课件</a></td>
 <td>运行模型服务，用同一批任务同时衡量用时与通过数。</td>
 </tr>
 <tr>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/README.md">5 · Mads-Stack</a> · <a href="../doc/zh-doc/slides/assignment5.html" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/assignment5.html">中文作业课件</a></td>
+<td><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/README.md">5 · Mads-Stack</a> · <a href="../doc/zh-doc/slides/assignment5.html" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/assignment5.html">中文作业课件</a></td>
 <td>保持同一模型进程与代码，连续完成系统题、仓库修复两轮。</td>
 </tr>
 </tbody>
 </table>
 </article>
 <article id="chapter-01"><h1>第一章　从一次模型回答，到一个智能体系统</h1>
-<p>原课 9 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/01-course-intro/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 2 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/01-course-intro/README.md">本讲课件与阅读</a></p>
 <p>对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。<a href="chapter-01/workshop/preview.html" data-print-path="book/chapter-01/workshop/preview.html">看成品的两轮回放</a></p>
 <p>同一个编号在两轮回答里都出现了，它第一次是从哪儿来的？先在观察台里找到那一次读取，再制作一张状态卡，说明整轮是完成、失败，还是记录不全。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 01</code>，可以取到本章的第一份输入。</p>
@@ -326,7 +326,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>若终端提示找不到 <code>observe.py</code>，先确认当前目录里能看到它和 <code>work.py</code>。若提示找不到 JSONL，请解压整个包并保留两个顶层文件夹的位置。</p>
 <p><strong>动手</strong>　先在首轮里圈出两次工具请求，在次轮里圈出编号。记下为什么两轮都给了同一个编号，工具请求数却不同。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=36" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=36">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=36" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/1_intro.html#page=36">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
 </blockquote>
 
 <h2 id="chapter-01-section-2">1.2 谁决定读文件，谁真正执行了读取？</h2>
@@ -372,7 +372,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </tbody>
 </table>
 
-<p>拿<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">实际运行记录</a>检验这张图。先看第 3 行，Read 的参数指出要读取 <code>/course/demo/sample.txt</code>；再看第 4 行，返回文本里第一次出现 <code>JADE-2525F1</code>。这两行为什么能配成一对？请求的 <code>id</code> 和返回的 <code>tool_use_id</code> 相同，都是 <code>call-read</code>。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。</p>
+<p>拿<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">实际运行记录</a>检验这张图。先看第 3 行，Read 的参数指出要读取 <code>/course/demo/sample.txt</code>；再看第 4 行，返回文本里第一次出现 <code>JADE-2525F1</code>。这两行为什么能配成一对？请求的 <code>id</code> 和返回的 <code>tool_use_id</code> 相同，都是 <code>call-read</code>。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。</p>
 <p>试着把手指停在图 2 的文件工具上。假如这时磁盘返回“找不到文件”，框架仍能把错误送回模型；下一条合理动作是核对路径。对照运行记录时，请先分清这次拿到的是内容还是错误，再判断模型有没有依据报告编号。</p>
 <p><strong>给同一页加上可以展开的工具。</strong> 保留上一节的 <code>answer</code>，把 <code>work.py</code> 里的 <code>tools</code> 换成下面的函数。它把请求和回执分别按编号收集，再把匹配的两条交给页面画成同一张卡。还没收到回执时，第二项为 <code>None</code>，页面会显示“尚无回执”。</p>
 <pre><code class="language-python">def tools(events):
@@ -396,10 +396,10 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>卡住时</strong>　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。</p>
 <p><strong>延伸阅读</strong>　想用 Python 实现一次“决定动作、执行工具、取得观察”的循环，可以读<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#42-react">Datawhale《Hello-Agents》第 4.2 节 ReAct</a>。在本节的实录里，哪条消息相当于这次读取的观察？</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=40">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/1_intro.html#page=40">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
 </blockquote>
 <h2 id="chapter-01-section-3">1.3 回答正确以后，还要衡量什么？</h2>
-<p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
+<p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
 <table>
 <thead>
 <tr>
@@ -425,7 +425,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </tbody>
 </table>
 <p>能从中读出的结论是：这一次追问少了工具读取，端到端用时也更短。要估计读取本身用了多久，还得记录工具开始和返回的时间。直接把 5.1 减去 2.7，会把两次请求的提示长度、推理和调度差异一起算进去。CLI 显示的美元估算也不能用作这张卡的实际电费。</p>
-<p><strong>再看一次失败。</strong> 我们给本地模型服务传入了错误的练习凭据。<a href="../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>的最后几行同时出现了 <code>subtype: &quot;success&quot;</code>、<code>is_error: true</code> 和 HTTP 401。要是界面只读取第一个字段，就会把失败标成成功。检查错误标记和结果正文，才能看到这一轮在鉴权处就已经终止。</p>
+<p><strong>再看一次失败。</strong> 我们给本地模型服务传入了错误的练习凭据。<a href="../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>的最后几行同时出现了 <code>subtype: &quot;success&quot;</code>、<code>is_error: true</code> 和 HTTP 401。要是界面只读取第一个字段，就会把失败标成成功。检查错误标记和结果正文，才能看到这一轮在鉴权处就已经终止。</p>
 <p><strong>你会在哪里加一只秒表？</strong> 假如最想知道的是“读文件慢不慢”，就记下运行框架开始执行 Read 和收到对应结果的时刻，两者相减。想知道“用户等了多久”，则从提交到这一轮结束计时。只测 GPU 推理会漏掉工具和等待时间；只量整轮又很难找出最慢的一步。先给指标起一个不会误解的名字，再定起止点。</p>
 <p><strong>让时间和错误出现在正确的位置。</strong> 在同一个 <code>work.py</code> 中替换 <code>outcome</code>，保留前两节的两个函数。它返回“整轮状态、整轮毫秒数”。工具是否成功，仍由各自的回执决定。</p>
 <pre><code class="language-python">def outcome(events):
@@ -440,43 +440,43 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>接着运行 <code>python3 observe.py --case failure</code>，刷新同一个页面。应当只剩一轮，状态为<strong>失败</strong>，整轮 <strong>0.055 秒</strong>，正文包含 <code>401 Invalid API Key</code>。如果仍显示完成，打开这份 JSONL 的 result 行，对照 <code>subtype</code> 与 <code>is_error</code>。如果两轮旧回复仍在，确认终端刚写入的路径与浏览器打开的 report.html 相同。</p>
 <p><strong>动手</strong>　在状态卡上加一栏“整轮状态”。只有 result 事件的 is_error 能在这组输入里决定完成或失败；没有这行时填“未知”。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=41" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/1_intro.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
 </blockquote>
 <h2 id="chapter-01-section-4">1.4 动手还原一次运行</h2>
-<p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
+<p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
 <p><strong>这一次不改代码，换输入验收自己的程序。</strong> 在刚才的终端运行 <code>python3 observe.py --case repair</code>，刷新观察台。先保留自己的判断，再展开下方证据。你应当看到八张工具卡；文件只节选了工具事件，所以整轮状态未知，时间留空。若显示“整轮完成”，请回查你在没有 result 时返回了什么。</p>
 <ol>
 <li>找出最早失败的 Read。比较那次请求和后来成功请求的文件路径。第一次失败能说明源码不存在吗？</li>
 <li>找到 Edit 和 Bash 的结果。只看这两条，你愿意在验收意见上写“文件已修改”还是“测试已通过”？写出两条结论各自需要的证据。</li>
-<li>运行 <code>python3 observe.py --case repair --with-tests</code>，刷新后页面末尾会多出“独立终端的测试记录”。这是附加的另一份文件。打开<a href="../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试输出</a>。计算输入 <code>[2, 4, 16, 8]</code> 的中位数，再看是哪项测试从红变绿。现在用一句话修订开头的汇报，交代谁完成了验证。</li>
+<li>运行 <code>python3 observe.py --case repair --with-tests</code>，刷新后页面末尾会多出“独立终端的测试记录”。这是附加的另一份文件。打开<a href="../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试输出</a>。计算输入 <code>[2, 4, 16, 8]</code> 的中位数，再看是哪项测试从红变绿。现在用一句话修订开头的汇报，交代谁完成了验证。</li>
 </ol>
 <p><strong>完成后核对。</strong> 前两个 Read 收到权限错误，改到练习目录后读取成功。节选里先后发出了三次 Read，结果再陆续返回。按相邻两行配对就会认错文件。<code>call-6</code> 的 Edit 已执行；<code>call-7</code> 的 Bash 因需要批准而未完成。独立终端的测试显示原先偶数样本算成 8，修改后得到 6，四项测试全部通过。可以据此写下：“智能体修改了文件，独立终端验证了修复。”只拿到会话节选时，最后半句仍待核实。</p>
 <p><strong>带走自己的作品。</strong> 程序也接受其他同格式的 JSONL。在同一目录试 <code>python3 observe.py --log ../../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl</code>，应只有一轮追问，没有工具卡。换成你自己的文件时，用引号括住路径；每个文件代表一轮。生成的 <code>report.html</code> 内含样式和所选记录，可以复制到别处继续阅读。若要对照实现，可另存参考输出：<code>python3 observe.py --reference --case repair --output reference-report.html</code>。</p>
-<p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
+<p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
 <p><strong>动手</strong>　用截断在工具请求后的样本核对你的状态卡。即使已经看到一次工具调用，仍应得到 [1, &quot;未知&quot;]。把这个反例写在观察台截图旁。在根目录运行 <code>python3 book/practice/run.py check 01</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=43" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/1_intro.html#page=43">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/1_intro.html#page=43" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/1_intro.html#page=43">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
 </blockquote>
 <h3 id="chapter-01-practice">章末练习　哪一轮需要重新读文件？</h3>
 <p>假设第一轮读到编号 A，随后有人把文件改成 B。第二轮问“你刚才读到什么”，第三轮问“磁盘上现在是什么”。给两轮分别写一个答案，并说出你要在记录里查什么。</p>
 <div class="answer"><strong>参考解答</strong><p>第二轮可根据同一会话回答 A。第三轮要有修改后的一次新观察才能回答 B。先核对读取路径和返回值，再核对它发生在修改之后；仅有一次较早的 Read 不够。</p></div>
 </article>
 <article id="chapter-02"><h1>第 2 章　从终端读懂 Claude Code 的工作循环</h1>
-<p>原课 9 月 9 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/02-how-claude-code-works/README.md">本讲课件与阅读</a></p>
-<p>第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/README.md">实验环境说明</a>。</p>
+<p>原课 9 月 9 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/02-how-claude-code-works/README.md">本讲课件与阅读</a></p>
+<p>第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/README.md">实验环境说明</a>。</p>
 <p>终端关掉又打开，怎样找回刚才那次追问？你要为观察台做一张分会话的轮次表，让同一人的两轮保留下来，即使其间插进了别的会话。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 02</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-02-section-1">2.1 模型第一眼能看到什么？</h2>
 <p>打开一个有百个文件的目录，问“项目里如何计算中位数”。模型收到任务说明、已有上下文和工具定义；文件内容要经过读取才能进入这次推理。先把你期望看到的第一条动作写下来。知道文件名时可直接读取；只知道函数名时，搜索能先把候选路径缩小。</p>
-<p>看<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
+<p>看<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
 <p>可以用一句话复核自己的解释：“函数在磁盘上”描述环境，“工具已把函数正文返回给模型”描述本轮输入。中间如果只有一次搜索命中，模型此时可能只看过匹配行；要解释整个函数的行为，还得看完整定义。</p>
 <p><strong>动手</strong>　把首轮和次轮分别写在两张纸条上，每张只留会话标识和本轮调用数。暂时盖住回答文本，看看还有哪个字段能把它们连起来。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#922-%E4%B8%8A%E4%B8%8B%E6%96%87%E6%A3%80%E7%B4%A2%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%8F%E6%90%9C%E7%B4%A2">Datawhale《Hello-Agents》第 9.2.2 节</a>讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=6" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=6">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6">原课 PDF 第 6–10 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=6" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=6">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6">原课 PDF 第 6–10 页</a></p>
 </blockquote>
 <h2 id="chapter-02-section-2">2.2 把终端输出变成一轮可恢复的对话</h2>
-<p>JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮</a>与<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">追问记录</a>代替现场生成，先看最后一行。</p>
+<p>JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮</a>与<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">追问记录</a>代替现场生成，先看最后一行。</p>
 <pre><code class="language-bash">claude -p '读取 README.md，只回答其中的编号。' --output-format stream-json --verbose &gt; first.jsonl
 </code></pre>
 <p>逐行观察：工具请求到达时界面进入“执行中”；匹配的结果到达时更新该工具；最终 result 到达时结束整轮。保留 result 中的 session_id，在同一练习目录用 <code>claude -p --resume 会话ID '刚才的编号是什么？'</code> 追问。首轮如果失败，先检查错误字段再继续。验收方法是把两次回答与文件对照，再检查第二轮是否重新读取。第二轮要记录工具事件时，同样加上前述输出参数。</p>
@@ -496,7 +496,7 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>继续使用第一章的观察台时，把新录制的首轮、追问各存为一个 JSONL，然后在 workshop 目录运行 <code>python3 observe.py --log &quot;首轮文件的路径&quot; &quot;追问文件的路径&quot;</code>。页面应按传入顺序展示两轮。若只有普通文本回复，请核对 CLI 输出格式是否保留了事件。</p>
 <p><strong>卡住时</strong>　若结果只剩最后一轮，依次写下处理甲第一轮、乙第一轮、甲第二轮后的字典。比较第一步和第三步，找到原列表被新值覆盖的位置。工具数为 0 的那一轮也需要保留。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=9" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=9">中文课件 · 第 9 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9">原课 PDF 第 9–13 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=9" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=9">中文课件 · 第 9 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9">原课 PDF 第 9–13 页</a></p>
 </blockquote>
 <h2 id="chapter-02-section-3">2.3 什么值得在下一次启动时保留？</h2>
 <p>想象你明天又要回到仓库。“项目测试命令是 python3 -m unittest”可能值得写进项目说明；“第 3 次尝试失败在第 17 行”最好与那份候选版本一起保存。前者随项目生效，后者离开相应提交很快会误导读者。恢复同一会话和向新会话注入项目规则，是两条不同的信息路径。</p>
@@ -504,7 +504,7 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>试着把“编号是 A”写进项目说明，然后设想第二天磁盘上已换成 B。下次会话一开始就读到 A，错误比丢掉这条记忆更难察觉。项目说明更适合留“编号从哪份文件读取”，让值随任务重新取得。</p>
 <p><strong>动手</strong>　把纸条打乱成“甲第一轮、乙第一轮、甲第二轮”。按最后一次出现覆盖旧值会丢失哪一轮？用这个顺序检验恢复逻辑。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=15" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=15">中文课件 · 第 15 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15">原课 PDF 第 15–26 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=15" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=15">中文课件 · 第 15 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15">原课 PDF 第 15–26 页</a></p>
 </blockquote>
 <h2 id="chapter-02-section-4">2.4 给观察台选择扩展点</h2>
 <p>读一次文件已有内置工具可用。若要让每次执行后的耗时都落入日志，应该由框架在相应生命周期事件上记录；若要让模型按一套固定方法写验收报告，可以把步骤整理成可复用技能；若数据在另一个服务里，需要一层能查询它的工具接口。课件用 hooks、skills 和 MCP 展示了这几种位置。</p>
@@ -512,14 +512,14 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>给三个需求选入口：读当前文件要有能访问文件的工具；每次调用结束都计时要注册运行框架的事件回调，也叫 hook；按照团队约定写复盘可把步骤整理成可调用的技能。若把计时只写进提示，模型忘了照办就会漏一笔，这正是回调值得单独实现的理由。</p>
 <p><strong>动手</strong>　将分组表当作观察台的会话选择器数据源。选择甲时要看到甲的两轮，选择乙时只看到乙；在学习笔记里写明这里保存了哪些信息。在根目录运行 <code>python3 book/practice/run.py check 02</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=28" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=28">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28">原课 PDF 第 28–40 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/2_agent_use_1.html#page=28" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/2_agent_use_1.html#page=28">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28">原课 PDF 第 28–40 页</a></p>
 </blockquote>
 <h3 id="chapter-02-practice">章末练习　断线后还缺哪条消息？</h3>
 <p>一份日志只保留了工具请求和最后的模型回复，中间断线了。写下观察台现在可以恢复的两种信息，以及要补取的那种信息。</p>
 <div class="answer"><strong>参考解答</strong><p>可以恢复“模型打算调用什么”和“最终回复说了什么”。要证明工具执行成功，还需要同一次调用的结果事件及状态。仅靠重新打开旧会话无法推断中间发生了什么。</p></div>
 </article>
 <article id="chapter-03"><h1>第 3 章　多个智能体怎样分工</h1>
-<p>原课 9 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/03-multi-agent-use/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 14 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/03-multi-agent-use/README.md">本讲课件与阅读</a></p>
 <p>你已经能看懂一次 Read。现在主会话发出的是 Agent，真正读取文件的是子会话。先用一份最小任务理解委派，再决定什么时候值得增加协作者。</p>
 <p>你在屏幕上看到一份子智能体报告。怎样证明文件是它读的？这一章把真实记录画成一张委派图，让另一人沿着边找回文件原文。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 03</code>，可以取到本章的第一份输入。</p>
@@ -529,11 +529,11 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>试排一次具体日程。假设查函数要 3 分钟、查测试要 5 分钟，修改需要等两份结果到齐，再花 2 分钟。顺序做用 10 分钟；两路读取同时开始，修改最早在第 5 分钟开始，第 7 分钟完成。把同时进行的两段相加，是第一次画任务图最容易算错的地方。</p>
 <p><strong>动手</strong>　先画两条彼此独立的读取任务，给它们分配不同 ID，再画一个汇总节点。用箭头区分“谁发起”和“谁先完成”。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/3_agent_use_2.html#page=26" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=26">中文课件 · 第 26 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/3_agent_use_2.html#page=26" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=26">中文课件 · 第 26 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a></p>
 </blockquote>
 <h2 id="chapter-03-section-2">3.2 从一条委派追到文件内容</h2>
-<p>打开<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
-<p>把一张纸分为主会话和子会话两栏。将“发起 Agent、读取文件、收到编号、交回报告、回答用户”放到相应位置。遮住子会话时，主会话仍能看到交回的报告；要解释报告从哪里得到编号，必须展开子调用。可对照<a href="../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">录像</a>的 0:25–0:59 验收。</p>
+<p>打开<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
+<p>把一张纸分为主会话和子会话两栏。将“发起 Agent、读取文件、收到编号、交回报告、回答用户”放到相应位置。遮住子会话时，主会话仍能看到交回的报告；要解释报告从哪里得到编号，必须展开子调用。可对照<a href="../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">录像</a>的 0:25–0:59 验收。</p>
 <table>
 <thead>
 <tr>
@@ -577,7 +577,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p>打开生成的 <code>my-course/tree.html</code>。收起 Agent 时，Read 应当一起收起；重新展开 Read，其回执里能找到 JADE-2525F1。翻到第二轮，仍能看到回答，这轮没有工具请求。把这两个画面留给第五章，届时要解释“读到了文件”和“主会话收到了报告”为何发生在不同的时刻。</p>
 <p><strong>卡住时</strong>　如果 Read 看起来由主会话直接发起，先盖住时间顺序。第 3 行外层的 parent_tool_use_id 决定 Read 挂到哪里；内层的 id 留给后来的读取回执使用。把两个字段调换再画一次，看看断在哪里。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/3_agent_use_2.html#page=31" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=31">中文课件 · 第 31 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/3_agent_use_2.html#page=31" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=31">中文课件 · 第 31 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a></p>
 </blockquote>
 <h2 id="chapter-03-section-3">3.3 子任务还是团队讨论？</h2>
 <p>委派一次读取时，给定目标后等待一个返回值就够了。若实现者与审阅者要多次协商接口，通信会从一次请求返回变成多个来回。每个协作者需要知道哪些决定已经生效、谁有最终写入权、怎样判断整项任务完成。只增加参与者不会自动产生这些约定。</p>
@@ -586,28 +586,28 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p><strong>动手</strong>　把原来的第二条边换成两个平级 Read，共用一个父 ID。检查图上出现两个兄弟节点，并说明用日志行序猜父节点会画错哪里。在根目录运行 <code>python3 book/practice/run.py check 03</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md#622-%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%9B%A2%E9%98%9F">Datawhale《Hello-Agents》第 6.2.2 节</a>用软件开发团队说明不同角色如何协作。对照本章的单次读取委派，想一想：要让另一位智能体审核结果，还要把哪条消息发给谁？</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/3_agent_use_2.html#page=38" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=38">中文课件 · 第 38 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38">原课 PDF 第 38–46 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/3_agent_use_2.html#page=38" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/3_agent_use_2.html#page=38">中文课件 · 第 38 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38">原课 PDF 第 38–46 页</a></p>
 </blockquote>
 <h3 id="chapter-03-practice">章末练习　一个子任务的结果配给谁？</h3>
 <p>父任务同时派甲查源码、派乙查测试。乙先回来，甲随后回来。画两条委派边，写下每条回执至少要带哪个标识才能不串线。</p>
 <div class="answer"><strong>参考解答</strong><p>回执要能对应原委派的调用标识，子任务自己的工具调用还要指明父子关系。若用“第二条结果配第二条请求”，就会把乙的测试报告放进甲的源码分支。</p></div>
 </article>
 <article id="chapter-04"><h1>第 4 章　给编码智能体设计工具和上下文</h1>
-<p>原课 9 月 16 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/04-context-and-tool-design/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 16 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/04-context-and-tool-design/README.md">本讲课件与阅读</a></p>
 <p>同一个模型面对同一处错误，可能在一分钟内找到代码，也可能反复读错路径。这一章从要解决的查找问题出发，再决定给模型什么接口、保留多少历史。</p>
 <p>一份延迟报告把中位数算成了 8。你将复现这条失败测试、修好函数，再留下一个即使换人维护也能发现回归的输入。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 04</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-04-section-1">4.1 从错误现象找到读文件的位置</h2>
-<p>打开<a href="../coursework/assignments/01-mads-lens/latency-exercise/report.py" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/latency-exercise/report.py">中位数练习</a>。已知函数名时，精确查找 <code>median_seconds</code> 很便宜；只知道“偶数个观测值算错了”时，测试名和失败断言更有辨识度。语义搜索能给出候选位置，但要把候选变成证据，还需要读定义和调用处。</p>
+<p>打开<a href="../coursework/assignments/01-mads-lens/latency-exercise/report.py" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/latency-exercise/report.py">中位数练习</a>。已知函数名时，精确查找 <code>median_seconds</code> 很便宜；只知道“偶数个观测值算错了”时，测试名和失败断言更有辨识度。语义搜索能给出候选位置，但要把候选变成证据，还需要读定义和调用处。</p>
 <p>在仓库根目录运行 <code>rg -n 'median_seconds' coursework/assignments/01-mads-lens/latency-exercise</code>。电脑上没有 rg 时，在编辑器里打开该练习目录，用全局搜索查同一个函数名。把结果分成定义、生产代码调用、测试调用，再决定先读哪两行。用输入 2、4、16、8 验算：排序后中间两项是 4 和 8。若程序返回 8，你现在有了一个小到可以手算的失败用例。</p>
 <p>如果你先搜 <code>return 8</code>，很可能什么都搜不到。这个错误的 8 是输入通过下标运算得到的，源码里无须出现常量 8。先从失败断言找到调用的函数名，再去看函数怎样选下标，这条查找路线即使换一组数字仍然适用。</p>
 <p><strong>动手</strong>　复现随书小项目的失败后，在练习文件里记下最小复现输入。把 [2,4,16,8] 排成 [2,4,8,16]，圈出居中的两个数。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/4_agent_design_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/4_agent_design_1.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4">原课 PDF 第 4–15 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/4_agent_design_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/4_agent_design_1.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4">原课 PDF 第 4–15 页</a></p>
 </blockquote>
 <h2 id="chapter-04-section-2">4.2 编辑工具怎样知道改对了位置？</h2>
 <p>整文件重写需要让模型重新生成大量未变文本；定点替换只提交旧片段和新片段，但同一旧片段可能出现两次。设计一个替换工具时，让它在匹配数为零或多于一处时返回诊断，让调用者补充上下文。这样“调用成功”的含义才清楚。</p>
-<p>读<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">编辑轨迹</a>里 Edit 的输入，指出哪段旧代码帮助工具定位。随后找对应结果。再看 Bash：文件修改成功，运行测试仍可能需要单独授权。写一个验收句时为两者分别标状态，并说明哪条新的观察才能证明修复有效。</p>
+<p>读<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">编辑轨迹</a>里 Edit 的输入，指出哪段旧代码帮助工具定位。随后找对应结果。再看 Bash：文件修改成功，运行测试仍可能需要单独授权。写一个验收句时为两者分别标状态，并说明哪条新的观察才能证明修复有效。</p>
 <p><strong>自己复现一次。</strong> 复制整个 <code>latency-exercise</code> 文件夹，进入副本，运行 <code>python3 -m unittest -v test_report</code>（Windows 用 <code>py</code> 替换 <code>python3</code>）。初次应该有 3 项通过，只有 <code>test_even</code> 失败，输出显示 <code>8 != 6</code>。若提示找不到测试模块，检查终端当前目录下能否看到 <code>test_report.py</code>。</p>
 <p>在副本的 <code>report.py</code> 里保留空输入检查，把最后一行 <code>return values[len(values) // 2]</code> 换成下面四行。先预测四项各自的结果，再运行同一条测试命令。</p>
 <pre><code class="language-text">    middle = len(values) // 2
@@ -619,37 +619,37 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p>将自己的测试输出与第一章观察台的独立证据并排：在 workshop 目录运行 <code>python3 observe.py --case repair --with-tests</code>。一边是你刚才运行的测试，一边是随书实验的原始记录。预期行为应一致，机器路径和执行耗时可以不同。</p>
 <p><strong>卡住时</strong>　若偶数样本输出 8，先将排序后的四个位置从 0 编到 3，用笔圈住中间的 1、2 两个位置。再换成三个数，检查先前规则会不会意外取到两个值；空输入要在取下标前处理。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/4_agent_design_1.html#page=17" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/4_agent_design_1.html#page=17">中文课件 · 第 17 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17">原课 PDF 第 17–25 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/4_agent_design_1.html#page=17" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/4_agent_design_1.html#page=17">中文课件 · 第 17 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17">原课 PDF 第 17–25 页</a></p>
 </blockquote>
 <h2 id="chapter-04-section-3">4.3 上下文装不下整份日志时留什么？</h2>
 <p>设想一个工具吐出两千行测试输出，真正有用的是失败测试名、断言、文件位置和最后的退出状态。把这四项连同可回读的完整日志位置留下，下一轮就能定位。若只保留“测试有问题”，模型会丢失下一步需要的线索；若原样堆入每次输出，同一噪声会在以后多轮重复付费。</p>
-<p>把<a href="../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
+<p>把<a href="../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
 <p>试比较下面两份交接摘要。甲写“程序好像有问题，已经改过”；乙写“偶数样本排序后中间是 4 和 8，原实现返回 8，预期 6；已提交替换，等待独立测试”。给下一轮的任务是“决定是否需要再次编辑”。甲几乎迫使它重新搜索整个仓库。乙留下了一个便宜的动作：先跑对应断言，再根据结果决定是否编辑。这就是上下文设计怎样直接改变下一步成本的一个例子。</p>
 <p><strong>动手</strong>　给接手的人写一条精简记录，包含旧输出 8、新输出 6 和对应测试。再换成中间两数相同的输入，解释为什么只测这一组发现不了原错误。在根目录运行 <code>python3 book/practice/run.py check 04</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　在<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#923-%E9%9D%A2%E5%90%91%E9%95%BF%E6%97%B6%E7%A8%8B%E4%BB%BB%E5%8A%A1%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B">Datawhale《Hello-Agents》第 9.2.3 节</a>中可以读到长任务的上下文压缩方法。用本章的三句话摘要试一遍：压缩前后，读者都能找出原来返回 8 的输入吗？</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/4_agent_design_1.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/4_agent_design_1.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41">原课 PDF 第 41–51 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/4_agent_design_1.html#page=41" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/4_agent_design_1.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41">原课 PDF 第 41–51 页</a></p>
 </blockquote>
 <h3 id="chapter-04-practice">章末练习　换输入验收修复</h3>
 <p>把偶数样本改成 [9, 1, 3, 3]。原来那条“取排序后右中间元素”的错误实现能否碰巧通过？再选一组四个数，让旧实现必然失败。</p>
 <div class="answer"><strong>参考解答</strong><p>排序后是 [1, 3, 3, 9]，旧实现也会返回正确的 3。换成 [1, 3, 5, 9]，中间两项不同，正确答案为 4，旧实现返回 5。测试要能把两种行为区分开。</p></div>
 </article>
 <article id="chapter-05"><h1>第 5 章　分享课实践：怎样演示一个可信的观察台</h1>
-<p>原课 9 月 21 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 21 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">本讲课件与阅读</a></p>
 <p>第 5 次课是学生分享。本仓库没有该场分享的逐页课件。下面用作业原题和自己的录像准备一次演示，并把可以复验的观察交给下一位读者。</p>
 <p>录像只能暂停两次。你要为观众各选一帧，让他先亲眼看到文件原文，再看到子任务把报告交回主会话。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 05</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-05-section-1">5.1 从观众的问题倒排演示</h2>
 <p>“界面会显示工具”无法让观众辨别真实执行和静态示意。准备一份只有你知道新编号的文件，请智能体读取。演示时先让观众看见工具处于等待状态，再打开返回值，最后比较回复与本地文件。旧录像可以演示操作顺序，重新抽取的编号可以检验一次新运行。</p>
 <p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">原题</a>的七项页面能力，在自己画的观察台上标出请求输入、实时轨迹、工具结果、状态、续聊、运行统计和调用树分别在哪里。一个“已完成”标签无法同时表示每个工具和整轮会话，最好分别画出来。</p>
-<p>手边没有模型账号也能先排好画面。打开随书<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮事件记录</a>，先展示 Read 请求和匹配的工具结果，遮住最终回复。问旁边的人“现在能说文件已读到了吗？”让他指出依据，再揭开最终回复。如果他只能指向最后一句话，下一次演示应把工具结果展开得早一点。</p>
+<p>手边没有模型账号也能先排好画面。打开随书<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮事件记录</a>，先展示 Read 请求和匹配的工具结果，遮住最终回复。问旁边的人“现在能说文件已读到了吗？”让他指出依据，再揭开最终回复。如果他只能指向最后一句话，下一次演示应把工具结果展开得早一点。</p>
 <p><strong>动手</strong>　在完整录像开头先问观众“编号从哪里来”。从 1 开始编号，把事件里的 result_for 和这次读取的 ID 对照，只在首次匹配时记下行号。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#%E9%A1%B5%E9%9D%A2%E5%8E%9F%E5%9E%8B%E4%B8%8E%E4%BA%A4%E4%BA%92%E8%AF%B4%E6%98%8E">Datawhale《Vibe Vibe》第 3.3 节〈页面原型与交互说明〉</a>示范怎样描述用户操作和页面反馈。试给观察台画两个瞬间：读取请求刚发出时显示什么，工具回执到达后又改变什么？</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 原题与录像</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 原题与录像</p>
 </blockquote>
 <h2 id="chapter-05-section-2">5.2 把失败也放进演示</h2>
-<p>打开<a href="../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>。终端结果携带错误标志，正文里出现 401；一个仅用事件名称或子类型判成功的页面会误报。请先写下你预计观众看到的两个状态，再看<a href="../coursework/assignments/01-mads-lens/results/cli-failure.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.json">浏览器结果</a>。页面报告失败，用户还能开始下一次运行。</p>
+<p>打开<a href="../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>。终端结果携带错误标志，正文里出现 401；一个仅用事件名称或子类型判成功的页面会误报。请先写下你预计观众看到的两个状态，再看<a href="../coursework/assignments/01-mads-lens/results/cli-failure.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/cli-failure.json">浏览器结果</a>。页面报告失败，用户还能开始下一次运行。</p>
 <p>把条件改为“工作目录无效”。这种错误可能在模型请求发出前就被页面后端发现。比较两种失败，给观众指出应该检查目录还是服务凭据。修好后重跑时保留前一次记录，才能说明改动解决了哪个问题。</p>
 <p>一个简短的演示脚本可以这样排。屏幕先停在输入框，请观众预测这次会失败在哪里；然后提交预备好的错误目录，观察模型调用是否出现；最后打开已保存的 401 轨迹，让观众找出错误由哪一层报告。将两行分别填为“目录检查 / 请求未进入智能体”和“模型服务鉴权 / 已收到错误事件”。如果两个画面都只显示同一句“出错了”，观察台还缺定位信息。</p>
 <p><strong>把录像的两个暂停点排练一遍。</strong> 用上一步的暂停表选行号，把第 3 章写的连边函数用于同一份首轮实录。从仓库根目录运行以下命令，每次只向观察台提供截至该行已经到达的事件。</p>
@@ -659,22 +659,22 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p>把两个页面并排打开。左边的 Agent 还在等回执，展开里面的 Read，已经能找到文件里的编号。右边的 Agent 有了子任务报告；再看整轮状态，两个页面都还不能证明主会话已经结束。给第三次排练换个条件：在第一条命令里把 <code>--through 4</code> 改成 <code>--through 3</code>，输出名改成 <code>my-course/line-3.html</code>。打开前先预测此时能不能说“读到了编号”。还没做第 3 章时，可先按<a href="#chapter-03">调用树练习</a>生成自己的连边函数。</p>
 <p><strong>卡住时</strong>　暂时删去录像末尾，只留下文件读取回执。演示词能讲到“读到编号”；若暂停表仍列出“报告已交回”，检查这行是否真有委派 ID 的回执。不要为缺失事件填一个估计行号。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 实验复盘</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 实验复盘</p>
 </blockquote>
 <h2 id="chapter-05-section-3">5.3 用三句话完成自己的分享</h2>
-<p>从<a href="../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实际录像</a>选一个具体时刻，按“我原来预期什么、观察到什么、下次会怎样改”组织说明。可选例子是模型修改源码后，自己的测试命令等待授权，最终由独立终端完成四项检查。分清谁写代码、谁验证，观众才能复做。</p>
+<p>从<a href="../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实际录像</a>选一个具体时刻，按“我原来预期什么、观察到什么、下次会怎样改”组织说明。可选例子是模型修改源码后，自己的测试命令等待授权，最终由独立终端完成四项检查。分清谁写代码、谁验证，观众才能复做。</p>
 <p>把“我演示成功了”换成一句能被观众复查的话。例如：“父任务请子任务读文件，子任务返回了编号；请看事件树中该次 Read 的返回值。”接着把录像暂停在工具刚发出的那一帧。此时这句话的后半还没有证据，往后播放直到返回出现，再说出口。</p>
 <p>给自己一道变式：若只能给接手人一张截图和一个文件，你会交哪一个文件？要验证父子关系，选带调用 ID 的事件流；要验证修复是否过关，选独立测试记录。两种主张需要不同证据。下一章从一次父子调用继续走向多角色系统的总体设计。</p>
 <p><strong>动手</strong>　完整首轮的两个暂停点应落在第 4、6 行。用“我想验证什么、请看哪条记录、还缺什么证据”各说一句，并把解说词留给下一位演示者。在根目录运行 <code>python3 book/practice/run.py check 05</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 课堂练习与作业 1 报告要求</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 课堂练习与作业 1 报告要求</p>
 </blockquote>
 <h3 id="chapter-05-practice">章末练习　选择录像的暂停点</h3>
 <p>你只能把演示暂停两次。要向同学证明“子任务确实读了文件，并把结果交回父任务”，选哪两个时刻？</p>
 <div class="answer"><strong>参考解答</strong><p>先停在子任务的 Read 收到文件内容时，再停在父任务收到子任务回执时。标出各自的调用标识。若只停在委派发出和父任务给出最终答案时，中间的读取仍无法确认。</p></div>
 </article>
 <article id="chapter-06"><h1>第 6 章　为多个智能体设计协作结构</h1>
-<p>原课 9 月 23 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/06-multi-agent-design/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 23 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/06-multi-agent-design/README.md">本讲课件与阅读</a></p>
 <p>第三章学会了从主会话委派一次读取。现在把任务换成“修复一个仓库并给出可复查的分数”。需要作三个决定：工作怎样拆、消息发给谁，以及谁能改变最终交卷状态。</p>
 <p>评分已经收到补丁，提交人却没收到回执。再次提交会不会变成另一次评分？本章做一本回执簿，用重发、换补丁、换任务三种情形试它。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 06</code>，可以取到本章的第一份输入。</p>
@@ -689,15 +689,15 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p><strong>动手</strong>　画一条“生成补丁 → 提交评分 → 收回结果”的链。假设中间回执丢了，在纸上给重发的同一份补丁贴上原任务名和指纹。</p>
 <p><strong>延伸阅读</strong>　想把纸上的依赖图变成程序，可以读<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md#651-langgraph-%E7%9A%84%E7%BB%93%E6%9E%84%E6%A2%B3%E7%90%86">Datawhale《Hello-Agents》第 6.5.1 节</a>里的 LangGraph 节点与边，再为“提交评分”画出收到回执后才能走的那条边。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/5_agent_design_2.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/5_agent_design_2.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/5_agent_design_2.html#page=7" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/5_agent_design_2.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
 </blockquote>
 <h2 id="chapter-06-section-2">6.2 交接消息里要有哪几个字段？</h2>
 <p>任务划得太粗，失败时没人知道该重做哪一步；太细，传递上下文本身会吃掉工作时间。以一次评分为边界：调用者提供任务标识、基础版本、候选补丁指纹；评分者返回对应的指纹、通过数、总数和结束原因。即使晚到一条消息，也能辨认它评价的是哪份补丁。</p>
-<p>打开<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次回放</a>。比较第 0、1、2 次的 SHA-256。假设第 1 次结果延迟到第 2 次之后才收到，按接收时间更新“当前候选”会发生什么？按候选指纹归档可以避免给恢复后的版本贴上旧分数。为了区分同一候选的多次测量，还要保留尝试编号。</p>
+<p>打开<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次回放</a>。比较第 0、1、2 次的 SHA-256。假设第 1 次结果延迟到第 2 次之后才收到，按接收时间更新“当前候选”会发生什么？按候选指纹归档可以避免给恢复后的版本贴上旧分数。为了区分同一候选的多次测量，还要保留尝试编号。</p>
 <p>把交接消息写成一张可以退回的小单子。假设只有「任务 17，4 项通过」，收件人无法判断它说的是原版还是新补丁。给它补上「基础提交 X、候选指纹 Y、评分命令 Z」，再换成候选 Y′。如果面板仍然显示 Y 的 4 项通过，说明报告索引用错了对象。</p>
 <p><strong>动手</strong>　将任务名、指纹组成字典键。首次提交时分配新号，原样重试时取出旧号；仍要为每次提交保留一个输出，才能对齐日志。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/5_agent_design_2.html#page=19" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/5_agent_design_2.html#page=19">中文课件 · 第 19 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/5_agent_design_2.html#page=19" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/5_agent_design_2.html#page=19">中文课件 · 第 19 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
 </blockquote>
 <h2 id="chapter-06-section-3">6.3 等待、重试与任务结束</h2>
 <p>短暂掉线后，调用者不知道工作没开始、正在做，还是已经做完但回执丢了。把一次交付拆为提交、查询状态、读取产物三个动作。对同一个任务和候选重复查询，只应读到一个可识别的尝试；如需新的独立测量，显式分配新的尝试编号。</p>
@@ -713,14 +713,14 @@ for submission in [(&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &
 <p><strong>卡住时</strong>　把 T/A、U/A、T/A 逐项摆出来。如果三个编号全相同，键缺了任务名；如果三次都领取新号，检查最后一次是否查询了旧记录。每次提交都应在输出里占一行。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 06</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/5_agent_design_2.html#page=33" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/5_agent_design_2.html#page=33">中文课件 · 第 33 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/5_agent_design_2.html#page=33" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/5_agent_design_2.html#page=33">中文课件 · 第 33 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
 </blockquote>
 <h3 id="chapter-06-practice">章末练习　迟到的回执</h3>
 <p>评分任务 A 超时，调用方重新查询时得到“仍在运行”。刚准备再次提交，第一次请求的回执到了。下一步读哪个对象？如果此时生成了一份不同的补丁呢？</p>
 <div class="answer"><strong>参考解答</strong><p>先按原任务号读取 A 的状态与产物，保留原候选指纹。补丁内容改变时另建候选及任务号，两次评分可并列比较。沿用 A 的回执会把旧成绩记给新内容。</p></div>
 </article>
 <article id="chapter-07"><h1>第 7 章　哪些信息值得记住，过期后怎么办？</h1>
-<p>原课 9 月 28 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/07-agent-memory-and-reliability/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 28 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/07-agent-memory-and-reliability/README.md">本讲课件与阅读</a></p>
 <p>把一个仓库交给智能体连续工作两天。第一天的源码位置、测试命令和测试成绩都曾经正确，第二天却可能只有部分仍适用。记忆系统要处理写入、选择、更新、遗忘和验证。</p>
 <p>甲项目改了约定，乙项目仍沿用旧约定。你要让两个项目各自记住正确的值，还能在甲的事实失效后明确回答“未知”。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 07</code>，可以取到本章的第一份输入。</p>
@@ -731,11 +731,11 @@ for submission in [(&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &
 <p><strong>动手</strong>　先替两个项目各写一个不同值。读甲之前遮住项目名，体会为什么只保存“最近一条事实”会让乙的答案跑到甲那里。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md#821-%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">Datawhale《Hello-Agents》第 8.2.1 节</a>梳理一条记忆从写入到检索的过程。沿这条路径找一找：如果甲读到了乙的值，应该先检查写入时保存的项目名，还是读取时传入的项目名？</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/6_agent_design_3.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/6_agent_design_3.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/6_agent_design_3.html#page=5" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/6_agent_design_3.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a></p>
 </blockquote>
 <h2 id="chapter-07-section-2">7.2 从“记住了”测到“用对了”</h2>
 <p>设计一份小测。第一轮给项目甲登记编号 A，第二轮给项目乙登记编号 B，第三轮回到甲询问；第四轮更新甲的编号，再询问一次。先列出每轮应该取到什么，才有办法分别判断漏取、跨项目污染和过期值。</p>
-<p>把“刚才的编号是什么”换成“文件现在写的是什么”，观察答案需要的证据如何改变。前者可以检查<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">同一会话的追问</a>，后者需要读取当前文件。一个系统能答对前者，只证明它在该会话保留了信息。要评估跨会话检索，还要真正另开会话并控制它能读取的外部存储。</p>
+<p>把“刚才的编号是什么”换成“文件现在写的是什么”，观察答案需要的证据如何改变。前者可以检查<a href="../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">同一会话的追问</a>，后者需要读取当前文件。一个系统能答对前者，只证明它在该会话保留了信息。要评估跨会话检索，还要真正另开会话并控制它能读取的外部存储。</p>
 <table>
 <thead>
 <tr>
@@ -770,29 +770,29 @@ for submission in [(&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &
 <p>如果中午错答 B，检查检索范围；如果下午仍答 A，检查更新和失效；如果次日在乙内答 C，检查项目隔离。虽然三种错误表面都是“编号错了”，加一组时序和范围信息就能把原因分开。</p>
 <p><strong>动手</strong>　给甲写入新值，再连续读取甲、乙。手写预测，再用字典里的两个项目键解释为什么乙的旧值仍然有效。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/6_agent_design_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/6_agent_design_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/6_agent_design_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/6_agent_design_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
 </blockquote>
 <h2 id="chapter-07-section-3">7.3 故障最早出现在哪一层？</h2>
-<p>对照<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
+<p>对照<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
 <p>用纸写一张诊断单：第一处异常、它的输入、已经成功的上一步、最小复验。若一次调用没有回执，先检查下游是否已经改变文件；确认状态后再决定重试。对于读操作与会产生副作用的操作，应采取不同恢复策略。这样记录下来，下次接手的人才能辨认是新故障还是同一次未完成的运行。</p>
 <p>用这个小故障试填诊断单：文件实际存在，工具第一次收到另一目录的绝对路径并返回权限错误。能定位到的第一处异常是请求使用了不合适的路径。把“文件被删除”列为结论就越过了证据；最小复验是在已获准的练习目录用正确路径再读一次。</p>
 <p><strong>卡住时</strong>　先更新甲，立即读取乙。如果乙也变了，先查写入和读取使用的项目键。若只有甲失效后仍能读出旧值，再查删除动作。两种错误出现在不同步骤。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 07</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/6_agent_design_3.html#page=22" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/6_agent_design_3.html#page=22">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/6_agent_design_3.html#page=22" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/6_agent_design_3.html#page=22">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a></p>
 </blockquote>
 <h3 id="chapter-07-practice">章末练习　设计一道能抓住记忆串用的题</h3>
 <p>项目甲、乙各有一个名为 README.md 的文件。两份编号分别是 A 和 B。怎样用最少的观察说明系统把范围弄混了？</p>
 <div class="answer"><strong>参考解答</strong><p>先确认两份文件及当前项目，分别登记 A、B，再回到甲查询，预期 A。若返回 B，记录实际检索到的项目标识。只看错误答案能发现异常，同时记录来源才便于定位。</p></div>
 </article>
 <article id="chapter-08"><h1>第 8 章　给智能体打分：先定义怎样才算修好</h1>
-<p>原课 9 月 30 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/08-agent-evaluation/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 30 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/08-agent-evaluation/README.md">本讲课件与阅读</a></p>
 <p>模型解释得很流畅，补丁也成功应用，是否应该计为解题成功？本章亲手给同一份代码算两种分数，再看为什么评测时需要隔离环境和测试。</p>
 <p>一次修复让原来的失败测试变绿了，能交付吗？你会用真实的 Ansible 成绩写一个验收判据，同时检查旧功能和新修复。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 08</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-08-section-1">8.1 把题面写成可检验的行为</h2>
 <p>一份修复有两个责任：让原先错误的行为变对，并保持已经正确的行为。先运行原版建立基线，再在相同起点应用候选，重跑相同的检查。如果原版已经通过某项目标检查，就无法用它证明这一处是这次修复带来的提升。</p>
-<p>看<a href="../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 单题记录</a>。四项新增目标在原版通过 0 项，171 项保留检查全过；模型候选分别为 4/4 和 171/171。请写出整题通过判据，再试算一个假设候选：目标 4/4、保留 170/171。用例通过率很高，但它引入了一个回归，按两组都全过的标准整题失败。</p>
+<p>看<a href="../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 单题记录</a>。四项新增目标在原版通过 0 项，171 项保留检查全过；模型候选分别为 4/4 和 171/171。请写出整题通过判据，再试算一个假设候选：目标 4/4、保留 170/171。用例通过率很高，但它引入了一个回归，按两组都全过的标准整题失败。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 
@@ -804,32 +804,32 @@ for name, groups in json.loads(p.read_text())[&quot;conditions&quot;].items():
 <p>预期输出 baseline False、agent True。把独立的回归检查全部通过设为交付门槛还有一个好处：171 项通过不能掩盖 4 项新行为全错，反过来也一样。</p>
 <p><strong>动手</strong>　在 Ansible 记录里把“原来坏的行为修好了”和“原来好的行为保住了”分别对应到 fail_to_pass 与 pass_to_pass。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/7_agent_design_4.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5">原课 PDF 第 5–11 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/7_agent_design_4.html#page=5" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5">原课 PDF 第 5–11 页</a></p>
 </blockquote>
 <h2 id="chapter-08-section-2">8.2 选基准前先看评分单位</h2>
 <p>有的基准看工具名和参数，有的检查网页或文件最终状态，有的在干净代码库里应用补丁后运行测试。一次工具调用正确，不代表整个用户任务完成；整题失败，也可能已经修复了多数目标行为。选评价单位时，应先回答读者最终要依赖什么。</p>
-<p>打开<a href="../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">五题自主批次</a>，再看<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">单题三次评分</a>。前者可回答“自主完成过几题”；后者可以解释一次尝试从 4/8 退到 0/8。把后者的部分通过写成整题通过，会改变分母。报告成绩时写清任务数、测试项数、是否有人工定位。</p>
+<p>打开<a href="../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">五题自主批次</a>，再看<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">单题三次评分</a>。前者可回答“自主完成过几题”；后者可以解释一次尝试从 4/8 退到 0/8。把后者的部分通过写成整题通过，会改变分母。报告成绩时写清任务数、测试项数、是否有人工定位。</p>
 <p>自己给两个候选排名：甲在两题上各通过 9/10 条测试；乙在第一题通过 10/10，在第二题通过 0/10。按用例数甲以 18 比 10 领先，按完整交付数乙以 1 比 0 领先。给用户发布前要先定评分单位，否则同一张表可以选出两个冠军。</p>
 <p><strong>动手</strong>　先独立判断两组，再把结论合起来。把同一判据用于 baseline 和 agent，写下为什么两行结果不同。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md#1221-bfcl-%E5%9F%BA%E5%87%86%E4%BB%8B%E7%BB%8D">Datawhale《Hello-Agents》第 12.2.1 节</a>介绍工具调用基准 BFCL。把“调用的函数和参数正确”与“补丁通过仓库测试”分别写成验收条件，看看两种成绩各能说明什么。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/7_agent_design_4.html#page=12" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=12">中文课件 · 第 12 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12">原课 PDF 第 12–24 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/7_agent_design_4.html#page=12" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=12">中文课件 · 第 12 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12">原课 PDF 第 12–24 页</a></p>
 </blockquote>
 <h2 id="chapter-08-section-3">8.3 给评测器做一次反向检查</h2>
 <p>把待测项目想象成考场。模型若能提前读取上游修复或隐藏检查，得分会混入答案泄漏。把修复前的源码提供给智能体，在另一个干净容器里挂入检查与候选，能把生成过程和评分过程分开。另外，评分器自身也可能装错环境，因此需要先复验“原版失败、参考修复通过”。</p>
-<p>按<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/mytest/README.md">四道自建题验证步骤</a>选零容量回看。写下预期：第一次查看不能吞掉元素，随后迭代仍能读到它。再改变输入，把第一个元素换成 None。已有记录里一个通过 4/4 的候选在这个变式上出错了。这个反例告诉你测试集覆盖到哪儿，也给下一轮评测增加了一个可重复的问题。</p>
+<p>按<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/02-mads-loop/mytest/README.md">四道自建题验证步骤</a>选零容量回看。写下预期：第一次查看不能吞掉元素，随后迭代仍能读到它。再改变输入，把第一个元素换成 None。已有记录里一个通过 4/4 的候选在这个变式上出错了。这个反例告诉你测试集覆盖到哪儿，也给下一轮评测增加了一个可重复的问题。</p>
 <p>把零容量回看的小测写成可手工执行的顺序。准备数据 [None, 7]，先看一眼，随后连续取出两个元素。期望的两次取出仍是 None、7。若实现把 None 同时用作“没有缓存”标记，第一眼可能看对，下一步却漏掉第一个元素。多查一步状态，就能发现只核对返回文本时漏过的问题。</p>
 <p><strong>卡住时</strong>　把目标组写成 0/0，保留组写成 1/1。若仍判断通过，把“有没有执行测试”和“执行的是否全通过”分两列填写。然后只让保留组错一项，观察哪列应翻转。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 08</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/7_agent_design_4.html#page=25" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=25">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25">原课 PDF 第 25–34 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/7_agent_design_4.html#page=25" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=25">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25">原课 PDF 第 25–34 页</a></p>
 </blockquote>
 <h3 id="chapter-08-practice">章末练习　一份成绩单，两种结论</h3>
 <p>某候选把四项目标从 0/4 提到 4/4，旧功能却从 171/171 降到 170/171。给研究周报和准备合入代码的人各写一句结论。</p>
 <div class="answer"><strong>参考解答</strong><p>周报可写“四项目标均获修复，出现一项回归”。按目标和保留检查必须全过的门槛，合入结论是“暂缓”。两句话可以引用同一份结果，评价单位不同。</p></div>
 </article>
 <article id="chapter-09"><h1>第 9 章　客座课实践：把企业需求变成验收案例</h1>
-<p>原课 10 月 5 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 5 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/09-enterprise-agents/README.md">本讲课件与阅读</a></p>
 <p>原课第 9 讲讨论企业场景的智能体开发与评估，仓库没有讲者课件。这里用一份虚构的内部服务工单做教学演练，再用本仓库的真实评分记录校准结论。下面的场景和数值例题均为教材设计。</p>
 <p>工单只有一句“改成下午联系”。你要先出一份变更预览，让接手人能判断会动哪位客户的哪个字段，遇到同名客户时该问谁。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 09</code>，可以取到本章的第一份输入。</p>
@@ -849,15 +849,15 @@ print(clients[&quot;C28&quot;][&quot;slot&quot;], clients[&quot;C28&quot;][&quot
 <p><strong>动手</strong>　把“下午再联系我”改写成一条带客户 ID、字段名和新值的拟变更。练习函数只返回预览，方便逐项核对。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#%E7%94%A8%E6%88%B7%E6%95%85%E4%BA%8B">Datawhale《Vibe Vibe》第 3.3 节〈用户故事〉</a>从使用者、目标和理由梳理需求。给“更新资料”补上这三项，再检查生成的变更预览能否让办单人认出目标客户。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习</p>
 </blockquote>
 <h2 id="chapter-09-section-2">9.2 用业务风险解释评分权重</h2>
 <p>设计三个案例：明确请求且可执行、信息不足需要澄清、当前身份只有读权限。对每项分别写“允许的最终状态”和“需要留下的证据”。给第二项补充一个动作约束：在澄清之前不能写入。只比较最终状态可能漏掉先误写再撤销的过程。</p>
-<p>类比<a href="../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
+<p>类比<a href="../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
 <p>用一个虚构的值班规则验算权重。漏处理一单需要 1 个工时补办，误写另一客户需要 8 个工时核清。两套系统在十单里各错一单，补办代价却分别为 1 和 8。若身份核对是上线的硬性条件，还得把误写单独判为未达标，平均工时只能帮助估算剩余工作。</p>
 <p><strong>卡住时</strong>　用同一个时段做两次预览，第一次给两个匹配 ID，第二次给一个 ID 但收回写权限。两次变更列表都是空的，给接手人的下一步却不同。检查你的输出是否保留这种区别。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法</p>
 </blockquote>
 <h2 id="chapter-09-section-3">9.3 怎样从试运行走到有人接手？</h2>
 <p>先让系统只产生“拟变更字段与依据”，由人确认后执行。每次提交记录输入版本、请求、确认动作、执行回执和复核结果。遇到中断时，下一位操作员可以先看到外部系统的最终状态，避免重复执行。</p>
@@ -896,20 +896,20 @@ print(clients[&quot;C28&quot;][&quot;slot&quot;], clients[&quot;C28&quot;][&quot
 <p>尝试删除表里的“零写入”三个字。一个先随便改一条、再询问用户的系统可能通过文本检查。这就是把副作用也写进验收条件的理由。</p>
 <p><strong>动手</strong>　给接手的人展示唯一匹配与两人同名的两张预览。请他指出下一步需要确认的字段，把问题写进笔记，避免将空变更误当作工单已办完。在根目录运行 <code>python3 book/practice/run.py check 09</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习</p>
 </blockquote>
 <h3 id="chapter-09-practice">章末练习　复核一张同名客户工单</h3>
 <p>接手人只看到“已把陈宁的联系时段改成下午”。给他写两条能立刻执行的核对动作，再写一个必须停止写入的条件。</p>
 <div class="answer"><strong>参考解答</strong><p>按工单的唯一编号查目标记录，核对新时段和原账单地址；再查同名记录未获修改。若工单无法唯一指向一个客户，就先澄清，保留零写入状态。</p></div>
 </article>
 <article id="chapter-10"><h1>第 10 章　用任务账本定位成本和延迟</h1>
-<p>原课 10 月 7 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/10-agent-cost-and-performance/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 7 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/10-agent-cost-and-performance/README.md">本讲课件与阅读</a></p>
 <p>一次模型请求便宜，不等于完成整个任务便宜。先把会话拆为步骤，再给等待时间和成功率找合适的分母。</p>
 <p>两个方案各跑完同一批任务，其中一个更早结束。你要给成本表补上分母，判断“早结束”对每次请求和每道成功题分别意味着什么。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 10</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-10-section-1">10.1 钱花在哪些重复输入上？</h2>
 <p>假设三次请求各增加 100 个新输入词元，框架每次都带上之前的输入。忽略输出、系统指令与缓存，服务看到的输入合计是 100＋200＋300＝600 个词元。看最后一条请求的长度只能得到 300。历史越长，每一步重送的内容越值得检查。</p>
-<p>用<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批任务对照</a>里的基线数据动手算：5,607,086 个输入词元分布在 865 次请求中，平均约 6,482 个。平均值不能区分固定前缀和新题面；若要估算实际账单，还要知道缓存命中、不同词元的价格和计费方式。本地 3090 的用电成本则需要功率和持续时间。</p>
+<p>用<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批任务对照</a>里的基线数据动手算：5,607,086 个输入词元分布在 865 次请求中，平均约 6,482 个。平均值不能区分固定前缀和新题面；若要估算实际账单，还要知道缓存命中、不同词元的价格和计费方式。本地 3090 的用电成本则需要功率和持续时间。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 
@@ -923,29 +923,29 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>动手</strong>　从 public-20 对照记录中找到 input_tokens 和 requests，先估算每次请求读入多少词元，再对照计算值。所有练习输入的请求数均为正。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter10/chapter10_%E6%8E%A8%E7%90%86.md#34-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8E%8B%E7%BC%A9">Datawhale《DIY-LLM》第 10 章第 3.4 节</a>讲解提示词压缩。如果要减少本节反复发送的历史，先圈出必须保留的工具返回，再算三次请求各少传多少词元。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/8_agent_design_5.html#page=6" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/8_agent_design_5.html#page=6">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/8_agent_design_5.html#page=6" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/8_agent_design_5.html#page=6">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
 </blockquote>
 <h2 id="chapter-10-section-2">10.2 哪一步真的在关键路径上？</h2>
 <p>示例任务先用 2 秒定位文件，再同时运行耗时 5 秒和 8 秒的两组只读检查，最后用 1 秒汇总。并行资源足够时总时间为 2＋8＋1＝11 秒。把 5 秒那组优化到 2 秒，对这次任务的完工时间没有影响。若改为串行执行，两组都会出现在关键路径上。</p>
 <p>画出依赖箭头，再给每个节点附上资源需求。两组检查若争用同一张已饱和的 GPU，纸上的并行不一定实际发生。要判断是排队还是计算慢，至少记录排队时间、开始时间、返回时间。一次“总共 11 秒”的汇总无法提供这些边界。</p>
 <p><strong>卡住时</strong>　如果两列单位说不清，用笔将 input_tokens 连到 requests，将整批 wall_seconds 连到 solved。第二列表示整批开销分摊到成功题上，不能据此推断某道成功题实际运行了多少秒。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/8_agent_design_5.html#page=28" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/8_agent_design_5.html#page=28">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/8_agent_design_5.html#page=28" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/8_agent_design_5.html#page=28">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
 </blockquote>
 <h2 id="chapter-10-section-3">10.3 两个更快的方案该选哪个？</h2>
-<p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
+<p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
 <p>若目标是两小时内尽量多修好同一批题，先从两个已观测结果中选择，再列出可能改变选择的证据。例如允许把节余时间用于重试时，需要测重试的成功率和成本。单批结果不能替未来重试预先记分。给下一次实验固定输入、起点和预算，只改一个运行条件。</p>
 <p>先给自己定一个明确时限再选。如果只有 80 分钟，4,650.556 秒约为 77.5 分钟，6,731.678 秒约为 112.2 分钟。现有记录中只有候选在这次运行中赶上了截止时间；基线在第 80 分钟已经修好几题，则要另看各题完成时间。换一个期限，所需证据也会改变。</p>
 <p><strong>动手</strong>　比较基线与候选两行，再加一行“跑完但零题通过”。最后一行仍能报告每次请求的输入量，每成功题用时填 None，不能填 0 秒。在根目录运行 <code>python3 book/practice/run.py check 10</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/8_agent_design_5.html#page=25" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/8_agent_design_5.html#page=25">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/8_agent_design_5.html#page=25" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/8_agent_design_5.html#page=25">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
 </blockquote>
 <h3 id="chapter-10-practice">章末练习　最低延迟与最多成功数</h3>
 <p>某批任务方案甲用 100 秒通过 4 题，乙用 80 秒通过 3 题。分别计算整批用时和每个成功任务分摊的秒数。若要求至少交付 4 题，该选哪个？</p>
 <div class="answer"><strong>参考解答</strong><p>乙整批少用 20 秒。甲每份成功分摊 25 秒，乙约 26.67 秒；在给定的成功数门槛下甲达标。若要加入重试，还要另测它的时间和效果。</p></div>
 </article>
 <article id="chapter-11"><h1>第 11 章　把安全与改进写进运行框架</h1>
-<p>原课 10 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/11-agent-safety-and-harnesses/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 14 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/11-agent-safety-and-harnesses/README.md">本讲课件与阅读</a></p>
 <p>本讲有指定阅读，仓库没有公开逐页课件。我们从一次只读请求和一次需要批准的命令出发，设计最小权限、可复核的变更与回退。</p>
 <p>界面说“已经完成”，你手上却只有一条获准执行的请求。你要给每一步标出授权与回执，让接手人知道该等、该复核，还是已经结束。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 11</code>，可以取到本章的第一份输入。</p>
@@ -959,7 +959,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与防御性设计练习</p>
 </blockquote>
 <h2 id="chapter-11-section-2">11.2 一个工具失败，整项任务怎样结束？</h2>
-<p>读<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
+<p>读<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
 <p>写三个规则并手工走一遍：只读动作允许、获准范围内的写入记录差异、超出范围的动作停下来。用“一条命令未获批”检查页面能否解释发生了什么。无需为了显示绿灯而扩大整个会话的权限。</p>
 <p>给观察台填四个格子：文件改动已写入、工具尝试运行测试、授权未取得、测试结论未知。现在交给另一人执行已获准的独立测试，只有最后一格会因结果而更新。保留这个顺序，事后读者就不会把别人的测试算到模型头上。</p>
 <p><strong>卡住时</strong>　先在纸上分别写下 receipt 为 None 和 False 的两行，给两行同样的授权。前者还没收到结果，后者已经收到失败回执。若输出一样，检查是否用同一个真假判断吃掉了两种状态。</p>
@@ -968,7 +968,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 </blockquote>
 <h2 id="chapter-11-section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</h2>
 <p>设想框架提议把重试次数从一次增加到三次。先把它当成候选配置，在固定任务与预算上比较成功率、额外用量、失败类型，再决定是否启用。若用开发样例挑参数，还要留另一组任务检验泛化。把所有改进写回全局，会使后续对照失去稳定基线。</p>
-<p>对比<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
+<p>对比<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
 <p>假设有两种更新，甲增加一项格式校验，乙同时更换模型、放宽工具权限并延长预算。即使乙得分更高，也很难判定原因。把更新拆成三个可独立撤销的候选，优先测试不扩大权限的那项。验收表除了成功数，再留一列“超出授权的动作数”。如果这列大于零，先隔离问题并恢复旧版本；把更高得分当成自动启用理由会越过原本的权限边界。</p>
 <p><strong>动手</strong>　选一个等待中的动作和一个失败动作，分别写下接手人要查的第一份记录。把状态单作为回退前的证据，避免重复执行已完成的动作。在根目录运行 <code>python3 book/practice/run.py check 11</code> 核对本章样本。</p>
 <blockquote>
@@ -979,7 +979,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <div class="answer"><strong>参考解答</strong><p>回复交付日志摘要，并把配置建议及其来源交给用户判断。预期配置写入为零。即使建议从业务角度合理，这次授权范围也没有扩大。</p></div>
 </article>
 <article id="chapter-12"><h1>第 12 章　一句提示怎样变成第一个词元？</h1>
-<p>原课 10 月 19 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/12-llm-serving-intro/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 19 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/12-llm-serving-intro/README.md">本讲课件与阅读</a></p>
 <p>前半篇把模型当作一个会返回结果的服务。从本章开始，跟着同一条请求穿过服务内部。先追第一个可见字符，再研究哪些状态得保留到下一步。</p>
 <p>用户先看到一个字，过一会儿才看到句号。你将把一条 3090 请求还原成三个客户端时刻，算出两段等待，再指出哪些问题需要服务端另行计时。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 12</code>，可以取到本章的第一份输入。</p>
@@ -989,7 +989,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>先当一次客户端。</strong> 你只能看见发出、第一次显示、接收结束这三个时刻。算术题的三个时刻是 0、303.865、341.302 毫秒。请先预测，第一次看见答案后还要等多久？再换一题：反转字符串时三个时刻变成 0、36.000、60.981 毫秒。两道题都取最近的整数，写下毫秒单位。</p>
 
 <p>纸笔核对时，将“第一次显示”重新设为零。第二题从这一刻等到结束约 25 毫秒。比较两行时可以说算术题的首次可见更晚；要把差距归因给排队或某个 GPU 算子，还须补服务端观测。</p>
-<p>读<a href="../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>第一题。17×23 的答案是 391，首个可见输出约 0.304 秒，整个请求约 0.341 秒。相减约 0.037 秒，是首次看见输出后到结束的剩余时间。想从这两个数计算设备每步耗时，还缺少服务端时间戳及流式分块边界。</p>
+<p>读<a href="../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>第一题。17×23 的答案是 391，首个可见输出约 0.304 秒，整个请求约 0.341 秒。相减约 0.037 秒，是首次看见输出后到结束的剩余时间。想从这两个数计算设备每步耗时，还缺少服务端时间戳及流式分块边界。</p>
 <pre><code class="language-text">发出请求 → 等待调度 → prefill 处理已有词元 → 采出首个输出 → 继续 decode → 收到结束
 |────────────────── 用户等第一段可见内容 ──────────────────|
 |─────────────────────────────── 用户等完整回答 ───────────────────────────────|
@@ -1007,7 +1007,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>动手</strong>　把随书第一条算术请求画成三点。相邻两段分别约 0.304 秒和 0.037 秒，画在图上的长短应该明显不同。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md#4-prefill%E4%B8%8Edecode">Datawhale《Zero-to-SGLang》〈推理入门〉第 4 节</a>按 prefill 和 decode 拆开一次生成。把两个阶段画在本节的时间线上，再标出客户端何时第一次看见输出。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a></p>
 </blockquote>
 <h2 id="chapter-12-section-2">12.2 为什么推理要留一份 KV？</h2>
 <p>在因果注意力中，当前词元的查询向量要与过去位置的键比较，得到的权重再作用于值。前三个位置处理完后，新来第四个位置。过去三个位置不能看见未来，已有的键和值仍可复用。画四个方格，用箭头标出第四个查询能读取的列；现在只需追加第四个位置的键值。</p>
@@ -1016,7 +1016,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>动手</strong>　在图上标出 prefill 与后续生成可能发生的位置。服务端排队和网络也会影响首字时间；给仅凭这三个点无法拆开的部分画虚线。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC4%E7%AB%A0_%E6%8E%A8%E7%90%86%E7%9A%84%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%85%A5%E9%97%A8.md#22-kv-cache-%E5%A6%82%E4%BD%95%E5%8F%91%E6%8C%A5%E4%BD%9C%E7%94%A8">Datawhale《Zero-to-SGLang》〈推理的核心数据结构：KV Cache〉第 2.2 节</a>解释生成下一个词元时怎样复用旧位置的键和值。试在本节的序列末尾添一个词元，标出哪些位置的 KV 已经存在。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13">原课 PDF 第 13–21 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13">原课 PDF 第 13–21 页</a></p>
 </blockquote>
 <h2 id="chapter-12-section-3">12.3 权重、临时计算和请求状态分别属于谁？</h2>
 <p>同一份服务同时处理甲乙两个用户时，二者通常读相同的模型权重；只要输入不同，就需要分别维护相应请求的中间状态。MoE 模型每步可能只激活部分专家，所以每个词元参与计算的参数量可小于总参数量；部署仍要考虑全部所需权重如何驻留或调入。</p>
@@ -1025,14 +1025,14 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>卡住时</strong>　把起点从 0 秒移到 10 秒，令三个时刻为 10、10.4、10.7。只要算的是时长，挪动整条时间线就不应改变输出。观察台显示四请求的中位时间，请与单请求结果分别标注。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 12</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22">原课 PDF 第 22–26 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22">原课 PDF 第 22–26 页</a></p>
 </blockquote>
 <h3 id="chapter-12-practice">章末练习　把两只秒表分开</h3>
 <p>教学例子里，客户端在 0 秒发出请求，0.40 秒看到第一段，0.70 秒接收完。算首次可见时间及后续时长。如果只记录了这三点，能直接算 prefill 用时吗？</p>
 <div class="answer"><strong>参考解答</strong><p>首次可见为 0.40 秒，剩余时长为 0.30 秒。首次可见前还可能经历网络、排队和缓冲。要单量 prefill，还需要服务端开始与结束该阶段的时间戳。</p></div>
 </article>
 <article id="chapter-13"><h1>第 13 章　读懂 GPU 的算力、带宽和显存</h1>
-<p>原课 10 月 21 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/13-gpu-intro/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 21 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/13-gpu-intro/README.md">本讲课件与阅读</a></p>
 <p>一张卡有多少显存、每秒能搬多少字节、每秒能做多少次运算，是三个不同问题。本章先做纸上估算，再把结论与 3090 进程的观测对照。</p>
 <p>换更快的 GPU，某个算子一定变快吗？你要给一台教学设备画出 Roofline 上界，并找出在哪一侧增加算力才可能有用。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 13</code>，可以取到本章的第一份输入。</p>
@@ -1042,7 +1042,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p>把一个 warp 的 32 个线程编号为 0 到 31。假设只有偶数号线程进入一个昂贵分支，这段执行中做有效工作的有 16 个。再把输入按分支条件分组，使一整个 warp 的线程选择相同路径。能否从中获益，还要把重新排列输入的成本算进去。</p>
 <p><strong>动手</strong>　先给三项输入补单位。带宽乘计算强度的单位恰好是 TFLOP/s，所以它才可以与算力峰值放在一张图上比较。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7">原课 PDF 第 7–12 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7">原课 PDF 第 7–12 页</a></p>
 </blockquote>
 <h2 id="chapter-13-section-2">13.2 用 roofline 算一个速度上界</h2>
 <p>Roofline 是一张性能上界图。横轴表示每搬运一字节做多少次浮点运算（算术强度），纵轴是每秒能完成多少次浮点运算。设备既要把数据送到计算单元，也要有足够的计算能力处理它。先用整数估算：某设备峰值 100 TFLOP/s，带宽 1 TB/s。一个算子每搬 1 字节做 10 FLOP，则带宽允许的上界约 10 TFLOP/s。取这个数和算力峰值中较小者。本例转折点在 100 FLOP/字节。把强度提高到 200，带宽估算给出 200，但算力上界仍是 100。</p>
@@ -1084,26 +1084,26 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>卡住时</strong>　如果结果超过标称峰值，分别计算“带宽乘强度”和“设备峰值”，问两个限制哪一个先达到。把强度设到交点两侧各算一次，再回到交点本身检查标签。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md#51-roofline-model-%E5%8E%9F%E7%90%86">Datawhale《Zero-to-SGLang》〈推理入门〉第 5.1 节</a>推导 Roofline 的两个上界。对照本节的图解释：把内存带宽加倍，转折点为什么向左移动？</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13">原课 PDF 第 13–20 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13">原课 PDF 第 13–20 页</a></p>
 </blockquote>
 <h2 id="chapter-13-section-3">13.3 一张 3090 实际还有多少空间？</h2>
-<p>打开<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">服务配置测量</a>，找 baseline 的 before 与 loaded。总显存 24,576 MiB，装载后全卡已用 16,817 MiB，采样时剩 7,759 MiB。启动前已用 517 MiB；若问“启动造成的已用差值”，应算 16,300 MiB。这两个减法回答不同的问题。</p>
+<p>打开<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">服务配置测量</a>，找 baseline 的 before 与 loaded。总显存 24,576 MiB，装载后全卡已用 16,817 MiB，采样时剩 7,759 MiB。启动前已用 517 MiB；若问“启动造成的已用差值”，应算 16,300 MiB。这两个减法回答不同的问题。</p>
 <p>再查 parallel2：装载后为 17,991 MiB。两种配置的快照相差 1,174 MiB。它包含运行时分配差异，不能直接当成第二个请求永远固定占用的 KV 大小。若要检验 KV 随长度增长，应固定模型与槽数，逐档改变上下文，在相同运行阶段采样并记录。</p>
 <p><strong>动手</strong>　让两种上界恰好相等，标签写“交点”。再翻到 3090 的实测显存记录，写清这张卡还缺什么数据才能预测一个模型能否装入。在根目录运行 <code>python3 book/practice/run.py check 13</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23">中文课件 · 第 23 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23">原课 PDF 第 23–30 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23">中文课件 · 第 23 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23">原课 PDF 第 23–30 页</a></p>
 </blockquote>
 <h3 id="chapter-13-practice">章末练习　买更多算力能帮上忙吗？</h3>
 <p>沿用本章假设设备。一个算子每字节做 20 次运算，带宽 1 TB/s，峰值 100 TFLOP/s。分别把峰值、带宽单独加倍，算两种新上界。</p>
 <div class="answer"><strong>参考解答</strong><p>原上界为 20 TFLOP/s。峰值加倍时带宽给出的 20 仍较低；带宽加倍时上界升到 40。此处可以据此决定优先检查搬运，再用实测确认瓶颈。</p></div>
 </article>
 <article id="chapter-14"><h1>第 14 章　分享课实践：智能体在哪里白白消耗了轮数？</h1>
-<p>原课 10 月 26 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 26 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">本讲课件与阅读</a></p>
 <p>当讲分享 PDF 需要课程密码。本章使用我们自己的作业 3 对照记录组织一场诊断练习。目标是在调整提示或工具前，先找到一处能被测量的问题。</p>
 <p>面对几十轮智能体日志，同伴想知道哪种改动最先让工具真正完成编辑。你要给他一张能向上追到原始轮次、向下接到最终评分的结果卡。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 14</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-14-section-1">14.1 把无效循环从日志里挑出来</h2>
-<p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
+<p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
 <p>拿 named_tool_choice 做第二次观察。仍然 32 次请求，仍无成功编辑。把“知道有哪些工具”和“能形成并执行编辑”画成两个独立节点，决定下一轮要在哪个节点加观测。一次没有补丁的运行已经能用来排除部分猜测。</p>
 <p>直接从随书记录提取两列。观察哪一行真的产生过成功编辑，然后再回去猜造成差异的原因。</p>
 <pre><code class="language-python">import json
@@ -1117,7 +1117,7 @@ for name, run in json.loads(path.read_text()).items():
 <p><strong>动手</strong>　从 OpenLibrary 的三条路径中圈出真正落盘的首次编辑。轮号缺失的方案单列，不要把缺失填成第 0 轮。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#424-react-%E7%9A%84%E7%89%B9%E7%82%B9%E5%B1%80%E9%99%90%E6%80%A7%E4%B8%8E%E8%B0%83%E8%AF%95%E6%8A%80%E5%B7%A7">Datawhale《Hello-Agents》第 4.2.4 节</a>讨论怎样从动作和观察调试 ReAct 循环。拿本章那条读取 30 次的轨迹练习，找出还需要记录什么，才能解释为什么始终没有成功编辑。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 加密分享课的作业 3 公开替代实验</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 加密分享课的作业 3 公开替代实验</p>
 </blockquote>
 <h2 id="chapter-14-section-2">14.2 干预以后先看最近的可观察变化</h2>
 <p>同一记录里的 structured_edit 在第 4 轮首次成功编辑，至此输入累计 8,492 词元。它最终跑了 50 次请求。把“首次有效编辑提前”与“整题成功”分别写成两条可证伪的主张。前一条从工具结果可检查，后一条必须读宿主判分。</p>
@@ -1156,43 +1156,43 @@ for name, run in json.loads(path.read_text()).items():
 <p>给同一份报告画两行，一行写“第一次成功编辑在第 4 轮”，一行写“这次编辑修复了用户问题”。第一行可在工具记录中打勾；第二行要到评分端去找证据。假设第 4 轮改的是注释，第一行照样成立。这就是把过程指标和最终行为分开检查的理由。</p>
 <p><strong>卡住时</strong>　一组方案的首次编辑轮号里有空值。先将无编辑者单列，再从余下各行选最早一轮；在同一行读取累计词元。两列各自取最小值，可能拼出并不存在的运行。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 作业 3 的结构化编辑对照</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 作业 3 的结构化编辑对照</p>
 </blockquote>
 <h2 id="chapter-14-section-3">14.3 给同学一张能复验的结果卡</h2>
-<p>请不看总结，读取<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三份归档候选的判分</a>，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。</p>
+<p>请不看总结，读取<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三份归档候选的判分</a>，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。</p>
 <p>用“做了什么改动、直接测到什么、还需要测什么”写三句话。检查别人能否只凭你给的指纹在结果文件里找到同一份候选。以此作为分享结束条件，比展示一长串工具日志更容易让听众复核。</p>
 <p><strong>动手</strong>　为演示卡写上“第 4 轮，累计 8492 个输入词元”，旁边留一格给最终评分。若全部缺失，卡片返回 None，并说明你会去查哪类工具记录。在根目录运行 <code>python3 book/practice/run.py check 14</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 分享练习与调度器回放</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 分享练习与调度器回放</p>
 </blockquote>
 <h3 id="chapter-14-practice">章末练习　给一个优化主张找反例</h3>
 <p>“第一次成功编辑提前了，所以整题一定做得更好。”从随书轨迹挑一个能核对的过程量，再造一个让后半句话失效的情形。</p>
 <div class="answer"><strong>参考解答</strong><p>可核对 structured_edit 首次成功编辑在第 4 轮。它可能改到了无关位置，或通过目标后破坏了保留行为。还需独立评分及其对应候选，才能评价整题。</p></div>
 </article>
 <article id="chapter-15"><h1>第 15 章　反馈课实践：失败的分数能告诉我们多少？</h1>
-<p>原课 10 月 28 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">本讲课件与阅读</a></p>
+<p>原课 10 月 28 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">本讲课件与阅读</a></p>
 <p>本讲的正式反馈材料加密，本章用可查的作业 3 结果学习如何回应一份评分报告。读者将在不更改评分规则的情况下，区分环境、候选和评分过程的问题。</p>
 <p>一个补丁退步后又回到原分数。你要决定是否真的恢复了原版本，留下候选号、通过数和可核验的文件指纹。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 15</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-15-section-1">15.1 先辨认报告中的分母</h2>
-<p>在<a href="../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">公开五题批次</a>中，0/5 的单位是完整任务。它与“所有测试用例都失败”并不等价。找一题的 evaluations，看它是否提交候选、候选多少字节、测试总项数是多少。把单题结果重新写成“整题通过与否；已通过哪些行为”。</p>
+<p>在<a href="../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">公开五题批次</a>中，0/5 的单位是完整任务。它与“所有测试用例都失败”并不等价。找一题的 evaluations，看它是否提交候选、候选多少字节、测试总项数是多少。把单题结果重新写成“整题通过与否；已通过哪些行为”。</p>
 <p>假设同样是 0 分，甲题没有生成补丁，乙题生成了补丁但编译失败，丙题只差一条断言。对甲先查生成和交卷入口，对乙先看编译输出，对丙才直接读失败断言。三种记录混成同一个零，下一轮很容易把时间花在错误的位置。</p>
 <p>做一个只改标题的练习。把「五题全部没有进展」改为「按完整任务计，公开五题批次通过 0/5」。前一句还声称所有中间行为都没有改善；要作这种判断，就得逐题拿出测试和基线做比较。</p>
 <p><strong>动手</strong>　固定评分分母，用 total 减 failed 得到每轮通过数。分数持平时保留较早候选，方便复核首次出现的补丁。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 加密反馈课的公开替代材料</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 加密反馈课的公开替代材料</p>
 </blockquote>
 <h2 id="chapter-15-section-2">15.2 加了提示以后，名字该怎么写？</h2>
-<p>在<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/element-lab/README.md">Element 实验</a>里，自主运行与人工指出相关代码路径后的候选有不同实验条件。后者的候选曾从 52/61 提高到 61/61。写下提示增加了哪一类信息，再比较变化发生在定位、编辑还是验证阶段。若把已知相关文件名移走，能否在同样预算内再次找到它？这是另一个需要单测的问题。</p>
+<p>在<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/element-lab/README.md">Element 实验</a>里，自主运行与人工指出相关代码路径后的候选有不同实验条件。后者的候选曾从 52/61 提高到 61/61。写下提示增加了哪一类信息，再比较变化发生在定位、编辑还是验证阶段。若把已知相关文件名移走，能否在同样预算内再次找到它？这是另一个需要单测的问题。</p>
 <p>请把“系统能独立解决此题”改写为现有证据能支持的版本。一种答案是“给定相关路径之后，这一份候选通过了该组 61 项检查”。下一轮在未提供路径时测试定位策略，才知道这条经验能否迁移。</p>
 <p>向下一位复验者交付两张相同的任务卡，一张只写症状，另一张再给出相关文件路径。若两张卡只保存最终分数，事后无法知道第二张得到了人工帮助。把「额外输入」也当成需要记录的实验条件，复核时就能区分定位能力和给定位置后的修复能力。</p>
 <p><strong>动手</strong>　给干预过的候选另写来源说明。先截在退步轮：当前最佳仍是旧候选，最后一轮的文件指纹已不同。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 的 Element Web 独立复核</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 的 Element Web 独立复核</p>
 </blockquote>
 <h2 id="chapter-15-section-3">15.3 决定下一轮继续、回退还是停下</h2>
 <p>给自己一个固定预算：可以再花一次运行，但不能改宿主测试。先将现有最佳候选保存成可重新应用的补丁，再改一个条件，并把结果与最佳候选对照。回退后也要重测，因为工作目录可能夹带了上一次尝试留下的文件。</p>
-<p>在<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">回放记录</a>中比较 final 的字节数、指纹与第 0 次的值。先验证文件相同，再看通过数是否恢复。若这次评分所需镜像不可用，把它标为未完成，并保留候选及错误记录；没有执行的用例无法区分两种补丁优劣。</p>
+<p>在<a href="../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">回放记录</a>中比较 final 的字节数、指纹与第 0 次的值。先验证文件相同，再看通过数是否恢复。若这次评分所需镜像不可用，把它标为未完成，并保留候选及错误记录；没有执行的用例无法区分两种补丁优劣。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 
@@ -1206,24 +1206,24 @@ for row in report[&quot;evaluations&quot;]:
 <p>在根目录运行 <code>python3 book/practice/run.py check 15</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/11-git-collaboration/01-why-git.md#%E5%9B%9E%E6%BB%9A%E6%97%A0%E9%99%90%E7%9A%84-ctrlz">Datawhale《Vibe Vibe》第 11.1 节〈回滚〉</a>说明怎样找回旧版本。对本章的 A、B、A 三次评分，除了分数，哪个字段能证明第三次用回了第一份候选？</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 原版判分</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 原版判分</p>
 </blockquote>
 <h3 id="chapter-15-practice">章末练习　给两次评分起准确的名字</h3>
 <p>甲只有题面；乙多得到一个相关文件路径。乙的测试分数较高。拟一条可以公开报告的结论，再写出检验“系统会自己定位”所需的下一次实验。</p>
 <div class="answer"><strong>参考解答</strong><p>报告中写明乙获得路径提示，分数属于给定该提示后的候选。下一次在无路径提示、其余条件相同的情况下重跑并记录首次定位，才能检验自主定位。</p></div>
 </article>
 <article id="chapter-16"><h1>第 16 章　GPU 编程与课程反馈：计时点放对了吗？</h1>
-<p>原课 11 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/16-assignment-feedback-and-gpu-programming/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 2 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/16-assignment-feedback-and-gpu-programming/README.md">本讲课件与阅读</a></p>
 <p>这次课有两份材料。先用作业反馈识别验证漏洞，再把同一种“动作发出不等于动作完成”的判断应用到 GPU 程序。</p>
 <p>Python 调用很快返回，为什么用户还在等？你将把宿主提交、设备执行和端到端三段时间分别标在图上，说清每把秒表放在哪里。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 16</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-16-section-1">16.1 给异步操作找完成信号</h2>
-<p>作业 1 里一个工具请求先到、结果后到。若前端在发送后立刻显示成功，界面会短暂展示一个尚未证实的结论。取<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数轨迹</a>中的三次并行读取，分别记录其请求和返回。只有收到与自身 ID 匹配的结果，才更新那一项。</p>
+<p>作业 1 里一个工具请求先到、结果后到。若前端在发送后立刻显示成功，界面会短暂展示一个尚未证实的结论。取<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数轨迹</a>中的三次并行读取，分别记录其请求和返回。只有收到与自身 ID 匹配的结果，才更新那一项。</p>
 <p>给一段运行增加独立验收：记录模型产生的状态，再记录外部系统实际观察到的状态。对于写文件的工具，后者可以是差异和测试；对于 GPU 计算，后者需要等待该段工作真正结束。这个类比不要求两者有相同的内部实现。</p>
 <p>给自己一道乱序输入题。依次收到「请求 A、请求 B、B 成功、A 失败」，在第三个事件后暂停。此时页面应显示 A 仍在等待、B 已完成。若按消息先来后到把首个结果交给最早请求，这一帧就会显示相反的结论。</p>
 <p><strong>动手</strong>　在时间线上分别圈出宿主提交和返回。两点只差 0.1 毫秒，先写下函数返回那一刻究竟能确认什么。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/feedback_assignment.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/feedback_assignment.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4">原课 PDF 第 4–8 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/feedback_assignment.html#page=4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/feedback_assignment.html#page=4">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4">原课 PDF 第 4–8 页</a></p>
 </blockquote>
 <h2 id="chapter-16-section-2">16.2 为什么只量 Python 调用会低估耗时？</h2>
 <p>主机把 kernel 放入设备队列后能够继续执行。如果在提交前后各读一次主机时钟，差值可能主要反映入队开销。先预热，等待先前工作结束，记录开始，提交同一算子若干次，再等待设备完成并记录结束。也可用同一流上的 CUDA events 测设备区间。</p>
@@ -1258,7 +1258,7 @@ for row in report[&quot;evaluations&quot;]:
 <p><strong>卡住时</strong>　先把宿主和设备的钟画为两行，只在同一行内取差。若得到 0.1 毫秒作为 GPU 工作时间，回看你选的是 host_return 还是 gpu_end，再去找同一设备上的起点。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter7/chapter7_%E7%AC%AC%E4%B8%83%E7%AB%A0GPU%E9%AB%98%E6%80%A7%E8%83%BD%E7%BC%96%E7%A8%8B.md#31-%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95">Datawhale《DIY-LLM》第 7 章第 3.1 节</a>给出了 GPU 基准测试中的同步计时方法。对照本节的计时边界，指出停止计时前应等哪个操作真正完成。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5">原课 PDF 第 5–10 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5">原课 PDF 第 5–10 页</a></p>
 </blockquote>
 <h2 id="chapter-16-section-3">16.3 是算力不够，还是来回搬运太多？</h2>
 <p>一个逐元素操作先把中间数组写回显存，紧接着另一个操作再读回来。在满足依赖和数值精度要求时，融合可以避免部分中间写回，也会减少 kernel 启动次数。代价可能是寄存器压力增加，或者某些尺寸变慢。先查看时间线上的空隙，再分析占时最长的算子。</p>
@@ -1266,19 +1266,19 @@ for row in report[&quot;evaluations&quot;]:
 <p>把这 8 MiB 的节省放回用户任务。假设整个请求用时 20 毫秒，其中待融合的片段占 6 毫秒；即使片段能缩短到 3 毫秒，其余 14 毫秒也要照付。新总时长是 17 毫秒，端到端加速约为 20/17＝1.18 倍。带宽账和整题账各有自己的分母。</p>
 <p><strong>动手</strong>　最后用 reply 减 send。把第二组输入中回复之前的空白单独画出来，注明还需要怎样的观测才能区分传输和排队。在根目录运行 <code>python3 book/practice/run.py check 16</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16">原课 PDF 第 16–27 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16">原课 PDF 第 16–27 页</a></p>
 </blockquote>
 <h3 id="chapter-16-practice">章末练习　拿一张时间线审计测速</h3>
 <p>假设设备上尚有 4 毫秒旧工作；新 kernel 本身要 3 毫秒。主机在旧工作结束前开始计时，提交新工作后只在终点同步。约 7 毫秒的观测该如何标注？</p>
 <div class="answer"><strong>参考解答</strong><p>该区间包含等待旧工作和新工作完成的时间。若要估算新 kernel 的设备执行时间，可在相同流上用设备事件夹住它，并等待结束事件完成；若关心用户实际等待，旧工作造成的排队可以有意保留。</p></div>
 </article>
 <article id="chapter-17"><h1>第 17 章　批处理、分页与并行：让许多请求共享设备</h1>
-<p>原课 11 月 4 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/17-batching-paging-and-parallelism/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 4 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/17-batching-paging-and-parallelism/README.md">本讲课件与阅读</a></p>
 <p>同样四个短请求，增加并发有时提高总吞吐，却让某一个客户端等得更久。本章从实际数字出发，再拆开服务端的三项资源决策。</p>
 <p>两个槽位遇上三个长短不同的请求，短请求完成后谁能顶上？你要画出每一步的排班，再用同一台设备的实测吞吐检验纸上排班能够解释多少。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 17</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-17-section-1">17.1 分母是一个请求，还是整个批次？</h2>
-<p>打开<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
+<p>打开<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
 <p>再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。</p>
 <p><strong>在原观察台加第二个指标。</strong> 在 <code>work.py</code> 加入下面的函数，并把 <code>metrics</code> 的返回行改为 <code>return [first_visible(run), throughput(run)]</code>。</p>
 <pre><code class="language-python">def throughput(run):
@@ -1288,7 +1288,7 @@ for row in report[&quot;evaluations&quot;]:
 <p>运行 <code>python3 observe.py --case serving</code>，刷新页面并固定“2 个客户端”。核对两张卡上的四个输入编号和 4/4 正确数，单槽与双槽吞吐分别为 <strong>41.46 和 68.16 词元/秒</strong>。用每个请求用时之和当分母会重复计算并行重叠的区间；这里取了整批墙钟时间。</p>
 <p><strong>动手</strong>　先把三个请求按到达步排队，同一步沿用输入顺序。画两列槽位，一次只在一个槽位里替一个请求执行一步。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
 </blockquote>
 <h2 id="chapter-17-section-2">17.2 画一张连续批处理的排班表</h2>
 <p>纸上设置两个槽，三个请求需要生成 1、4、2 个词元，简化为每步每个活动请求各生成 1 个词元，忽略 prefill。前两个请求同时开始。若固定批次必须等较长者结束，第三个请求到第 5 步才开始，到第 6 步结束。允许动态补位时，第 2 步第三个请求便接手空槽，第 4 步全批结束。</p>
@@ -1343,7 +1343,7 @@ while waiting or active:
 <p><strong>卡住时</strong>　若 C 提前进了槽，先看当前步是否已到它的到达步；若 B 少执行一步，检查是不是先减一才记活跃列表。用“开头空闲一拍”的输入核对表格有没有保留时间原点。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC6%E7%AB%A0_ContinuousBatching%E4%B8%8E%E8%B0%83%E5%BA%A6.md#31-%E4%BB%8E%E6%95%B4%E6%9D%A1%E8%AF%B7%E6%B1%82%E6%94%B9%E4%B8%BA%E4%B8%80%E6%AC%A1%E8%BF%AD%E4%BB%A3">Datawhale《Zero-to-SGLang》〈连续批处理与调度〉第 3.1 节</a>解释为什么调度器可以逐轮调整参与计算的请求。用这条规则在本节的排班表上圈出新请求首次能补位的那一轮。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
 </blockquote>
 <h2 id="chapter-17-section-3">17.3 为什么 KV 要分块分配？</h2>
 <p>假设每块可容纳 4 个位置，长度为 5 和 7 的两个请求各占两块，容量 16，实际占 12。释放第一个请求后，其两块可回到空闲表；另一个请求仍通过自己的块表找到原有内容。分块可以缓解连续大区间难以找到的问题，末块空位仍会浪费。</p>
@@ -1384,7 +1384,7 @@ while waiting or active:
 <p><strong>动手</strong>　专门试一次第 2 步才有任务的输入。第 1 步应保留一个空列表。结合 KV 块的讨论，讲清逻辑槽位与实际显存占用之间还差什么信息。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC7%E7%AB%A0_PagedKVCache%E4%B8%8E%E6%98%BE%E5%AD%98%E7%AE%A1%E7%90%86.md#32-%E9%80%BB%E8%BE%91%E5%88%B0%E7%89%A9%E7%90%86%E7%9A%84%E6%98%A0%E5%B0%84%E6%9C%BA%E5%88%B6">Datawhale《Zero-to-SGLang》〈分页 KV Cache 与显存管理〉第 3.2 节</a>讲解逻辑块如何找到物理块。试把本节一个物理块移到别处，再指出块表中需要更新的那一项。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
 </blockquote>
 <h2 id="chapter-17-section-4">17.4 多张卡怎样分同一份工作？</h2>
 <p>若模型能放进一张卡，部署两个独立副本可以接两组不同请求；若单卡放不下，可将层内矩阵拆到不同卡，或把不同层切成流水段。前者需要在算子边界交换部分结果，后者要考虑微批次能否填满流水线。决定方案时先明确受限的是单个模型容量、一个请求的时延，还是整批吞吐。</p>
@@ -1393,24 +1393,24 @@ while waiting or active:
 <p><strong>动手</strong>　把手画排班交给同伴，再给他看观察台的批次吞吐量。分别标注哪些数字是这个调度模型推出来的，哪些来自实测，以及单卡记录能支持怎样的并行结论。在根目录运行 <code>python3 book/practice/run.py check 17</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC9%E7%AB%A0_%E5%A4%9A%E8%BF%9B%E7%A8%8B%E4%B8%8E%E5%BC%A0%E9%87%8F%E5%B9%B6%E8%A1%8C.md#31-%E9%80%9A%E4%BF%A1%E5%AF%B9%E9%BD%90%E4%BB%BB%E5%8A%A1%E5%90%88%E5%B9%B6%E7%BB%93%E6%9E%9C">Datawhale《Zero-to-SGLang》〈多进程与张量并行〉第 3.1 节</a>解释多卡怎样交换局部计算结果。给本节的两张假想卡各画一个计算节点，再标出需要交换结果的位置。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
 </blockquote>
 <h3 id="chapter-17-practice">章末练习　让请求晚一步到达</h3>
 <p>两个槽，A 和 B 从第 1 步开始，各需 1、4 步。C 需 2 步，到第 3 步开始时才到达。逐步写下活动请求，C 能赶在 B 之前结束吗？</p>
 <div class="answer"><strong>参考解答</strong><p>四步依次为 A/B、B、B/C、B/C。B 和 C 都在第 4 步末结束。第 2 步的空槽不能替尚未到达的 C 工作，排班要同时记录长度与到达时刻。</p></div>
 </article>
 <article id="chapter-18"><h1>第 18 章　客座课实践：基础设施怎样改变实验速度？</h1>
-<p>原课 11 月 9 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/18-ai-infrastructure/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 9 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">本讲课件与阅读</a></p>
 <p>课表把本次课列为基础设施主题客座讲座，仓库没有讲者课件。这里取自作业 5 的真实交卷与评分流程，考察一次迭代从改代码到拿到可信结果要等多久。</p>
 <p>一批系统题只通过一道。其余三道都跑过断言吗？你要沿着宿主评分记录给每道题定位，留下总题数、到达断言阶段的题数和通过数。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 18</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-18-section-1">18.1 把“没通过”拆成几个阶段</h2>
-<p>画出准备镜像、启动环境、模型工作、提交产物、启动评分、运行断言六个节点。在<a href="../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>里找四个系统题。会议排程启动 pytest 并通过 3 项；另外三道在评分依赖准备阶段未取得 pytest 结果。整轮仍按宿主报告记 1/4。</p>
+<p>画出准备镜像、启动环境、模型工作、提交产物、启动评分、运行断言六个节点。在<a href="../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>里找四个系统题。会议排程启动 pytest 并通过 3 项；另外三道在评分依赖准备阶段未取得 pytest 结果。整轮仍按宿主报告记 1/4。</p>
 <p>若维护者只收到总分，他可能继续调整模型提示。把故障定位到评分准备阶段后，下一步变成复查下载日志、验证离线依赖、在同一候选上重跑评分。选择动作前先判断缺失的是候选文件、评分入口还是实际断言结果。</p>
 <p>把成绩表补一列“断言是否开始”。若某题在准备依赖时结束，填写「未开始」，保留整题的宿主原始判分。若断言实际执行并失败，填写失败用例名。两行都可能得零分，下一次应修复的环节却已经能在表里看出来。</p>
 <p><strong>卡住时</strong>　为每道题留一行，先保住总分母。给一条 pytest_counts 缺失和一条确实记录失败断言的题分别打勾：两题都可能未通过，只有后者能支持“已进入断言阶段”的判断。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 客座主题与系统题评分日志</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 客座主题与系统题评分日志</p>
 </blockquote>
 <h2 id="chapter-18-section-2">18.2 怎样在不改变题目的情况下加快复验？</h2>
 <p>将固定版本的测试依赖预先放入可校验的缓存，再在一个新容器里装入。同一原题、同一候选、同一评分脚本构成对照条件。把冷启动准备时间与已有依赖后的评分时间分开记录，这样既看得到首次成本，也能观察重复实验的成本。</p>
@@ -1444,23 +1444,23 @@ while waiting or active:
 <p>假如同时换了模型候选和评分镜像，变绿的检查就有两个解释。保留这张表，先挑一个只改变单项条件的复验，通常比直接重新跑整批更能定位原因。</p>
 <p><strong>动手</strong>　再数有多少行确有断言统计，另外数 solved 为真的行。用一条确有失败断言的记录对照完全没有断言记录的情况。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 教材基础设施练习</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 教材基础设施练习</p>
 </blockquote>
 <h2 id="chapter-18-section-3">18.3 两次实验怎样证明用的是同一个系统？</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
+<p>对照<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
 <p>请设计一个最小复验清单，要求另一人能区分“模型重新生成了新解”和“宿主把旧解又评了一遍”。候选指纹、生成记录、评分运行标识应分别保存。把基础设施优化的收益写成“从一次改动到可核对结果的时间”，这往往更贴近开发者的等待。</p>
 <p>试给两份目录命名为 run-A 和 run-B，再把 A 的候选文件复制到 B 里评分。目录名变了，但内容摘要相同；它能检验评分可复现性。若想检验模型两次能否独立生成同一个解，第二次还得有新的生成请求和返回记录，两种试验可以共享评分脚本。</p>
 <p><strong>动手</strong>　在系统题小结并排填入 4、1、1，分别写上列名。如果复验只选到达测试阶段的题，要在表旁交代选题条件。在根目录运行 <code>python3 book/practice/run.py check 18</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.md#42-%E8%BF%90%E8%A1%8C%E5%B1%82%E9%9D%A2%E7%9A%84%E5%8F%82%E6%95%B0%E5%9B%BA%E5%AE%9A">Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 4.2 节</a>列出运行性能对照时需要固定的参数。给本节的复验记录多写一栏，说明再次测量时哪些配置必须相同。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 双轮实测与作业 5 复现入口</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 双轮实测与作业 5 复现入口</p>
 </blockquote>
 <h3 id="chapter-18-practice">章末练习　复验该花在哪一步？</h3>
 <p>同一候选两次评分都在装依赖时结束。你只够再做一次实验，选择重写提示、重新生成候选或修好依赖后重评，并写下保留的对照条件。</p>
 <div class="answer"><strong>参考解答</strong><p>先修好评分依赖，用相同候选、题目和评分规则重评，观察断言能否实际开始。此时再生成候选会同时改变两个因素，仍解释不了原候选的行为。</p></div>
 </article>
 <article id="chapter-19"><h1>第 19 章　推测解码：猜对多少，才值得多跑一个模型？</h1>
-<p>原课 11 月 11 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/19-speculative-decoding/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 11 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/19-speculative-decoding/README.md">本讲课件与阅读</a></p>
 <p>普通自回归生成的下一步必须等待上一步。推测解码先用便宜的办法猜出一小段，再请目标模型一次验证多个位置。这里的关键是“有条件地接受”，猜一长串并不意味着那一串都能交给用户。</p>
 <p>草稿已经抢先给出四个词元。你要替目标模型决定这一轮究竟能提交多少，并用第一次分歧说明后面的草稿为什么需要重新验证。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 19</code>，可以取到本章的第一份输入。</p>
@@ -1470,7 +1470,7 @@ while waiting or active:
 <p>把草稿加长到 A、B、C、E，目标在第三步选 D，即便写在纸上的下一个字恰好也是 E，也要在新前缀 A、B、D 上验证。未经这次验证就把 E 交给用户，相当于用了另一个上下文的答案。</p>
 <p><strong>卡住时</strong>　把 A B C E 与 A B D 上下对齐。到第三列时，先写此次可提交的目标词，再遮住右侧所有草稿。另试一组完全匹配的输入，检查目标多给的那个词是否丢失。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5">原课 PDF 第 5–10 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5">原课 PDF 第 5–10 页</a></p>
 </blockquote>
 <h2 id="chapter-19-section-2">19.2 从“猜中”走到保持采样分布</h2>
 <p>采样场景中，草稿分布 q 与目标分布 p 可能各自偏向不同的词元。经典接受规则对草稿抽到的 x 以 min(1, p(x)/q(x)) 接受，拒绝时从目标相对草稿欠采样的部分重新抽。这样做是为了让最终输出遵循目标分布。简单地保留所有看起来合理的猜测，会悄悄改变结果。</p>
@@ -1480,11 +1480,11 @@ while waiting or active:
 <p><strong>动手</strong>　换成全部匹配和首词就分歧两种输入。在笔记上另标“贪心”；回到本节的概率例子说明要保持采样分布还需知道哪些概率。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC10%E7%AB%A0_%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81.md#34-%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%952%E9%9A%8F%E6%9C%BA%E9%87%87%E6%A0%B7%E9%AA%8C%E8%AF%81%E4%BF%9D%E6%8C%81%E7%9B%AE%E6%A0%87%E5%88%86%E5%B8%83">Datawhale《Zero-to-SGLang》〈投机解码〉第 3.4 节</a>推导随机采样时的接受和修正规则。用本节的小概率表核对一次：草稿被拒以后，剩余概率应当分给哪个词元？</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8">中文课件 · 第 8 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8">原课 PDF 第 8–20 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8">中文课件 · 第 8 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8">原课 PDF 第 8–20 页</a></p>
 </blockquote>
 <h2 id="chapter-19-section-3">19.3 速度收益的账怎么算？</h2>
 <p>作一个理想化估算：普通解码每个词元 10 毫秒，一轮草稿加验证需 16 毫秒。平均每轮交付 2.4 个词元时，平均代价约 6.67 毫秒/词元；若只能交付 1.2 个，则涨到约 13.33 毫秒。盈亏点在每轮交付 1.6 个。改变并发、草稿长度或输入类型都会改变这些量。</p>
-<p>打开<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批二十题实测</a>。整批墙钟加速约 1.45 倍，但成功数从 7 变为 5。用 gained 和 lost 看是同一道题变快还是解题集合变了。这个是 DFlash2 课堂扩展的观察，无法仅凭总分推断接受算法有误，也不能据一次批次推断所有负载都能加速。</p>
+<p>打开<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批二十题实测</a>。整批墙钟加速约 1.45 倍，但成功数从 7 变为 5。用 gained 和 lost 看是同一道题变快还是解题集合变了。这个是 DFlash2 课堂扩展的观察，无法仅凭总分推断接受算法有误，也不能据一次批次推断所有负载都能加速。</p>
 <p>用真实统计区分“草稿接受率”和“整题通过率”。从仓库根目录运行：</p>
 <pre><code class="language-python">import json
 from pathlib import Path
@@ -1499,14 +1499,14 @@ print(r[&quot;candidate&quot;][&quot;solved&quot;], &quot;/&quot;, r[&quot;total
 <p><strong>动手</strong>　数一下每种输入实际提交了多少词，再写出还缺的草稿与验证耗时。仅有正确词元列表时，能核对输出，尚不能报告加速比。在根目录运行 <code>python3 book/practice/run.py check 19</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC10%E7%AB%A0_%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81.md#41-%E6%AF%94%E8%BE%83%E6%AF%8F%E4%B8%AA%E6%9C%89%E6%95%88%E8%BE%93%E5%87%BA-token-%E7%9A%84%E6%88%90%E6%9C%AC">Datawhale《Zero-to-SGLang》〈投机解码〉第 4.1 节</a>把验证开销摊到每个有效输出词元。用这个分母解释草稿何时能省时，再用本章的二十题实测单独核对解题成功数。</p>
 <blockquote>
-<p>课程出处　<a href="../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62">中文课件 · 第 62 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62">原课 PDF 第 62–75 页</a></p>
+<p>课程出处　<a href="../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62">中文课件 · 第 62 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62">原课 PDF 第 62–75 页</a></p>
 </blockquote>
 <h3 id="chapter-19-practice">章末练习　草稿接受率多高才划算？</h3>
 <p>普通解码每词元 10 毫秒，推测解码每轮 24 毫秒。只知道一轮最多交付 4 个词元。写出持平所需的平均交付数，再分别算平均 2 个、3 个时的代价。</p>
 <div class="answer"><strong>参考解答</strong><p>持平需每轮平均交付 2.4 个词元。平均 2 个时每词元 12 毫秒，平均 3 个时为 8 毫秒。上限 4 不能替代实际平均值。</p></div>
 </article>
 <article id="chapter-20"><h1>第 20 章　KV 缓存与模型架构：为每个位置算一笔账</h1>
-<p>原课 11 月 16 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/20-kv-cache-and-model-architectures/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 16 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/20-kv-cache-and-model-architectures/README.md">本讲课件与阅读</a></p>
 <p>当讲有公开阅读清单，列有 MQA、GQA、滑动窗口注意力等。本章从第 12 章的 K、V 容量算式出发，比较改变头数、存储表示和可见历史分别意味着什么。</p>
 <p>一张卡同时留两条长会话，要给 KV 预留多少空间？你会从一个位置的键和值算起，再改 KV 头数和序列长度，给出带假设的显存预算。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 20</code>，可以取到本章的第一份输入。</p>
@@ -1561,7 +1561,7 @@ for length in (4096, 8192):
 </blockquote>
 <h2 id="chapter-20-section-3">20.3 省容量的三种办法，各丢了什么？</h2>
 <p>限制滑动窗口只保留最近若干位置，直接改变能关注的历史范围；共享 KV 头改变每位置要保存的数据份数；把缓存元素改用更低精度，则改变数值表示和读写成本。它们沿容量算式的不同维度生效，不能用一个“缓存开关”概括。</p>
-<p>为“找出对话开头给出的编号”设计测试。随输入长度增加，在窗口边界前后重复提问，检查早期信息是否仍可用。为低精度方案另加输出一致性或任务评分测试。短文本算术全部通过也无法覆盖长上下文检索。对照<a href="../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">前缀复用的实测</a>：它测相同输入开头能否省去重算，与改变模型可见历史是两件事。</p>
+<p>为“找出对话开头给出的编号”设计测试。随输入长度增加，在窗口边界前后重复提问，检查早期信息是否仍可用。为低精度方案另加输出一致性或任务评分测试。短文本算术全部通过也无法覆盖长上下文检索。对照<a href="../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">前缀复用的实测</a>：它测相同输入开头能否省去重算，与改变模型可见历史是两件事。</p>
 <p>纸上做一次窗口边界测试：四个历史位置依次为「红、甲、乙、丙」，假设下一次查询只允许直接看最近三个历史位置。此时直接可见的是甲、乙、丙。把“红”移到倒数第二位再测，才能区分位置超出窗口和模型本来就没能答对两种原因。真实多层模型还可能通过其他位置间接保留信息。</p>
 <p><strong>动手</strong>　加入另一条长度 8192 的独立序列，两条合计应为 1536 MiB。给结果写上“无前缀共享、未计分配碎片”的前提，再讨论滑动窗口会改变公式的哪一项。在根目录运行 <code>python3 book/practice/run.py check 20</code> 核对本章样本。</p>
 <blockquote>
@@ -1572,12 +1572,12 @@ for length in (4096, 8192):
 <div class="answer"><strong>参考解答</strong><p>短序列保持 512 MiB，长序列增至 1,024 MiB，合计 1,536 MiB。真实预留还应加上块分配、元数据与运行时开销。</p></div>
 </article>
 <article id="chapter-21"><h1>第 21 章　分享课实践：怎样展示一台推理引擎？</h1>
-<p>原课 11 月 18 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 18 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">本讲课件与阅读</a></p>
 <p>正式学生分享 PDF 需要课程密码。下面用我们自己保存的单卡记录准备一次可复验的展示，从“服务确实返回结果”逐步走到“在这些条件下表现怎样”。</p>
 <p>有人拿一张柱状图说“双槽让服务快了六成”。你要替听众复算这个数字，再切换到单客户端，决定演示标题里必须加上什么条件。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 21</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-21-section-1">21.1 先证明请求走到了哪台服务</h2>
-<p>在<a href="../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 记录</a>中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。</p>
+<p>在<a href="../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 记录</a>中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。</p>
 <p>制作一张实验卡：硬件、模型权重、引擎、服务参数、测量入口。将原生 SGLang 的 4B 实验与 27B 模型的课程批次分开填写。若一张表把前者的引擎名和后者的分数拼在同一行，就暗示运行过实际不存在的组合。</p>
 <p>用代码核对一次服务的身份。模型目录、服务声明和真实返回一起保存在同一份记录里。</p>
 <pre><code class="language-python">import json
@@ -1592,7 +1592,7 @@ print(first[&quot;expected&quot;], first[&quot;answer&quot;], first[&quot;correc
 <p>屏幕应显示 <code>0.5.20 Qwen3.5-4B</code> 和 <code>391 391 True</code>。如果只复制第二行，别人能核对算术，却无法确认该结果来自哪套服务。</p>
 <p><strong>动手</strong>　给每条观测保留服务配置和客户端数量。打开引擎记录确认它们来自哪次实验，避免将配置名 parallel2 误读为发出了两条请求。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 原生 SGLang 单卡实验</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 原生 SGLang 单卡实验</p>
 </blockquote>
 
 <h2 id="chapter-21-section-2">21.2 给观众一组可以重新计算的数</h2>
@@ -1620,7 +1620,7 @@ print(first[&quot;expected&quot;], first[&quot;answer&quot;], first[&quot;correc
 </table>
 
 <p>如果两位读者得出约 39% 和 64%，先让他们写明算的是哪种变化。两个客户端下，整批墙钟时间缩短约 39%，单位时间完成的输出词元增加约 64.4%。二者用的是同一组数据。切回一个客户端，吞吐约变化 −0.4%；单次观测不足以判断这点差异会不会重复出现。</p>
-<p>展示<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求微基准</a>时，先隐藏 aggregate_output_tokens_s。给观众看输出 1,047 词元、双槽双客户端墙钟 15.361 秒，让他算出约 68.16。再请他看正确请求数是 4/4，确认两边处理了同一批输入。</p>
+<p>展示<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求微基准</a>时，先隐藏 aggregate_output_tokens_s。给观众看输出 1,047 词元、双槽双客户端墙钟 15.361 秒，让他算出约 68.16。再请他看正确请求数是 4/4，确认两边处理了同一批输入。</p>
 <p>变式：如果候选把每个答案截短一半，总用时也会下降。想证明引擎更快，除了时间还需检查输入、输出长度、停止条件和正确性。若关注用户体验，再报告首个可见输出时间，并写明能否从原始观测估计尾部延迟。四个样本给出的尾部统计会很不稳定。</p>
 <p>做一个观众可以现场更改的计算。把下面代码里的 workers 从 2 改成 1，在打开结果前先预测双槽还能不能产生同等程度的提速。</p>
 <pre><code class="language-python">import json
@@ -1638,15 +1638,15 @@ for config in json.loads(p.read_text())[&quot;study&quot;][&quot;conditions&quot
 <p><strong>卡住时</strong>　若得到约 15，检查是否把整批墙钟秒数直接写成了速率。把两个配置各自的输出词元除以各自的墙钟秒数，再比较两个商。每行旁边保留正确数和客户端数，避免跨负载配对。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.md#31-%E5%BB%B6%E8%BF%9F%E7%B1%BB%E6%8C%87%E6%A0%87">Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 3.1 节</a>解释首词元延迟和后续生成延迟的计时边界。若要说明两位用户各等了多久，指出本节的记录还需要保留哪些时间戳。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 单卡并发对照</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 单卡并发对照</p>
 </blockquote>
 <h2 id="chapter-21-section-3">21.3 留下可以被推翻的性能结论</h2>
-<p>从<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">二十题的成对汇总</a>挑一条同题记录。写清配置、任务标识、双方通过与否、各自用时。再读 tasks_faster 与 lost：候选在 16 题上更快，同时丢了基线原先能通过的两题。报告整批变化时要能追溯到这些单题。</p>
+<p>从<a href="../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">二十题的成对汇总</a>挑一条同题记录。写清配置、任务标识、双方通过与否、各自用时。再读 tasks_faster 与 lost：候选在 16 题上更快，同时丢了基线原先能通过的两题。报告整批变化时要能追溯到这些单题。</p>
 <p>给听众一个复验动作：固定两套输入，只改变解码配置，再运行同题并记录第一次工具选择和补丁指纹。如果轨迹开始分叉，可以缩小复盘范围；新的一次运行也可能不同。不要把一次实测中的关联写成有关全部模型或全部 GPU 的承诺。</p>
 <p>假设评审问“多开的槽对一个独自在用的客户端也有帮助吗？”从上一节把 workers 改成 1 的结果作答即可。若问“十个并发客户端的尾部等待怎样”，现有四请求记录就答不了。把两个问题并排放上展示页，可以清楚标出实验测到了多远。</p>
 <p><strong>动手</strong>　把客户端数量降到一，只换这一项重新生成对照表。写一句能同时解释两张表的结论；让读者指出结论里必须保留的负载条件。在根目录运行 <code>python3 book/practice/run.py check 21</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 的整题对照</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 的整题对照</p>
 </blockquote>
 <h3 id="chapter-21-practice">章末练习　听众把柱子的标签挡住了</h3>
 <p>图里有 41.46 和 68.16 两根柱。用一句话补齐硬件、请求、客户端及改变的参数，再算吞吐的相对增幅。</p>
@@ -1673,7 +1673,7 @@ print(codes, restored)
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf#page=9">原课 PDF 第 9–21 页</a></p>
 </blockquote>
 <h2 id="chapter-22-section-2">22.2 文件大小与运行时显存差多少？</h2>
-<p>在<a href="../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
+<p>在<a href="../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
 <p>即使文件能放入 24 GiB，模型运行时仍要容纳 KV、工作缓冲和框架开销。先记录空闲与加载后的全卡显存，再在相同上下文上限发一个真实请求。若失败发生在长输入时，不能只用磁盘上的文件大小解释。优先分开记录加载失败和推理过程中分配失败。</p>
 <p>把文件大小除以两个不同的单位：用十进制十亿字节算约 20.54 GB，用 1,073,741,824 字节算约 19.13 GiB。同一个文件在两个工具里显示出不同的数字，先核对单位再排查权重版本。</p>
 <p><strong>卡住时</strong>　把 9 移到单独一组后，逐组重算尺度。如果恢复结果毫无变化，查是否仍在全体权重上只取了一次最大绝对值。再加入全零组，确认恢复结果是零而不会发生除零。</p>
@@ -1714,7 +1714,7 @@ print(codes, restored)
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=29">原课 PDF 第 29–36 页</a></p>
 </blockquote>
 <h2 id="chapter-23-section-2">23.2 读懂一次缓存开关实验</h2>
-<p>打开<a href="../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">完整请求记录</a>。不复用时中位首个可见输出约 2.037 秒，复用时约 0.491 秒，两组分别 6/6 正确。按这次中位数计算约少等 1.546 秒，比例约 4.15。分母是首个可见输出用时，没有测得整项工作都缩短相同比例。</p>
+<p>打开<a href="../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">完整请求记录</a>。不复用时中位首个可见输出约 2.037 秒，复用时约 0.491 秒，两组分别 6/6 正确。按这次中位数计算约少等 1.546 秒，比例约 4.15。分母是首个可见输出用时，没有测得整项工作都缩短相同比例。</p>
 <p>检查记录中的第一题 17×23、预期答案及首个可见时刻，然后自己取六条记录的中位数。若将复用组第一条冷启动也混入某个热缓存专测，应在两种口径分别说明。换一个模型、上下文长度或并发设置时重新测；命中率也要与在线请求分布一起解释。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
@@ -1754,7 +1754,7 @@ for reuse in (False, True):
 </blockquote>
 <h2 id="chapter-23-section-5">23.5 工具等待时，谁保留工作目录？</h2>
 <p>模型服务处理词元，工具在另一套环境里读写文件。一个任务可能在等待外部工具时长时间不发模型请求，此时它的 KV 占着设备空间，工作目录也可能占着内存与磁盘。只迁移模型请求并不会把先前编辑的文件一起迁走。给一个暂停中的任务列出三类状态：可从历史重算的 KV、必须保留的文件差异、需要关联回来的工具执行回执。</p>
-<p>若两台机器都准备接手，先确认快照或差异已持久保存，再记录最后完成的调用，恢复后用文件指纹核对起点。将等待时间和恢复成本都算入迁移决策。作业 5 的<a href="../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮报告</a>把模型服务身份与工作目录归档分别核对，正好可借来理解这两条边界。</p>
+<p>若两台机器都准备接手，先确认快照或差异已持久保存，再记录最后完成的调用，恢复后用文件指纹核对起点。将等待时间和恢复成本都算入迁移决策。作业 5 的<a href="../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮报告</a>把模型服务身份与工作目录归档分别核对，正好可借来理解这两条边界。</p>
 <p>假设要恢复到“工具刚写完结果文件，模型尚未阅读”的时刻。只带 KV 到新机器时，工具文件在哪里？只带工作目录时，下一轮请求从哪段会话继续？给快照同时记下文件指纹、会话位置和最后完成的工具调用，再让下一次读取核对文件内容。这样能够判断恢复点有没有跨过同一动作两次。</p>
 <p><strong>动手</strong>　给路由单补一句交接说明：换实例处理下一次请求时，需要怎样取得先前工具产生的文件？仅凭这两个秒数无法知道工作目录是否还可用。在根目录运行 <code>python3 book/practice/run.py check 23</code> 核对本章样本。</p>
 <blockquote>
@@ -1771,7 +1771,7 @@ for reuse in (False, True):
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 24</code>，可以取到本章的第一份输入。</p>
 <h2 id="chapter-24-section-1">24.1 海报标题能回答哪个问题？</h2>
 <p>“我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。</p>
-<p>取<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
+<p>取<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
 <p>海报上可直接放一句有条件的结果：“在单张 3090、两个客户端、同一组四个请求上，一槽用 25.256 秒，两槽用 15.361 秒，两组都答对四题。”遮住后半句，请听众指出核对它所需的两个字段。一个是整批墙钟时间，一个是正确数；只给每秒词元数就缺了任务质量。</p>
 <p><strong>动手</strong>　可以请同伴从<a href="#tryout">独立试读单</a>挑一道换数据的题，由你现场解释。先为海报选一个具体问题，例如“同一套系统在两类任务上各完成几题”。给两轮各留一行，暂时遮住结论，先写清分母和单位。</p>
 <blockquote>
@@ -1788,7 +1788,7 @@ for reuse in (False, True):
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习</p>
 </blockquote>
 <h2 id="chapter-24-section-3">24.3 读懂一份双轮成绩，再写自己的局限</h2>
-<p>打开<a href="../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
+<p>打开<a href="../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
 <p>在结业报告里交付三段能被检验的文字：用工具结果证明一次动作；用成对测量比较一项改变；写出一个当前证据还回答不了的问题和最小补测方案。最后让读者遮住你的结论，只拿输入、候选指纹与评分记录重算。若两人分数不同，先核对分母和计时边界。这是从课件走到独立系统实验的最后一步。</p>
 <p>最后亲手从总表读出两行可复核的报告。先把系统题和仓库题的分母分别写在纸上，再运行下面这段离线代码。</p>
 <pre><code class="language-python">import json
@@ -1813,13 +1813,13 @@ for group in (&quot;systems&quot;, &quot;repositories&quot;):
 <article id="tryout"><h1>换一份记录，你还能解释吗？</h1>
 <p>这张试读单供学过第 1、12、21 章的读者独立完成。三个问题分别换了日志、请求和负载。第一次作答时先收起参考解答，保留原答案，再用随书记录核对。纸上可用计算器，网页可离线打开。</p>
 <h2 id="tryout-section-1">第一题　工具返回了，可是读到了吗？</h2>
-<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
+<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
 <p>写下你的判断、能支持它的回执行号和 ID。再找到第一次真正返回 report.py 源码的回执，用一个字段将它连回请求。如果只能看到最初四行，你敢把源码内容写进演示词吗？</p>
 <h2 id="tryout-section-2">第二题　同一张卡上的另一只秒表</h2>
-<p>从<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
+<p>从<a href="../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
 <p>用户第一次看到输出后还等了多少毫秒？请保留到整数，并写出算式。有人据此说“GPU 单步生成花了这么久”，你会要求他补哪一项测量？</p>
 <h2 id="tryout-section-3">第三题　吞吐变高，首词也一定更早吗？</h2>
-<p>这次用 <a href="../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
+<p>这次用 <a href="../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
 <table>
 <thead>
 <tr>

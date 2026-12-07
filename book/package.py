@@ -10,7 +10,8 @@ BOOK = Path(__file__).resolve().parent
 ROOT = BOOK.parent
 LAB = ROOT / "coursework/assignments/01-mads-lens"
 REVISION = os.environ.get("COURSEBOOK_REVISION", "main")
-ARCHIVE_URL = f"https://github.com/LudovicoYIN/CS2680-dev/blob/{REVISION}/"
+REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "LudovicoYIN/cs2680-zh")
+ARCHIVE_URL = f"https://github.com/{REPOSITORY}/blob/{REVISION}/"
 LINK = re.compile(r"\]\(([^)]+)\)")
 
 
