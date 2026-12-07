@@ -2,6 +2,8 @@
 
 上课日期：2026-09-02 · [学习目录](../../README.md)
 
+[读教材第一章：从一次模型回答，到一个智能体系统](../../../book/chapter-01/README.md)
+
 ## 课件
 
 - 课程导论：[中文版](../../../doc/zh-doc/slides/1_intro.html) · [英文原版](../../../doc/origin-doc/slides/1_intro.pdf)

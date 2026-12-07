@@ -1,0 +1,65 @@
+// Run with Node.js from any directory. The repository already includes markdown-it.
+const fs = require('node:fs');
+const path = require('node:path');
+const MarkdownIt = require('../coursework/assignments/01-mads-lens/vendor/markdown-it-15.0.3.min.js');
+
+const root = path.resolve(__dirname, '..');
+const publicFiles = 'https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/';
+const css = fs.readFileSync(path.join(__dirname, 'reader.css'), 'utf8');
+const chapterDirs = fs.readdirSync(__dirname, {withFileTypes: true})
+  .filter(entry => entry.isDirectory() && entry.name.startsWith('chapter-'))
+  .map(entry => entry.name).sort();
+
+function render(directory) {
+  const md = new MarkdownIt();
+  const escape = md.utils.escapeHtml;
+  const source = fs.readFileSync(path.join(directory, 'README.md'), 'utf8');
+  const tokens = md.parse(source, {});
+  const headings = [];
+  let title;
+  for (const [i, token] of tokens.entries()) {
+    if (token.type !== 'heading_open') continue;
+    const label = tokens[i + 1].content;
+    if (token.tag === 'h1') title = label;
+    if (token.tag === 'h2') {
+      const id = 'section-' + (headings.length + 1);
+      token.attrSet('id', id);
+      headings.push({id, label});
+    }
+  }
+  for (const token of tokens.flatMap(token => token.children || [])) {
+    if (token.type !== 'link_open') continue;
+    const href = token.attrGet('href');
+    if (/^(https?:|#)/.test(href)) continue;
+    const target = path.resolve(directory, href);
+    if (!fs.existsSync(target)) throw Error('Missing file: ' + target);
+    const repoPath = path.relative(root, target);
+    if (repoPath.startsWith('book/') && href.endsWith('README.md')) {
+      token.attrSet('href', href.replace(/README\.md$/, 'index.html'));
+    } else if (repoPath.startsWith('coursework/assignments/01-mads-lens/results/')) {
+      token.attrSet('data-print-url', publicFiles + repoPath);
+    } else {
+      token.attrSet('href', publicFiles + repoPath);
+    }
+  }
+  const chapter = directory !== __dirname;
+  const menu = headings.map(({id, label}) =>
+    '<a href="#' + id + '">' + escape(label) + '</a>').join('\n');
+  const html = `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)}</title><style>${css}</style></head>
+<body class="${chapter ? 'chapter' : 'contents'}">
+<header><div class="bar"><a href="${chapter ? '../index.html' : '#main'}">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong>${menu}</nav>
+<main id="main">${md.renderer.render(tokens,md.options,{})}</main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>\n`;
+  fs.writeFileSync(path.join(directory, 'index.html'), html);
+}
+render(__dirname);
+for (const name of chapterDirs) render(path.join(__dirname, name));
