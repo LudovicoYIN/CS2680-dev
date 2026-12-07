@@ -6,6 +6,8 @@
 
 **[开始读第一章](book/chapter-01/README.md)** · [两篇 24 章的分节目录](book/README.md) · [五份实践作业与录像](coursework/assignments/README.md)
 
+**v0.1.0 下载**　[整本中文 PDF](https://github.com/LudovicoYIN/cs2680-zh/releases/download/v0.1.0/CS2680-coursebook-zh.pdf) · [离线阅读与练习包](https://github.com/LudovicoYIN/cs2680-zh/releases/download/v0.1.0/CS2680-coursebook-offline.zip) · [本版说明](https://github.com/LudovicoYIN/cs2680-zh/releases/tag/v0.1.0)
+
 ## 这门课怎么学
 
 每节从原课的一个问题出发。「课程出处」能带你回到课件对应页或指定阅读。想把概念弄明白，就打开随书日志、测试结果或计时记录，换个输入验证自己的判断；想继续读原理，可以跟着「延伸阅读」找到 Datawhale 教材的具体小节。

@@ -76,6 +76,11 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 .record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
 .record-choices code{margin-left:.8em;color:#254e3e}
 .record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
+
+@media print {
+  .slide-reference { color: inherit; text-decoration: none; }
+  .slide-reference::after { content: "（见本地课件）"; }
+}
 </style></head>
 <body class="contents">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">本页打印 / 存为 PDF</button></div></header>

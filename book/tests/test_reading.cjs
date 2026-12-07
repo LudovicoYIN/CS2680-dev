@@ -96,13 +96,15 @@ async function main() {
       imgs.every(i => i.complete && i.naturalWidth > 0)));
     await page.locator('article#contents a[href="#chapter-12-section-1"]').click();
     assert.equal(new URL(page.url()).hash, '#chapter-12-section-1');
-    const slide = page.locator('article a[data-print-url*="slides/"]').first();
-    const screenHref = await slide.getAttribute('href');
+    const original = page.locator('article#chapter-01 a[href*="1_intro.pdf#page=40"]').first();
+    const originalHref = await original.getAttribute('href');
+    const localSlide = page.locator('article a.slide-reference').first();
+    const screenHref = await localSlide.count() ? await localSlide.getAttribute('href') : null;
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-    assert.equal(await slide.getAttribute('href'), await slide.getAttribute('data-print-url'));
+    assert.equal(await original.getAttribute('href'), originalHref);
     assert.equal(await page.locator('a[data-print-path][href]').count(), 0);
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-    assert.equal(await slide.getAttribute('href'), screenHref);
+    if (screenHref) assert.equal(await localSlide.getAttribute('href'), screenHref);
 
     await page.goto(pathToFileURL(path.join(root, 'book/chapter-03/index.html')).href);
     await page.getByRole('link', {name:'完成后的调用树'}).click();

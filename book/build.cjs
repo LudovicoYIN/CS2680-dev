@@ -85,7 +85,8 @@ function render(directory) {
     } else if (repoPath.startsWith('book/chapter-01/workshop/')) {
       token.attrSet('data-print-path', repoPath);
     } else if (repoPath.startsWith('doc/zh-doc/slides/')) {
-      token.attrSet('data-print-url', publicFiles + repoPath + (href.includes('#') ? href.slice(href.indexOf('#')) : ''));
+      token.attrSet('class', 'slide-reference');
+      token.attrSet('data-print-path', repoPath);
     } else if (repoPath.startsWith('coursework/assignments/') && /\/(results|latency-exercise)\//.test(repoPath)) {
       token.attrSet('data-print-url', publicFiles + repoPath + (href.includes('#') ? href.slice(href.indexOf('#')) : ''));
     } else {

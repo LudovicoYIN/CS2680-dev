@@ -22,4 +22,6 @@
 
 ## 发布教程
 
-在 GitHub 发布包含教材工作流的 Release 后，Actions 会从该版本的提交重建 HTML、运行离线练习测试，并把整本中文 PDF 和离线阅读 ZIP 上传到该 Release。ZIP 内的入口是 `book/index.html`，中文课件支持离线阅读。查英文原件时通过课件里的链接访问哈佛官网。构建或上传失败时，在 Actions 中查看本次「生成中文教材」运行并重试。
+在 GitHub 发布包含教材工作流的 Release 后，Actions 会从该版本的提交重建 HTML、运行离线练习测试，并把整本中文 PDF 和离线阅读 ZIP 上传到该 Release。ZIP 内的入口是 `book/index.html`，公开发行版的课件入口指向哈佛官网对应页。构建或上传失败时，在 Actions 中查看本次「生成中文教材」运行并重试。
+
+制作公开版标签时，从已提交的主线运行 `COURSEBOOK_REVISION=$(git rev-parse HEAD) python3 book/package.py --release-source /临时目录/source.zip`。将归档解压到空目录，在其中运行 `node book/build.cjs`，把生成的源码树作为版本标签的快照。该快照包含教材、练习、运行样本和构建文件。五份作业工程指向固定的主线提交，哈佛课件链接指向原站。发布工作流只接受不含原站镜像和课件译件的版本快照。

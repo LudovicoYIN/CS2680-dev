@@ -76,6 +76,11 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 .record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
 .record-choices code{margin-left:.8em;color:#254e3e}
 .record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
+
+@media print {
+  .slide-reference { color: inherit; text-decoration: none; }
+  .slide-reference::after { content: "（见本地课件）"; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">本页打印 / 存为 PDF</button></div></header>
@@ -100,7 +105,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>运行 <code>python3 observe.py --case serving</code>，刷新页面并固定“2 个客户端”。核对两张卡上的四个输入编号和 4/4 正确数，单槽与双槽吞吐分别为 <strong>41.46 和 68.16 词元/秒</strong>。用每个请求用时之和当分母会重复计算并行重叠的区间；这里取了整批墙钟时间。</p>
 <p><strong>动手</strong>　先把三个请求按到达步排队，同一步沿用输入顺序。画两列槽位，一次只在一个槽位里替一个请求执行一步。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" class="slide-reference" data-print-path="doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
 </blockquote>
 <h2 id="section-2">17.2 画一张连续批处理的排班表</h2>
 <p>纸上设置两个槽，三个请求需要生成 1、4、2 个词元，简化为每步每个活动请求各生成 1 个词元，忽略 prefill。前两个请求同时开始。若固定批次必须等较长者结束，第三个请求到第 5 步才开始，到第 6 步结束。允许动态补位时，第 2 步第三个请求便接手空槽，第 4 步全批结束。</p>
@@ -155,7 +160,7 @@ while waiting or active:
 <p><strong>卡住时</strong>　若 C 提前进了槽，先看当前步是否已到它的到达步；若 B 少执行一步，检查是不是先减一才记活跃列表。用“开头空闲一拍”的输入核对表格有没有保留时间原点。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC6%E7%AB%A0_ContinuousBatching%E4%B8%8E%E8%B0%83%E5%BA%A6.md#31-%E4%BB%8E%E6%95%B4%E6%9D%A1%E8%AF%B7%E6%B1%82%E6%94%B9%E4%B8%BA%E4%B8%80%E6%AC%A1%E8%BF%AD%E4%BB%A3">Datawhale《Zero-to-SGLang》〈连续批处理与调度〉第 3.1 节</a>解释为什么调度器可以逐轮调整参与计算的请求。用这条规则在本节的排班表上圈出新请求首次能补位的那一轮。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" class="slide-reference" data-print-path="doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
 </blockquote>
 <h2 id="section-3">17.3 为什么 KV 要分块分配？</h2>
 <p>假设每块可容纳 4 个位置，长度为 5 和 7 的两个请求各占两块，容量 16，实际占 12。释放第一个请求后，其两块可回到空闲表；另一个请求仍通过自己的块表找到原有内容。分块可以缓解连续大区间难以找到的问题，末块空位仍会浪费。</p>
@@ -196,7 +201,7 @@ while waiting or active:
 <p><strong>动手</strong>　专门试一次第 2 步才有任务的输入。第 1 步应保留一个空列表。结合 KV 块的讨论，讲清逻辑槽位与实际显存占用之间还差什么信息。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC7%E7%AB%A0_PagedKVCache%E4%B8%8E%E6%98%BE%E5%AD%98%E7%AE%A1%E7%90%86.md#32-%E9%80%BB%E8%BE%91%E5%88%B0%E7%89%A9%E7%90%86%E7%9A%84%E6%98%A0%E5%B0%84%E6%9C%BA%E5%88%B6">Datawhale《Zero-to-SGLang》〈分页 KV Cache 与显存管理〉第 3.2 节</a>讲解逻辑块如何找到物理块。试把本节一个物理块移到别处，再指出块表中需要更新的那一项。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" class="slide-reference" data-print-path="doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
 </blockquote>
 <h2 id="section-4">17.4 多张卡怎样分同一份工作？</h2>
 <p>若模型能放进一张卡，部署两个独立副本可以接两组不同请求；若单卡放不下，可将层内矩阵拆到不同卡，或把不同层切成流水段。前者需要在算子边界交换部分结果，后者要考虑微批次能否填满流水线。决定方案时先明确受限的是单个模型容量、一个请求的时延，还是整批吞吐。</p>
@@ -205,7 +210,7 @@ while waiting or active:
 <p><strong>动手</strong>　把手画排班交给同伴，再给他看观察台的批次吞吐量。分别标注哪些数字是这个调度模型推出来的，哪些来自实测，以及单卡记录能支持怎样的并行结论。在根目录运行 <code>python3 book/practice/run.py check 17</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC9%E7%AB%A0_%E5%A4%9A%E8%BF%9B%E7%A8%8B%E4%B8%8E%E5%BC%A0%E9%87%8F%E5%B9%B6%E8%A1%8C.md#31-%E9%80%9A%E4%BF%A1%E5%AF%B9%E9%BD%90%E4%BB%BB%E5%8A%A1%E5%90%88%E5%B9%B6%E7%BB%93%E6%9E%9C">Datawhale《Zero-to-SGLang》〈多进程与张量并行〉第 3.1 节</a>解释多卡怎样交换局部计算结果。给本节的两张假想卡各画一个计算节点，再标出需要交换结果的位置。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" class="slide-reference" data-print-path="doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　让请求晚一步到达</h3>
 <p>两个槽，A 和 B 从第 1 步开始，各需 1、4 步。C 需 2 步，到第 3 步开始时才到达。逐步写下活动请求，C 能赶在 B 之前结束吗？</p>

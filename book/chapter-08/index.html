@@ -76,6 +76,11 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 .record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
 .record-choices code{margin-left:.8em;color:#254e3e}
 .record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
+
+@media print {
+  .slide-reference { color: inherit; text-decoration: none; }
+  .slide-reference::after { content: "（见本地课件）"; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">本页打印 / 存为 PDF</button></div></header>
@@ -102,7 +107,7 @@ for name, groups in json.loads(p.read_text())[&quot;conditions&quot;].items():
 <p>预期输出 baseline False、agent True。把独立的回归检查全部通过设为交付门槛还有一个好处：171 项通过不能掩盖 4 项新行为全错，反过来也一样。</p>
 <p><strong>动手</strong>　在 Ansible 记录里把“原来坏的行为修好了”和“原来好的行为保住了”分别对应到 fail_to_pass 与 pass_to_pass。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=5" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5">原课 PDF 第 5–11 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=5" class="slide-reference" data-print-path="doc/zh-doc/slides/7_agent_design_4.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5">原课 PDF 第 5–11 页</a></p>
 </blockquote>
 <h2 id="section-2">8.2 选基准前先看评分单位</h2>
 <p>有的基准看工具名和参数，有的检查网页或文件最终状态，有的在干净代码库里应用补丁后运行测试。一次工具调用正确，不代表整个用户任务完成；整题失败，也可能已经修复了多数目标行为。选评价单位时，应先回答读者最终要依赖什么。</p>
@@ -111,7 +116,7 @@ for name, groups in json.loads(p.read_text())[&quot;conditions&quot;].items():
 <p><strong>动手</strong>　先独立判断两组，再把结论合起来。把同一判据用于 baseline 和 agent，写下为什么两行结果不同。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md#1221-bfcl-%E5%9F%BA%E5%87%86%E4%BB%8B%E7%BB%8D">Datawhale《Hello-Agents》第 12.2.1 节</a>介绍工具调用基准 BFCL。把“调用的函数和参数正确”与“补丁通过仓库测试”分别写成验收条件，看看两种成绩各能说明什么。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=12" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=12">中文课件 · 第 12 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12">原课 PDF 第 12–24 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=12" class="slide-reference" data-print-path="doc/zh-doc/slides/7_agent_design_4.html">中文课件 · 第 12 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12">原课 PDF 第 12–24 页</a></p>
 </blockquote>
 <h2 id="section-3">8.3 给评测器做一次反向检查</h2>
 <p>把待测项目想象成考场。模型若能提前读取上游修复或隐藏检查，得分会混入答案泄漏。把修复前的源码提供给智能体，在另一个干净容器里挂入检查与候选，能把生成过程和评分过程分开。另外，评分器自身也可能装错环境，因此需要先复验“原版失败、参考修复通过”。</p>
@@ -120,7 +125,7 @@ for name, groups in json.loads(p.read_text())[&quot;conditions&quot;].items():
 <p><strong>卡住时</strong>　把目标组写成 0/0，保留组写成 1/1。若仍判断通过，把“有没有执行测试”和“执行的是否全通过”分两列填写。然后只让保留组错一项，观察哪列应翻转。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 08</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=25" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/doc/zh-doc/slides/7_agent_design_4.html#page=25">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25">原课 PDF 第 25–34 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=25" class="slide-reference" data-print-path="doc/zh-doc/slides/7_agent_design_4.html">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25">原课 PDF 第 25–34 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　一份成绩单，两种结论</h3>
 <p>某候选把四项目标从 0/4 提到 4/4，旧功能却从 171/171 降到 170/171。给研究周报和准备合入代码的人各写一句结论。</p>
