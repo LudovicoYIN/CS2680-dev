@@ -51,6 +51,23 @@ class OfflinePracticeTests(unittest.TestCase):
             report = (root / "my-course/作品集.md").read_text(encoding="utf-8")
             self.assertIn("我的第 1 章结论", report)
             self.assertIn("我的第 24 章结论", report)
+            # Recreate the tool tree and both rehearsal frames with the learner's own ch03.py.
+            trace = "coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl"
+            observe = [sys.executable, "book/chapter-01/workshop/observe.py", "--reference",
+                       "--tree", "my-course/ch03.py", "--log", trace]
+            for line, expected in [
+                (3, ["Agent · 尚无回执", "Read · 尚无回执"]),
+                (4, ["Agent · 尚无回执", "Read · 完成"]),
+                (6, ["Agent · 完成", "Read · 完成"]),
+            ]:
+                out = root / f"my-course/line-{line}.html"
+                subprocess.run([*observe, "--through", str(line), "--output", str(out)],
+                               cwd=root, capture_output=True, check=True)
+                html = out.read_text(encoding="utf-8")
+                for phrase in [*expected, "节选 · 整轮状态未知", '<div class="children">']:
+                    self.assertIn(phrase, html)
+                self.assertEqual("JADE-2525F1" in html, line >= 4)
+                self.assertEqual("[Subagent hand-back]" in html, line >= 6)
             # One accidentally hard-coded answer passes baseline but fails the changed condition.
             (root / "my-course/ch08.py").write_text(
                 "def build(data):\n    return False\n", encoding="utf-8"

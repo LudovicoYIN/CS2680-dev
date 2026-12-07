@@ -28,17 +28,21 @@ def blocks(events):
                 yield event, block
 
 
+def call_rows(events):
+    """将外层委派标识与内层工具请求配成第 3 章的输入。"""
+    return [
+        {"parent": event.get("parent_tool_use_id"), "id": block["id"], "tool": block["name"]}
+        for event, block in blocks(events)
+        if isinstance(block, dict) and block.get("type") == "tool_use"
+    ]
+
+
 def samples(n):
     """每项为来源说明、输入、独立预期输出。支持逐章运行。"""
     if n in (1, 2, 3, 5):
         first = trace("nested-live-turn1.jsonl")
         second = trace("nested-live-turn2.jsonl")
         source = LENS + "nested-live-turn1.jsonl"
-        calls = [
-            {"parent": e.get("parent_tool_use_id"), "id": b["id"], "tool": b["name"]}
-            for e, b in blocks(first)
-            if b["type"] == "tool_use"
-        ]
     if n == 1:
 
         def types(events):
@@ -73,7 +77,7 @@ def samples(n):
         return [
             (
                 source,
-                calls,
+                call_rows(first),
                 [["主会话", "call-reader", "Agent"], ["call-reader", "call-read", "Read"]],
             ),
             (

@@ -85,6 +85,36 @@ async function main() {
       assert.equal(url.protocol, 'file:');
       assert(fs.existsSync(require('node:url').fileURLToPath(url)));
     }
+    await page.goto(home);
+    await page.getByRole('link', {name:'整本打印 / 存为 PDF'}).click();
+    assert.equal(await page.locator('article').count(), 26);
+    assert.equal(await page.locator('article .answer').count(), 27);
+    assert.equal(await page.locator('article[id^=chapter-] h2').count(), 78);
+    assert(await page.locator('main a[href^="#"]').evaluateAll(as =>
+      as.every(a => document.getElementById(a.hash.slice(1)))));
+    assert(await page.locator('main img').evaluateAll(imgs =>
+      imgs.every(i => i.complete && i.naturalWidth > 0)));
+    await page.locator('article#contents a[href="#chapter-12-section-1"]').click();
+    assert.equal(new URL(page.url()).hash, '#chapter-12-section-1');
+    const slide = page.locator('article a[data-print-url*="slides/"]').first();
+    const screenHref = await slide.getAttribute('href');
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await slide.getAttribute('href'), await slide.getAttribute('data-print-url'));
+    assert.equal(await page.locator('a[data-print-path][href]').count(), 0);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    assert.equal(await slide.getAttribute('href'), screenHref);
+
+    await page.goto(pathToFileURL(path.join(root, 'book/chapter-03/index.html')).href);
+    await page.getByRole('link', {name:'完成后的调用树'}).click();
+    const agent = page.locator('section').first().locator('details').first();
+    const read = agent.locator('details');
+    assert.equal(await read.count(), 1);
+    assert.equal(await read.isVisible(), false);
+    await agent.locator(':scope > summary').click();
+    await read.locator('summary').click();
+    assert.match(await read.locator('pre').last().innerText(), /JADE-2525F1/);
+    await agent.locator(':scope > summary').click();
+    assert.equal(await read.isVisible(), false);
     assert.deepEqual(errors, []);
     console.log('断网复核通过：目录跳转、8 组互动条件、错误反馈、纸笔备用题和独立试读单。');
   } finally {

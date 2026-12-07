@@ -12,6 +12,15 @@ const chapterDirs = fs.readdirSync(__dirname, {withFileTypes: true})
   .filter(entry => entry.isDirectory() && entry.name.startsWith('chapter-'))
   .map(entry => entry.name).sort();
 
+const printLinks = `for (const a of document.querySelectorAll('[data-print-url], [data-print-path]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => {
+    if (a.dataset.printUrl) a.setAttribute('href', a.dataset.printUrl);
+    else a.removeAttribute('href');
+  });
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}`;
+
 function render(directory) {
   const md = new MarkdownIt();
   const escape = md.utils.escapeHtml;
@@ -66,8 +75,8 @@ function render(directory) {
     if (/^(https?:|#)/.test(href)) continue;
     const target = path.resolve(directory, href.split('#')[0]);
     if (!fs.existsSync(target)) throw Error('Missing file: ' + target);
-    const repoPath = path.relative(root, target);
-    if (repoPath.startsWith('book/') && target.endsWith('/README.md')) {
+    const repoPath = path.relative(root, target).split(path.sep).join('/');
+    if (repoPath.startsWith('book/') && path.basename(target) === 'README.md') {
       token.attrSet('href', href.replace(/README\.md(?=#|$)/, 'index.html'));
     } else if (repoPath.startsWith('book/chapter-01/workshop/')) {
       token.attrSet('data-print-path', repoPath);
@@ -92,7 +101,7 @@ function render(directory) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title><style>${css}</style></head>
 <body class="${chapter ? 'chapter' : 'contents'}">
-<header><div class="bar"><a href="${directory === __dirname ? '#main' : '../index.html'}">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<header><div class="bar"><a href="${directory === __dirname ? '#main' : '../index.html'}">CS2680 · 教材目录</a>${directory === __dirname ? '<a href="print.html">整本打印 / 存为 PDF</a>' : '<button type="button" onclick="window.print()">本页打印 / 存为 PDF</button>'}</div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong>${menu}</nav>
 <main id="main">${md.renderer.render(tokens,md.options,{})}${neighbors ? `<footer aria-label="章节翻页">${neighbors}</footer>` : ''}</main></div>
 <script>
@@ -107,19 +116,60 @@ window.addEventListener('afterprint', () => {
   for (const answer of closedAnswers) answer.open = false;
   closedAnswers.clear();
 });
-${source.includes('](workshop/') ? `for (const a of document.querySelectorAll('[data-print-path]')) {
-  const local = a.getAttribute('href');
-  window.addEventListener('beforeprint', () => a.removeAttribute('href'));
-  window.addEventListener('afterprint', () => a.setAttribute('href', local));
-}
-` : ''}for (const a of document.querySelectorAll('[data-print-url]')) {
-  const local = a.getAttribute('href');
-  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
-  window.addEventListener('afterprint', () => a.setAttribute('href', local));
-}
+${printLinks}
 </script>${hasEvidence ? '<script>' + evidenceScript + '</script>' : ''}</body></html>\n`;
   fs.writeFileSync(path.join(directory, 'index.html'), html);
+  return printArticle(directory, md, tokens);
 }
-render(__dirname);
-for (const name of chapterDirs) render(path.join(__dirname, name));
-render(path.join(__dirname, 'tryout'));
+
+function printArticle(directory, md, tokens) {
+  const id = directory === __dirname ? 'contents' : path.basename(directory);
+  for (const token of tokens) {
+    if (token.attrGet('id')) token.attrSet('id', id + '-' + token.attrGet('id'));
+    for (const child of token.children || []) {
+      const image = child.type === 'image';
+      if (!image && child.type !== 'link_open') continue;
+      const attr = image ? 'src' : 'href';
+      const href = child.attrGet(attr);
+      if (/^(?:[a-z]+:|\/\/)/i.test(href)) continue;
+      const [file, fragment] = href.split('#');
+      if (!file) {
+        child.attrSet(attr, '#' + id + '-' + fragment);
+        continue;
+      }
+      const relative = path.relative(__dirname, path.resolve(directory, file)).split(path.sep).join('/');
+      const page = relative.match(/^(chapter-\d+|tryout)\/index\.html$/);
+      if (page || relative === 'index.html') {
+        const target = page ? page[1] : 'contents';
+        child.attrSet(attr, '#' + target + (fragment ? '-' + fragment : ''));
+      } else {
+        child.attrSet(attr, relative + (fragment ? '#' + fragment : ''));
+      }
+    }
+  }
+  // Paper readers use the exercises printed alongside each interactive activity.
+  md.renderer.rules.evidence = () => '';
+  md.renderer.rules.answer_open = () => '<div class="answer"><strong>参考解答</strong><p>';
+  md.renderer.rules.answer_close = () => '</p></div>\n';
+  return '<article id="' + id + '">' + md.renderer.render(tokens, md.options, {}) + '</article>';
+}
+
+const directories = [__dirname, ...[...chapterDirs, 'tryout'].map(name => path.join(__dirname, name))];
+const articles = directories.map(render);
+const volumeStyle = `
+.volume main{max-width:790px;margin:auto;padding:25px 20px}
+.volume article + article{margin-top:3rem}
+@media print{
+  .volume{font-size:11pt}
+  .volume main{max-width:none;margin:0;padding:0}
+  .volume article + article{margin:0}
+  .volume article#chapter-01,.volume article#chapter-24,.volume article#tryout{break-before:page}
+  .volume article + article > h1{margin-top:10mm;border-top:3px solid #155541;padding-top:4mm;break-after:avoid}
+}`;
+const wholeBook = `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2680 现代 AI 系统实践教程 · 全书</title><style>${css}
+${volumeStyle}</style></head>
+<body class="volume"><header><div class="bar"><a href="index.html">返回教材目录</a><button type="button" onclick="window.print()">整本打印 / 存为 PDF</button></div></header>
+<main>${articles.join('\n')}</main><script>${printLinks}</script></body></html>\n`;
+fs.writeFileSync(path.join(__dirname, 'print.html'), wholeBook);

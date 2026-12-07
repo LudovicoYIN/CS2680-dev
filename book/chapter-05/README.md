@@ -28,6 +28,15 @@
 
 一个简短的演示脚本可以这样排。屏幕先停在输入框，请观众预测这次会失败在哪里；然后提交预备好的错误目录，观察模型调用是否出现；最后打开已保存的 401 轨迹，让观众找出错误由哪一层报告。将两行分别填为“目录检查 / 请求未进入智能体”和“模型服务鉴权 / 已收到错误事件”。如果两个画面都只显示同一句“出错了”，观察台还缺定位信息。
 
+**把录像的两个暂停点排练一遍。** 用上一步的暂停表选行号，把第 3 章写的连边函数用于同一份首轮实录。从仓库根目录运行以下命令，每次只向观察台提供截至该行已经到达的事件。
+
+```sh
+python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py --log coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl --through 4 --output my-course/line-4.html
+python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py --log coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl --through 6 --output my-course/line-6.html
+```
+
+把两个页面并排打开。左边的 Agent 还在等回执，展开里面的 Read，已经能找到文件里的编号。右边的 Agent 有了子任务报告；再看整轮状态，两个页面都还不能证明主会话已经结束。给第三次排练换个条件：在第一条命令里把 `--through 4` 改成 `--through 3`，输出名改成 `my-course/line-3.html`。打开前先预测此时能不能说“读到了编号”。还没做第 3 章时，可先按[调用树练习](../chapter-03/README.md)生成自己的连边函数。
+
 **卡住时**　暂时删去录像末尾，只留下文件读取回执。演示词能讲到“读到编号”；若暂停表仍列出“报告已交回”，检查这行是否真有委派 ID 的回执。不要为缺失事件填一个估计行号。
 
 > 课程出处　[第 5 讲资料](../../coursework/lectures/05-assignment-1-student-sharing/README.md) · 作业 1 实验复盘

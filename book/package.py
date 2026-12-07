@@ -17,7 +17,7 @@ def main():
     parser.add_argument("output", type=Path)
     output = parser.parse_args().output.resolve()
     files = set()
-    for pattern in ("README.md", "index.html", "chapter-*/README.md",
+    for pattern in ("README.md", "index.html", "print.html", "chapter-*/README.md",
                     "chapter-*/index.html", "tryout/README.md", "tryout/index.html", "chapter-*/assets/*",
                     "practice/*.py", "build.cjs", "evidence.cjs", "evidence.js", "reader.css"):
         files.update(BOOK.glob(pattern))
@@ -25,7 +25,7 @@ def main():
         files.update(p for p in (LAB / directory).iterdir() if p.is_file())
 
     workshop = BOOK / "chapter-01/workshop"
-    for name in ("observe.py", "work.py", "reference.py", "report.css", "preview.html"):
+    for name in ("observe.py", "work.py", "reference.py", "report.css", "preview.html", "tree.html"):
         files.add(workshop / name)
 
     slides = ROOT / "doc/zh-doc/slides"

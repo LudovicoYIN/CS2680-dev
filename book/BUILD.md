@@ -4,7 +4,7 @@
 
 在仓库根目录执行 `node book/build.cjs`，会从 Markdown 重新生成目录页和每章的 `index.html`。渲染器复用仓库已有的 markdown-it，样式在 `book/reader.css`。一起提交修改后的 MD 和生成的 HTML。新增章节时，同时更新教材目录和对应的逐讲材料入口。
 
-用浏览器打开 `book/index.html`，进入章节并选择「打印 / 存为 PDF」。选择 A4、100% 缩放，关闭浏览器附加的页眉页脚；页码来自教材的打印样式。发布前逐页看图、中文、表格与代码的分页，并从解压后的阅读包再运行一遍章末练习。
+用浏览器打开 `book/index.html`，选「整本打印 / 存为 PDF」即可打开 `book/print.html`。这份合订本由同一条构建命令生成，包含目录、24 章和独立试读单。打开后选择「整本打印 / 存为 PDF」即可导出。只需一章时进入章节，再选「本页打印 / 存为 PDF」。选择 A4、100% 缩放，关闭浏览器附加的页眉页脚；页码来自教材的打印样式。发布前逐页看图、中文、表格与代码的分页，并从解压后的阅读包再运行一遍章末练习。
 
 第一章观察台的 `work.py` 是读者起点，`reference.py` 保存按正文完成后的函数。在仓库根目录运行 `python3 book/chapter-01/workshop/observe.py --reference --output book/chapter-01/workshop/preview.html` 可更新成品预览。改动教材代码后，用新解压的包依次完成 1.1–1.4，再用第 12、17、23 章的代码扩展同一份 work.py。
 
@@ -19,3 +19,5 @@ v0.1.0 的离线包包含目录与第一章的 MD 和 HTML、正文引用的截�
 每章的「卡住时」保留在最贴近问题的小节，给出一个能区分两种解释的具体动作。`hint NN` 和函数结果不符时的提示从这段 Markdown 读取。第 1、12、21 章的 `<!-- reading-experiment -->` 在 HTML 构建时嵌入归档实测数据，浏览器可直接打开。修改互动题时同步核对旁边的纸笔题，并在全新解压包检查正确、错误、换条件和打印四种情形。
 
 已有 Playwright 和 Chromium 的维护环境可运行 `node book/tests/test_reading.cjs 解压目录` 断网走完三处互动练习及独立试读单；系统 Chrome 可用 `CHROME_BIN` 指定。学习者只需要浏览器。
+
+第 3 章的函数会通过 `--tree` 接入观察台；第 5 章从同一份实录用 `--through` 定格证据。更新调用树预览时，将 `python3 book/practice/run.py example 03` 的输出保存到临时 Python 文件，再运行 `observe.py --reference --tree 临时文件.py --output book/chapter-01/workshop/tree.html`（从仓库根目录使用观察台脚本的完整路径）。

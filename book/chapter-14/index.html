@@ -78,7 +78,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 .record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
-<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">本页打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">14.1 把无效循环从日志里挑出来</a>
 <a href="#section-2">14.2 干预以后先看最近的可观察变化</a>
 <a href="#section-3">14.3 给同学一张能复验的结果卡</a>
@@ -166,9 +166,12 @@ window.addEventListener('afterprint', () => {
   for (const answer of closedAnswers) answer.open = false;
   closedAnswers.clear();
 });
-for (const a of document.querySelectorAll('[data-print-url]')) {
+for (const a of document.querySelectorAll('[data-print-url], [data-print-path]')) {
   const local = a.getAttribute('href');
-  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('beforeprint', () => {
+    if (a.dataset.printUrl) a.setAttribute('href', a.dataset.printUrl);
+    else a.removeAttribute('href');
+  });
   window.addEventListener('afterprint', () => a.setAttribute('href', local));
 }
 </script></body></html>

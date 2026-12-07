@@ -78,7 +78,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 .record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
-<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">本页打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">3.1 先问哪些工作可以独立完成</a>
 <a href="#section-2">3.2 从一条委派追到文件内容</a>
 <a href="#section-3">3.3 子任务还是团队讨论？</a>
@@ -126,7 +126,20 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </tbody>
 </table>
 <p>用手遮住最后一列，自己在 JSONL 中填回行号。若把父任务的结果错误地连到 Read，界面会把一份模型报告当成文件原文。二者都是文本，只有调用关系能可靠地区分来源。</p>
-<p>用第一章做好的观察台打开 JADE 首轮，展开 Agent 和 Read。页面已经按调用 ID 配好了回执，但两张卡目前平铺。要进一步画出一棵树，还要读外层事件的 <code>parent_tool_use_id</code>，把 Read 挂到对应的 Agent 下面。可用上表的行号检验这条边。</p>
+<p><strong>把纸上的边接入你自己的观察台。</strong> 第一章已经按调用 ID 配好了回执，两张卡还是平铺的。现在保留每张卡的内容，让第 3 行外层的 <code>parent_tool_use_id</code> 决定 Read 挂到哪张卡下面。先在<a href="../chapter-01/workshop/tree.html" data-print-path="book/chapter-01/workshop/tree.html">完成后的调用树</a>中展开 Agent，再展开里面的 Read，确认两处“工具返回”分别来自哪一行。</p>
+<p>回到仓库根目录。运行 <code>python3 book/practice/run.py start 03</code> 后，打开 <code>my-course/ch03.py</code>。每个输入已经从真实日志里取出了三个字段：<code>parent</code> 是发起者，<code>id</code> 是本次调用的名字，<code>tool</code> 是工具类型。在 <code>build</code> 里为每次调用输出一条边；根调用的父字段为空，画在“主会话”下。可以先自己写，再对照下面的实现。</p>
+<pre><code class="language-python">def build(data):
+    edges = []
+    for call in data:
+        parent = call[&quot;parent&quot;] or &quot;主会话&quot;
+        edges.append([parent, call[&quot;id&quot;], call[&quot;tool&quot;]])
+    return edges
+</code></pre>
+<p>依次运行下面两条命令。第一条用真实委派和两个平级读取检查你的边，第二条把同一函数接到观察台的工具卡上。这里的 <code>--reference</code> 提供第一章已完成的卡片函数，父子关系来自你刚保存的 <code>ch03.py</code>。已做完第一章的读者也可以去掉 <code>--reference</code>，直接沿用自己的 <code>work.py</code>。</p>
+<pre><code class="language-sh">python3 book/practice/run.py check 03
+python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py --output my-course/tree.html
+</code></pre>
+<p>打开生成的 <code>my-course/tree.html</code>。收起 Agent 时，Read 应当一起收起；重新展开 Read，其回执里能找到 JADE-2525F1。翻到第二轮，仍能看到回答，这轮没有工具请求。把这两个画面留给第五章，届时要解释“读到了文件”和“主会话收到了报告”为何发生在不同的时刻。</p>
 <p><strong>卡住时</strong>　如果 Read 看起来由主会话直接发起，先盖住时间顺序。第 3 行外层的 parent_tool_use_id 决定 Read 挂到哪里；内层的 id 留给后来的读取回执使用。把两个字段调换再画一次，看看断在哪里。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=31" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html#page=31">中文课件 · 第 31 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a></p>
@@ -155,9 +168,12 @@ window.addEventListener('afterprint', () => {
   for (const answer of closedAnswers) answer.open = false;
   closedAnswers.clear();
 });
-for (const a of document.querySelectorAll('[data-print-url]')) {
+for (const a of document.querySelectorAll('[data-print-url], [data-print-path]')) {
   const local = a.getAttribute('href');
-  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('beforeprint', () => {
+    if (a.dataset.printUrl) a.setAttribute('href', a.dataset.printUrl);
+    else a.removeAttribute('href');
+  });
   window.addEventListener('afterprint', () => a.setAttribute('href', local));
 }
 </script></body></html>

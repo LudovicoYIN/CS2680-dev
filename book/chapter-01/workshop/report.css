@@ -9,3 +9,5 @@ details { border: 1px solid #cad5cb; border-radius: 4px; background: #fff; paddi
 summary { cursor: pointer; font-weight: 650; overflow-wrap: anywhere; } summary:focus-visible { outline: 2px solid #29624b; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .94rem/1.55 ui-monospace, monospace; }
 dt { color: #526459; } dd { margin: 0 0 .65rem; font-weight: 600; }
+
+.children { margin: .8em 0 .3em; padding-left: .8em; border-left: 3px solid #658373; }

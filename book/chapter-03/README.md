@@ -34,7 +34,27 @@ Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工�
 
 用手遮住最后一列，自己在 JSONL 中填回行号。若把父任务的结果错误地连到 Read，界面会把一份模型报告当成文件原文。二者都是文本，只有调用关系能可靠地区分来源。
 
-用第一章做好的观察台打开 JADE 首轮，展开 Agent 和 Read。页面已经按调用 ID 配好了回执，但两张卡目前平铺。要进一步画出一棵树，还要读外层事件的 `parent_tool_use_id`，把 Read 挂到对应的 Agent 下面。可用上表的行号检验这条边。
+**把纸上的边接入你自己的观察台。** 第一章已经按调用 ID 配好了回执，两张卡还是平铺的。现在保留每张卡的内容，让第 3 行外层的 `parent_tool_use_id` 决定 Read 挂到哪张卡下面。先在[完成后的调用树](../chapter-01/workshop/tree.html)中展开 Agent，再展开里面的 Read，确认两处“工具返回”分别来自哪一行。
+
+回到仓库根目录。运行 `python3 book/practice/run.py start 03` 后，打开 `my-course/ch03.py`。每个输入已经从真实日志里取出了三个字段：`parent` 是发起者，`id` 是本次调用的名字，`tool` 是工具类型。在 `build` 里为每次调用输出一条边；根调用的父字段为空，画在“主会话”下。可以先自己写，再对照下面的实现。
+
+```python
+def build(data):
+    edges = []
+    for call in data:
+        parent = call["parent"] or "主会话"
+        edges.append([parent, call["id"], call["tool"]])
+    return edges
+```
+
+依次运行下面两条命令。第一条用真实委派和两个平级读取检查你的边，第二条把同一函数接到观察台的工具卡上。这里的 `--reference` 提供第一章已完成的卡片函数，父子关系来自你刚保存的 `ch03.py`。已做完第一章的读者也可以去掉 `--reference`，直接沿用自己的 `work.py`。
+
+```sh
+python3 book/practice/run.py check 03
+python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py --output my-course/tree.html
+```
+
+打开生成的 `my-course/tree.html`。收起 Agent 时，Read 应当一起收起；重新展开 Read，其回执里能找到 JADE-2525F1。翻到第二轮，仍能看到回答，这轮没有工具请求。把这两个画面留给第五章，届时要解释“读到了文件”和“主会话收到了报告”为何发生在不同的时刻。
 
 **卡住时**　如果 Read 看起来由主会话直接发起，先盖住时间顺序。第 3 行外层的 parent_tool_use_id 决定 Read 挂到哪里；内层的 id 留给后来的读取回执使用。把两个字段调换再画一次，看看断在哪里。
 
