@@ -10,8 +10,6 @@
 
 24 章离线阅读包从仓库根目录用 `python3 book/package.py /路径/CS2680-coursebook-offline.zip` 生成。先运行 HTML 构建。包内保留 Markdown、HTML、配图、正文引用的运行证据和中位数练习。读者解压后从 `book/index.html` 开始。包内随附已汉化的幻灯片和显示这些课件所需的资源。英文 PDF 通过哈佛官网链接查阅。中文 HTML 的 #page=N 按 PDF 物理页序定位。新增原课 PDF、Datawhale 延伸阅读和完整作业工程也可通过正文的线上链接查看。
 
-v0.1.0 的离线包包含目录与第一章的 MD 和 HTML、正文引用的截图、实录和实验记录。解压后从 `book/index.html` 开始；引用的原课、延伸阅读和五份实践教程链接到线上。课程原件及代码也可以通过 GitHub Release 附带的仓库源码包取得。
-
 逐章练习在 `book/practice/`。修改某章时，同步核对 `chapters.py` 的输入输出说明、`cases.py` 的记录来源和变式、`examples.py` 的参考解法，以及正文各小节的动手步骤。真实样本应读取包内原始记录。发布前用空目录解压阅读包，运行各章 start、check，再运行 report，核对变式和作品集；读者的解法、笔记与回执都保存在个人目录 `my-course/`。
 
 运行 `python3 book/tests/test_practice.py` 可从临时离线包检查 24 章的参考解法、重复开始、过期结果和作品集。

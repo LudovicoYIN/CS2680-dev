@@ -2,7 +2,7 @@
 
 哈佛大学 CS2680「智能体与系统优化」（2026 年秋季）的简体中文资料。
 
-**从这里开始读**　[中文实践教材 · 两篇 24 章](book/README.md) · [第一章：从一次模型回答，到一个智能体系统](book/chapter-01/README.md) · [v0.1.0 第一章历史发布包](https://github.com/LudovicoYIN/CS2680-dev/releases/tag/v0.1.0)
+**从这里开始读**　[中文实践教材 · 两篇 24 章](book/README.md) · [第一章：从一次模型回答，到一个智能体系统](book/chapter-01/README.md)
 
 - [五份作业的 3090 中文实操教程和录像](coursework/README.md#作业) · [单卡环境搭建](coursework/3090-lab.md)
 - [按 24 次讲课浏览课件与阅读](coursework/README.md)
