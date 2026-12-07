@@ -1,17 +1,16 @@
-# CS2680 现代 AI 系统 · 中文资料
+# CS2680 现代 AI 系统实践教程
 
-哈佛大学 CS2680「智能体与系统优化」（2026 年秋季）的简体中文资料。
+跟着哈佛 CS2680 的课堂顺序，从一次真实的文件读取出发，搭建智能体观察台，再用单卡实验分析推理、调度和缓存。
 
-**从这里开始读**　[中文实践教材 · 两篇 24 章](book/README.md) · [第一章：从一次模型回答，到一个智能体系统](book/chapter-01/README.md)
+**开始学习**　[第一章 · 从一次模型回答，到一个智能体系统](book/chapter-01/README.md) · [两篇 24 章教材目录](book/README.md)
 
-- [五份作业的 3090 中文实操教程和录像](coursework/README.md#作业) · [单卡环境搭建](coursework/3090-lab.md)
-- [按 24 次讲课浏览课件与阅读](coursework/README.md)
-- [中文课程首页与课表](doc/zh-doc/index.html) · [阅读材料汇总](doc/zh-doc/readings.html)
-- [作业与起始代码指南](doc/zh-doc/assignments/index.html) · [期末项目](doc/zh-doc/project.html)
-- [计算环境](doc/zh-doc/computing/index.html) · [课程政策与常见问题](doc/zh-doc/policy.html)
-- 专题讲义 · [Transformer 与大语言模型基础](doc/zh-doc/notes/transformers.html) · [智能体评估](doc/zh-doc/notes/agent-evaluation.html) · [高性价比智能体](doc/zh-doc/notes/cost-effective-agents.html)
-- [原版资料索引](doc/origin-doc/README.md) · [汉化接手指南](doc/zh-doc/AGENTS.md)
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 跟着教材学一节、做一道练习 | [中文教材](book/README.md) |
+| 完成作业、看操作录像和实测结果 | [五份实践作业](coursework/assignments/README.md) · [3090 环境搭建](coursework/3090-lab.md) |
+| 查某一讲的课件和指定阅读 | [逐讲目录](coursework/lectures/README.md) |
+| 查中文课表、汉化课件或英文原件 | [课程资料](doc/README.md) · [哈佛 CS2680 官网](https://cs2680.seas.harvard.edu/) |
 
-克隆仓库后，可用浏览器打开 `book/index.html` 阅读教材并打印单章。浏览汉化课程资料时，打开 `doc/zh-doc/index.html`。课表中的课件链接指向中文版。英文 PDF 链接到哈佛官网，其中三份课件需要课程密码。外链论文、视频及在线课程服务由原站提供。
+离线阅读时，用浏览器打开 `book/index.html`。目录页可打印整本教材，章节页可单独导出 PDF。
 
-课程资料来自[哈佛 CS2680 官网](https://cs2680.seas.harvard.edu/)。
+维护教材请读[构建与发版说明](book/BUILD.md)，接手课件翻译请读[汉化指南](doc/zh-doc/AGENTS.md)。

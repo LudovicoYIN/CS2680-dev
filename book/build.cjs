@@ -3,12 +3,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const MarkdownIt = require('../coursework/assignments/01-mads-lens/vendor/markdown-it-15.0.3.min.js');
 
-const evidence = require('./evidence.cjs');
-const evidenceScript = fs.readFileSync(path.join(__dirname, 'evidence.js'), 'utf8');
+const evidence = require('./reader/evidence.cjs');
+const evidenceScript = fs.readFileSync(path.join(__dirname, 'reader/evidence.js'), 'utf8');
 const root = path.resolve(__dirname, '..');
 const revision = process.env.COURSEBOOK_REVISION || 'main';
 const publicFiles = `https://github.com/LudovicoYIN/CS2680-dev/blob/${revision}/`;
-const css = fs.readFileSync(path.join(__dirname, 'reader.css'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, 'reader/reader.css'), 'utf8');
 const chapterDirs = fs.readdirSync(__dirname, {withFileTypes: true})
   .filter(entry => entry.isDirectory() && entry.name.startsWith('chapter-'))
   .map(entry => entry.name).sort();

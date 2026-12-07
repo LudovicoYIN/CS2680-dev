@@ -1,7 +1,7 @@
 // Select small, inspectable slices of the archived experiments for the offline reader.
 const fs = require('node:fs');
 const path = require('node:path');
-const assignments = path.join(__dirname, '../coursework/assignments');
+const assignments = path.join(__dirname, '../../coursework/assignments');
 
 function data(file) {
   return fs.readFileSync(path.join(assignments, file), 'utf8');
