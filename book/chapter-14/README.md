@@ -1,6 +1,6 @@
 # 第 14 章　分享课实践：智能体在哪里白白消耗了轮数？
 
-原课 10 月 26 日 · [本讲课件与阅读](../../coursework/lectures/14-harness-optimization-sharing/README.md)
+原课 10 月 26 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/14-harness-optimization-sharing/README.md)
 
 当讲分享 PDF 需要课程密码。本章使用我们自己的作业 3 对照记录组织一场诊断练习。目标是在调整提示或工具前，先找到一处能被测量的问题。
 
@@ -31,7 +31,7 @@ for name, run in json.loads(path.read_text()).items():
 
 **延伸阅读**　[Datawhale《Hello-Agents》第 4.2.4 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/第四章%20智能体经典范式构建.md#424-react-的特点局限性与调试技巧)讨论怎样从动作和观察调试 ReAct 循环。拿本章那条读取 30 次的轨迹练习，找出还需要记录什么，才能解释为什么始终没有成功编辑。
 
-> 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 加密分享课的作业 3 公开替代实验
+> 课程出处　[第 14 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/14-harness-optimization-sharing/README.md) · 加密分享课的作业 3 公开替代实验
 
 ## 14.2 干预以后先看最近的可观察变化
 
@@ -51,7 +51,7 @@ for name, run in json.loads(path.read_text()).items():
 
 **卡住时**　一组方案的首次编辑轮号里有空值。先将无编辑者单列，再从余下各行选最早一轮；在同一行读取累计词元。两列各自取最小值，可能拼出并不存在的运行。
 
-> 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 作业 3 的结构化编辑对照
+> 课程出处　[第 14 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/14-harness-optimization-sharing/README.md) · 作业 3 的结构化编辑对照
 
 ## 14.3 给同学一张能复验的结果卡
 
@@ -61,7 +61,7 @@ for name, run in json.loads(path.read_text()).items():
 
 **动手**　为演示卡写上“第 4 轮，累计 8492 个输入词元”，旁边留一格给最终评分。若全部缺失，卡片返回 None，并说明你会去查哪类工具记录。在根目录运行 `python3 book/practice/run.py check 14` 核对本章样本。
 
-> 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 分享练习与调度器回放
+> 课程出处　[第 14 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/14-harness-optimization-sharing/README.md) · 分享练习与调度器回放
 
 ### 章末练习　给一个优化主张找反例
 

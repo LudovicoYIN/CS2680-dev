@@ -89,17 +89,17 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">18.3 两次实验怎样证明用的是同一个系统？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 18 章　客座课实践：基础设施怎样改变实验速度？</h1>
-<p>原课 11 月 9 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 9 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md">本讲课件与阅读</a></p>
 <p>课表把本次课列为基础设施主题客座讲座，仓库没有讲者课件。这里取自作业 5 的真实交卷与评分流程，考察一次迭代从改代码到拿到可信结果要等多久。</p>
 <p>一批系统题只通过一道。其余三道都跑过断言吗？你要沿着宿主评分记录给每道题定位，留下总题数、到达断言阶段的题数和通过数。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 18</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">18.1 把“没通过”拆成几个阶段</h2>
-<p>画出准备镜像、启动环境、模型工作、提交产物、启动评分、运行断言六个节点。在<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>里找四个系统题。会议排程启动 pytest 并通过 3 项；另外三道在评分依赖准备阶段未取得 pytest 结果。整轮仍按宿主报告记 1/4。</p>
+<p>画出准备镜像、启动环境、模型工作、提交产物、启动评分、运行断言六个节点。在<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>里找四个系统题。会议排程启动 pytest 并通过 3 项；另外三道在评分依赖准备阶段未取得 pytest 结果。整轮仍按宿主报告记 1/4。</p>
 <p>若维护者只收到总分，他可能继续调整模型提示。把故障定位到评分准备阶段后，下一步变成复查下载日志、验证离线依赖、在同一候选上重跑评分。选择动作前先判断缺失的是候选文件、评分入口还是实际断言结果。</p>
 <p>把成绩表补一列“断言是否开始”。若某题在准备依赖时结束，填写「未开始」，保留整题的宿主原始判分。若断言实际执行并失败，填写失败用例名。两行都可能得零分，下一次应修复的环节却已经能在表里看出来。</p>
 <p><strong>卡住时</strong>　为每道题留一行，先保住总分母。给一条 pytest_counts 缺失和一条确实记录失败断言的题分别打勾：两题都可能未通过，只有后者能支持“已进入断言阶段”的判断。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 客座主题与系统题评分日志</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 客座主题与系统题评分日志</p>
 </blockquote>
 <h2 id="section-2">18.2 怎样在不改变题目的情况下加快复验？</h2>
 <p>将固定版本的测试依赖预先放入可校验的缓存，再在一个新容器里装入。同一原题、同一候选、同一评分脚本构成对照条件。把冷启动准备时间与已有依赖后的评分时间分开记录，这样既看得到首次成本，也能观察重复实验的成本。</p>
@@ -133,16 +133,16 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>假如同时换了模型候选和评分镜像，变绿的检查就有两个解释。保留这张表，先挑一个只改变单项条件的复验，通常比直接重新跑整批更能定位原因。</p>
 <p><strong>动手</strong>　再数有多少行确有断言统计，另外数 solved 为真的行。用一条确有失败断言的记录对照完全没有断言记录的情况。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 教材基础设施练习</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 教材基础设施练习</p>
 </blockquote>
 <h2 id="section-3">18.3 两次实验怎样证明用的是同一个系统？</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
+<p>对照<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
 <p>请设计一个最小复验清单，要求另一人能区分“模型重新生成了新解”和“宿主把旧解又评了一遍”。候选指纹、生成记录、评分运行标识应分别保存。把基础设施优化的收益写成“从一次改动到可核对结果的时间”，这往往更贴近开发者的等待。</p>
 <p>试给两份目录命名为 run-A 和 run-B，再把 A 的候选文件复制到 B 里评分。目录名变了，但内容摘要相同；它能检验评分可复现性。若想检验模型两次能否独立生成同一个解，第二次还得有新的生成请求和返回记录，两种试验可以共享评分脚本。</p>
 <p><strong>动手</strong>　在系统题小结并排填入 4、1、1，分别写上列名。如果复验只选到达测试阶段的题，要在表旁交代选题条件。在根目录运行 <code>python3 book/practice/run.py check 18</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.md#42-%E8%BF%90%E8%A1%8C%E5%B1%82%E9%9D%A2%E7%9A%84%E5%8F%82%E6%95%B0%E5%9B%BA%E5%AE%9A">Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 4.2 节</a>列出运行性能对照时需要固定的参数。给本节的复验记录多写一栏，说明再次测量时哪些配置必须相同。</p>
 <blockquote>
-<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 双轮实测与作业 5 复现入口</p>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 双轮实测与作业 5 复现入口</p>
 </blockquote>
 <h3 id="practice">章末练习　复验该花在哪一步？</h3>
 <p>同一候选两次评分都在装依赖时结束。你只够再做一次实验，选择重写提示、重新生成候选或修好依赖后重评，并写下保留的对照条件。</p>

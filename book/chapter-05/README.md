@@ -1,6 +1,6 @@
 # 第 5 章　分享课实践：怎样演示一个可信的观察台
 
-原课 9 月 21 日 · [本讲课件与阅读](../../coursework/lectures/05-assignment-1-student-sharing/README.md)
+原课 9 月 21 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/05-assignment-1-student-sharing/README.md)
 
 第 5 次课是学生分享。本仓库没有该场分享的逐页课件。下面用作业原题和自己的录像准备一次演示，并把可以复验的观察交给下一位读者。
 
@@ -20,7 +20,7 @@
 
 **延伸阅读**　[Datawhale《Vibe Vibe》第 3.3 节〈页面原型与交互说明〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#页面原型与交互说明)示范怎样描述用户操作和页面反馈。试给观察台画两个瞬间：读取请求刚发出时显示什么，工具回执到达后又改变什么？
 
-> 课程出处　[第 5 讲资料](../../coursework/lectures/05-assignment-1-student-sharing/README.md) · 作业 1 原题与录像
+> 课程出处　[第 5 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/05-assignment-1-student-sharing/README.md) · 作业 1 原题与录像
 
 ## 5.2 把失败也放进演示
 
@@ -41,7 +41,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 
 **卡住时**　暂时删去录像末尾，只留下文件读取回执。演示词能讲到“读到编号”；若暂停表仍列出“报告已交回”，检查这行是否真有委派 ID 的回执。不要为缺失事件填一个估计行号。
 
-> 课程出处　[第 5 讲资料](../../coursework/lectures/05-assignment-1-student-sharing/README.md) · 作业 1 实验复盘
+> 课程出处　[第 5 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/05-assignment-1-student-sharing/README.md) · 作业 1 实验复盘
 
 ## 5.3 用三句话完成自己的分享
 
@@ -53,7 +53,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 
 **动手**　完整首轮的两个暂停点应落在第 4、6 行。用“我想验证什么、请看哪条记录、还缺什么证据”各说一句，并把解说词留给下一位演示者。在根目录运行 `python3 book/practice/run.py check 05` 核对本章样本。
 
-> 课程出处　[第 5 讲资料](../../coursework/lectures/05-assignment-1-student-sharing/README.md) · 课堂练习与作业 1 报告要求
+> 课程出处　[第 5 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/05-assignment-1-student-sharing/README.md) · 课堂练习与作业 1 报告要求
 
 ### 章末练习　选择录像的暂停点
 

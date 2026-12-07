@@ -1,6 +1,6 @@
 # 第 9 章　客座课实践：把企业需求变成验收案例
 
-原课 10 月 5 日 · [本讲课件与阅读](../../coursework/lectures/09-enterprise-agents/README.md)
+原课 10 月 5 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/09-enterprise-agents/README.md)
 
 原课第 9 讲讨论企业场景的智能体开发与评估，仓库没有讲者课件。这里用一份虚构的内部服务工单做教学演练，再用本仓库的真实评分记录校准结论。下面的场景和数值例题均为教材设计。
 
@@ -32,7 +32,7 @@ print(clients["C28"]["slot"], clients["C28"]["address"])
 
 **延伸阅读**　[Datawhale《Vibe Vibe》第 3.3 节〈用户故事〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#用户故事)从使用者、目标和理由梳理需求。给“更新资料”补上这三项，再检查生成的变更预览能否让办单人认出目标客户。
 
-> 课程出处　[第 9 讲资料](../../coursework/lectures/09-enterprise-agents/README.md) · 客座主题与教材工单练习
+> 课程出处　[第 9 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/09-enterprise-agents/README.md) · 客座主题与教材工单练习
 
 ## 9.2 用业务风险解释评分权重
 
@@ -44,7 +44,7 @@ print(clients["C28"]["slot"], clients["C28"]["address"])
 
 **卡住时**　用同一个时段做两次预览，第一次给两个匹配 ID，第二次给一个 ID 但收回写权限。两次变更列表都是空的，给接手人的下一步却不同。检查你的输出是否保留这种区别。
 
-> 课程出处　[第 9 讲资料](../../coursework/lectures/09-enterprise-agents/README.md) · 客座主题与第 8 讲评估方法
+> 课程出处　[第 9 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/09-enterprise-agents/README.md) · 客座主题与第 8 讲评估方法
 
 ## 9.3 怎样从试运行走到有人接手？
 
@@ -63,7 +63,7 @@ print(clients["C28"]["slot"], clients["C28"]["address"])
 
 **动手**　给接手的人展示唯一匹配与两人同名的两张预览。请他指出下一步需要确认的字段，把问题写进笔记，避免将空变更误当作工单已办完。在根目录运行 `python3 book/practice/run.py check 09` 核对本章样本。
 
-> 课程出处　[第 9 讲资料](../../coursework/lectures/09-enterprise-agents/README.md) · 客座主题与教材交付练习
+> 课程出处　[第 9 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/09-enterprise-agents/README.md) · 客座主题与教材交付练习
 
 ### 章末练习　复核一张同名客户工单
 

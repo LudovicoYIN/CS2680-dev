@@ -1,6 +1,6 @@
 # 第 18 章　客座课实践：基础设施怎样改变实验速度？
 
-原课 11 月 9 日 · [本讲课件与阅读](../../coursework/lectures/18-ai-infrastructure/README.md)
+原课 11 月 9 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md)
 
 课表把本次课列为基础设施主题客座讲座，仓库没有讲者课件。这里取自作业 5 的真实交卷与评分流程，考察一次迭代从改代码到拿到可信结果要等多久。
 
@@ -18,7 +18,7 @@
 
 **卡住时**　为每道题留一行，先保住总分母。给一条 pytest_counts 缺失和一条确实记录失败断言的题分别打勾：两题都可能未通过，只有后者能支持“已进入断言阶段”的判断。
 
-> 课程出处　[第 18 讲资料](../../coursework/lectures/18-ai-infrastructure/README.md) · 客座主题与系统题评分日志
+> 课程出处　[第 18 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md) · 客座主题与系统题评分日志
 
 ## 18.2 怎样在不改变题目的情况下加快复验？
 
@@ -36,11 +36,11 @@
 
 **动手**　再数有多少行确有断言统计，另外数 solved 为真的行。用一条确有失败断言的记录对照完全没有断言记录的情况。
 
-> 课程出处　[第 18 讲资料](../../coursework/lectures/18-ai-infrastructure/README.md) · 教材基础设施练习
+> 课程出处　[第 18 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md) · 教材基础设施练习
 
 ## 18.3 两次实验怎样证明用的是同一个系统？
 
-对照[作业 5 教程](../../coursework/assignments/05-mads-stack/README.md)里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。
+对照[作业 5 教程](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/05-mads-stack/README.md)里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。
 
 请设计一个最小复验清单，要求另一人能区分“模型重新生成了新解”和“宿主把旧解又评了一遍”。候选指纹、生成记录、评分运行标识应分别保存。把基础设施优化的收益写成“从一次改动到可核对结果的时间”，这往往更贴近开发者的等待。
 
@@ -50,7 +50,7 @@
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 4.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第5章_Benchmark入门.md#42-运行层面的参数固定)列出运行性能对照时需要固定的参数。给本节的复验记录多写一栏，说明再次测量时哪些配置必须相同。
 
-> 课程出处　[第 18 讲资料](../../coursework/lectures/18-ai-infrastructure/README.md) · 双轮实测与作业 5 复现入口
+> 课程出处　[第 18 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/18-ai-infrastructure/README.md) · 双轮实测与作业 5 复现入口
 
 ### 章末练习　复验该花在哪一步？
 

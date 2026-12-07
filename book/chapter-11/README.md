@@ -1,6 +1,6 @@
 # 第 11 章　把安全与改进写进运行框架
 
-原课 10 月 14 日 · [本讲课件与阅读](../../coursework/lectures/11-agent-safety-and-harnesses/README.md)
+原课 10 月 14 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/11-agent-safety-and-harnesses/README.md)
 
 本讲有指定阅读，仓库没有公开逐页课件。我们从一次只读请求和一次需要批准的命令出发，设计最小权限、可复核的变更与回退。
 

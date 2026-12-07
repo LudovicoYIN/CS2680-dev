@@ -1,6 +1,6 @@
 # 第 21 章　分享课实践：怎样展示一台推理引擎？
 
-原课 11 月 18 日 · [本讲课件与阅读](../../coursework/lectures/21-serving-engine-showcase/README.md)
+原课 11 月 18 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/21-serving-engine-showcase/README.md)
 
 正式学生分享 PDF 需要课程密码。下面用我们自己保存的单卡记录准备一次可复验的展示，从“服务确实返回结果”逐步走到“在这些条件下表现怎样”。
 
@@ -31,7 +31,7 @@ print(first["expected"], first["answer"], first["correct"])
 
 **动手**　给每条观测保留服务配置和客户端数量。打开引擎记录确认它们来自哪次实验，避免将配置名 parallel2 误读为发出了两条请求。
 
-> 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 原生 SGLang 单卡实验
+> 课程出处　[第 21 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 原生 SGLang 单卡实验
 
 <a id="section-2"></a>
 
@@ -75,7 +75,7 @@ for config in json.loads(p.read_text())["study"]["conditions"][:2]:
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈Benchmark 入门〉第 3.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第5章_Benchmark入门.md#31-延迟类指标)解释首词元延迟和后续生成延迟的计时边界。若要说明两位用户各等了多久，指出本节的记录还需要保留哪些时间戳。
 
-> 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 单卡并发对照
+> 课程出处　[第 21 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/21-serving-engine-showcase/README.md) · 单卡并发对照
 
 ## 21.3 留下可以被推翻的性能结论
 
@@ -87,7 +87,7 @@ for config in json.loads(p.read_text())["study"]["conditions"][:2]:
 
 **动手**　把客户端数量降到一，只换这一项重新生成对照表。写一句能同时解释两张表的结论；让读者指出结论里必须保留的负载条件。在根目录运行 `python3 book/practice/run.py check 21` 核对本章样本。
 
-> 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 的整题对照
+> 课程出处　[第 21 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 的整题对照
 
 ### 章末练习　听众把柱子的标签挡住了
 

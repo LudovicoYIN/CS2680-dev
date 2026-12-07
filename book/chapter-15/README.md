@@ -1,6 +1,6 @@
 # 第 15 章　反馈课实践：失败的分数能告诉我们多少？
 
-原课 10 月 28 日 · [本讲课件与阅读](../../coursework/lectures/15-assignment-3-feedback/README.md)
+原课 10 月 28 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/15-assignment-3-feedback/README.md)
 
 本讲的正式反馈材料加密，本章用可查的作业 3 结果学习如何回应一份评分报告。读者将在不更改评分规则的情况下，区分环境、候选和评分过程的问题。
 
@@ -18,11 +18,11 @@
 
 **动手**　固定评分分母，用 total 减 failed 得到每轮通过数。分数持平时保留较早候选，方便复核首次出现的补丁。
 
-> 课程出处　[第 15 讲资料](../../coursework/lectures/15-assignment-3-feedback/README.md) · 加密反馈课的公开替代材料
+> 课程出处　[第 15 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/15-assignment-3-feedback/README.md) · 加密反馈课的公开替代材料
 
 ## 15.2 加了提示以后，名字该怎么写？
 
-在[Element 实验](../../coursework/assignments/03-mads-opt/element-lab/README.md)里，自主运行与人工指出相关代码路径后的候选有不同实验条件。后者的候选曾从 52/61 提高到 61/61。写下提示增加了哪一类信息，再比较变化发生在定位、编辑还是验证阶段。若把已知相关文件名移走，能否在同样预算内再次找到它？这是另一个需要单测的问题。
+在[Element 实验](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/03-mads-opt/element-lab/README.md)里，自主运行与人工指出相关代码路径后的候选有不同实验条件。后者的候选曾从 52/61 提高到 61/61。写下提示增加了哪一类信息，再比较变化发生在定位、编辑还是验证阶段。若把已知相关文件名移走，能否在同样预算内再次找到它？这是另一个需要单测的问题。
 
 请把“系统能独立解决此题”改写为现有证据能支持的版本。一种答案是“给定相关路径之后，这一份候选通过了该组 61 项检查”。下一轮在未提供路径时测试定位策略，才知道这条经验能否迁移。
 
@@ -30,7 +30,7 @@
 
 **动手**　给干预过的候选另写来源说明。先截在退步轮：当前最佳仍是旧候选，最后一轮的文件指纹已不同。
 
-> 课程出处　[第 15 讲资料](../../coursework/lectures/15-assignment-3-feedback/README.md) · 作业 3 的 Element Web 独立复核
+> 课程出处　[第 15 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/15-assignment-3-feedback/README.md) · 作业 3 的 Element Web 独立复核
 
 ## 15.3 决定下一轮继续、回退还是停下
 
@@ -56,7 +56,7 @@ for row in report["evaluations"]:
 
 **延伸阅读**　[Datawhale《Vibe Vibe》第 11.1 节〈回滚〉](https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/11-git-collaboration/01-why-git.md#回滚无限的-ctrlz)说明怎样找回旧版本。对本章的 A、B、A 三次评分，除了分数，哪个字段能证明第三次用回了第一份候选？
 
-> 课程出处　[第 15 讲资料](../../coursework/lectures/15-assignment-3-feedback/README.md) · 作业 3 原版判分
+> 课程出处　[第 15 讲资料](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/15-assignment-3-feedback/README.md) · 作业 3 原版判分
 
 ### 章末练习　给两次评分起准确的名字
 

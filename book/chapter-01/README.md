@@ -1,6 +1,6 @@
 # 第一章　从一次模型回答，到一个智能体系统
 
-原课 9 月 2 日 · [本讲课件与阅读](../../coursework/lectures/01-course-intro/README.md)
+原课 9 月 2 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/01-course-intro/README.md)
 
 对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。[看成品的两轮回放](workshop/preview.html)
 
@@ -42,7 +42,7 @@ def answer(events):
 
 **动手**　先在首轮里圈出两次工具请求，在次轮里圈出编号。记下为什么两轮都给了同一个编号，工具请求数却不同。
 
-> 课程出处　[中文课件 · 第 36 页](../../doc/zh-doc/slides/1_intro.html#page=36) · [原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
+> 课程出处　[原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
 
 <a id="section-2"></a>
 
@@ -99,7 +99,7 @@ def tools(events):
 
 **延伸阅读**　想用 Python 实现一次“决定动作、执行工具、取得观察”的循环，可以读[Datawhale《Hello-Agents》第 4.2 节 ReAct](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/第四章%20智能体经典范式构建.md#42-react)。在本节的实录里，哪条消息相当于这次读取的观察？
 
-> 课程出处　[中文课件 · 第 40 页](../../doc/zh-doc/slides/1_intro.html#page=40) · [原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
+> 课程出处　[原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
 
 ## 1.3 回答正确以后，还要衡量什么？
 
@@ -134,7 +134,7 @@ def outcome(events):
 
 **动手**　在状态卡上加一栏“整轮状态”。只有 result 事件的 is_error 能在这组输入里决定完成或失败；没有这行时填“未知”。
 
-> 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/1_intro.html#page=41) · [原课导论 PDF 第 41–43 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41)
+> 课程出处　[原课导论 PDF 第 41–43 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41)
 
 ## 1.4 动手还原一次运行
 
@@ -154,7 +154,7 @@ def outcome(events):
 
 **动手**　用截断在工具请求后的样本核对你的状态卡。即使已经看到一次工具调用，仍应得到 [1, "未知"]。把这个反例写在观察台截图旁。在根目录运行 `python3 book/practice/run.py check 01` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 43 页](../../doc/zh-doc/slides/1_intro.html#page=43) · [原课导论 PDF 第 43–44 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43)
+> 课程出处　[原课导论 PDF 第 43–44 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43)
 
 ### 章末练习　哪一轮需要重新读文件？
 

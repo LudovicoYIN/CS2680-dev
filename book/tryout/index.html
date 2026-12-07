@@ -92,13 +92,13 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>换一份记录，你还能解释吗？</h1>
 <p>这张试读单供学过第 1、12、21 章的读者独立完成。三个问题分别换了日志、请求和负载。第一次作答时先收起参考解答，保留原答案，再用随书记录核对。纸上可用计算器，网页可离线打开。</p>
 <h2 id="section-1">第一题　工具返回了，可是读到了吗？</h2>
-<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
+<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
 <p>写下你的判断、能支持它的回执行号和 ID。再找到第一次真正返回 report.py 源码的回执，用一个字段将它连回请求。如果只能看到最初四行，你敢把源码内容写进演示词吗？</p>
 <h2 id="section-2">第二题　同一张卡上的另一只秒表</h2>
-<p>从<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
+<p>从<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
 <p>用户第一次看到输出后还等了多少毫秒？请保留到整数，并写出算式。有人据此说“GPU 单步生成花了这么久”，你会要求他补哪一项测量？</p>
 <h2 id="section-3">第三题　吞吐变高，首词也一定更早吗？</h2>
-<p>这次用 <a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
+<p>这次用 <a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
 <table>
 <thead>
 <tr>

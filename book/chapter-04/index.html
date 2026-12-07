@@ -89,21 +89,21 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">4.3 上下文装不下整份日志时留什么？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 4 章　给编码智能体设计工具和上下文</h1>
-<p>原课 9 月 16 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/04-context-and-tool-design/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 16 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/04-context-and-tool-design/README.md">本讲课件与阅读</a></p>
 <p>同一个模型面对同一处错误，可能在一分钟内找到代码，也可能反复读错路径。这一章从要解决的查找问题出发，再决定给模型什么接口、保留多少历史。</p>
 <p>一份延迟报告把中位数算成了 8。你将复现这条失败测试、修好函数，再留下一个即使换人维护也能发现回归的输入。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 04</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">4.1 从错误现象找到读文件的位置</h2>
-<p>打开<a href="../../coursework/assignments/01-mads-lens/latency-exercise/report.py" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/latency-exercise/report.py">中位数练习</a>。已知函数名时，精确查找 <code>median_seconds</code> 很便宜；只知道“偶数个观测值算错了”时，测试名和失败断言更有辨识度。语义搜索能给出候选位置，但要把候选变成证据，还需要读定义和调用处。</p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/latency-exercise/report.py" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/latency-exercise/report.py">中位数练习</a>。已知函数名时，精确查找 <code>median_seconds</code> 很便宜；只知道“偶数个观测值算错了”时，测试名和失败断言更有辨识度。语义搜索能给出候选位置，但要把候选变成证据，还需要读定义和调用处。</p>
 <p>在仓库根目录运行 <code>rg -n 'median_seconds' coursework/assignments/01-mads-lens/latency-exercise</code>。电脑上没有 rg 时，在编辑器里打开该练习目录，用全局搜索查同一个函数名。把结果分成定义、生产代码调用、测试调用，再决定先读哪两行。用输入 2、4、16、8 验算：排序后中间两项是 4 和 8。若程序返回 8，你现在有了一个小到可以手算的失败用例。</p>
 <p>如果你先搜 <code>return 8</code>，很可能什么都搜不到。这个错误的 8 是输入通过下标运算得到的，源码里无须出现常量 8。先从失败断言找到调用的函数名，再去看函数怎样选下标，这条查找路线即使换一组数字仍然适用。</p>
 <p><strong>动手</strong>　复现随书小项目的失败后，在练习文件里记下最小复现输入。把 [2,4,16,8] 排成 [2,4,8,16]，圈出居中的两个数。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/4_agent_design_1.html#page=4" class="slide-reference" data-print-path="doc/zh-doc/slides/4_agent_design_1.html">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4">原课 PDF 第 4–15 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4">原课 PDF 第 4–15 页</a></p>
 </blockquote>
 <h2 id="section-2">4.2 编辑工具怎样知道改对了位置？</h2>
 <p>整文件重写需要让模型重新生成大量未变文本；定点替换只提交旧片段和新片段，但同一旧片段可能出现两次。设计一个替换工具时，让它在匹配数为零或多于一处时返回诊断，让调用者补充上下文。这样“调用成功”的含义才清楚。</p>
-<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">编辑轨迹</a>里 Edit 的输入，指出哪段旧代码帮助工具定位。随后找对应结果。再看 Bash：文件修改成功，运行测试仍可能需要单独授权。写一个验收句时为两者分别标状态，并说明哪条新的观察才能证明修复有效。</p>
+<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">编辑轨迹</a>里 Edit 的输入，指出哪段旧代码帮助工具定位。随后找对应结果。再看 Bash：文件修改成功，运行测试仍可能需要单独授权。写一个验收句时为两者分别标状态，并说明哪条新的观察才能证明修复有效。</p>
 <p><strong>自己复现一次。</strong> 复制整个 <code>latency-exercise</code> 文件夹，进入副本，运行 <code>python3 -m unittest -v test_report</code>（Windows 用 <code>py</code> 替换 <code>python3</code>）。初次应该有 3 项通过，只有 <code>test_even</code> 失败，输出显示 <code>8 != 6</code>。若提示找不到测试模块，检查终端当前目录下能否看到 <code>test_report.py</code>。</p>
 <p>在副本的 <code>report.py</code> 里保留空输入检查，把最后一行 <code>return values[len(values) // 2]</code> 换成下面四行。先预测四项各自的结果，再运行同一条测试命令。</p>
 <pre><code class="language-text">    middle = len(values) // 2
@@ -115,16 +115,16 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>将自己的测试输出与第一章观察台的独立证据并排：在 workshop 目录运行 <code>python3 observe.py --case repair --with-tests</code>。一边是你刚才运行的测试，一边是随书实验的原始记录。预期行为应一致，机器路径和执行耗时可以不同。</p>
 <p><strong>卡住时</strong>　若偶数样本输出 8，先将排序后的四个位置从 0 编到 3，用笔圈住中间的 1、2 两个位置。再换成三个数，检查先前规则会不会意外取到两个值；空输入要在取下标前处理。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/4_agent_design_1.html#page=17" class="slide-reference" data-print-path="doc/zh-doc/slides/4_agent_design_1.html">中文课件 · 第 17 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17">原课 PDF 第 17–25 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17">原课 PDF 第 17–25 页</a></p>
 </blockquote>
 <h2 id="section-3">4.3 上下文装不下整份日志时留什么？</h2>
 <p>设想一个工具吐出两千行测试输出，真正有用的是失败测试名、断言、文件位置和最后的退出状态。把这四项连同可回读的完整日志位置留下，下一轮就能定位。若只保留“测试有问题”，模型会丢失下一步需要的线索；若原样堆入每次输出，同一噪声会在以后多轮重复付费。</p>
-<p>把<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
+<p>把<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
 <p>试比较下面两份交接摘要。甲写“程序好像有问题，已经改过”；乙写“偶数样本排序后中间是 4 和 8，原实现返回 8，预期 6；已提交替换，等待独立测试”。给下一轮的任务是“决定是否需要再次编辑”。甲几乎迫使它重新搜索整个仓库。乙留下了一个便宜的动作：先跑对应断言，再根据结果决定是否编辑。这就是上下文设计怎样直接改变下一步成本的一个例子。</p>
 <p><strong>动手</strong>　给接手的人写一条精简记录，包含旧输出 8、新输出 6 和对应测试。再换成中间两数相同的输入，解释为什么只测这一组发现不了原错误。在根目录运行 <code>python3 book/practice/run.py check 04</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　在<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#923-%E9%9D%A2%E5%90%91%E9%95%BF%E6%97%B6%E7%A8%8B%E4%BB%BB%E5%8A%A1%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B">Datawhale《Hello-Agents》第 9.2.3 节</a>中可以读到长任务的上下文压缩方法。用本章的三句话摘要试一遍：压缩前后，读者都能找出原来返回 8 的输入吗？</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/4_agent_design_1.html#page=41" class="slide-reference" data-print-path="doc/zh-doc/slides/4_agent_design_1.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41">原课 PDF 第 41–51 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41">原课 PDF 第 41–51 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　换输入验收修复</h3>
 <p>把偶数样本改成 [9, 1, 3, 3]。原来那条“取排序后右中间元素”的错误实现能否碰巧通过？再选一组四个数，让旧实现必然失败。</p>

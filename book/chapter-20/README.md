@@ -1,6 +1,6 @@
 # 第 20 章　KV 缓存与模型架构：为每个位置算一笔账
 
-原课 11 月 16 日 · [本讲课件与阅读](../../coursework/lectures/20-kv-cache-and-model-architectures/README.md)
+原课 11 月 16 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/20-kv-cache-and-model-architectures/README.md)
 
 当讲有公开阅读清单，列有 MQA、GQA、滑动窗口注意力等。本章从第 12 章的 K、V 容量算式出发，比较改变头数、存储表示和可见历史分别意味着什么。
 

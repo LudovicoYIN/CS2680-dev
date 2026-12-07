@@ -1,6 +1,6 @@
 # 第 16 章　GPU 编程与课程反馈：计时点放对了吗？
 
-原课 11 月 2 日 · [本讲课件与阅读](../../coursework/lectures/16-assignment-feedback-and-gpu-programming/README.md)
+原课 11 月 2 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/16-assignment-feedback-and-gpu-programming/README.md)
 
 这次课有两份材料。先用作业反馈识别验证漏洞，再把同一种“动作发出不等于动作完成”的判断应用到 GPU 程序。
 
@@ -18,7 +18,7 @@ Python 调用很快返回，为什么用户还在等？你将把宿主提交、�
 
 **动手**　在时间线上分别圈出宿主提交和返回。两点只差 0.1 毫秒，先写下函数返回那一刻究竟能确认什么。
 
-> 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/feedback_assignment.html#page=4) · [原课 PDF 第 4–8 页](https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4)
+> 课程出处　[原课 PDF 第 4–8 页](https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4)
 
 ## 16.2 为什么只量 Python 调用会低估耗时？
 
@@ -38,7 +38,7 @@ Python 调用很快返回，为什么用户还在等？你将把宿主提交、�
 
 **延伸阅读**　[Datawhale《DIY-LLM》第 7 章第 3.1 节](https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter7/chapter7_第七章GPU高性能编程.md#31-基准测试)给出了 GPU 基准测试中的同步计时方法。对照本节的计时边界，指出停止计时前应等哪个操作真正完成。
 
-> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5) · [原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5)
+> 课程出处　[原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5)
 
 ## 16.3 是算力不够，还是来回搬运太多？
 
@@ -50,7 +50,7 @@ Python 调用很快返回，为什么用户还在等？你将把宿主提交、�
 
 **动手**　最后用 reply 减 send。把第二组输入中回复之前的空白单独画出来，注明还需要怎样的观测才能区分传输和排队。在根目录运行 `python3 book/practice/run.py check 16` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 16 页](../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16) · [原课 PDF 第 16–27 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16)
+> 课程出处　[原课 PDF 第 16–27 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16)
 
 ### 章末练习　拿一张时间线审计测速
 

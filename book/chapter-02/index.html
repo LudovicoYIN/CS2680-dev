@@ -90,21 +90,21 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-4">2.4 给观察台选择扩展点</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 2 章　从终端读懂 Claude Code 的工作循环</h1>
-<p>原课 9 月 9 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/02-how-claude-code-works/README.md">本讲课件与阅读</a></p>
-<p>第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/README.md">实验环境说明</a>。</p>
+<p>原课 9 月 9 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/02-how-claude-code-works/README.md">本讲课件与阅读</a></p>
+<p>第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/01-mads-lens/README.md">实验环境说明</a>。</p>
 <p>终端关掉又打开，怎样找回刚才那次追问？你要为观察台做一张分会话的轮次表，让同一人的两轮保留下来，即使其间插进了别的会话。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 02</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">2.1 模型第一眼能看到什么？</h2>
 <p>打开一个有百个文件的目录，问“项目里如何计算中位数”。模型收到任务说明、已有上下文和工具定义；文件内容要经过读取才能进入这次推理。先把你期望看到的第一条动作写下来。知道文件名时可直接读取；只知道函数名时，搜索能先把候选路径缩小。</p>
-<p>看<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
+<p>看<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
 <p>可以用一句话复核自己的解释：“函数在磁盘上”描述环境，“工具已把函数正文返回给模型”描述本轮输入。中间如果只有一次搜索命中，模型此时可能只看过匹配行；要解释整个函数的行为，还得看完整定义。</p>
 <p><strong>动手</strong>　把首轮和次轮分别写在两张纸条上，每张只留会话标识和本轮调用数。暂时盖住回答文本，看看还有哪个字段能把它们连起来。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#922-%E4%B8%8A%E4%B8%8B%E6%96%87%E6%A3%80%E7%B4%A2%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%8F%E6%90%9C%E7%B4%A2">Datawhale《Hello-Agents》第 9.2.2 节</a>讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/2_agent_use_1.html#page=6" class="slide-reference" data-print-path="doc/zh-doc/slides/2_agent_use_1.html">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6">原课 PDF 第 6–10 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6">原课 PDF 第 6–10 页</a></p>
 </blockquote>
 <h2 id="section-2">2.2 把终端输出变成一轮可恢复的对话</h2>
-<p>JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮</a>与<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">追问记录</a>代替现场生成，先看最后一行。</p>
+<p>JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮</a>与<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">追问记录</a>代替现场生成，先看最后一行。</p>
 <pre><code class="language-bash">claude -p '读取 README.md，只回答其中的编号。' --output-format stream-json --verbose &gt; first.jsonl
 </code></pre>
 <p>逐行观察：工具请求到达时界面进入“执行中”；匹配的结果到达时更新该工具；最终 result 到达时结束整轮。保留 result 中的 session_id，在同一练习目录用 <code>claude -p --resume 会话ID '刚才的编号是什么？'</code> 追问。首轮如果失败，先检查错误字段再继续。验收方法是把两次回答与文件对照，再检查第二轮是否重新读取。第二轮要记录工具事件时，同样加上前述输出参数。</p>
@@ -124,7 +124,7 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>继续使用第一章的观察台时，把新录制的首轮、追问各存为一个 JSONL，然后在 workshop 目录运行 <code>python3 observe.py --log &quot;首轮文件的路径&quot; &quot;追问文件的路径&quot;</code>。页面应按传入顺序展示两轮。若只有普通文本回复，请核对 CLI 输出格式是否保留了事件。</p>
 <p><strong>卡住时</strong>　若结果只剩最后一轮，依次写下处理甲第一轮、乙第一轮、甲第二轮后的字典。比较第一步和第三步，找到原列表被新值覆盖的位置。工具数为 0 的那一轮也需要保留。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/2_agent_use_1.html#page=9" class="slide-reference" data-print-path="doc/zh-doc/slides/2_agent_use_1.html">中文课件 · 第 9 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9">原课 PDF 第 9–13 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9">原课 PDF 第 9–13 页</a></p>
 </blockquote>
 <h2 id="section-3">2.3 什么值得在下一次启动时保留？</h2>
 <p>想象你明天又要回到仓库。“项目测试命令是 python3 -m unittest”可能值得写进项目说明；“第 3 次尝试失败在第 17 行”最好与那份候选版本一起保存。前者随项目生效，后者离开相应提交很快会误导读者。恢复同一会话和向新会话注入项目规则，是两条不同的信息路径。</p>
@@ -132,7 +132,7 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>试着把“编号是 A”写进项目说明，然后设想第二天磁盘上已换成 B。下次会话一开始就读到 A，错误比丢掉这条记忆更难察觉。项目说明更适合留“编号从哪份文件读取”，让值随任务重新取得。</p>
 <p><strong>动手</strong>　把纸条打乱成“甲第一轮、乙第一轮、甲第二轮”。按最后一次出现覆盖旧值会丢失哪一轮？用这个顺序检验恢复逻辑。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/2_agent_use_1.html#page=15" class="slide-reference" data-print-path="doc/zh-doc/slides/2_agent_use_1.html">中文课件 · 第 15 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15">原课 PDF 第 15–26 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15">原课 PDF 第 15–26 页</a></p>
 </blockquote>
 <h2 id="section-4">2.4 给观察台选择扩展点</h2>
 <p>读一次文件已有内置工具可用。若要让每次执行后的耗时都落入日志，应该由框架在相应生命周期事件上记录；若要让模型按一套固定方法写验收报告，可以把步骤整理成可复用技能；若数据在另一个服务里，需要一层能查询它的工具接口。课件用 hooks、skills 和 MCP 展示了这几种位置。</p>
@@ -140,7 +140,7 @@ for file in sorted(folder.glob(&quot;nested-live-turn*.jsonl&quot;)):
 <p>给三个需求选入口：读当前文件要有能访问文件的工具；每次调用结束都计时要注册运行框架的事件回调，也叫 hook；按照团队约定写复盘可把步骤整理成可调用的技能。若把计时只写进提示，模型忘了照办就会漏一笔，这正是回调值得单独实现的理由。</p>
 <p><strong>动手</strong>　将分组表当作观察台的会话选择器数据源。选择甲时要看到甲的两轮，选择乙时只看到乙；在学习笔记里写明这里保存了哪些信息。在根目录运行 <code>python3 book/practice/run.py check 02</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/2_agent_use_1.html#page=28" class="slide-reference" data-print-path="doc/zh-doc/slides/2_agent_use_1.html">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28">原课 PDF 第 28–40 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28">原课 PDF 第 28–40 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　断线后还缺哪条消息？</h3>
 <p>一份日志只保留了工具请求和最后的模型回复，中间断线了。写下观察台现在可以恢复的两种信息，以及要补取的那种信息。</p>

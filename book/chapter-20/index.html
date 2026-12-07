@@ -89,7 +89,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">20.3 省容量的三种办法，各丢了什么？</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 20 章　KV 缓存与模型架构：为每个位置算一笔账</h1>
-<p>原课 11 月 16 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/20-kv-cache-and-model-architectures/README.md">本讲课件与阅读</a></p>
+<p>原课 11 月 16 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/20-kv-cache-and-model-architectures/README.md">本讲课件与阅读</a></p>
 <p>当讲有公开阅读清单，列有 MQA、GQA、滑动窗口注意力等。本章从第 12 章的 K、V 容量算式出发，比较改变头数、存储表示和可见历史分别意味着什么。</p>
 <p>一张卡同时留两条长会话，要给 KV 预留多少空间？你会从一个位置的键和值算起，再改 KV 头数和序列长度，给出带假设的显存预算。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 20</code>，可以取到本章的第一份输入。</p>
@@ -144,7 +144,7 @@ for length in (4096, 8192):
 </blockquote>
 <h2 id="section-3">20.3 省容量的三种办法，各丢了什么？</h2>
 <p>限制滑动窗口只保留最近若干位置，直接改变能关注的历史范围；共享 KV 头改变每位置要保存的数据份数；把缓存元素改用更低精度，则改变数值表示和读写成本。它们沿容量算式的不同维度生效，不能用一个“缓存开关”概括。</p>
-<p>为“找出对话开头给出的编号”设计测试。随输入长度增加，在窗口边界前后重复提问，检查早期信息是否仍可用。为低精度方案另加输出一致性或任务评分测试。短文本算术全部通过也无法覆盖长上下文检索。对照<a href="../../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/prefix.json">前缀复用的实测</a>：它测相同输入开头能否省去重算，与改变模型可见历史是两件事。</p>
+<p>为“找出对话开头给出的编号”设计测试。随输入长度增加，在窗口边界前后重复提问，检查早期信息是否仍可用。为低精度方案另加输出一致性或任务评分测试。短文本算术全部通过也无法覆盖长上下文检索。对照<a href="../../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/04-mads-serve/results/prefix.json">前缀复用的实测</a>：它测相同输入开头能否省去重算，与改变模型可见历史是两件事。</p>
 <p>纸上做一次窗口边界测试：四个历史位置依次为「红、甲、乙、丙」，假设下一次查询只允许直接看最近三个历史位置。此时直接可见的是甲、乙、丙。把“红”移到倒数第二位再测，才能区分位置超出窗口和模型本来就没能答对两种原因。真实多层模型还可能通过其他位置间接保留信息。</p>
 <p><strong>动手</strong>　加入另一条长度 8192 的独立序列，两条合计应为 1536 MiB。给结果写上“无前缀共享、未计分配碎片”的前提，再讨论滑动窗口会改变公式的哪一项。在根目录运行 <code>python3 book/practice/run.py check 20</code> 核对本章样本。</p>
 <blockquote>

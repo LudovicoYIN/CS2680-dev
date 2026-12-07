@@ -89,7 +89,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <a href="#section-3">6.3 等待、重试与任务结束</a>
 <a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 6 章　为多个智能体设计协作结构</h1>
-<p>原课 9 月 23 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/lectures/06-multi-agent-design/README.md">本讲课件与阅读</a></p>
+<p>原课 9 月 23 日 · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/06-multi-agent-design/README.md">本讲课件与阅读</a></p>
 <p>第三章学会了从主会话委派一次读取。现在把任务换成“修复一个仓库并给出可复查的分数”。需要作三个决定：工作怎样拆、消息发给谁，以及谁能改变最终交卷状态。</p>
 <p>评分已经收到补丁，提交人却没收到回执。再次提交会不会变成另一次评分？本章做一本回执簿，用重发、换补丁、换任务三种情形试它。</p>
 <p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 06</code>，可以取到本章的第一份输入。</p>
@@ -104,15 +104,15 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动手</strong>　画一条“生成补丁 → 提交评分 → 收回结果”的链。假设中间回执丢了，在纸上给重发的同一份补丁贴上原任务名和指纹。</p>
 <p><strong>延伸阅读</strong>　想把纸上的依赖图变成程序，可以读<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md#651-langgraph-%E7%9A%84%E7%BB%93%E6%9E%84%E6%A2%B3%E7%90%86">Datawhale《Hello-Agents》第 6.5.1 节</a>里的 LangGraph 节点与边，再为“提交评分”画出收到回执后才能走的那条边。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/5_agent_design_2.html#page=7" class="slide-reference" data-print-path="doc/zh-doc/slides/5_agent_design_2.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
 </blockquote>
 <h2 id="section-2">6.2 交接消息里要有哪几个字段？</h2>
 <p>任务划得太粗，失败时没人知道该重做哪一步；太细，传递上下文本身会吃掉工作时间。以一次评分为边界：调用者提供任务标识、基础版本、候选补丁指纹；评分者返回对应的指纹、通过数、总数和结束原因。即使晚到一条消息，也能辨认它评价的是哪份补丁。</p>
-<p>打开<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次回放</a>。比较第 0、1、2 次的 SHA-256。假设第 1 次结果延迟到第 2 次之后才收到，按接收时间更新“当前候选”会发生什么？按候选指纹归档可以避免给恢复后的版本贴上旧分数。为了区分同一候选的多次测量，还要保留尝试编号。</p>
+<p>打开<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/v0.1.0/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次回放</a>。比较第 0、1、2 次的 SHA-256。假设第 1 次结果延迟到第 2 次之后才收到，按接收时间更新“当前候选”会发生什么？按候选指纹归档可以避免给恢复后的版本贴上旧分数。为了区分同一候选的多次测量，还要保留尝试编号。</p>
 <p>把交接消息写成一张可以退回的小单子。假设只有「任务 17，4 项通过」，收件人无法判断它说的是原版还是新补丁。给它补上「基础提交 X、候选指纹 Y、评分命令 Z」，再换成候选 Y′。如果面板仍然显示 Y 的 4 项通过，说明报告索引用错了对象。</p>
 <p><strong>动手</strong>　将任务名、指纹组成字典键。首次提交时分配新号，原样重试时取出旧号；仍要为每次提交保留一个输出，才能对齐日志。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/5_agent_design_2.html#page=19" class="slide-reference" data-print-path="doc/zh-doc/slides/5_agent_design_2.html">中文课件 · 第 19 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
 </blockquote>
 <h2 id="section-3">6.3 等待、重试与任务结束</h2>
 <p>短暂掉线后，调用者不知道工作没开始、正在做，还是已经做完但回执丢了。把一次交付拆为提交、查询状态、读取产物三个动作。对同一个任务和候选重复查询，只应读到一个可识别的尝试；如需新的独立测量，显式分配新的尝试编号。</p>
@@ -128,7 +128,7 @@ for submission in [(&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &
 <p><strong>卡住时</strong>　把 T/A、U/A、T/A 逐项摆出来。如果三个编号全相同，键缺了任务名；如果三次都领取新号，检查最后一次是否查询了旧记录。每次提交都应在输出里占一行。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 06</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/5_agent_design_2.html#page=33" class="slide-reference" data-print-path="doc/zh-doc/slides/5_agent_design_2.html">中文课件 · 第 33 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　迟到的回执</h3>
 <p>评分任务 A 超时，调用方重新查询时得到“仍在运行”。刚准备再次提交，第一次请求的回执到了。下一步读哪个对象？如果此时生成了一份不同的补丁呢？</p>

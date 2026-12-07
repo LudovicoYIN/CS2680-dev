@@ -1,6 +1,6 @@
 # 第 3 章　多个智能体怎样分工
 
-原课 9 月 14 日 · [本讲课件与阅读](../../coursework/lectures/03-multi-agent-use/README.md)
+原课 9 月 14 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/03-multi-agent-use/README.md)
 
 你已经能看懂一次 Read。现在主会话发出的是 Agent，真正读取文件的是子会话。先用一份最小任务理解委派，再决定什么时候值得增加协作者。
 
@@ -18,7 +18,7 @@ Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工�
 
 **动手**　先画两条彼此独立的读取任务，给它们分配不同 ID，再画一个汇总节点。用箭头区分“谁发起”和“谁先完成”。
 
-> 课程出处　[中文课件 · 第 26 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=26) · [原课 PDF 第 26–30 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26)
+> 课程出处　[原课 PDF 第 26–30 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26)
 
 ## 3.2 从一条委派追到文件内容
 
@@ -58,7 +58,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 
 **卡住时**　如果 Read 看起来由主会话直接发起，先盖住时间顺序。第 3 行外层的 parent_tool_use_id 决定 Read 挂到哪里；内层的 id 留给后来的读取回执使用。把两个字段调换再画一次，看看断在哪里。
 
-> 课程出处　[中文课件 · 第 31 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=31) · [原课 PDF 第 31–37 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31)
+> 课程出处　[原课 PDF 第 31–37 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31)
 
 ## 3.3 子任务还是团队讨论？
 
@@ -72,7 +72,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 
 **延伸阅读**　[Datawhale《Hello-Agents》第 6.2.2 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter6/第六章%20框架开发实践.md#622-软件开发团队)用软件开发团队说明不同角色如何协作。对照本章的单次读取委派，想一想：要让另一位智能体审核结果，还要把哪条消息发给谁？
 
-> 课程出处　[中文课件 · 第 38 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=38) · [原课 PDF 第 38–46 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38)
+> 课程出处　[原课 PDF 第 38–46 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38)
 
 ### 章末练习　一个子任务的结果配给谁？
 

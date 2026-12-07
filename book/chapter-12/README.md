@@ -1,6 +1,6 @@
 # 第 12 章　一句提示怎样变成第一个词元？
 
-原课 10 月 19 日 · [本讲课件与阅读](../../coursework/lectures/12-llm-serving-intro/README.md)
+原课 10 月 19 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/12-llm-serving-intro/README.md)
 
 前半篇把模型当作一个会返回结果的服务。从本章开始，跟着同一条请求穿过服务内部。先追第一个可见字符，再研究哪些状态得保留到下一步。
 
@@ -49,7 +49,7 @@ def metrics(run):
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理入门〉第 4 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第2章_推理入门.md#4-prefill与decode)按 prefill 和 decode 拆开一次生成。把两个阶段画在本节的时间线上，再标出客户端何时第一次看见输出。
 
-> 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4) · [原课 PDF 第 4–10 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4)
+> 课程出处　[原课 PDF 第 4–10 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4)
 
 ## 12.2 为什么推理要留一份 KV？
 
@@ -63,7 +63,7 @@ def metrics(run):
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理的核心数据结构：KV Cache〉第 2.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第4章_推理的核心数据结构入门.md#22-kv-cache-如何发挥作用)解释生成下一个词元时怎样复用旧位置的键和值。试在本节的序列末尾添一个词元，标出哪些位置的 KV 已经存在。
 
-> 课程出处　[中文课件 · 第 13 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13) · [原课 PDF 第 13–21 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13)
+> 课程出处　[原课 PDF 第 13–21 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13)
 
 ## 12.3 权重、临时计算和请求状态分别属于谁？
 
@@ -77,7 +77,7 @@ def metrics(run):
 
 在根目录运行 `python3 book/practice/run.py check 12` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 22 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22) · [原课 PDF 第 22–26 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22)
+> 课程出处　[原课 PDF 第 22–26 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22)
 
 ### 章末练习　把两只秒表分开
 
