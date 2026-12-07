@@ -44,18 +44,32 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">6.1 先画任务依赖，再选架构</a>
 <a href="#section-2">6.2 交接消息里要有哪几个字段？</a>
-<a href="#section-3">6.3 等待、重试与任务结束</a></nav>
+<a href="#section-3">6.3 等待、重试与任务结束</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 6 章　为多个智能体设计协作结构</h1>
 <p>原课 9 月 23 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/06-multi-agent-design/README.md">本讲课件与阅读</a></p>
 <p>第三章学会了从主会话委派一次读取。现在把任务换成“修复一个仓库并给出可复查的分数”。需要作三个决定：工作怎样拆、消息发给谁，以及谁能改变最终交卷状态。</p>
 <h2 id="section-1">6.1 先画任务依赖，再选架构</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a>。</p>
-<p>先看课件用图比较的协作结构。给同一组任务分别画「谁负责哪一项」和「哪一项必须等另一项」。这两幅图即使画得不一样，系统也可能是合理的。</p>
 <p>拿三张卡片写“定位故障”“生成候选补丁”“在干净仓库里评分”。后两步要消费前一步的产物，天然适合串成流水线。定位时若能同时读实现和测试，可以在第一个节点内部安排两个只读任务。这样一张图同时有顺序和并行，不必让所有角色都互相发消息。</p>
 <p>再尝试委员会方案：三个模型各自提交意见，按多数票决定补丁。三人若读了同一份不完整日志，就可能一致地犯错。为最终节点添加独立测试，思考它需要接收什么。可复查的输入至少包含源码起点和补丁；只传“大家同意已经修好”无法重建工作树。</p>
 <pre><code class="language-text">读实现 ──┐
@@ -63,18 +77,46 @@ footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;paddi
 读测试 ──┘
 </code></pre>
 <p>把每条边当作一份交付物。左端两项的输出可以只是文件路径和断言；从“生成补丁”走向“独立评分”的边必须携带候选内容。若评分者拿到的只是“我已修好”，这条边在程序里就无法执行。请把你自己的任务也画成这样的图，在每条边旁写下文件名或字段名。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
+</blockquote>
 <h2 id="section-2">6.2 交接消息里要有哪几个字段？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a>。</p>
-<p>读课件中关于智能体通信的几页，先把一条交接想成收件人要独立执行的消息。若只写「完成了」，对方凭什么找到你修改的对象？</p>
 <p>任务划得太粗，失败时没人知道该重做哪一步；太细，传递上下文本身会吃掉工作时间。以一次评分为边界：调用者提供任务标识、基础版本、候选补丁指纹；评分者返回对应的指纹、通过数、总数和结束原因。即使晚到一条消息，也能辨认它评价的是哪份补丁。</p>
 <p>打开<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次回放</a>。比较第 0、1、2 次的 SHA-256。假设第 1 次结果延迟到第 2 次之后才收到，按接收时间更新“当前候选”会发生什么？按候选指纹归档可以避免给恢复后的版本贴上旧分数。为了区分同一候选的多次测量，还要保留尝试编号。</p>
+<p>把交接消息写成一张可以退回的小单子。假设只有「任务 17，4 项通过」，收件人无法判断它说的是原版还是新补丁。给它补上「基础提交 X、候选指纹 Y、评分命令 Z」，再换成候选 Y′。如果面板仍然显示 Y 的 4 项通过，说明报告索引用错了对象。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
+</blockquote>
 <h2 id="section-3">6.3 等待、重试与任务结束</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a>。</p>
-<p>课件把智能体通信放到分布式系统里讨论。设想你一直没有等到子任务回复，先列出两种与「子任务失败」不同的解释，再考虑能不能安全重试。</p>
 <p>短暂掉线后，调用者不知道工作没开始、正在做，还是已经做完但回执丢了。把一次交付拆为提交、查询状态、读取产物三个动作。对同一个任务和候选重复查询，只应读到一个可识别的尝试；如需新的独立测量，显式分配新的尝试编号。</p>
-<p>课堂推演：评分者说“已收到”，实现者就删除了唯一一份补丁。这时评分容器重启，谁还能恢复？给交接协议补上“先持久保存候选，最终结果包含候选指纹”。再读课件里任务生命周期和能力接口的区别：委派一个长期任务需要追踪状态，调用一个读取工具通常只需一次请求与返回。</p>
+<p>课堂推演：评分者说“已收到”，实现者就删除了唯一一份补丁。这时评分容器重启，谁还能恢复？给交接协议补上“先持久保存候选，最终结果包含候选指纹”。将它与一次读取比较：委派一个长期任务需要追踪状态，调用一个读取工具通常只需一次请求与返回。</p>
+<p>下面是一份玩具评分队列。让同一张提交单重复到达两次，再送入另一份候选；先猜最后会实际创建几个评分任务。</p>
+<pre><code class="language-python">receipts = {}
+for submission in [(&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &quot;补丁B&quot;)]:
+    if submission not in receipts:
+        receipts[submission] = len(receipts) + 1
+    print(receipts[submission])
+</code></pre>
+<p>三个回执依次为 1、1、2。重复提交得到了原来的任务号，新内容才创建新任务。这段单进程代码只演示去重键；多台机器同时接单时，还要让“查询并创建”成为一次不可分割的存储操作。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
+</blockquote>
+<h3 id="practice">章末练习　迟到的回执</h3>
+<p>评分任务 A 超时，调用方重新查询时得到“仍在运行”。刚准备再次提交，第一次请求的回执到了。下一步读哪个对象？如果此时生成了一份不同的补丁呢？</p>
+<details class="answer"><summary>参考解答</summary><p>先按原任务号读取 A 的状态与产物，保留原候选指纹。补丁内容改变时另建候选及任务号，两次评分可并列比较。沿用 A 的回执会把旧成绩记给新内容。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-05/index.html">上一章 · 05</a><a href="../chapter-07/index.html">下一章 · 07</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

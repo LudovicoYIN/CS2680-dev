@@ -42,3 +42,18 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}

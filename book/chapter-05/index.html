@@ -44,30 +44,68 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">5.1 从观众的问题倒排演示</a>
 <a href="#section-2">5.2 把失败也放进演示</a>
-<a href="#section-3">5.3 用三句话完成自己的分享</a></nav>
+<a href="#section-3">5.3 用三句话完成自己的分享</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 5 章　分享课实践：怎样演示一个可信的观察台</h1>
 <p>原课 9 月 21 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">本讲课件与阅读</a></p>
 <p>第 5 次课是学生分享。本仓库没有该场分享的逐页课件。下面用作业原题和自己的录像准备一次演示，并把可以复验的观察交给下一位读者。</p>
 <h2 id="section-1">5.1 从观众的问题倒排演示</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 原题与录像。</p>
 <p>“界面会显示工具”无法让观众辨别真实执行和静态示意。准备一份只有你知道新编号的文件，请智能体读取。演示时先让观众看见工具处于等待状态，再打开返回值，最后比较回复与本地文件。旧录像可以演示操作顺序，重新抽取的编号可以检验一次新运行。</p>
 <p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">原题</a>的七项页面能力，在自己画的观察台上标出请求输入、实时轨迹、工具结果、状态、续聊、运行统计和调用树分别在哪里。一个“已完成”标签无法同时表示每个工具和整轮会话，最好分别画出来。如果还没设计过交互界面，可参考 <a href="https://github.com/datawhalechina/vibe-vibe/tree/main/docs/Advanced/05-ui-ux">Datawhale Vibe Vibe 的 UI 与 UX 章节</a>，然后回到观察台，标出等待、完成、失败三种状态分别在哪里出现。</p>
+<p>手边没有模型账号也能先排好画面。打开随书<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮事件记录</a>，先展示 Read 请求和匹配的工具结果，遮住最终回复。问旁边的人“现在能说文件已读到了吗？”让他指出依据，再揭开最终回复。如果他只能指向最后一句话，下一次演示应把工具结果展开得早一点。</p>
+<blockquote>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 原题与录像</p>
+</blockquote>
 <h2 id="section-2">5.2 把失败也放进演示</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 实验复盘。</p>
 <p>打开<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>。终端结果携带错误标志，正文里出现 401；一个仅用事件名称或子类型判成功的页面会误报。请先写下你预计观众看到的两个状态，再看<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/cli-failure.json">浏览器结果</a>。页面报告失败，用户还能开始下一次运行。</p>
 <p>把条件改为“工作目录无效”。这种错误可能在模型请求发出前就被页面后端发现。比较两种失败，给观众指出应该检查目录还是服务凭据。修好后重跑时保留前一次记录，才能说明改动解决了哪个问题。</p>
 <p>一个简短的演示脚本可以这样排。屏幕先停在输入框，请观众预测这次会失败在哪里；然后提交预备好的错误目录，观察模型调用是否出现；最后打开已保存的 401 轨迹，让观众找出错误由哪一层报告。将两行分别填为“目录检查 / 请求未进入智能体”和“模型服务鉴权 / 已收到错误事件”。如果两个画面都只显示同一句“出错了”，观察台还缺定位信息。</p>
+<blockquote>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 作业 1 实验复盘</p>
+</blockquote>
 <h2 id="section-3">5.3 用三句话完成自己的分享</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 课堂练习与作业 1 报告要求。</p>
 <p>从<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实际录像</a>选一个具体时刻，按“我原来预期什么、观察到什么、下次会怎样改”组织说明。可选例子是模型修改源码后，自己的测试命令等待授权，最终由独立终端完成四项检查。分清谁写代码、谁验证，观众才能复做。</p>
+<p>把“我演示成功了”换成一句能被观众复查的话。例如：“父任务请子任务读文件，子任务返回了编号；请看事件树中该次 Read 的返回值。”接着把录像暂停在工具刚发出的那一帧。此时这句话的后半还没有证据，往后播放直到返回出现，再说出口。</p>
 <p>给自己一道变式：若只能给接手人一张截图和一个文件，你会交哪一个文件？要验证父子关系，选带调用 ID 的事件流；要验证修复是否过关，选独立测试记录。两种主张需要不同证据。下一章从一次父子调用继续走向多角色系统的总体设计。</p>
+<blockquote>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/05-assignment-1-student-sharing/README.md">第 5 讲资料</a> · 课堂练习与作业 1 报告要求</p>
+</blockquote>
+<h3 id="practice">章末练习　选择录像的暂停点</h3>
+<p>你只能把演示暂停两次。要向同学证明“子任务确实读了文件，并把结果交回父任务”，选哪两个时刻？</p>
+<details class="answer"><summary>参考解答</summary><p>先停在子任务的 Read 收到文件内容时，再停在父任务收到子任务回执时。标出各自的调用标识。若只停在委派发出和父任务给出最终答案时，中间的读取仍无法确认。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-04/index.html">上一章 · 04</a><a href="../chapter-06/index.html">下一章 · 06</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

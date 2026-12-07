@@ -44,18 +44,32 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">10.1 钱花在哪些重复输入上？</a>
 <a href="#section-2">10.2 哪一步真的在关键路径上？</a>
-<a href="#section-3">10.3 两个更快的方案该选哪个？</a></nav>
+<a href="#section-3">10.3 两个更快的方案该选哪个？</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 10 章　用任务账本定位成本和延迟</h1>
 <p>原课 10 月 7 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/10-agent-cost-and-performance/README.md">本讲课件与阅读</a></p>
 <p>一次模型请求便宜，不等于完成整个任务便宜。先把会话拆为步骤，再给等待时间和成功率找合适的分母。</p>
 <h2 id="section-1">10.1 钱花在哪些重复输入上？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a>。</p>
-<p>看课件里一次会话包含哪些重复输入。把同一段前缀画在连续三次请求的开头，然后再算这段文字总共被送入了几次。</p>
 <p>假设三次请求各增加 100 个新输入词元，框架每次都带上之前的输入。忽略输出、系统指令与缓存，服务看到的输入合计是 100＋200＋300＝600 个词元。看最后一条请求的长度只能得到 300。历史越长，每一步重送的内容越值得检查。</p>
 <p>用<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批任务对照</a>里的基线数据动手算：5,607,086 个输入词元分布在 865 次请求中，平均约 6,482 个。平均值不能区分固定前缀和新题面；若要估算实际账单，还要知道缓存命中、不同词元的价格和计费方式。本地 3090 的用电成本则需要功率和持续时间。</p>
 <pre><code class="language-python">import json
@@ -68,18 +82,38 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
           round(run[&quot;wall_seconds&quot;] / run[&quot;solved&quot;]))
 </code></pre>
 <p>两列分别是每请求平均输入词元、每份成功修复分摊的墙钟秒数。不要再把二者相除去推断模型生成速度：其中一个分母是请求，另一个是成功任务。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
+</blockquote>
 <h2 id="section-2">10.2 哪一步真的在关键路径上？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a>。</p>
-<p>翻到编排和工具耗时部分。在纸上把并发的两段时间上下对齐：若较短的一段再缩短一秒，用户会提前一秒看见答案吗？</p>
 <p>示例任务先用 2 秒定位文件，再同时运行耗时 5 秒和 8 秒的两组只读检查，最后用 1 秒汇总。并行资源足够时总时间为 2＋8＋1＝11 秒。把 5 秒那组优化到 2 秒，对这次任务的完工时间没有影响。若改为串行执行，两组都会出现在关键路径上。</p>
 <p>画出依赖箭头，再给每个节点附上资源需求。两组检查若争用同一张已饱和的 GPU，纸上的并行不一定实际发生。要判断是排队还是计算慢，至少记录排队时间、开始时间、返回时间。一次“总共 11 秒”的汇总无法提供这些边界。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
+</blockquote>
 <h2 id="section-3">10.3 两个更快的方案该选哪个？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a>。</p>
-<p>课件最后把优化写成测量、改动、再测量的循环。先给自己的候选选一个目标指标和一个必须守住的指标，再看真实任务里两者是否同时改善。</p>
 <p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
 <p>若目标是两小时内尽量多修好同一批题，先从两个已观测结果中选择，再列出可能改变选择的证据。例如允许把节余时间用于重试时，需要测重试的成功率和成本。单批结果不能替未来重试预先记分。给下一次实验固定输入、起点和预算，只改一个运行条件。</p>
+<p>先给自己定一个明确时限再选。如果只有 80 分钟，4,650.556 秒约为 77.5 分钟，6,731.678 秒约为 112.2 分钟。现有记录中只有候选在这次运行中赶上了截止时间；基线在第 80 分钟已经修好几题，则要另看各题完成时间。换一个期限，所需证据也会改变。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
+</blockquote>
+<h3 id="practice">章末练习　最低延迟与最多成功数</h3>
+<p>某批任务方案甲用 100 秒通过 4 题，乙用 80 秒通过 3 题。分别计算整批用时和每个成功任务分摊的秒数。若要求至少交付 4 题，该选哪个？</p>
+<details class="answer"><summary>参考解答</summary><p>乙整批少用 20 秒。甲每份成功分摊 25 秒，乙约 26.67 秒；在给定的成功数门槛下甲达标。若要加入重试，还要另测它的时间和效果。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-09/index.html">上一章 · 09</a><a href="../chapter-11/index.html">下一章 · 11</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

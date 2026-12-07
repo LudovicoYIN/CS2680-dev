@@ -16,11 +16,22 @@ function render(directory) {
   const source = fs.readFileSync(path.join(directory, 'README.md'), 'utf8');
   const tokens = md.parse(source, {});
   const headings = [];
+  md.renderer.rules.answer_open = () => '<details class="answer"><summary>参考解答</summary><p>';
+  md.renderer.rules.answer_close = () => '</p></details>\n';
   let title;
   for (const [i, token] of tokens.entries()) {
+    if (token.type === 'inline' && token.content.startsWith('**参考解答**　')) {
+      tokens[i - 1].type = 'answer_open';
+      tokens[i + 1].type = 'answer_close';
+      token.children = md.parseInline(token.content.slice('**参考解答**　'.length), {})[0].children;
+    }
     if (token.type !== 'heading_open') continue;
     const label = tokens[i + 1].content;
     if (token.tag === 'h1') title = label;
+    if (token.tag === 'h3' && label.startsWith('章末练习')) {
+      token.attrSet('id', 'practice');
+      headings.push({id: 'practice', label: '章末练习'});
+    }
     if (token.tag === 'h2') {
       const id = 'section-' + (headings.length + 1);
       token.attrSet('id', id);
@@ -59,6 +70,17 @@ function render(directory) {
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong>${menu}</nav>
 <main id="main">${md.renderer.render(tokens,md.options,{})}${neighbors ? `<footer aria-label="章节翻页">${neighbors}</footer>` : ''}</main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

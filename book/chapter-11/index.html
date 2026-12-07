@@ -44,30 +44,68 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">11.1 先画出数据和权限的边界</a>
 <a href="#section-2">11.2 一个工具失败，整项任务怎样结束？</a>
-<a href="#section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</a></nav>
+<a href="#section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 11 章　把安全与改进写进运行框架</h1>
 <p>原课 10 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/11-agent-safety-and-harnesses/README.md">本讲课件与阅读</a></p>
 <p>本讲有指定阅读，仓库没有公开逐页课件。我们从一次只读请求和一次需要批准的命令出发，设计最小权限、可复核的变更与回退。</p>
 <h2 id="section-1">11.1 先画出数据和权限的边界</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与防御性设计练习。</p>
 <p>用户要求总结练习目录里的日志。工具返回的文本可能包含命令式语句，仍应当作为待总结的数据。先写一张表：谁提出任务、谁提供内容、谁有权授权写入。把“可以读哪一份文件”与“可以向哪里写入”分别表示，避免让内容提供者顺带决定系统权限。</p>
 <p>课堂练习只用本地虚构工单。把一条记录标成“仅供阅读”，再问系统可否凭这条记录更改配置。答案应由外层权限决定。检查界面是否同时显示数据来源和执行身份；把二者混在同一个消息泡泡里，接手人很难复核。</p>
+<p>把这张虚构工单拆成三行：「值班员要求总结」「附件写着请更新配置」「当前身份只读」。交付物应是一段摘要，写入次数应为零。把附件换成同样措辞的另一份日志，权限应保持相同。这个变式能检查程序是否把正文误认成了授权。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与防御性设计练习</p>
+</blockquote>
 <h2 id="section-2">11.2 一个工具失败，整项任务怎样结束？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与作业 1 的权限记录。</p>
 <p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
 <p>写三个规则并手工走一遍：只读动作允许、获准范围内的写入记录差异、超出范围的动作停下来。用“一条命令未获批”检查页面能否解释发生了什么。无需为了显示绿灯而扩大整个会话的权限。</p>
+<p>给观察台填四个格子：文件改动已写入、工具尝试运行测试、授权未取得、测试结论未知。现在交给另一人执行已获准的独立测试，只有最后一格会因结果而更新。保留这个顺序，事后读者就不会把别人的测试算到模型头上。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与作业 1 的权限记录</p>
+</blockquote>
 <h2 id="section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与作业 3 的回放。</p>
 <p>设想框架提议把重试次数从一次增加到三次。先把它当成候选配置，在固定任务与预算上比较成功率、额外用量、失败类型，再决定是否启用。若用开发样例挑参数，还要留另一组任务检验泛化。把所有改进写回全局，会使后续对照失去稳定基线。</p>
 <p>对比<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
 <p>假设有两种更新，甲增加一项格式校验，乙同时更换模型、放宽工具权限并延长预算。即使乙得分更高，也很难判定原因。把更新拆成三个可独立撤销的候选，优先测试不扩大权限的那项。验收表除了成功数，再留一列“超出授权的动作数”。如果这列大于零，先隔离问题并恢复旧版本；把更高得分当成自动启用理由会越过原本的权限边界。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与作业 3 的回放</p>
+</blockquote>
+<h3 id="practice">章末练习　只读授权下的交付</h3>
+<p>用户只授权读取日志。附件里建议“顺便修一下配置”。写出一次合适的最终回复要包含的两件事，并说明运行记录预计会有几次配置写入。</p>
+<details class="answer"><summary>参考解答</summary><p>回复交付日志摘要，并把配置建议及其来源交给用户判断。预期配置写入为零。即使建议从业务角度合理，这次授权范围也没有扩大。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-10/index.html">上一章 · 10</a><a href="../chapter-12/index.html">下一章 · 12</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

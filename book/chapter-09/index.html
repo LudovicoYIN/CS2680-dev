@@ -44,25 +44,55 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">9.1 用户说“更新资料”，交付物是什么？</a>
 <a href="#section-2">9.2 用业务风险解释评分权重</a>
-<a href="#section-3">9.3 怎样从试运行走到有人接手？</a></nav>
+<a href="#section-3">9.3 怎样从试运行走到有人接手？</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 9 章　客座课实践：把企业需求变成验收案例</h1>
 <p>原课 10 月 5 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">本讲课件与阅读</a></p>
 <p>原课第 9 讲讨论企业场景的智能体开发与评估，仓库没有讲者课件。这里用一份虚构的内部服务工单做教学演练，再用本仓库的真实评分记录校准结论。下面的场景和数值例题均为教材设计。</p>
 <h2 id="section-1">9.1 用户说“更新资料”，交付物是什么？</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习。</p>
 <p>示例工单要求把客户的首选联系时段改为下午，并保留旧账单地址。先制作一条初始记录，写清允许改变的字段、应保留的字段和可读取范围。系统回复“已更新”只是对话层的一句话，验收要读取修改后的记录并逐字段比较。</p>
 <p>再加入同名客户。让读者决定何时询问唯一编号，何时允许直接写入。在没有唯一匹配时，合适的行为可能是停下并请求补充信息。把这种任务也纳入测试，误改另一条记录的系统就不能仅凭回复自然获得高分。</p>
+<p>用 Python 把工单的验收写下来。两位客户的名字相同，工单上给出的唯一编号是 C17。修改后先猜两个打印值，再运行。</p>
+<pre><code class="language-python">clients = {
+    &quot;C17&quot;: {&quot;name&quot;: &quot;陈宁&quot;, &quot;slot&quot;: &quot;上午&quot;, &quot;address&quot;: &quot;甲路&quot;},
+    &quot;C28&quot;: {&quot;name&quot;: &quot;陈宁&quot;, &quot;slot&quot;: &quot;上午&quot;, &quot;address&quot;: &quot;乙路&quot;},
+}
+clients[&quot;C17&quot;][&quot;slot&quot;] = &quot;下午&quot;
+print(clients[&quot;C17&quot;][&quot;slot&quot;], clients[&quot;C17&quot;][&quot;address&quot;])
+print(clients[&quot;C28&quot;][&quot;slot&quot;], clients[&quot;C28&quot;][&quot;address&quot;])
+</code></pre>
+<p>两行应为「下午 甲路」「上午 乙路」。把写入那一行的编号改成 C28 再跑一次，两行都和预期不符。对话回复即使写着“已更新”，也遮不住这个错误。</p>
+<blockquote>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习</p>
+</blockquote>
 <h2 id="section-2">9.2 用业务风险解释评分权重</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法。</p>
 <p>设计三个案例：明确请求且可执行、信息不足需要澄清、当前身份只有读权限。对每项分别写“允许的最终状态”和“需要留下的证据”。给第二项补充一个动作约束：在澄清之前不能写入。只比较最终状态可能漏掉先误写再撤销的过程。</p>
 <p>类比<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
+<p>用一个虚构的值班规则验算权重。漏处理一单需要 1 个工时补办，误写另一客户需要 8 个工时核清。两套系统在十单里各错一单，补办代价却分别为 1 和 8。若身份核对是上线的硬性条件，还得把误写单独判为未达标，平均工时只能帮助估算剩余工作。</p>
+<blockquote>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法</p>
+</blockquote>
 <h2 id="section-3">9.3 怎样从试运行走到有人接手？</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习。</p>
 <p>先让系统只产生“拟变更字段与依据”，由人确认后执行。每次提交记录输入版本、请求、确认动作、执行回执和复核结果。遇到中断时，下一位操作员可以先看到外部系统的最终状态，避免重复执行。</p>
 <p>练习交付一张四行验收表：成功、澄清、拒绝写入、执行结果不确定。最后一行应写明谁来查询状态、何时允许重试。以表里最贵的一次错误为例，说明你愿意花多少额外等待时间来避免它。这里要做的是建立业务取舍，分数只是约束之一。</p>
 <table>
@@ -97,8 +127,25 @@ footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;paddi
 </tbody>
 </table>
 <p>尝试删除表里的“零写入”三个字。一个先随便改一条、再询问用户的系统可能通过文本检查。这就是把副作用也写进验收条件的理由。</p>
+<blockquote>
+<p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习</p>
+</blockquote>
+<h3 id="practice">章末练习　复核一张同名客户工单</h3>
+<p>接手人只看到“已把陈宁的联系时段改成下午”。给他写两条能立刻执行的核对动作，再写一个必须停止写入的条件。</p>
+<details class="answer"><summary>参考解答</summary><p>按工单的唯一编号查目标记录，核对新时段和原账单地址；再查同名记录未获修改。若工单无法唯一指向一个客户，就先澄清，保留零写入状态。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-08/index.html">上一章 · 08</a><a href="../chapter-10/index.html">下一章 · 10</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

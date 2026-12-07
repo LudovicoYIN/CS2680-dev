@@ -6,15 +6,28 @@
 
 ## 21.1 先证明请求走到了哪台服务
 
-对照[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 原生 SGLang 单卡实验。
-
 在[原生 SGLang 记录](../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json)中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。
 
 制作一张实验卡：硬件、模型权重、引擎、服务参数、测量入口。将原生 SGLang 的 4B 实验与 27B 模型的课程批次分开填写。若一张表把前者的引擎名和后者的分数拼在同一行，就暗示运行过实际不存在的组合。
 
-## 21.2 给观众一组可以重新计算的数
+用代码核对一次服务的身份。模型目录、服务声明和真实返回一起保存在同一份记录里。
 
-对照[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 单卡并发对照。
+```python
+import json
+from pathlib import Path
+
+p = Path("coursework/assignments/04-mads-serve/results/sglang-native-3090.json")
+run = json.loads(p.read_text())
+first = run["requests"][0]
+print(run["sglang_version"], run["advertised_model"])
+print(first["expected"], first["answer"], first["correct"])
+```
+
+屏幕应显示 `0.5.20 Qwen3.5-4B` 和 `391 391 True`。如果只复制第二行，别人能核对算术，却无法确认该结果来自哪套服务。
+
+> 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 原生 SGLang 单卡实验
+
+## 21.2 给观众一组可以重新计算的数
 
 展示[四请求微基准](../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json)时，先隐藏 aggregate_output_tokens_s。给观众看输出 1,047 词元、双槽双客户端墙钟 15.361 秒，让他算出约 68.16。再请他看正确请求数是 4/4，确认两边处理了同一批输入。
 
@@ -35,10 +48,24 @@ for config in json.loads(p.read_text())["study"]["conditions"][:2]:
 
 双客户端对应 41.46 和 68.16；单客户端对应约 41.80 和 41.62。第二个槽只有在负载能利用它时才表现出优势。把两组数都摆出来，比只报最快的一行更有说服力。
 
-## 21.3 留下可以被推翻的性能结论
+![单客户端的两根柱约为 42 词元每秒，双客户端时双槽从约 41 提高到 68。](assets/throughput.png)
 
-对照[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 的整题对照。
+图中每根柱都来自上面的四请求记录。先同组比较两根柱，你比较的是槽数；再沿同一种颜色横向比较，你改变的是客户端数。
+
+> 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 单卡并发对照
+
+## 21.3 留下可以被推翻的性能结论
 
 从[二十题的成对汇总](../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json)挑一条同题记录。写清配置、任务标识、双方通过与否、各自用时。再读 tasks_faster 与 lost：候选在 16 题上更快，同时丢了基线原先能通过的两题。报告整批变化时要能追溯到这些单题。
 
 给听众一个复验动作：固定两套输入，只改变解码配置，再运行同题并记录第一次工具选择和补丁指纹。如果轨迹开始分叉，可以缩小复盘范围；新的一次运行也可能不同。不要把一次实测中的关联写成有关全部模型或全部 GPU 的承诺。
+
+假设评审问“多开的槽对一个独自在用的客户端也有帮助吗？”从上一节把 workers 改成 1 的结果作答即可。若问“十个并发客户端的尾部等待怎样”，现有四请求记录就答不了。把两个问题并排放上展示页，可以清楚标出实验测到了多远。
+
+> 课程出处　[第 21 讲资料](../../coursework/lectures/21-serving-engine-showcase/README.md) · 作业 4 的整题对照
+
+### 章末练习　听众把柱子的标签挡住了
+
+图里有 41.46 和 68.16 两根柱。用一句话补齐硬件、请求、客户端及改变的参数，再算吞吐的相对增幅。
+
+**参考解答**　在单张 3090 上，两个客户端发送同一批四个请求，把单槽改为双槽，整批输出吞吐从 41.46 升至 68.16 词元/秒，约增加 64%。该比值未给出单个请求的首个可见输出时间。

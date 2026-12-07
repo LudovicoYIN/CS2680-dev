@@ -44,36 +44,55 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">1.1 它怎么知道文件里的编号？</a>
 <a href="#section-2">1.2 谁决定读文件，谁真正执行了读取？</a>
 <a href="#section-3">1.3 回答正确以后，还要衡量什么？</a>
-<a href="#section-4">1.4 动手还原一次运行</a></nav>
+<a href="#section-4">1.4 动手还原一次运行</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第一章　从一次模型回答，到一个智能体系统</h1>
 <p>原课 9 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/01-course-intro/README.md">本讲课件与阅读</a></p>
 <p>对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章从两段读取文件的真实会话入手，最后换一段修复程序的记录，请你独立判断哪一步成功了。只看讲义就能完成观察；想复查每个字段，可以打开随书记录。阅读本章无需 GPU。</p>
 <h2 id="section-1">1.1 它怎么知道文件里的编号？</h2>
-<p><a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a>。</p>
-<p>翻到课件中定义 agent 的那一页，圈出它能从外部环境获取信息这一点。带着一个具体问题看下面的截图：哪条记录能证明模型看过这个文件？</p>
 <p>有人在练习目录里放了一份 README，里面有一个批次编号。他只给 Claude Code 文件名，要求读文件并报告编号。接着他在同一个会话里追问：“刚才的编号是什么？”两次回答都是 <code>ORCHID-47</code>。先看下图，找出两次回答之间最值得留意的差别。</p>
 <p><img src="../../coursework/assignments/01-mads-lens/results/session.png" alt="会话观察台显示首轮回答前有一次 Read，追问时直接出现回答。"></p>
 <p>图 1　同一个会话的两轮交互。上半段是追问输入框，下半段按时间顺序显示两次请求。先沿着下半段从上往下读。</p>
-<p>首轮有一项可展开的 <code>Read</code>，第二轮直接出现了回答。只看最后两句，很容易把这两次交互理解成两次相同的计算。工具记录让我们看见，第一次回答用到了环境中的文件，追问则沿用了同一会话里的信息。</p>
+<p>这种能选择工具、根据工具结果继续工作的程序，叫作智能体（agent）。首轮有一项可展开的 <code>Read</code>，第二轮直接出现了回答。只看最后两句，很容易把这两次交互理解成两次相同的计算。工具记录让我们看见，第一次回答用到了环境中的文件，追问则沿用了同一会话里的信息。</p>
 <p><strong>把文件换掉，会怎样？</strong> 设想第一次读取后，有人在磁盘上把编号改成了另一个值，然后继续问“刚才读到的编号是什么”。旧编号仍然是这个问题的正确回答。如果改问“文件里<strong>现在</strong>写着什么”，同一个旧答案就缺少依据。会话里保存的是上次观察，文件却可以独立变化。要验证后一种回答，观察台上应当能找到修改之后的读取及其结果。这个换文件的情境是供你推演的变式；截图记录的是前面的两次实际问答。</p>
+<p>把图里的两轮简写成一行也很有用：第一轮是「问题 → Read → 工具结果 → 回答」，第二轮是「追问 → 回答」。在这两行中，只有“工具结果”能告诉我们文件当时写了什么。如果你只记下两次答案相同，明天就很难解释第二次为什么可以少做一步。</p>
 <p><strong>停下来想一想。</strong> 如果只拿到这张截图，你能证明第一次打开的是哪条绝对路径吗？截图里折叠了工具参数。要回答这个问题，还得查实际读取请求。下一节我们换一段保留了参数的记录。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
+</blockquote>
 <h2 id="section-2">1.2 谁决定读文件，谁真正执行了读取？</h2>
-<p><a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=38">原课导论 PDF 第 38–40 页</a>。</p>
-<p>在课件的系统分层图上找到运行框架和模型服务。先用手指从模型走到工具，再倒回来走一遍。哪一段传的是路径，哪一段传的是文件内容？</p>
-<p>先跟一个参数走一圈。模型能生成“读取 <code>sample.txt</code>”这条请求，此时它只知道路径。Claude Code 接到请求，把参数交给文件工具。等工具返回内容，运行框架把这条结果加进下一次模型请求，模型才获得可用于回答的新信息。</p>
+<p>模型想知道 <code>sample.txt</code> 里写了什么，会先生成一条读取请求，参数里带着文件路径。Claude Code 的运行框架检查权限，再调用文件工具读取磁盘。工具把内容交还给框架，框架把结果放进下一轮模型输入。文件里的编号就是在这一步进入对话的。</p>
+<p>下图以一次文件读取为例。沿箭头向右走，看哪一步交出了文件路径；再沿箭头向左走，看文件里的内容最早在哪一步进入对话。</p>
 <p><img src="assets/read-cycle.png" alt="模型向运行框架请求读取，框架把路径交给文件工具，文件内容经框架进入模型的下一次推理。"></p>
 <p>图 2　沿 ① 至 ④ 读一圈。文件路径向右传，文件内容向左回。GPU 执行模型推理；操作系统的文件访问发生在工具所在的环境。</p>
 <p>拿<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">实际运行记录</a>检验这张图。先看第 3 行，Read 的参数指出要读取 <code>/course/demo/sample.txt</code>；再看第 4 行，返回文本里第一次出现 <code>JADE-2525F1</code>。这两行为什么能配成一对？请求的 <code>id</code> 和返回的 <code>tool_use_id</code> 相同，都是 <code>call-read</code>。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。</p>
+<p>试着把手指停在图 2 的文件工具上。假如这时磁盘返回“找不到文件”，框架仍能把错误送回模型；下一条合理动作是核对路径。对照运行记录时，请先分清这次拿到的是内容还是错误，再判断模型有没有依据报告编号。</p>
 <p>原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章，ReAct 小节</a>。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
+</blockquote>
 <h2 id="section-3">1.3 回答正确以后，还要衡量什么？</h2>
-<p><a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a>。</p>
-<p>课件先问系统要优化什么，随后把可观测性单列出来。给纸面留三栏：任务完成了没有、花了多少资源、出了问题能否定位。等会儿用同一段运行填这三栏。</p>
 <p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
 <table>
 <thead>
@@ -102,9 +121,11 @@ footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;paddi
 <p>能从中读出的结论是：这一次追问少了工具读取，端到端用时也更短。要估计读取本身用了多久，还得记录工具开始和返回的时间。直接把 5.1 减去 2.7，会把两次请求的提示长度、推理和调度差异一起算进去。CLI 显示的美元估算也不能用作这张卡的实际电费。</p>
 <p><strong>再看一次失败。</strong> 我们给本地模型服务传入了错误的练习凭据。<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>的最后几行同时出现了 <code>subtype: &quot;success&quot;</code>、<code>is_error: true</code> 和 HTTP 401。要是界面只读取第一个字段，就会把失败标成成功。检查错误标记和结果正文，才能看到这一轮在鉴权处就已经终止。</p>
 <p><strong>你会在哪里加一只秒表？</strong> 假如最想知道的是“读文件慢不慢”，就记下运行框架开始执行 Read 和收到对应结果的时刻，两者相减。想知道“用户等了多久”，则从提交到这一轮结束计时。只测 GPU 推理会漏掉工具和等待时间；只量整轮又很难找出最慢的一步。先给指标起一个不会误解的名字，再定起止点。</p>
+<p>把两次总用时写成一道减法，5.1 − 2.7 = 2.4 秒。假如日志另有一对 Read 开始和结束时间，相差 0.1 秒，这两个结果能同时成立吗？可以。2.4 秒比较的是两轮任务，0.1 秒量的是一轮中的单个工具。这个小例子说明了为什么图上的秒数旁边要写清起止事件。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
+</blockquote>
 <h2 id="section-4">1.4 动手还原一次运行</h2>
-<p><a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a>。</p>
-<p>看课件里关于可观测性的提问。如果要把一次运行交给没在现场的人复查，你会保留最终回复，还是连同中间事件一起保留？先写下理由，再做下面的独立练习。</p>
 <p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
 <p>在仓库根目录用 Python 3 运行下面的代码，或用编辑器按 ID 查找。尝试先预测有几次工具失败，再与输出核对。</p>
 <pre><code class="language-python">import json
@@ -128,9 +149,25 @@ for line in (folder / &quot;latency-excerpt.jsonl&quot;).read_text().splitlines(
 </ol>
 <p><strong>完成后核对。</strong> 前两个 Read 收到权限错误，改到练习目录后读取成功。节选里先后发出了三次 Read，结果再陆续返回。按相邻两行配对就会认错文件。<code>call-6</code> 的 Edit 已执行；<code>call-7</code> 的 Bash 因需要批准而未完成。独立终端的测试显示原先偶数样本算成 8，修改后得到 6，四项测试全部通过。可以据此写下：“智能体修改了文件，独立终端验证了修复。”只拿到会话节选时，最后半句仍待核实。</p>
 <p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
-<p>原课对照：<a href="https://cs2680.seas.harvard.edu/#schedule">哈佛课程表</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf">第一讲英文课件，第 38–44 张附近的系统分层与可观测性</a> · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/doc/zh-doc/slides/1_intro.html">中文课件</a></p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a> · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/doc/zh-doc/slides/1_intro.html">中文课件</a></p>
+</blockquote>
+<h3 id="practice">章末练习　哪一轮需要重新读文件？</h3>
+<p>假设第一轮读到编号 A，随后有人把文件改成 B。第二轮问“你刚才读到什么”，第三轮问“磁盘上现在是什么”。给两轮分别写一个答案，并说出你要在记录里查什么。</p>
+<details class="answer"><summary>参考解答</summary><p>第二轮可根据同一会话回答 A。第三轮要有修改后的一次新观察才能回答 B。先核对读取路径和返回值，再核对它发生在修改之后；仅有一次较早的 Read 不够。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-02/index.html">下一章 · 02</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

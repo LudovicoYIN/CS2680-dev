@@ -2,19 +2,19 @@
 
 原课 12 月 7 日 · [海报与现场演示](https://cs2680.seas.harvard.edu/#schedule)
 
-12 月 7 日是哈佛课表中的期末项目海报与现场演示。前一讲课件列出展示安排。以下用本仓库的实测结果示范怎样准备自己的海报；示例未代表原课学生的项目或评分。[最终课表](https://cs2680.seas.harvard.edu/#schedule) · [期末项目说明](https://cs2680.seas.harvard.edu/project)
+12 月 7 日是哈佛课表中的期末项目海报与现场演示。前一讲课件列出展示安排。本章用我们自己的单卡实验示范如何准备海报、演示和复验材料。[最终课表](https://cs2680.seas.harvard.edu/#schedule) · [期末项目说明](https://cs2680.seas.harvard.edu/project)
 
 ## 24.1 海报标题能回答哪个问题？
 
-对照[原课展示安排](https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2)和[期末项目要求](https://cs2680.seas.harvard.edu/project)。
-
 “我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。
 
-取[单卡原始记录](../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json)，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见词元的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。
+取[单卡原始记录](../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json)，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。
+
+海报上可直接放一句有条件的结果：“在单张 3090、两个客户端、同一组四个请求上，一槽用 25.256 秒，两槽用 15.361 秒，两组都答对四题。”遮住后半句，请听众指出核对它所需的两个字段。一个是整批墙钟时间，一个是正确数；只给每秒词元数就缺了任务质量。
+
+> 课程出处　[原课展示安排](https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2)和[期末项目要求](https://cs2680.seas.harvard.edu/project)
 
 ## 24.2 做一场可以临时换输入的演示
-
-对照[期末演示要求](https://cs2680.seas.harvard.edu/project)；以下流程为教材练习。
 
 先用自己的输入走通，再让观众给一个不同编号。让观众看到文件里的值、真正发生的读取、最后的回答以及独立核对。把真实运行需要的模型服务与离线回放明确标在两个入口：网络中断时可以用回放讲清机制，现场新输入只有真实运行才能验证。复杂的整题评分可在海报上提供完整证据和运行条件。
 
@@ -24,10 +24,33 @@
 
 收尾时把“请扫描完整项目”换成一个具体入口，例如“打开事件记录，检查 call-read 的返回是否包含刚才的编号”。这条操作应当可以由另一人独立完成，不需要作者在旁解释。
 
-## 24.3 读懂一份双轮成绩，再写自己的局限
+> 课程出处　[期末演示要求](https://cs2680.seas.harvard.edu/project)；以下流程为教材练习
 
-对照[作业 5 评分说明](https://cs2680.seas.harvard.edu/assignments/assignment5)与[期末项目说明](https://cs2680.seas.harvard.edu/project)。
+## 24.3 读懂一份双轮成绩，再写自己的局限
 
 打开[双轮实测](../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json)，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。
 
 在结业报告里交付三段能被检验的文字：用工具结果证明一次动作；用成对测量比较一项改变；写出一个当前证据还回答不了的问题和最小补测方案。最后让读者遮住你的结论，只拿输入、候选指纹与评分记录重算。若两人分数不同，先核对分母和计时边界。这是从课件走到独立系统实验的最后一步。
+
+最后亲手从总表读出两行可复核的报告。先把系统题和仓库题的分母分别写在纸上，再运行下面这段离线代码。
+
+```python
+import json
+from pathlib import Path
+
+p = Path("coursework/assignments/05-mads-stack/results/paired-rounds-3090.json")
+run = json.loads(p.read_text())
+for group in ("systems", "repositories"):
+    row = run[group]
+    print(group, f"{row['solved']}/{row['total']}", int(row["wall_seconds"]), "s")
+```
+
+预期是 `systems 1/4 638 s` 和 `repositories 4/5 693 s`。把其中一行写上海报时，附上原始记录、运行条件和一个仍需补测的问题。读者沿这条线就能从你的结论走回一次真实实验。
+
+> 课程出处　[作业 5 评分说明](https://cs2680.seas.harvard.edu/assignments/assignment5)与[期末项目说明](https://cs2680.seas.harvard.edu/project)
+
+### 章末练习　写一张能交给旁人的结论卡
+
+从本书任选一次实验，写下四行：问题、固定条件、能复算的结果、尚待补测的判断。请另一人遮住第三行，从原始记录重算一次。
+
+**参考解答**　以双客户端为例，可固定同一张 3090 和四道输入、比较槽数，用 1,047 除以 15.361 得约 68.16 词元/秒。若想判断十客户端时的尾部等待，需另做足够样本的对照。换一个实验也可以，只要四行能由证据连起来。

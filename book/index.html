@@ -44,6 +44,21 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="contents">
 <header><div class="bar"><a href="#main">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -51,7 +66,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;paddi
 <a href="#section-2">第二篇　大语言模型与智能体系统</a>
 <a href="#section-3">五个实践项目</a></nav>
 <main id="main"><h1>CS2680 现代 AI 系统实践教程</h1>
-<p>从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节对应哈佛 CS2680 的课堂顺序；在章内点击小节旁的课件页码，先看原图，再按正文完成练习。</p>
+<p>从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节按哈佛 CS2680 的课堂顺序编排。可以直接从第一章的两次真实回答开始，跟着截图、运行记录和例题学习。每节结尾附上原课页码或指定材料，方便回到英文原图或原题。各章最后留一道换输入的练习。网页版可以先自己作答，再点开参考解答。</p>
 <p><a href="chapter-01/index.html">从第一章开始</a> · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/3090-lab.md">3090 实验环境</a> · <a href="https://cs2680.seas.harvard.edu/#schedule">原课最终课表</a></p>
 <p>基础要求是能阅读简单的 Python 和终端命令。读课件、回放随书记录、手算以及运行读取 JSON 的 Python 练习都可以在普通电脑上完成。重新生成模型候选和运行引擎压测时，再进入五个实践项目。命令中的仓库根目录是包含 <code>book/</code> 和 <code>coursework/</code> 的那一级。</p>
 <p>第一次跟练时，先解压阅读包，在解压目录打开终端。遇到 Python 代码块，可以在含有 <code>book/</code> 的那一级新建 <code>practice.py</code>，把整段代码复制进去并保存。macOS 或 Linux 运行 <code>python3 practice.py</code>，Windows 安装 Python 3 后运行 <code>py practice.py</code>。如果提示找不到 JSON 文件，先确认 <code>practice.py</code> 旁边能看到 <code>coursework/</code> 文件夹。先用书中的输入核对输出，再改一处输入，运行前写下自己的预测。</p>
@@ -208,6 +223,17 @@ footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;paddi
 <p>学习路线依据<a href="https://cs2680.seas.harvard.edu/#schedule">哈佛 CS2680 原课表</a>。要补智能体循环，可读 Datawhale 的 <a href="https://github.com/datawhalechina/hello-agents/tree/main/docs/chapter4">Hello-Agents 第四章</a>；要沿引擎实现进一步学习缓存与调度，可按 <a href="https://github.com/datawhalechina/zero-to-sglang/blob/main/README_zh.md">Zero-to-SGLang 的中文目录</a>选读。本书的实验与观测记录来自本仓库的 3090 实跑。</p>
 </main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));

@@ -44,31 +44,79 @@ li{margin:.4em 0}
 
 footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 @media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">24.1 海报标题能回答哪个问题？</a>
 <a href="#section-2">24.2 做一场可以临时换输入的演示</a>
-<a href="#section-3">24.3 读懂一份双轮成绩，再写自己的局限</a></nav>
+<a href="#section-3">24.3 读懂一份双轮成绩，再写自己的局限</a>
+<a href="#practice">章末练习</a></nav>
 <main id="main"><h1>第 24 章　结业项目：让别人现场复验你的结论</h1>
 <p>原课 12 月 7 日 · <a href="https://cs2680.seas.harvard.edu/#schedule">海报与现场演示</a></p>
-<p>12 月 7 日是哈佛课表中的期末项目海报与现场演示。前一讲课件列出展示安排。以下用本仓库的实测结果示范怎样准备自己的海报；示例未代表原课学生的项目或评分。<a href="https://cs2680.seas.harvard.edu/#schedule">最终课表</a> · <a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a></p>
+<p>12 月 7 日是哈佛课表中的期末项目海报与现场演示。前一讲课件列出展示安排。本章用我们自己的单卡实验示范如何准备海报、演示和复验材料。<a href="https://cs2680.seas.harvard.edu/#schedule">最终课表</a> · <a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a></p>
 <h2 id="section-1">24.1 海报标题能回答哪个问题？</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2">原课展示安排</a>和<a href="https://cs2680.seas.harvard.edu/project">期末项目要求</a>。</p>
 <p>“我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。</p>
-<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见词元的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
+<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
+<p>海报上可直接放一句有条件的结果：“在单张 3090、两个客户端、同一组四个请求上，一槽用 25.256 秒，两槽用 15.361 秒，两组都答对四题。”遮住后半句，请听众指出核对它所需的两个字段。一个是整批墙钟时间，一个是正确数；只给每秒词元数就缺了任务质量。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2">原课展示安排</a>和<a href="https://cs2680.seas.harvard.edu/project">期末项目要求</a></p>
+</blockquote>
 <h2 id="section-2">24.2 做一场可以临时换输入的演示</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习。</p>
 <p>先用自己的输入走通，再让观众给一个不同编号。让观众看到文件里的值、真正发生的读取、最后的回答以及独立核对。把真实运行需要的模型服务与离线回放明确标在两个入口：网络中断时可以用回放讲清机制，现场新输入只有真实运行才能验证。复杂的整题评分可在海报上提供完整证据和运行条件。</p>
 <p>请观众提出一个能推翻你的解释的问题，例如“如果第二轮不重读文件，为什么有时仍答对？”回到第一章的变式：问过去读到的值与问文件当前值需要不同证据。把观众的问题连同复验结果记在报告里，能让别人判断你的主张可以推广到哪里。</p>
 <p>一份可以照着彩排的三分钟安排如下。头 30 秒请观众给出编号并提出成功条件；接下来 60 秒让观众在树里指出读取及其结果；再用 60 秒对照另一种配置或失败记录；最后 30 秒留给观众提一个反例。演示时若模型仍在工作，说明当前状态并切换到预先标注的历史回放，别把回放的耗时算进现场测量。</p>
 <p>收尾时把“请扫描完整项目”换成一个具体入口，例如“打开事件记录，检查 call-read 的返回是否包含刚才的编号”。这条操作应当可以由另一人独立完成，不需要作者在旁解释。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习</p>
+</blockquote>
 <h2 id="section-3">24.3 读懂一份双轮成绩，再写自己的局限</h2>
-<p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment5">作业 5 评分说明</a>与<a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a>。</p>
 <p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
 <p>在结业报告里交付三段能被检验的文字：用工具结果证明一次动作；用成对测量比较一项改变；写出一个当前证据还回答不了的问题和最小补测方案。最后让读者遮住你的结论，只拿输入、候选指纹与评分记录重算。若两人分数不同，先核对分母和计时边界。这是从课件走到独立系统实验的最后一步。</p>
+<p>最后亲手从总表读出两行可复核的报告。先把系统题和仓库题的分母分别写在纸上，再运行下面这段离线代码。</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+
+p = Path(&quot;coursework/assignments/05-mads-stack/results/paired-rounds-3090.json&quot;)
+run = json.loads(p.read_text())
+for group in (&quot;systems&quot;, &quot;repositories&quot;):
+    row = run[group]
+    print(group, f&quot;{row['solved']}/{row['total']}&quot;, int(row[&quot;wall_seconds&quot;]), &quot;s&quot;)
+</code></pre>
+<p>预期是 <code>systems 1/4 638 s</code> 和 <code>repositories 4/5 693 s</code>。把其中一行写上海报时，附上原始记录、运行条件和一个仍需补测的问题。读者沿这条线就能从你的结论走回一次真实实验。</p>
+<blockquote>
+<p>课程出处　<a href="https://cs2680.seas.harvard.edu/assignments/assignment5">作业 5 评分说明</a>与<a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a></p>
+</blockquote>
+<h3 id="practice">章末练习　写一张能交给旁人的结论卡</h3>
+<p>从本书任选一次实验，写下四行：问题、固定条件、能复算的结果、尚待补测的判断。请另一人遮住第三行，从原始记录重算一次。</p>
+<details class="answer"><summary>参考解答</summary><p>以双客户端为例，可固定同一张 3090 和四道输入、比较槽数，用 1,047 除以 15.361 得约 68.16 词元/秒。若想判断十客户端时的尾部等待，需另做足够样本的对照。换一个实验也可以，只要四行能由证据连起来。</p></details>
 <footer aria-label="章节翻页"><a href="../chapter-23/index.html">上一章 · 23</a></footer></main></div>
 <script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
