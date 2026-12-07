@@ -2,6 +2,8 @@
 
 [学习目录](../../README.md)
 
+对照[第十四章](../../../book/chapter-14/README.md)找出 Open Library 首次有效编辑的轮号，再用[第十五章](../../../book/chapter-15/README.md)核对评分和补丁指纹。这两张表可以直接用在优化前后对比中。
+
 ## 资料
 
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment3.html) · [英文原版](../../../doc/origin-doc/assignments/assignment3.html)

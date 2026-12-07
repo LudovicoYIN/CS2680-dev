@@ -69,10 +69,12 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 13 章　读懂 GPU 的算力、带宽和显存</h1>
 <p>原课 10 月 21 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/13-gpu-intro/README.md">本讲课件与阅读</a></p>
 <p>一张卡有多少显存、每秒能搬多少字节、每秒能做多少次运算，是三个不同问题。本章先做纸上估算，再把结论与 3090 进程的观测对照。</p>
+<p><strong>本章作品 · Roofline 上界卡</strong>　由峰值 TFLOP/s、带宽 TB/s、计算强度 FLOP/byte 返回 [上界, “带宽”或“算力”或“交点”]。在仓库根目录运行 <code>python3 book/practice/run.py start 13</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
 <h2 id="section-1">13.1 为什么要同时处理许多线程？</h2>
 <p>一个线程等待内存时，调度器可以让另一组已就绪线程继续执行，以隐藏部分等待。SIMT 中同一 warp 的线程共享指令执行路径，分支分化会让不同路径依次执行。把 32 个线程想成同时处理 32 项数据：若一半要执行昂贵分支，另一半在线程掩码之外等待，这段工作的有效利用率就会降低。</p>
 <p>检验自己的直觉：任务只剩最后一个长序列正在解码时，GPU 还能单凭“有很多核心”让这条序列的后十个输出同时生成吗？后一个词元依赖前一个结果。能利用的并行来自每步内部的矩阵运算、其他请求等，输出步之间仍有依赖。</p>
 <p>把一个 warp 的 32 个线程编号为 0 到 31。假设只有偶数号线程进入一个昂贵分支，这段执行中做有效工作的有 16 个。再把输入按分支条件分组，使一整个 warp 的线程选择相同路径。能否从中获益，还要把重新排列输入的成本算进去。</p>
+<p><strong>动手</strong>　先给三项输入补单位。带宽乘计算强度的单位恰好是 TFLOP/s，所以它才可以与算力峰值放在一张图上比较。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2a.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7">原课 PDF 第 7–12 页</a></p>
 </blockquote>
@@ -113,12 +115,14 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>在下面的示意图上把手指放在横轴 10 的位置，向上找到 A，再向左读纵轴。此处每秒最多完成 10 万亿次浮点运算。沿绿线走到 B 以后，增加每字节运算次数还能提高图上的上界吗？</p>
 <p><img src="assets/roofline.png" alt="理想设备的性能上界随算术强度从 10 增至 100 TFLOP/s，然后保持水平。"></p>
 <p>图中 A、B、C 来自本节的假设设备。把带宽从 1 改成 2 TB/s，峰值仍为 100 TFLOP/s，新转折点是每字节 50 次运算。B 点向左移，计算峰值的高度保持不变。</p>
+<p><strong>动手</strong>　在同一设备上分别取强度 10 和 200。求带宽一侧的上界，再取两种上界的较小者；请指出图上哪一段开始变平。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2a.html">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13">原课 PDF 第 13–20 页</a></p>
 </blockquote>
 <h2 id="section-3">13.3 一张 3090 实际还有多少空间？</h2>
 <p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">服务配置测量</a>，找 baseline 的 before 与 loaded。总显存 24,576 MiB，装载后全卡已用 16,817 MiB，采样时剩 7,759 MiB。启动前已用 517 MiB；若问“启动造成的已用差值”，应算 16,300 MiB。这两个减法回答不同的问题。</p>
 <p>再查 parallel2：装载后为 17,991 MiB。两种配置的快照相差 1,174 MiB。它包含运行时分配差异，不能直接当成第二个请求永远固定占用的 KV 大小。若要检验 KV 随长度增长，应固定模型与槽数，逐档改变上下文，在相同运行阶段采样并记录。</p>
+<p><strong>动手</strong>　让两种上界恰好相等，标签写“交点”。再翻到 3090 的实测显存记录，写清这张卡还缺什么数据才能预测一个模型能否装入。在根目录运行 <code>python3 book/practice/run.py check 13</code> 核对本章样本。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2a.html">中文课件 · 第 23 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23">原课 PDF 第 23–30 页</a></p>
 </blockquote>

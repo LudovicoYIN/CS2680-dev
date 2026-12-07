@@ -2,6 +2,8 @@
 
 [学习目录](../../README.md)
 
+运行评分器前，先用[第八章](../../../book/chapter-08/README.md)的两组测试判断一次修复。提交重试时，用[第六章](../../../book/chapter-06/README.md)的回执簿区分原补丁重试与新候选。
+
 ## 资料
 
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment2.html) · [英文原版](../../../doc/origin-doc/assignments/assignment2.html)

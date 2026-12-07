@@ -69,6 +69,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 21 章　分享课实践：怎样展示一台推理引擎？</h1>
 <p>原课 11 月 18 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">本讲课件与阅读</a></p>
 <p>正式学生分享 PDF 需要课程密码。下面用我们自己保存的单卡记录准备一次可复验的展示，从“服务确实返回结果”逐步走到“在这些条件下表现怎样”。</p>
+<p><strong>本章作品 · 引擎对照表</strong>　逐行返回 [服务配置, 正确数, 请求数, 每墙钟秒输出词元数]，速率保留两位。在仓库根目录运行 <code>python3 book/practice/run.py start 21</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
 <h2 id="section-1">21.1 先证明请求走到了哪台服务</h2>
 <p>在<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 记录</a>中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。</p>
 <p>制作一张实验卡：硬件、模型权重、引擎、服务参数、测量入口。将原生 SGLang 的 4B 实验与 27B 模型的课程批次分开填写。若一张表把前者的引擎名和后者的分数拼在同一行，就暗示运行过实际不存在的组合。</p>
@@ -83,6 +84,7 @@ print(run[&quot;sglang_version&quot;], run[&quot;advertised_model&quot;])
 print(first[&quot;expected&quot;], first[&quot;answer&quot;], first[&quot;correct&quot;])
 </code></pre>
 <p>屏幕应显示 <code>0.5.20 Qwen3.5-4B</code> 和 <code>391 391 True</code>。如果只复制第二行，别人能核对算术，却无法确认该结果来自哪套服务。</p>
+<p><strong>动手</strong>　给每条观测保留服务配置和客户端数量。打开引擎记录确认它们来自哪次实验，避免将配置名 parallel2 误读为发出了两条请求。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 原生 SGLang 单卡实验</p>
 </blockquote>
@@ -102,6 +104,7 @@ for config in json.loads(p.read_text())[&quot;study&quot;][&quot;conditions&quot
 <p>双客户端对应 41.46 和 68.16；单客户端对应约 41.80 和 41.62。第二个槽只有在负载能利用它时才表现出优势。把两组数都摆出来，比只报最快的一行更有说服力。</p>
 <p><img src="assets/throughput.png" alt="单客户端的两根柱约为 42 词元每秒，双客户端时双槽从约 41 提高到 68。"></p>
 <p>图中每根柱都来自上面的四请求记录。先同组比较两根柱，你比较的是槽数；再沿同一种颜色横向比较，你改变的是客户端数。</p>
+<p><strong>动手</strong>　以整批输出词元除以同一批的 wall_s，和正确数、请求数放在一行。双客户端的两行约为 41.46 和 68.16 词元/秒。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 单卡并发对照</p>
 </blockquote>
@@ -109,6 +112,7 @@ for config in json.loads(p.read_text())[&quot;study&quot;][&quot;conditions&quot
 <p>从<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">二十题的成对汇总</a>挑一条同题记录。写清配置、任务标识、双方通过与否、各自用时。再读 tasks_faster 与 lost：候选在 16 题上更快，同时丢了基线原先能通过的两题。报告整批变化时要能追溯到这些单题。</p>
 <p>给听众一个复验动作：固定两套输入，只改变解码配置，再运行同题并记录第一次工具选择和补丁指纹。如果轨迹开始分叉，可以缩小复盘范围；新的一次运行也可能不同。不要把一次实测中的关联写成有关全部模型或全部 GPU 的承诺。</p>
 <p>假设评审问“多开的槽对一个独自在用的客户端也有帮助吗？”从上一节把 workers 改成 1 的结果作答即可。若问“十个并发客户端的尾部等待怎样”，现有四请求记录就答不了。把两个问题并排放上展示页，可以清楚标出实验测到了多远。</p>
+<p><strong>动手</strong>　把客户端数量降到一，只换这一项重新生成对照表。写一句能同时解释两张表的结论；让读者指出结论里必须保留的负载条件。在根目录运行 <code>python3 book/practice/run.py check 21</code> 核对本章样本。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 的整题对照</p>
 </blockquote>

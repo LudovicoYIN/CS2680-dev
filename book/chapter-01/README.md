@@ -4,6 +4,8 @@
 
 对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。[看成品的两轮回放](workshop/preview.html)
 
+本章先完成下文的离线观察台。想把你的结果收进全课程作品集，可同时制作一张**运行状态卡**。在仓库根目录运行 `python3 book/practice/run.py start 01` 查看两次调用的样本和练习文件。
+
 ## 1.1 它怎么知道文件里的编号？
 
 有人在练习目录里放了一份 README，里面有一个批次编号。他只给 Claude Code 文件名，要求读文件并报告编号。接着他在同一个会话里追问：“刚才的编号是什么？”两次回答都是 `ORCHID-47`。先看下图，找出两次回答之间最值得留意的差别。
@@ -35,6 +37,8 @@ def answer(events):
 从后往前找 `result`，可以跳过中途的助手发言；带 `parent_tool_use_id` 的结果属于子调用。保存并重新运行 `python3 observe.py`。第一轮应该出现子智能体报告的编号，第二轮应该出现同一个编号，两行的来源文件分别以 `turn1.jsonl`、`turn2.jsonl` 结尾。页面上的中文题目是依据实验说明补的标题，英文回复来自日志。此时还看不出是哪一轮读的文件，这正是下一节要添上的信息。
 
 若终端提示找不到 `observe.py`，先确认当前目录里能看到它和 `work.py`。若提示找不到 JSONL，请解压整个包并保留两个顶层文件夹的位置。
+
+**动手**　先在首轮里圈出两次工具请求，在次轮里圈出编号。记下为什么两轮都给了同一个编号，工具请求数却不同。
 
 > 课程出处　[中文课件 · 第 36 页](../../doc/zh-doc/slides/1_intro.html#page=36) · [原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
 
@@ -76,6 +80,8 @@ def tools(events):
 
 原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 [Hello-Agents 第四章，ReAct 小节](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/第四章%20智能体经典范式构建.md)。
 
+**动手**　把观察台里的请求和回执各点开一次。数请求时只认 tool_use，同一次 Read 的回执不能让计数再加一。
+
 > 课程出处　[中文课件 · 第 40 页](../../doc/zh-doc/slides/1_intro.html#page=40) · [原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
 
 ## 1.3 回答正确以后，还要衡量什么？
@@ -109,6 +115,8 @@ def outcome(events):
 
 接着运行 `python3 observe.py --case failure`，刷新同一个页面。应当只剩一轮，状态为**失败**，整轮 **0.055 秒**，正文包含 `401 Invalid API Key`。如果仍显示完成，打开这份 JSONL 的 result 行，对照 `subtype` 与 `is_error`。如果两轮旧回复仍在，确认终端刚写入的路径与浏览器打开的 report.html 相同。
 
+**动手**　在状态卡上加一栏“整轮状态”。只有 result 事件的 is_error 能在这组输入里决定完成或失败；没有这行时填“未知”。
+
 > 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/1_intro.html#page=41) · [原课导论 PDF 第 41–43 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41)
 
 ## 1.4 动手还原一次运行
@@ -126,6 +134,8 @@ def outcome(events):
 **带走自己的作品。** 程序也接受其他同格式的 JSONL。在同一目录试 `python3 observe.py --log ../../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl`，应只有一轮追问，没有工具卡。换成你自己的文件时，用引号括住路径；每个文件代表一轮。生成的 `report.html` 内含样式和所选记录，可以复制到别处继续阅读。若要对照实现，可另存参考输出：`python3 observe.py --reference --case repair --output reference-report.html`。
 
 **接入原作业。** 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照[作业原题](https://cs2680.seas.harvard.edu/assignments/assignment1)和[实录的 0:25–0:59](../../coursework/assignments/01-mads-lens/results/lesson-full.mp4)。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。
+
+**动手**　用截断在工具请求后的样本核对你的状态卡。即使已经看到一次工具调用，仍应得到 [1, "未知"]。把这个反例写在观察台截图旁。在根目录运行 `python3 book/practice/run.py check 01` 核对本章样本。
 
 > 课程出处　[中文课件 · 第 43 页](../../doc/zh-doc/slides/1_intro.html#page=43) · [原课导论 PDF 第 43–44 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43)
 

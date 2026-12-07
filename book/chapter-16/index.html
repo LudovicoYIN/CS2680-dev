@@ -69,10 +69,12 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 16 章　GPU 编程与课程反馈：计时点放对了吗？</h1>
 <p>原课 11 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/16-assignment-feedback-and-gpu-programming/README.md">本讲课件与阅读</a></p>
 <p>这次课有两份材料。先用作业反馈识别验证漏洞，再把同一种“动作发出不等于动作完成”的判断应用到 GPU 程序。</p>
+<p><strong>本章作品 · 三把计时器</strong>　从同一条教学时间线分别计算宿主提交、GPU 工作、端到端三段毫秒数，各保留两位小数。在仓库根目录运行 <code>python3 book/practice/run.py start 16</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
 <h2 id="section-1">16.1 给异步操作找完成信号</h2>
 <p>作业 1 里一个工具请求先到、结果后到。若前端在发送后立刻显示成功，界面会短暂展示一个尚未证实的结论。取<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数轨迹</a>中的三次并行读取，分别记录其请求和返回。只有收到与自身 ID 匹配的结果，才更新那一项。</p>
 <p>给一段运行增加独立验收：记录模型产生的状态，再记录外部系统实际观察到的状态。对于写文件的工具，后者可以是差异和测试；对于 GPU 计算，后者需要等待该段工作真正结束。这个类比不要求两者有相同的内部实现。</p>
 <p>给自己一道乱序输入题。依次收到「请求 A、请求 B、B 成功、A 失败」，在第三个事件后暂停。此时页面应显示 A 仍在等待、B 已完成。若按消息先来后到把首个结果交给最早请求，这一帧就会显示相反的结论。</p>
+<p><strong>动手</strong>　在时间线上分别圈出宿主提交和返回。两点只差 0.1 毫秒，先写下函数返回那一刻究竟能确认什么。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/feedback_assignment.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/feedback_assignment.html">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4">原课 PDF 第 4–8 页</a></p>
 </blockquote>
@@ -106,6 +108,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </tbody>
 </table>
 <p>假如第二列里的起点放在数据拷贝之后、另一实现却把拷贝计入，再直接报告“实现 A 更快”，就是比较了两段不同的工作。先在两份时间线上用同一种颜色涂出要计入的范围。</p>
+<p><strong>动手</strong>　在设备自己的时间线上用 gpu_end 减 gpu_start。对照 3 毫秒的结果，解释宿主计时为何不能代替这对设备事件。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2b.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5">原课 PDF 第 5–10 页</a></p>
 </blockquote>
@@ -113,6 +116,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>一个逐元素操作先把中间数组写回显存，紧接着另一个操作再读回来。在满足依赖和数值精度要求时，融合可以避免部分中间写回，也会减少 kernel 启动次数。代价可能是寄存器压力增加，或者某些尺寸变慢。先查看时间线上的空隙，再分析占时最长的算子。</p>
 <p>手算示例：两个独立 kernel 各读写 4 MiB，中间结果只供第二个使用。原流量合计 16 MiB；若融合后只读输入、只写输出，理想流量为 8 MiB。请写出不能据此断言“整项任务快两倍”的理由：未融合的步骤、计算开销以及缓存命中都可能影响端到端时间。</p>
 <p>把这 8 MiB 的节省放回用户任务。假设整个请求用时 20 毫秒，其中待融合的片段占 6 毫秒；即使片段能缩短到 3 毫秒，其余 14 毫秒也要照付。新总时长是 17 毫秒，端到端加速约为 20/17＝1.18 倍。带宽账和整题账各有自己的分母。</p>
+<p><strong>动手</strong>　最后用 reply 减 send。把第二组输入中回复之前的空白单独画出来，注明还需要怎样的观测才能区分传输和排队。在根目录运行 <code>python3 book/practice/run.py check 16</code> 核对本章样本。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/10_llm_serving_basics_2b.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16">原课 PDF 第 16–27 页</a></p>
 </blockquote>

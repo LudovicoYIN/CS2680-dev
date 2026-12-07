@@ -19,7 +19,7 @@ def main():
     files = set()
     for pattern in ("README.md", "index.html", "chapter-*/README.md",
                     "chapter-*/index.html", "chapter-*/assets/*",
-                    "build.cjs", "reader.css"):
+                    "practice/*.py", "build.cjs", "reader.css"):
         files.update(BOOK.glob(pattern))
     for directory in ("latency-exercise", "vendor"):
         files.update(p for p in (LAB / directory).iterdir() if p.is_file())

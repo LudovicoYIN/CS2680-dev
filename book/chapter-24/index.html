@@ -69,10 +69,12 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 24 章　结业项目：让别人现场复验你的结论</h1>
 <p>原课 12 月 7 日 · <a href="https://cs2680.seas.harvard.edu/#schedule">海报与现场演示</a></p>
 <p>12 月 7 日是哈佛课表中的期末项目海报与现场演示。前一讲课件列出展示安排。本章用我们自己的单卡实验示范如何准备海报、演示和复验材料。<a href="https://cs2680.seas.harvard.edu/#schedule">最终课表</a> · <a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a></p>
+<p><strong>本章作品 · 结业复验报告</strong>　按原顺序分别输出各轮 [轮名, 通过题数, 总题数, 墙钟秒数]，并用已完成各章生成作品集。在仓库根目录运行 <code>python3 book/practice/run.py start 24</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
 <h2 id="section-1">24.1 海报标题能回答哪个问题？</h2>
 <p>“我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。</p>
 <p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
 <p>海报上可直接放一句有条件的结果：“在单张 3090、两个客户端、同一组四个请求上，一槽用 25.256 秒，两槽用 15.361 秒，两组都答对四题。”遮住后半句，请听众指出核对它所需的两个字段。一个是整批墙钟时间，一个是正确数；只给每秒词元数就缺了任务质量。</p>
+<p><strong>动手</strong>　先为海报选一个具体问题，例如“同一套系统在两类任务上各完成几题”。给两轮各留一行，暂时遮住结论，先写清分母和单位。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2">原课展示安排</a>和<a href="https://cs2680.seas.harvard.edu/project">期末项目要求</a></p>
 </blockquote>
@@ -81,6 +83,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>请观众提出一个能推翻你的解释的问题，例如“如果第二轮不重读文件，为什么有时仍答对？”回到第一章的变式：问过去读到的值与问文件当前值需要不同证据。把观众的问题连同复验结果记在报告里，能让别人判断你的主张可以推广到哪里。</p>
 <p>一份可以照着彩排的三分钟安排如下。头 30 秒请观众给出编号并提出成功条件；接下来 60 秒让观众在树里指出读取及其结果；再用 60 秒对照另一种配置或失败记录；最后 30 秒留给观众提一个反例。演示时若模型仍在工作，说明当前状态并切换到预先标注的历史回放，别把回放的耗时算进现场测量。</p>
 <p>收尾时把“请扫描完整项目”换成一个具体入口，例如“打开事件记录，检查 call-read 的返回是否包含刚才的编号”。这条操作应当可以由另一人独立完成，不需要作者在旁解释。</p>
+<p><strong>动手</strong>　排练时只提供一轮输入，确认报告仍能独立显示这一轮。请同伴指定另一章做现场变式，例如把第 21 章改成单客户端，再解释结论的适用范围。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习</p>
 </blockquote>
@@ -98,6 +101,7 @@ for group in (&quot;systems&quot;, &quot;repositories&quot;):
     print(group, f&quot;{row['solved']}/{row['total']}&quot;, int(row[&quot;wall_seconds&quot;]), &quot;s&quot;)
 </code></pre>
 <p>预期是 <code>systems 1/4 638 s</code> 和 <code>repositories 4/5 693 s</code>。把其中一行写上海报时，附上原始记录、运行条件和一个仍需补测的问题。读者沿这条线就能从你的结论走回一次真实实验。</p>
+<p><strong>动手</strong>　从档案核对系统题 1/4、638 秒与仓库题 4/5、693 秒。依次运行 <code>python3 book/practice/run.py check 24</code> 和 <code>python3 book/practice/run.py report</code>，挑出支持海报的一项实测、一项反例和一条局限，写入本章笔记后再生成作品集。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/assignments/assignment5">作业 5 评分说明</a>与<a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a></p>
 </blockquote>

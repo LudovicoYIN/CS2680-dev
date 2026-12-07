@@ -69,6 +69,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 12 章　一句提示怎样变成第一个词元？</h1>
 <p>原课 10 月 19 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/12-llm-serving-intro/README.md">本讲课件与阅读</a></p>
 <p>前半篇把模型当作一个会返回结果的服务。从本章开始，跟着同一条请求穿过服务内部。先追第一个可见字符，再研究哪些状态得保留到下一步。</p>
+<p><strong>本章作品 · 请求时间线</strong>　从 [发出, 首次可见, 结束] 三个秒数，计算 [到首字, 首字后, 全程]，各保留三位小数。在仓库根目录运行 <code>python3 book/practice/run.py start 12</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
 <h2 id="section-1">12.1 给请求画时间线</h2>
 <p>模型把文本切成可处理的小单位，称为词元（token）。输入阶段称作 prefill，模型会一起处理已经给出的词元；随后进入 decode，根据已有上下文逐步生成新词元。拿纸标四个时刻：客户端发出请求、请求进入执行、用户看到第一段文字、最后一段返回。前两点之间可能包含网络和排队。客户端看到的文本还要经过解码与流式传输，因此屏幕上出现第一段文字的时刻也受传输与缓冲影响。</p>
 <p>读<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>第一题。17×23 的答案是 391，首个可见输出约 0.304 秒，整个请求约 0.341 秒。相减约 0.037 秒，是首次看见输出后到结束的剩余时间。想从这两个数计算设备每步耗时，还缺少服务端时间戳及流式分块边界。</p>
@@ -86,6 +87,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
     return [first_visible(run)]
 </code></pre>
 <p>运行 <code>python3 observe.py --case serving</code> 并刷新 report.html。先找 parallel2 的两个客户端，四个输入编号应是 21、43、65、87，首个可见输出的中位时间约为 <strong>0.522 秒</strong>。这是四请求微基准，与上面单独展示的 4B 服务记录分开计量。后续第 17、23 章继续用这四个输入。</p>
+<p><strong>动手</strong>　把随书第一条算术请求画成三点。相邻两段分别约 0.304 秒和 0.037 秒，画在图上的长短应该明显不同。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a></p>
 </blockquote>
@@ -93,6 +95,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>在因果注意力中，当前词元的查询向量要与过去位置的键比较，得到的权重再作用于值。前三个位置处理完后，新来第四个位置。过去三个位置不能看见未来，已有的键和值仍可复用。画四个方格，用箭头标出第四个查询能读取的列；现在只需追加第四个位置的键值。</p>
 <p>做一次容量练习。假设有 2 层、每层 2 个 KV 头、每头 4 个元素，每元素 2 字节。每个位置的 K 和 V 共需 2×2×2×4×2＝64 字节，十个位置要 640 字节。增加输出长度会继续占用空间。第 20 章会用同一个算式比较不同模型的 KV 头数。</p>
 <p>把缓存想成已经写好的两列：K 列用来算“这段历史与当前问题有多相关”，V 列提供要混合的内容。若把前三个输入从 A、B、C 改成 X、B、C，后两个字面相同也不足以复用原来的全部行，它们的表示依赖更早的上下文。这个限制到第 23 章会直接影响路由收益。</p>
+<p><strong>动手</strong>　在图上标出 prefill 与后续生成可能发生的位置。服务端排队和网络也会影响首字时间；给仅凭这三个点无法拆开的部分画虚线。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html">中文课件 · 第 13 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13">原课 PDF 第 13–21 页</a></p>
 </blockquote>
@@ -100,6 +103,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>同一份服务同时处理甲乙两个用户时，二者通常读相同的模型权重；只要输入不同，就需要分别维护相应请求的中间状态。MoE 模型每步可能只激活部分专家，所以每个词元参与计算的参数量可小于总参数量；部署仍要考虑全部所需权重如何驻留或调入。</p>
 <p>试给显存不足的三种情况排序检查：模型一装载就失败、短请求可跑但长对话失败、单请求可跑但同时两人失败。第一种先查权重与运行时的固定占用，后两种尤其要看上下文长度和并发槽占用。希望进一步手算 prefill 与 decode 的工作量，可读 <a href="https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md">Datawhale 的推理入门</a>。</p>
 <p>给一次诊断加个对照。模型权重一直驻留，先各跑一个短请求和长请求都成功，再让两条长请求同时驻留时失败。哪些数值得重新量？先记同时活动的序列数、它们的上下文长度和峰值显存。光重新称一遍权重文件，三次都会得到同一个答案。</p>
+<p><strong>动手</strong>　把起点从 0 换成 10 秒，三个输入都写成绝对时刻再相减。将所得三段与观察台指标并排，注明观察台显示的是一组请求的哪个统计量。在根目录运行 <code>python3 book/practice/run.py check 12</code> 核对本章样本。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22">原课 PDF 第 22–26 页</a></p>
 </blockquote>

@@ -4,6 +4,8 @@
 
 当讲分享 PDF 需要课程密码。本章使用我们自己的作业 3 对照记录组织一场诊断练习。目标是在调整提示或工具前，先找到一处能被测量的问题。
 
+**本章作品 · 首次有效编辑结果卡**　从各方案首次编辑的轮号和累计输入词元中选最早者，返回 [方案, 轮号, 词元]；同轮按方案名排序，全缺失返回 None。在仓库根目录运行 `python3 book/practice/run.py start 14` 可看到第一组输入、预期输出和要编辑的文件。
+
 ## 14.1 把无效循环从日志里挑出来
 
 智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在[工具轨迹统计](../../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json)中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。
@@ -23,6 +25,8 @@ for name, run in json.loads(path.read_text()).items():
 
 三行分别是 `tools_only 32 None`、`named_tool_choice 32 None`、`structured_edit 50 4`。None 表示运行结束前没有成功编辑；把它当成第 0 轮，会错误地把两次未完成排成最快。
 
+**动手**　从 OpenLibrary 的三条路径中圈出真正落盘的首次编辑。轮号缺失的方案单列，不要把缺失填成第 0 轮。
+
 > 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 加密分享课的作业 3 公开替代实验
 
 ## 14.2 干预以后先看最近的可观察变化
@@ -41,6 +45,8 @@ for name, run in json.loads(path.read_text()).items():
 
 给同一份报告画两行，一行写“第一次成功编辑在第 4 轮”，一行写“这次编辑修复了用户问题”。第一行可在工具记录中打勾；第二行要到评分端去找证据。假设第 4 轮改的是注释，第一行照样成立。这就是把过程指标和最终行为分开检查的理由。
 
+**动手**　只在有有效编辑的方案之间比较轮号。找到 structured_edit 后回到同一行取词元数；跨行取最小词元数会拼出从未发生的运行。
+
 > 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 作业 3 的结构化编辑对照
 
 ## 14.3 给同学一张能复验的结果卡
@@ -48,6 +54,8 @@ for name, run in json.loads(path.read_text()).items():
 请不看总结，读取[三份归档候选的判分](../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json)，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。
 
 用“做了什么改动、直接测到什么、还需要测什么”写三句话。检查别人能否只凭你给的指纹在结果文件里找到同一份候选。以此作为分享结束条件，比展示一长串工具日志更容易让听众复核。
+
+**动手**　为演示卡写上“第 4 轮，累计 8492 个输入词元”，旁边留一格给最终评分。若全部缺失，卡片返回 None，并说明你会去查哪类工具记录。在根目录运行 `python3 book/practice/run.py check 14` 核对本章样本。
 
 > 课程出处　[第 14 讲资料](../../coursework/lectures/14-harness-optimization-sharing/README.md) · 分享练习与调度器回放
 

@@ -2,6 +2,8 @@
 
 [学习目录](../../README.md)
 
+先在[第一章](../../../book/chapter-01/README.md)做出观察台，用[第三章](../../../book/chapter-03/README.md)的两条调用边核对父子关系。录制作业时，按[第五章](../../../book/chapter-05/README.md)的暂停表指给观众看文件回执和委派回执。
+
 ## 资料
 
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment1.html) · [英文原版](../../../doc/origin-doc/assignments/assignment1.html)

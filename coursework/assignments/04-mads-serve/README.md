@@ -2,6 +2,8 @@
 
 [学习目录](../../README.md)
 
+先用[第十二章](../../../book/chapter-12/README.md)区分首字与全程，再按[第二十一章](../../../book/chapter-21/README.md)分别计算单、双客户端吞吐量。最后用[第十章](../../../book/chapter-10/README.md)的任务账本检查速度变化能否转化为更多成功题。
+
 ## 资料
 
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment4.html) · [英文原版](../../../doc/origin-doc/assignments/assignment4.html)

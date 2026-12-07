@@ -69,10 +69,12 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 3 章　多个智能体怎样分工</h1>
 <p>原课 9 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/03-multi-agent-use/README.md">本讲课件与阅读</a></p>
 <p>你已经能看懂一次 Read。现在主会话发出的是 Agent，真正读取文件的是子会话。先用一份最小任务理解委派，再决定什么时候值得增加协作者。</p>
+<p><strong>本章作品 · 委派关系图</strong>　把每次调用转换成 [父调用或“主会话”, 调用 ID, 工具名]，保持记录顺序。在仓库根目录运行 <code>python3 book/practice/run.py start 03</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
 <h2 id="section-1">3.1 先问哪些工作可以独立完成</h2>
 <p>给两个人一份代码仓库，其中一人查“中位数函数在哪里”，另一人查“现有测试覆盖哪些输入”。两个问题都能在同一版本上独立读文件，返回的路径和行号足以汇总。但若两人同时修改同一函数，最后一个写入可能掩盖前一个修改。并发前先给每项工作写清输入、输出与是否写文件。</p>
 <p>Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工作目录里各自修改文件。它能避免共享未提交文件，却无法自动协调两个互相冲突的设计。练习：把“修改函数、补充测试、检验最终补丁”画成依赖图。前两项可以约定接口后并行；最后一项必须针对合并后的版本执行。</p>
 <p>试排一次具体日程。假设查函数要 3 分钟、查测试要 5 分钟，修改需要等两份结果到齐，再花 2 分钟。顺序做用 10 分钟；两路读取同时开始，修改最早在第 5 分钟开始，第 7 分钟完成。把同时进行的两段相加，是第一次画任务图最容易算错的地方。</p>
+<p><strong>动手</strong>　先画两条彼此独立的读取任务，给它们分配不同 ID，再画一个汇总节点。用箭头区分“谁发起”和“谁先完成”。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=26" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html">中文课件 · 第 26 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a></p>
 </blockquote>
@@ -107,6 +109,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </table>
 <p>用手遮住最后一列，自己在 JSONL 中填回行号。若把父任务的结果错误地连到 Read，界面会把一份模型报告当成文件原文。二者都是文本，只有调用关系能可靠地区分来源。</p>
 <p>用第一章做好的观察台打开 JADE 首轮，展开 Agent 和 Read。页面已经按调用 ID 配好了回执，但两张卡目前平铺。要进一步画出一棵树，还要读外层事件的 <code>parent_tool_use_id</code>，把 Read 挂到对应的 Agent 下面。可用上表的行号检验这条边。</p>
+<p><strong>动手</strong>　将真实记录的两次调用抄成两条边。Agent 的父字段为空，用“主会话”补上；Read 的父字段指回 call-reader。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=31" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html">中文课件 · 第 31 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a></p>
 </blockquote>
@@ -114,6 +117,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>委派一次读取时，给定目标后等待一个返回值就够了。若实现者与审阅者要多次协商接口，通信会从一次请求返回变成多个来回。每个协作者需要知道哪些决定已经生效、谁有最终写入权、怎样判断整项任务完成。只增加参与者不会自动产生这些约定。</p>
 <p>请把“再找一个人审阅补丁”改成可以验收的委派。示例：把固定提交、候选差异和测试命令交给只读审阅者，要求返回一处可复现的问题或已执行的检查。然后问：如果子任务耗时 40 秒，汇总再耗 10 秒，而主会话自己只需 8 秒，什么收益能证明这次委派值得？独立判断或上下文隔离可能值得付费；单看并行数量得不出结论。</p>
 <p>可以用收件人的下一步来检查委派描述。收到“再检查一下”时，审阅者得先猜是查风格、行为还是测试。“请用输入 [2,4,16,8] 核对中位数，回报实际值、预期值和测试命令”则有清楚的结束条件。换个人跑，三项结果仍然能一一比对。</p>
+<p><strong>动手</strong>　把原来的第二条边换成两个平级 Read，共用一个父 ID。检查图上出现两个兄弟节点，并说明用日志行序猜父节点会画错哪里。在根目录运行 <code>python3 book/practice/run.py check 03</code> 核对本章样本。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/3_agent_use_2.html#page=38" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/3_agent_use_2.html">中文课件 · 第 38 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38">原课 PDF 第 38–46 页</a></p>
 </blockquote>

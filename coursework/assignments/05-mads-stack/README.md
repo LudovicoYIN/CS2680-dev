@@ -2,6 +2,8 @@
 
 [学习目录](../../README.md)
 
+先用[第十八章](../../../book/chapter-18/README.md)区分宿主通过数、有断言记录数和总题数，再按[第二十四章](../../../book/chapter-24/README.md)分别报告系统题与仓库题，保留每轮的分母与墙钟时间。
+
 ## 资料
 
 - 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment5.html) · [英文原版](../../../doc/origin-doc/assignments/assignment5.html)
