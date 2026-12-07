@@ -20,7 +20,7 @@
 
 **停下来想一想。** 如果只拿到这张截图，你能证明第一次打开的是哪条绝对路径吗？截图里折叠了工具参数。要回答这个问题，还得查实际读取请求。下一节我们换一段保留了参数的记录。
 
-> 课程出处　[原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
+> 课程出处　[中文课件 · 第 36 页](../../doc/zh-doc/slides/1_intro.html#page=36) · [原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
 
 ## 1.2 谁决定读文件，谁真正执行了读取？
 
@@ -38,7 +38,7 @@
 
 原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 [Hello-Agents 第四章，ReAct 小节](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/第四章%20智能体经典范式构建.md)。
 
-> 课程出处　[原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
+> 课程出处　[中文课件 · 第 40 页](../../doc/zh-doc/slides/1_intro.html#page=40) · [原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
 
 ## 1.3 回答正确以后，还要衡量什么？
 
@@ -57,7 +57,7 @@
 
 把两次总用时写成一道减法，5.1 − 2.7 = 2.4 秒。假如日志另有一对 Read 开始和结束时间，相差 0.1 秒，这两个结果能同时成立吗？可以。2.4 秒比较的是两轮任务，0.1 秒量的是一轮中的单个工具。这个小例子说明了为什么图上的秒数旁边要写清起止事件。
 
-> 课程出处　[原课导论 PDF 第 41–43 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41)
+> 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/1_intro.html#page=41) · [原课导论 PDF 第 41–43 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41)
 
 ## 1.4 动手还原一次运行
 
@@ -89,7 +89,7 @@ for line in (folder / "latency-excerpt.jsonl").read_text().splitlines():
 
 **接入原作业。** 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照[作业原题](https://cs2680.seas.harvard.edu/assignments/assignment1)和[实录的 0:25–0:59](../../coursework/assignments/01-mads-lens/results/lesson-full.mp4)。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。
 
-> 课程出处　[原课导论 PDF 第 43–44 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43) · [中文课件](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/doc/zh-doc/slides/1_intro.html)
+> 课程出处　[中文课件 · 第 43 页](../../doc/zh-doc/slides/1_intro.html#page=43) · [原课导论 PDF 第 43–44 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43)
 
 ### 章末练习　哪一轮需要重新读文件？
 

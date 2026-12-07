@@ -42,11 +42,13 @@ function render(directory) {
     if (token.type !== 'link_open') continue;
     const href = token.attrGet('href');
     if (/^(https?:|#)/.test(href)) continue;
-    const target = path.resolve(directory, href);
+    const target = path.resolve(directory, href.split('#')[0]);
     if (!fs.existsSync(target)) throw Error('Missing file: ' + target);
     const repoPath = path.relative(root, target);
     if (repoPath.startsWith('book/') && href.endsWith('README.md')) {
       token.attrSet('href', href.replace(/README\.md$/, 'index.html'));
+    } else if (repoPath.startsWith('doc/zh-doc/slides/')) {
+      token.attrSet('data-print-url', publicFiles + repoPath);
     } else if (repoPath.startsWith('coursework/assignments/') && /\/(results|latency-exercise)\//.test(repoPath)) {
       token.attrSet('data-print-url', publicFiles + repoPath);
     } else {

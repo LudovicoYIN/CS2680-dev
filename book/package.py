@@ -24,13 +24,21 @@ def main():
     for directory in ("latency-exercise", "vendor"):
         files.update(p for p in (LAB / directory).iterdir() if p.is_file())
 
+    slides = ROOT / "doc/zh-doc/slides"
+    files.update(slides.glob("*.html"))
+    files.update(p for p in (slides / "assets").rglob("*") if p.is_file() and not p.name.startswith("."))
+    for name in ("slides.js", "course.css", "assignment-slides.css", "seas-logo.png"):
+        files.add(slides.parent / "_template" / name)
+    for deck in slides.glob("*.html"):
+        files.add(ROOT / "doc/origin-doc/slides" / deck.with_suffix(".pdf").name)
+
     markdown = {}
     for doc in sorted(p for p in files if p.suffix == ".md"):
         def packaged_link(match):
             href = match[1]
             if href.startswith(("http://", "https://", "#")):
                 return match[0]
-            target = (doc.parent / href).resolve()
+            target = (doc.parent / href.partition("#")[0]).resolve()
             relative = target.relative_to(ROOT)
             if not target.is_file():
                 raise FileNotFoundError(target)

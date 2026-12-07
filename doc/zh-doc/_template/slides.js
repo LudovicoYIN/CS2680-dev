@@ -4,10 +4,20 @@ const next = document.querySelector("#next");
 const page = document.querySelector("#page");
 let current = 0;
 
-function show(index) {
+function pageFromUrl() {
+  const match = /^#page=(\d+)$/.exec(location.hash);
+  return match ? Number(match[1]) - 1 : 0;
+}
+
+function show(index, updateUrl = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   slides.forEach((slide, position) => { slide.hidden = position !== current; });
   page.textContent = `${current + 1} / ${slides.length}`;
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.hash = "page=" + (current + 1);
+    history.replaceState(null, "", url.href);
+  }
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
 }
@@ -26,4 +36,5 @@ document.addEventListener("keydown", (event) => {
   event.preventDefault();
   show(target);
 });
-show(0);
+window.addEventListener("hashchange", () => show(pageFromUrl(), false));
+show(pageFromUrl(), false);

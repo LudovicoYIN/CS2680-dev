@@ -12,7 +12,7 @@ Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工�
 
 试排一次具体日程。假设查函数要 3 分钟、查测试要 5 分钟，修改需要等两份结果到齐，再花 2 分钟。顺序做用 10 分钟；两路读取同时开始，修改最早在第 5 分钟开始，第 7 分钟完成。把同时进行的两段相加，是第一次画任务图最容易算错的地方。
 
-> 课程出处　[原课 PDF 第 26–30 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26)
+> 课程出处　[中文课件 · 第 26 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=26) · [原课 PDF 第 26–30 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26)
 
 ## 3.2 从一条委派追到文件内容
 
@@ -28,7 +28,7 @@ Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工�
 
 用手遮住最后一列，自己在 JSONL 中填回行号。若把父任务的结果错误地连到 Read，界面会把一份模型报告当成文件原文。二者都是文本，只有调用关系能可靠地区分来源。
 
-> 课程出处　[原课 PDF 第 31–37 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31)
+> 课程出处　[中文课件 · 第 31 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=31) · [原课 PDF 第 31–37 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31)
 
 ## 3.3 子任务还是团队讨论？
 
@@ -38,7 +38,7 @@ Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工�
 
 可以用收件人的下一步来检查委派描述。收到“再检查一下”时，审阅者得先猜是查风格、行为还是测试。“请用输入 [2,4,16,8] 核对中位数，回报实际值、预期值和测试命令”则有清楚的结束条件。换个人跑，三项结果仍然能一一比对。
 
-> 课程出处　[原课 PDF 第 38–46 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38)
+> 课程出处　[中文课件 · 第 38 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=38) · [原课 PDF 第 38–46 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38)
 
 ### 章末练习　一个子任务的结果配给谁？
 

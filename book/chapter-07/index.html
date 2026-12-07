@@ -74,7 +74,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>现在给“昨天有 4 项检查通过”加上版本和对象。仓库原版、智能体补丁、上游参考补丁是三种不同候选。没有指纹的成绩若被写成跨任务记忆，后来换了源码仍可能被误用。试着写一条带触发条件与失效条件的记忆，例如“当基础提交变化时重新确认测试入口”。</p>
 <p>给一条备忘录加个失效条件。假设它写着“此项目执行 unittest”，但当前提交已换了测试配置。该清除的是这条命令在新版本上的适用资格；旧版本的实验记录仍可以保留。这样今天的重查不会抹去昨天结果的来历。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/6_agent_design_3.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/6_agent_design_3.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a></p>
 </blockquote>
 <h2 id="section-2">7.2 从“记住了”测到“用对了”</h2>
 <p>设计一份小测。第一轮给项目甲登记编号 A，第二轮给项目乙登记编号 B，第三轮回到甲询问；第四轮更新甲的编号，再询问一次。先列出每轮应该取到什么，才有办法分别判断漏取、跨项目污染和过期值。</p>
@@ -112,14 +112,14 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </table>
 <p>如果中午错答 B，检查检索范围；如果下午仍答 A，检查更新和失效；如果次日在乙内答 C，检查项目隔离。虽然三种错误表面都是“编号错了”，加一组时序和范围信息就能把原因分开。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/6_agent_design_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/6_agent_design_3.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
 </blockquote>
 <h2 id="section-3">7.3 故障最早出现在哪一层？</h2>
 <p>对照<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
 <p>用纸写一张诊断单：第一处异常、它的输入、已经成功的上一步、最小复验。若一次调用没有回执，先检查下游是否已经改变文件；确认状态后再决定重试。对于读操作与会产生副作用的操作，应采取不同恢复策略。这样记录下来，下次接手的人才能辨认是新故障还是同一次未完成的运行。</p>
 <p>用这个小故障试填诊断单：文件实际存在，工具第一次收到另一目录的绝对路径并返回权限错误。能定位到的第一处异常是请求使用了不合适的路径。把“文件被删除”列为结论就越过了证据；最小复验是在已获准的练习目录用正确路径再读一次。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/6_agent_design_3.html#page=22" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/6_agent_design_3.html">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　设计一道能抓住记忆串用的题</h3>
 <p>项目甲、乙各有一个名为 README.md 的文件。两份编号分别是 A 和 B。怎样用最少的观察说明系统把范围弄混了？</p>

@@ -12,7 +12,7 @@
 
 把一个 warp 的 32 个线程编号为 0 到 31。假设只有偶数号线程进入一个昂贵分支，这段执行中做有效工作的有 16 个。再把输入按分支条件分组，使一整个 warp 的线程选择相同路径。能否从中获益，还要把重新排列输入的成本算进去。
 
-> 课程出处　[原课 PDF 第 7–12 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7)
+> 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7) · [原课 PDF 第 7–12 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7)
 
 ## 13.2 用 roofline 算一个速度上界
 
@@ -34,7 +34,7 @@ Roofline 是一张性能上界图。横轴表示每搬运一字节做多少次�
 
 图中 A、B、C 来自本节的假设设备。把带宽从 1 改成 2 TB/s，峰值仍为 100 TFLOP/s，新转折点是每字节 50 次运算。B 点向左移，计算峰值的高度保持不变。
 
-> 课程出处　[原课 PDF 第 13–20 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13)
+> 课程出处　[中文课件 · 第 13 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13) · [原课 PDF 第 13–20 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13)
 
 ## 13.3 一张 3090 实际还有多少空间？
 
@@ -42,7 +42,7 @@ Roofline 是一张性能上界图。横轴表示每搬运一字节做多少次�
 
 再查 parallel2：装载后为 17,991 MiB。两种配置的快照相差 1,174 MiB。它包含运行时分配差异，不能直接当成第二个请求永远固定占用的 KV 大小。若要检验 KV 随长度增长，应固定模型与槽数，逐档改变上下文，在相同运行阶段采样并记录。
 
-> 课程出处　[原课 PDF 第 23–30 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23)
+> 课程出处　[中文课件 · 第 23 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23) · [原课 PDF 第 23–30 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23)
 
 ### 章末练习　买更多算力能帮上忙吗？
 

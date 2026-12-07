@@ -1,6 +1,6 @@
 # CS2680 现代 AI 系统实践教程
 
-从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节按哈佛 CS2680 的课堂顺序编排。可以直接从第一章的两次真实回答开始，跟着截图、运行记录和例题学习。每节结尾附上原课页码或指定材料，方便回到英文原图或原题。各章最后留一道换输入的练习。网页版可以先自己作答，再点开参考解答。
+从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节按哈佛 CS2680 的课堂顺序编排。可以直接从第一章的两次真实回答开始，跟着截图、运行记录和例题学习。有译本的小节优先链接到中文课件的对应页，旁边保留英文原件。其余小节附上原课页码或指定材料，方便回到英文原图或原题。各章最后留一道换输入的练习。网页版可以先自己作答，再点开参考解答。
 
 [从第一章开始](chapter-01/README.md) · [3090 实验环境](../coursework/3090-lab.md) · [原课最终课表](https://cs2680.seas.harvard.edu/#schedule)
 
@@ -50,8 +50,8 @@
 | --- | --- |
 | [1 · Mads-Lens](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
 | [2 · Mads-Loop](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
-| [3 · Mads-Opt](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/03-mads-opt/README.md) | 根据工具记录改进运行框架，比较和回放各次候选。 |
-| [4 · Mads-Serve](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/04-mads-serve/README.md) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
-| [5 · Mads-Stack](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/05-mads-stack/README.md) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
+| [3 · Mads-Opt](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/03-mads-opt/README.md) · [中文作业课件](../doc/zh-doc/slides/8_assignment3.html) | 根据工具记录改进运行框架，比较和回放各次候选。 |
+| [4 · Mads-Serve](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/04-mads-serve/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment4.html) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
+| [5 · Mads-Stack](https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/assignments/05-mads-stack/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment5.html) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
 
 学习路线依据[哈佛 CS2680 原课表](https://cs2680.seas.harvard.edu/#schedule)。要补智能体循环，可读 Datawhale 的 [Hello-Agents 第四章](https://github.com/datawhalechina/hello-agents/tree/main/docs/chapter4)；要沿引擎实现进一步学习缓存与调度，可按 [Zero-to-SGLang 的中文目录](https://github.com/datawhalechina/zero-to-sglang/blob/main/README_zh.md)选读。本书的实验与观测记录来自本仓库的 3090 实跑。

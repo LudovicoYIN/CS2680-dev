@@ -18,7 +18,7 @@
 
 把每条边当作一份交付物。左端两项的输出可以只是文件路径和断言；从“生成补丁”走向“独立评分”的边必须携带候选内容。若评分者拿到的只是“我已修好”，这条边在程序里就无法执行。请把你自己的任务也画成这样的图，在每条边旁写下文件名或字段名。
 
-> 课程出处　[原课 PDF 第 7–18 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7)
+> 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/5_agent_design_2.html#page=7) · [原课 PDF 第 7–18 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7)
 
 ## 6.2 交接消息里要有哪几个字段？
 
@@ -28,7 +28,7 @@
 
 把交接消息写成一张可以退回的小单子。假设只有「任务 17，4 项通过」，收件人无法判断它说的是原版还是新补丁。给它补上「基础提交 X、候选指纹 Y、评分命令 Z」，再换成候选 Y′。如果面板仍然显示 Y 的 4 项通过，说明报告索引用错了对象。
 
-> 课程出处　[原课 PDF 第 19–33 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19)
+> 课程出处　[中文课件 · 第 19 页](../../doc/zh-doc/slides/5_agent_design_2.html#page=19) · [原课 PDF 第 19–33 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19)
 
 ## 6.3 等待、重试与任务结束
 
@@ -48,7 +48,7 @@ for submission in [("题1", "补丁A"), ("题1", "补丁A"), ("题1", "补丁B")
 
 三个回执依次为 1、1、2。重复提交得到了原来的任务号，新内容才创建新任务。这段单进程代码只演示去重键；多台机器同时接单时，还要让“查询并创建”成为一次不可分割的存储操作。
 
-> 课程出处　[原课 PDF 第 33–45 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33)
+> 课程出处　[中文课件 · 第 33 页](../../doc/zh-doc/slides/5_agent_design_2.html#page=33) · [原课 PDF 第 33–45 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33)
 
 ### 章末练习　迟到的回执
 

@@ -12,7 +12,7 @@
 
 给一条备忘录加个失效条件。假设它写着“此项目执行 unittest”，但当前提交已换了测试配置。该清除的是这条命令在新版本上的适用资格；旧版本的实验记录仍可以保留。这样今天的重查不会抹去昨天结果的来历。
 
-> 课程出处　[原课 PDF 第 5–15 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5)
+> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/6_agent_design_3.html#page=5) · [原课 PDF 第 5–15 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5)
 
 ## 7.2 从“记住了”测到“用对了”
 
@@ -29,7 +29,7 @@
 
 如果中午错答 B，检查检索范围；如果下午仍答 A，检查更新和失效；如果次日在乙内答 C，检查项目隔离。虽然三种错误表面都是“编号错了”，加一组时序和范围信息就能把原因分开。
 
-> 课程出处　[原课 PDF 第 16–21 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16)
+> 课程出处　[中文课件 · 第 16 页](../../doc/zh-doc/slides/6_agent_design_3.html#page=16) · [原课 PDF 第 16–21 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16)
 
 ## 7.3 故障最早出现在哪一层？
 
@@ -39,7 +39,7 @@
 
 用这个小故障试填诊断单：文件实际存在，工具第一次收到另一目录的绝对路径并返回权限错误。能定位到的第一处异常是请求使用了不合适的路径。把“文件被删除”列为结论就越过了证据；最小复验是在已获准的练习目录用正确路径再读一次。
 
-> 课程出处　[原课 PDF 第 22–30 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22)
+> 课程出处　[中文课件 · 第 22 页](../../doc/zh-doc/slides/6_agent_design_3.html#page=22) · [原课 PDF 第 22–30 页](https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22)
 
 ### 章末练习　设计一道能抓住记忆串用的题
 

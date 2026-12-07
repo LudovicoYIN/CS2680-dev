@@ -10,7 +10,7 @@
 
 再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。
 
-> 课程出处　[原课 PDF 第 7–19 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7)
+> 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7) · [原课 PDF 第 7–19 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7)
 
 ## 17.2 画一张连续批处理的排班表
 
@@ -46,7 +46,7 @@ while waiting or active:
 
 输出的四行是 `1 A B`、`2 B C`、`3 B C`、`4 B`。输出列的是活动请求的名字，表格另有固定的槽编号。把 C 的长度从 2 改成 4，它会在第 5 步独占设备；这个模型用来检查排班，真实设备还要处理输入、传输和不同长度的计算。
 
-> 课程出处　[原课 PDF 第 16–31 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16)
+> 课程出处　[中文课件 · 第 16 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16) · [原课 PDF 第 16–31 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16)
 
 ## 17.3 为什么 KV 要分块分配？
 
@@ -65,7 +65,7 @@ while waiting or active:
 
 在纸上让长度为 7 的请求再长两步。它先用掉末块的最后一个空位，再申请一块。若两个请求共享前缀，增加共享块引用和释放记账；一个请求结束并不意味着另一个请求也放弃该块。试着画出“引用数从 2 到 1”时仍需保留的块。
 
-> 课程出处　[原课 PDF 第 32–40 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32)
+> 课程出处　[中文课件 · 第 32 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32) · [原课 PDF 第 32–40 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32)
 
 ## 17.4 多张卡怎样分同一份工作？
 
@@ -75,7 +75,7 @@ while waiting or active:
 
 给两张卡各分配 12 GiB 可用空间。假设权重 18 GiB，完整副本就无法装入任一张卡；理想均分后，每张需要存放 9 GiB 权重，约余 3 GiB。剩余空间能否容下运行时状态还要另算。这个例子先用容量排除了一个方案，之后才值得测量通信时间。
 
-> 课程出处　[原课 PDF 第 41–56 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41)
+> 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41) · [原课 PDF 第 41–56 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41)
 
 ### 章末练习　让请求晚一步到达
 

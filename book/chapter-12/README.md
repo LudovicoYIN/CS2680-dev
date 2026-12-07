@@ -18,7 +18,7 @@
 
 想象用户看到的是整块文本而非逐词元流。即使设备更早算出了首个词元，浏览器可能一直等到缓冲区刷新才显示文字。做两组实验时要保持客户端的读取与显示方式相同，并写明指标取的是服务端还是客户端时间。
 
-> 课程出处　[原课 PDF 第 4–10 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4)
+> 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4) · [原课 PDF 第 4–10 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4)
 
 ## 12.2 为什么推理要留一份 KV？
 
@@ -28,7 +28,7 @@
 
 把缓存想成已经写好的两列：K 列用来算“这段历史与当前问题有多相关”，V 列提供要混合的内容。若把前三个输入从 A、B、C 改成 X、B、C，后两个字面相同也不足以复用原来的全部行，它们的表示依赖更早的上下文。这个限制到第 23 章会直接影响路由收益。
 
-> 课程出处　[原课 PDF 第 13–21 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13)
+> 课程出处　[中文课件 · 第 13 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=13) · [原课 PDF 第 13–21 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13)
 
 ## 12.3 权重、临时计算和请求状态分别属于谁？
 
@@ -38,7 +38,7 @@
 
 给一次诊断加个对照。模型权重一直驻留，先各跑一个短请求和长请求都成功，再让两条长请求同时驻留时失败。哪些数值得重新量？先记同时活动的序列数、它们的上下文长度和峰值显存。光重新称一遍权重文件，三次都会得到同一个答案。
 
-> 课程出处　[原课 PDF 第 22–26 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22)
+> 课程出处　[中文课件 · 第 22 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=22) · [原课 PDF 第 22–26 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22)
 
 ### 章末练习　把两只秒表分开
 

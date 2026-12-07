@@ -12,7 +12,7 @@
 
 如果你先搜 `return 8`，很可能什么都搜不到。这个错误的 8 是输入通过下标运算得到的，源码里无须出现常量 8。先从失败断言找到调用的函数名，再去看函数怎样选下标，这条查找路线即使换一组数字仍然适用。
 
-> 课程出处　[原课 PDF 第 4–15 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4)
+> 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=4) · [原课 PDF 第 4–15 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4)
 
 ## 4.2 编辑工具怎样知道改对了位置？
 
@@ -33,7 +33,7 @@
 
 再次运行应显示四项全部通过，包括从实际缓存记录读取数据的测试；如果仍返回 8，请先确认改动和终端使用的是同一个副本。
 
-> 课程出处　[原课 PDF 第 17–25 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17)
+> 课程出处　[中文课件 · 第 17 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=17) · [原课 PDF 第 17–25 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17)
 
 ## 4.3 上下文装不下整份日志时留什么？
 
@@ -43,7 +43,7 @@
 
 试比较下面两份交接摘要。甲写“程序好像有问题，已经改过”；乙写“偶数样本排序后中间是 4 和 8，原实现返回 8，预期 6；已提交替换，等待独立测试”。给下一轮的任务是“决定是否需要再次编辑”。甲几乎迫使它重新搜索整个仓库。乙留下了一个便宜的动作：先跑对应断言，再根据结果决定是否编辑。这就是上下文设计怎样直接改变下一步成本的一个例子。
 
-> 课程出处　[原课 PDF 第 41–51 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41)
+> 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=41) · [原课 PDF 第 41–51 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41)
 
 ### 章末练习　换输入验收修复
 

@@ -74,7 +74,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
 <p>再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
 </blockquote>
 <h2 id="section-2">17.2 画一张连续批处理的排班表</h2>
 <p>纸上设置两个槽，三个请求需要生成 1、4、2 个词元，简化为每步每个活动请求各生成 1 个词元，忽略 prefill。前两个请求同时开始。若固定批次必须等较长者结束，第三个请求到第 5 步才开始，到第 6 步结束。允许动态补位时，第 2 步第三个请求便接手空槽，第 4 步全批结束。</p>
@@ -127,7 +127,7 @@ while waiting or active:
 </code></pre>
 <p>输出的四行是 <code>1 A B</code>、<code>2 B C</code>、<code>3 B C</code>、<code>4 B</code>。输出列的是活动请求的名字，表格另有固定的槽编号。把 C 的长度从 2 改成 4，它会在第 5 步独占设备；这个模型用来检查排班，真实设备还要处理输入、传输和不同长度的计算。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
 </blockquote>
 <h2 id="section-3">17.3 为什么 KV 要分块分配？</h2>
 <p>假设每块可容纳 4 个位置，长度为 5 和 7 的两个请求各占两块，容量 16，实际占 12。释放第一个请求后，其两块可回到空闲表；另一个请求仍通过自己的块表找到原有内容。分块可以缓解连续大区间难以找到的问题，末块空位仍会浪费。</p>
@@ -166,14 +166,14 @@ while waiting or active:
 <p>遮住表格右栏，沿着 B 的位置从 1 数到 7。第 5 个位置在哪？先查 B 的块表 <code>[1, 3]</code>，找到物理块 3，再取第一个位置。此时释放 A 的 0、2 两块，B 的映射依然有效。</p>
 <p>在纸上让长度为 7 的请求再长两步。它先用掉末块的最后一个空位，再申请一块。若两个请求共享前缀，增加共享块引用和释放记账；一个请求结束并不意味着另一个请求也放弃该块。试着画出“引用数从 2 到 1”时仍需保留的块。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
 </blockquote>
 <h2 id="section-4">17.4 多张卡怎样分同一份工作？</h2>
 <p>若模型能放进一张卡，部署两个独立副本可以接两组不同请求；若单卡放不下，可将层内矩阵拆到不同卡，或把不同层切成流水段。前者需要在算子边界交换部分结果，后者要考虑微批次能否填满流水线。决定方案时先明确受限的是单个模型容量、一个请求的时延，还是整批吞吐。</p>
 <p>用两张假想卡演练：长请求只有一个，第二个完整副本不会自动加快它；同时有十组相互独立的请求，副本可能显著缩短排队。我们的 3090 记录测的是单卡，能用于验证槽数对照。跨卡通信的成本需要多卡环境另测。</p>
 <p>给两张卡各分配 12 GiB 可用空间。假设权重 18 GiB，完整副本就无法装入任一张卡；理想均分后，每张需要存放 9 GiB 权重，约余 3 GiB。剩余空间能否容下运行时状态还要另算。这个例子先用容量排除了一个方案，之后才值得测量通信时间。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　让请求晚一步到达</h3>
 <p>两个槽，A 和 B 从第 1 步开始，各需 1、4 步。C 需 2 步，到第 3 步开始时才到达。逐步写下活动请求，C 能赶在 B 之前结束吗？</p>

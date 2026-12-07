@@ -12,7 +12,7 @@
 
 把草稿加长到 A、B、C、E，目标在第三步选 D，即便写在纸上的下一个字恰好也是 E，也要在新前缀 A、B、D 上验证。未经这次验证就把 E 交给用户，相当于用了另一个上下文的答案。
 
-> 课程出处　[原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5)
+> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5) · [原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5)
 
 ## 19.2 从“猜中”走到保持采样分布
 
@@ -24,7 +24,7 @@
 
 沿图中橙色的 0.30 往下看，这部分概率流到了 B。遮住下排自己填一遍，左右两种最终结果的概率应加起来等于 1。
 
-> 课程出处　[原课 PDF 第 8–20 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8)
+> 课程出处　[中文课件 · 第 8 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8) · [原课 PDF 第 8–20 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8)
 
 ## 19.3 速度收益的账怎么算？
 
@@ -47,7 +47,7 @@ print(r["candidate"]["solved"], "/", r["total"])
 
 第一行约 0.8952，第二行是 5 / 20。二者都来自同一份记录，却服务于不同问题。接受率的分母是草稿词元；任务分母是仓库题。还要知道每轮提议长度、验证耗时和负载，才能把接受率转成速度预测。
 
-> 课程出处　[原课 PDF 第 62–75 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62)
+> 课程出处　[中文课件 · 第 62 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62) · [原课 PDF 第 62–75 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62)
 
 ### 章末练习　草稿接受率多高才划算？
 

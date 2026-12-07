@@ -12,7 +12,7 @@
 
 给自己一道乱序输入题。依次收到「请求 A、请求 B、B 成功、A 失败」，在第三个事件后暂停。此时页面应显示 A 仍在等待、B 已完成。若按消息先来后到把首个结果交给最早请求，这一帧就会显示相反的结论。
 
-> 课程出处　[原课 PDF 第 4–8 页](https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4)
+> 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/feedback_assignment.html#page=4) · [原课 PDF 第 4–8 页](https://cs2680.seas.harvard.edu/slides/feedback_assignment.pdf#page=4)
 
 ## 16.2 为什么只量 Python 调用会低估耗时？
 
@@ -28,7 +28,7 @@
 
 假如第二列里的起点放在数据拷贝之后、另一实现却把拷贝计入，再直接报告“实现 A 更快”，就是比较了两段不同的工作。先在两份时间线上用同一种颜色涂出要计入的范围。
 
-> 课程出处　[原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5)
+> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=5) · [原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=5)
 
 ## 16.3 是算力不够，还是来回搬运太多？
 
@@ -38,7 +38,7 @@
 
 把这 8 MiB 的节省放回用户任务。假设整个请求用时 20 毫秒，其中待融合的片段占 6 毫秒；即使片段能缩短到 3 毫秒，其余 14 毫秒也要照付。新总时长是 17 毫秒，端到端加速约为 20/17＝1.18 倍。带宽账和整题账各有自己的分母。
 
-> 课程出处　[原课 PDF 第 16–27 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16)
+> 课程出处　[中文课件 · 第 16 页](../../doc/zh-doc/slides/10_llm_serving_basics_2b.html#page=16) · [原课 PDF 第 16–27 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf#page=16)
 
 ### 章末练习　拿一张时间线审计测速
 

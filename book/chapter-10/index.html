@@ -83,20 +83,20 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 </code></pre>
 <p>两列分别是每请求平均输入词元、每份成功修复分摊的墙钟秒数。不要再把二者相除去推断模型生成速度：其中一个分母是请求，另一个是成功任务。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=6" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/8_agent_design_5.html">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
 </blockquote>
 <h2 id="section-2">10.2 哪一步真的在关键路径上？</h2>
 <p>示例任务先用 2 秒定位文件，再同时运行耗时 5 秒和 8 秒的两组只读检查，最后用 1 秒汇总。并行资源足够时总时间为 2＋8＋1＝11 秒。把 5 秒那组优化到 2 秒，对这次任务的完工时间没有影响。若改为串行执行，两组都会出现在关键路径上。</p>
 <p>画出依赖箭头，再给每个节点附上资源需求。两组检查若争用同一张已饱和的 GPU，纸上的并行不一定实际发生。要判断是排队还是计算慢，至少记录排队时间、开始时间、返回时间。一次“总共 11 秒”的汇总无法提供这些边界。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=28" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/8_agent_design_5.html">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
 </blockquote>
 <h2 id="section-3">10.3 两个更快的方案该选哪个？</h2>
 <p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
 <p>若目标是两小时内尽量多修好同一批题，先从两个已观测结果中选择，再列出可能改变选择的证据。例如允许把节余时间用于重试时，需要测重试的成功率和成本。单批结果不能替未来重试预先记分。给下一次实验固定输入、起点和预算，只改一个运行条件。</p>
 <p>先给自己定一个明确时限再选。如果只有 80 分钟，4,650.556 秒约为 77.5 分钟，6,731.678 秒约为 112.2 分钟。现有记录中只有候选在这次运行中赶上了截止时间；基线在第 80 分钟已经修好几题，则要另看各题完成时间。换一个期限，所需证据也会改变。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=25" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/8_agent_design_5.html">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　最低延迟与最多成功数</h3>
 <p>某批任务方案甲用 100 秒通过 4 题，乙用 80 秒通过 3 题。分别计算整批用时和每个成功任务分摊的秒数。若要求至少交付 4 题，该选哪个？</p>

@@ -12,7 +12,7 @@
 
 可以用一句话复核自己的解释：“函数在磁盘上”描述环境，“工具已把函数正文返回给模型”描述本轮输入。中间如果只有一次搜索命中，模型此时可能只看过匹配行；要解释整个函数的行为，还得看完整定义。
 
-> 课程出处　[原课 PDF 第 6–10 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6)
+> 课程出处　[中文课件 · 第 6 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=6) · [原课 PDF 第 6–10 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6)
 
 ## 2.2 把终端输出变成一轮可恢复的对话
 
@@ -41,7 +41,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 第一轮的工具列表应为 Agent、Read，第二轮为空，两行的会话标识相同。试删掉对工具类型的判断：文本块没有 name 字段，读取时会报错。这个小故障解释了为什么网页需要按事件类型渲染。
 
-> 课程出处　[原课 PDF 第 9–13 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9)
+> 课程出处　[中文课件 · 第 9 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=9) · [原课 PDF 第 9–13 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9)
 
 ## 2.3 什么值得在下一次启动时保留？
 
@@ -51,7 +51,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 试着把“编号是 A”写进项目说明，然后设想第二天磁盘上已换成 B。下次会话一开始就读到 A，错误比丢掉这条记忆更难察觉。项目说明更适合留“编号从哪份文件读取”，让值随任务重新取得。
 
-> 课程出处　[原课 PDF 第 15–26 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15)
+> 课程出处　[中文课件 · 第 15 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=15) · [原课 PDF 第 15–26 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15)
 
 ## 2.4 给观察台选择扩展点
 
@@ -61,7 +61,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 给三个需求选入口：读当前文件要有能访问文件的工具；每次调用结束都计时要注册运行框架的事件回调，也叫 hook；按照团队约定写复盘可把步骤整理成可调用的技能。若把计时只写进提示，模型忘了照办就会漏一笔，这正是回调值得单独实现的理由。
 
-> 课程出处　[原课 PDF 第 28–40 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28)
+> 课程出处　[中文课件 · 第 28 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=28) · [原课 PDF 第 28–40 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28)
 
 ### 章末练习　断线后还缺哪条消息？
 

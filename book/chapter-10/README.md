@@ -23,7 +23,7 @@ for name in ("baseline", "candidate"):
 
 两列分别是每请求平均输入词元、每份成功修复分摊的墙钟秒数。不要再把二者相除去推断模型生成速度：其中一个分母是请求，另一个是成功任务。
 
-> 课程出处　[原课 PDF 第 6–25 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6)
+> 课程出处　[中文课件 · 第 6 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=6) · [原课 PDF 第 6–25 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6)
 
 ## 10.2 哪一步真的在关键路径上？
 
@@ -31,7 +31,7 @@ for name in ("baseline", "candidate"):
 
 画出依赖箭头，再给每个节点附上资源需求。两组检查若争用同一张已饱和的 GPU，纸上的并行不一定实际发生。要判断是排队还是计算慢，至少记录排队时间、开始时间、返回时间。一次“总共 11 秒”的汇总无法提供这些边界。
 
-> 课程出处　[原课 PDF 第 28–34 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28)
+> 课程出处　[中文课件 · 第 28 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=28) · [原课 PDF 第 28–34 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28)
 
 ## 10.3 两个更快的方案该选哪个？
 
@@ -41,7 +41,7 @@ for name in ("baseline", "candidate"):
 
 先给自己定一个明确时限再选。如果只有 80 分钟，4,650.556 秒约为 77.5 分钟，6,731.678 秒约为 112.2 分钟。现有记录中只有候选在这次运行中赶上了截止时间；基线在第 80 分钟已经修好几题，则要另看各题完成时间。换一个期限，所需证据也会改变。
 
-> 课程出处　[原课 PDF 第 25–38 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25)
+> 课程出处　[中文课件 · 第 25 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=25) · [原课 PDF 第 25–38 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25)
 
 ### 章末练习　最低延迟与最多成功数
 

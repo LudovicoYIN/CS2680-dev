@@ -78,14 +78,14 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </code></pre>
 <p>把每条边当作一份交付物。左端两项的输出可以只是文件路径和断言；从“生成补丁”走向“独立评分”的边必须携带候选内容。若评分者拿到的只是“我已修好”，这条边在程序里就无法执行。请把你自己的任务也画成这样的图，在每条边旁写下文件名或字段名。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/5_agent_design_2.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/5_agent_design_2.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7">原课 PDF 第 7–18 页</a></p>
 </blockquote>
 <h2 id="section-2">6.2 交接消息里要有哪几个字段？</h2>
 <p>任务划得太粗，失败时没人知道该重做哪一步；太细，传递上下文本身会吃掉工作时间。以一次评分为边界：调用者提供任务标识、基础版本、候选补丁指纹；评分者返回对应的指纹、通过数、总数和结束原因。即使晚到一条消息，也能辨认它评价的是哪份补丁。</p>
 <p>打开<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次回放</a>。比较第 0、1、2 次的 SHA-256。假设第 1 次结果延迟到第 2 次之后才收到，按接收时间更新“当前候选”会发生什么？按候选指纹归档可以避免给恢复后的版本贴上旧分数。为了区分同一候选的多次测量，还要保留尝试编号。</p>
 <p>把交接消息写成一张可以退回的小单子。假设只有「任务 17，4 项通过」，收件人无法判断它说的是原版还是新补丁。给它补上「基础提交 X、候选指纹 Y、评分命令 Z」，再换成候选 Y′。如果面板仍然显示 Y 的 4 项通过，说明报告索引用错了对象。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/5_agent_design_2.html#page=19" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/5_agent_design_2.html">中文课件 · 第 19 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19">原课 PDF 第 19–33 页</a></p>
 </blockquote>
 <h2 id="section-3">6.3 等待、重试与任务结束</h2>
 <p>短暂掉线后，调用者不知道工作没开始、正在做，还是已经做完但回执丢了。把一次交付拆为提交、查询状态、读取产物三个动作。对同一个任务和候选重复查询，只应读到一个可识别的尝试；如需新的独立测量，显式分配新的尝试编号。</p>
@@ -99,7 +99,7 @@ for submission in [(&quot;题1&quot;, &quot;补丁A&quot;), (&quot;题1&quot;, &
 </code></pre>
 <p>三个回执依次为 1、1、2。重复提交得到了原来的任务号，新内容才创建新任务。这段单进程代码只演示去重键；多台机器同时接单时，还要让“查询并创建”成为一次不可分割的存储操作。</p>
 <blockquote>
-<p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/5_agent_design_2.html#page=33" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/5_agent_design_2.html">中文课件 · 第 33 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33">原课 PDF 第 33–45 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　迟到的回执</h3>
 <p>评分任务 A 超时，调用方重新查询时得到“仍在运行”。刚准备再次提交，第一次请求的回执到了。下一步读哪个对象？如果此时生成了一份不同的补丁呢？</p>

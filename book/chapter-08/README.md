@@ -22,7 +22,7 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 预期输出 baseline False、agent True。把独立的回归检查全部通过设为交付门槛还有一个好处：171 项通过不能掩盖 4 项新行为全错，反过来也一样。
 
-> 课程出处　[原课 PDF 第 5–11 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5)
+> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=5) · [原课 PDF 第 5–11 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5)
 
 ## 8.2 选基准前先看评分单位
 
@@ -32,7 +32,7 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 自己给两个候选排名：甲在两题上各通过 9/10 条测试；乙在第一题通过 10/10，在第二题通过 0/10。按用例数甲以 18 比 10 领先，按完整交付数乙以 1 比 0 领先。给用户发布前要先定评分单位，否则同一张表可以选出两个冠军。
 
-> 课程出处　[原课 PDF 第 12–24 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12)
+> 课程出处　[中文课件 · 第 12 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=12) · [原课 PDF 第 12–24 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12)
 
 ## 8.3 给评测器做一次反向检查
 
@@ -42,7 +42,7 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 把零容量回看的小测写成可手工执行的顺序。准备数据 [None, 7]，先看一眼，随后连续取出两个元素。期望的两次取出仍是 None、7。若实现把 None 同时用作“没有缓存”标记，第一眼可能看对，下一步却漏掉第一个元素。多查一步状态，就能发现只核对返回文本时漏过的问题。
 
-> 课程出处　[原课 PDF 第 25–34 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25)
+> 课程出处　[中文课件 · 第 25 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=25) · [原课 PDF 第 25–34 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25)
 
 ### 章末练习　一份成绩单，两种结论
 
