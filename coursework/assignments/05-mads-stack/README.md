@@ -6,10 +6,10 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment5.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment5)
-- [中文起始代码指南](../../../doc/zh-doc/assignments/assignment5-starter.html)
+- 作业说明：[中文版](../../../doc/assignments/assignment5.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment5)
+- [中文起始代码指南](../../../doc/assignments/assignment5-starter.html)
 - [原版起始代码包](https://cs2680.seas.harvard.edu/assignments/assignment5.tar.gz)。首次实操时，在仓库根目录运行 `python3 coursework/fetch_starter.py 5` 准备此包。
-- 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment5.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/assignment5.pdf)
+- 作业讲解课件：[中文版](../../../doc/slides/assignment5.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/assignment5.pdf)
 
 [三分钟中文教学录像](results/stack-walkthrough.mp4)（8 个章节，合成旁白，附中文字幕）。看第 5 章时可以先暂停，写下调用者取消后两个任务各自会进入什么状态，再和第 6 章的评分结果对照。
 

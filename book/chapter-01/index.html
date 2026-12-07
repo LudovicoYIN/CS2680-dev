@@ -117,7 +117,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>若终端提示找不到 <code>observe.py</code>，先确认当前目录里能看到它和 <code>work.py</code>。若提示找不到 JSONL，请解压整个包并保留两个顶层文件夹的位置。</p>
 <p><strong>动手</strong>　先在首轮里圈出两次工具请求，在次轮里圈出编号。记下为什么两轮都给了同一个编号，工具请求数却不同。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=36" class="slide-reference" data-print-path="doc/zh-doc/slides/1_intro.html">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
+<p>课程出处　<a href="../../doc/slides/1_intro.html#page=36" class="slide-reference" data-print-path="doc/slides/1_intro.html">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
 </blockquote>
 
 <h2 id="section-2">1.2 谁决定读文件，谁真正执行了读取？</h2>
@@ -188,7 +188,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>卡住时</strong>　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。</p>
 <p><strong>延伸阅读</strong>　想用 Python 实现一次“决定动作、执行工具、取得观察”的循环，可以读<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md#42-react">Datawhale《Hello-Agents》第 4.2 节 ReAct</a>。在本节的实录里，哪条消息相当于这次读取的观察？</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=40" class="slide-reference" data-print-path="doc/zh-doc/slides/1_intro.html">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
+<p>课程出处　<a href="../../doc/slides/1_intro.html#page=40" class="slide-reference" data-print-path="doc/slides/1_intro.html">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
 </blockquote>
 <h2 id="section-3">1.3 回答正确以后，还要衡量什么？</h2>
 <p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
@@ -232,7 +232,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>接着运行 <code>python3 observe.py --case failure</code>，刷新同一个页面。应当只剩一轮，状态为<strong>失败</strong>，整轮 <strong>0.055 秒</strong>，正文包含 <code>401 Invalid API Key</code>。如果仍显示完成，打开这份 JSONL 的 result 行，对照 <code>subtype</code> 与 <code>is_error</code>。如果两轮旧回复仍在，确认终端刚写入的路径与浏览器打开的 report.html 相同。</p>
 <p><strong>动手</strong>　在状态卡上加一栏“整轮状态”。只有 result 事件的 is_error 能在这组输入里决定完成或失败；没有这行时填“未知”。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=41" class="slide-reference" data-print-path="doc/zh-doc/slides/1_intro.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
+<p>课程出处　<a href="../../doc/slides/1_intro.html#page=41" class="slide-reference" data-print-path="doc/slides/1_intro.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
 </blockquote>
 <h2 id="section-4">1.4 动手还原一次运行</h2>
 <p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
@@ -247,7 +247,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
 <p><strong>动手</strong>　用截断在工具请求后的样本核对你的状态卡。即使已经看到一次工具调用，仍应得到 [1, &quot;未知&quot;]。把这个反例写在观察台截图旁。在根目录运行 <code>python3 book/practice/run.py check 01</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=43" class="slide-reference" data-print-path="doc/zh-doc/slides/1_intro.html">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
+<p>课程出处　<a href="../../doc/slides/1_intro.html#page=43" class="slide-reference" data-print-path="doc/slides/1_intro.html">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　哪一轮需要重新读文件？</h3>
 <p>假设第一轮读到编号 A，随后有人把文件改成 B。第二轮问“你刚才读到什么”，第三轮问“磁盘上现在是什么”。给两轮分别写一个答案，并说出你要在记录里查什么。</p>

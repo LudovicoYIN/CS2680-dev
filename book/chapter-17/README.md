@@ -26,7 +26,7 @@ def throughput(run):
 
 **动手**　先把三个请求按到达步排队，同一步沿用输入顺序。画两列槽位，一次只在一个槽位里替一个请求执行一步。
 
-> 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7) · [原课 PDF 第 7–19 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7)
+> 课程出处　[中文课件 · 第 7 页](../../doc/slides/11_llm_serving_basics_3.html#page=7) · [原课 PDF 第 7–19 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7)
 
 ## 17.2 画一张连续批处理的排班表
 
@@ -66,7 +66,7 @@ while waiting or active:
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈连续批处理与调度〉第 3.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第6章_ContinuousBatching与调度.md#31-从整条请求改为一次迭代)解释为什么调度器可以逐轮调整参与计算的请求。用这条规则在本节的排班表上圈出新请求首次能补位的那一轮。
 
-> 课程出处　[中文课件 · 第 16 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16) · [原课 PDF 第 16–31 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16)
+> 课程出处　[中文课件 · 第 16 页](../../doc/slides/11_llm_serving_basics_3.html#page=16) · [原课 PDF 第 16–31 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16)
 
 ## 17.3 为什么 KV 要分块分配？
 
@@ -89,7 +89,7 @@ while waiting or active:
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈分页 KV Cache 与显存管理〉第 3.2 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第7章_PagedKVCache与显存管理.md#32-逻辑到物理的映射机制)讲解逻辑块如何找到物理块。试把本节一个物理块移到别处，再指出块表中需要更新的那一项。
 
-> 课程出处　[中文课件 · 第 32 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32) · [原课 PDF 第 32–40 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32)
+> 课程出处　[中文课件 · 第 32 页](../../doc/slides/11_llm_serving_basics_3.html#page=32) · [原课 PDF 第 32–40 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32)
 
 ## 17.4 多张卡怎样分同一份工作？
 
@@ -103,7 +103,7 @@ while waiting or active:
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈多进程与张量并行〉第 3.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第9章_多进程与张量并行.md#31-通信对齐任务合并结果)解释多卡怎样交换局部计算结果。给本节的两张假想卡各画一个计算节点，再标出需要交换结果的位置。
 
-> 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41) · [原课 PDF 第 41–56 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41)
+> 课程出处　[中文课件 · 第 41 页](../../doc/slides/11_llm_serving_basics_3.html#page=41) · [原课 PDF 第 41–56 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41)
 
 ### 章末练习　让请求晚一步到达
 

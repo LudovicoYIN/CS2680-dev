@@ -100,7 +100,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动手</strong>　先替两个项目各写一个不同值。读甲之前遮住项目名，体会为什么只保存“最近一条事实”会让乙的答案跑到甲那里。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md#821-%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">Datawhale《Hello-Agents》第 8.2.1 节</a>梳理一条记忆从写入到检索的过程。沿这条路径找一找：如果甲读到了乙的值，应该先检查写入时保存的项目名，还是读取时传入的项目名？</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/6_agent_design_3.html#page=5" class="slide-reference" data-print-path="doc/zh-doc/slides/6_agent_design_3.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a></p>
+<p>课程出处　<a href="../../doc/slides/6_agent_design_3.html#page=5" class="slide-reference" data-print-path="doc/slides/6_agent_design_3.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a></p>
 </blockquote>
 <h2 id="section-2">7.2 从“记住了”测到“用对了”</h2>
 <p>设计一份小测。第一轮给项目甲登记编号 A，第二轮给项目乙登记编号 B，第三轮回到甲询问；第四轮更新甲的编号，再询问一次。先列出每轮应该取到什么，才有办法分别判断漏取、跨项目污染和过期值。</p>
@@ -139,7 +139,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>如果中午错答 B，检查检索范围；如果下午仍答 A，检查更新和失效；如果次日在乙内答 C，检查项目隔离。虽然三种错误表面都是“编号错了”，加一组时序和范围信息就能把原因分开。</p>
 <p><strong>动手</strong>　给甲写入新值，再连续读取甲、乙。手写预测，再用字典里的两个项目键解释为什么乙的旧值仍然有效。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/6_agent_design_3.html#page=16" class="slide-reference" data-print-path="doc/zh-doc/slides/6_agent_design_3.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
+<p>课程出处　<a href="../../doc/slides/6_agent_design_3.html#page=16" class="slide-reference" data-print-path="doc/slides/6_agent_design_3.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
 </blockquote>
 <h2 id="section-3">7.3 故障最早出现在哪一层？</h2>
 <p>对照<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
@@ -148,7 +148,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>卡住时</strong>　先更新甲，立即读取乙。如果乙也变了，先查写入和读取使用的项目键。若只有甲失效后仍能读出旧值，再查删除动作。两种错误出现在不同步骤。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 07</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/6_agent_design_3.html#page=22" class="slide-reference" data-print-path="doc/zh-doc/slides/6_agent_design_3.html">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a></p>
+<p>课程出处　<a href="../../doc/slides/6_agent_design_3.html#page=22" class="slide-reference" data-print-path="doc/slides/6_agent_design_3.html">中文课件 · 第 22 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　设计一道能抓住记忆串用的题</h3>
 <p>项目甲、乙各有一个名为 README.md 的文件。两份编号分别是 A 和 B。怎样用最少的观察说明系统把范围弄混了？</p>

@@ -18,7 +18,7 @@
 
 **动手**　复现随书小项目的失败后，在练习文件里记下最小复现输入。把 [2,4,16,8] 排成 [2,4,8,16]，圈出居中的两个数。
 
-> 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=4) · [原课 PDF 第 4–15 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4)
+> 课程出处　[中文课件 · 第 4 页](../../doc/slides/4_agent_design_1.html#page=4) · [原课 PDF 第 4–15 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=4)
 
 ## 4.2 编辑工具怎样知道改对了位置？
 
@@ -43,7 +43,7 @@
 
 **卡住时**　若偶数样本输出 8，先将排序后的四个位置从 0 编到 3，用笔圈住中间的 1、2 两个位置。再换成三个数，检查先前规则会不会意外取到两个值；空输入要在取下标前处理。
 
-> 课程出处　[中文课件 · 第 17 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=17) · [原课 PDF 第 17–25 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17)
+> 课程出处　[中文课件 · 第 17 页](../../doc/slides/4_agent_design_1.html#page=17) · [原课 PDF 第 17–25 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17)
 
 ## 4.3 上下文装不下整份日志时留什么？
 
@@ -57,7 +57,7 @@
 
 **延伸阅读**　在[Datawhale《Hello-Agents》第 9.2.3 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/第九章%20上下文工程.md#923-面向长时程任务的上下文工程)中可以读到长任务的上下文压缩方法。用本章的三句话摘要试一遍：压缩前后，读者都能找出原来返回 8 的输入吗？
 
-> 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=41) · [原课 PDF 第 41–51 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41)
+> 课程出处　[中文课件 · 第 41 页](../../doc/slides/4_agent_design_1.html#page=41) · [原课 PDF 第 41–51 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=41)
 
 ### 章末练习　换输入验收修复
 

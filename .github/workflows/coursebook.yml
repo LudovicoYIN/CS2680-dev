@@ -22,8 +22,7 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk poppler-utils
       - name: 构建网页和离线阅读包
         run: |
-          test ! -d doc/origin-doc
-          test ! -d doc/zh-doc
+          test -z "$(git ls-files -- doc ':(exclude)doc/README.md')"
           node book/build.cjs
           python3 book/package.py dist/CS2680-coursebook-offline.zip
           python3 book/tests/test_practice.py

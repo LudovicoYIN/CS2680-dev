@@ -31,7 +31,7 @@ for name in ("baseline", "candidate"):
 
 **延伸阅读**　[Datawhale《DIY-LLM》第 10 章第 3.4 节](https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter10/chapter10_推理.md#34-提示词压缩)讲解提示词压缩。如果要减少本节反复发送的历史，先圈出必须保留的工具返回，再算三次请求各少传多少词元。
 
-> 课程出处　[中文课件 · 第 6 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=6) · [原课 PDF 第 6–25 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6)
+> 课程出处　[中文课件 · 第 6 页](../../doc/slides/8_agent_design_5.html#page=6) · [原课 PDF 第 6–25 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6)
 
 ## 10.2 哪一步真的在关键路径上？
 
@@ -41,7 +41,7 @@ for name in ("baseline", "candidate"):
 
 **卡住时**　如果两列单位说不清，用笔将 input_tokens 连到 requests，将整批 wall_seconds 连到 solved。第二列表示整批开销分摊到成功题上，不能据此推断某道成功题实际运行了多少秒。
 
-> 课程出处　[中文课件 · 第 28 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=28) · [原课 PDF 第 28–34 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28)
+> 课程出处　[中文课件 · 第 28 页](../../doc/slides/8_agent_design_5.html#page=28) · [原课 PDF 第 28–34 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28)
 
 ## 10.3 两个更快的方案该选哪个？
 
@@ -53,7 +53,7 @@ for name in ("baseline", "candidate"):
 
 **动手**　比较基线与候选两行，再加一行“跑完但零题通过”。最后一行仍能报告每次请求的输入量，每成功题用时填 None，不能填 0 秒。在根目录运行 `python3 book/practice/run.py check 10` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 25 页](../../doc/zh-doc/slides/8_agent_design_5.html#page=25) · [原课 PDF 第 25–38 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25)
+> 课程出处　[中文课件 · 第 25 页](../../doc/slides/8_agent_design_5.html#page=25) · [原课 PDF 第 25–38 页](https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25)
 
 ### 章末练习　最低延迟与最多成功数
 

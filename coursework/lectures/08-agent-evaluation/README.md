@@ -4,8 +4,8 @@
 
 ## 课件
 
-- 智能体评估：[中文版](../../../doc/zh-doc/slides/7_agent_design_4.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf)
+- 智能体评估：[中文版](../../../doc/slides/7_agent_design_4.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf)
 
 ## 阅读材料
 
-- 智能体评估与基准测试：[中文版](../../../doc/zh-doc/notes/agent-evaluation.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/agent-evaluation)
+- 智能体评估与基准测试：[中文版](../../../doc/notes/agent-evaluation.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/agent-evaluation)

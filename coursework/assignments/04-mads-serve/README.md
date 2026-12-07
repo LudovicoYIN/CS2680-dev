@@ -6,10 +6,10 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment4.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment4)
-- [中文起始代码指南](../../../doc/zh-doc/assignments/assignment4-starter.html)
+- 作业说明：[中文版](../../../doc/assignments/assignment4.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment4)
+- [中文起始代码指南](../../../doc/assignments/assignment4-starter.html)
 - [原版起始代码包](https://cs2680.seas.harvard.edu/assignments/assignment4.tar.gz)。首次实操时，在仓库根目录运行 `python3 coursework/fetch_starter.py 4` 准备此包。
-- 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment4.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/assignment4.pdf)
+- 作业讲解课件：[中文版](../../../doc/slides/assignment4.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/assignment4.pdf)
 - [第 21 讲：推理引擎展示](../../lectures/21-serving-engine-showcase/README.md)
 
 [三分钟中文教学录像](results/serve-walkthrough.mp4)（8 个章节，合成旁白，附中文字幕）。第 2 章对照前缀缓存，第 4、5 章用实测比较解码槽与草稿模型，第 7、8 章查看二十道公开题的原始评分和一次真实回退。

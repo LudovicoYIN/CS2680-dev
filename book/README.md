@@ -76,6 +76,6 @@
 | --- | --- |
 | [1 · Mads-Lens](../coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
 | [2 · Mads-Loop](../coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
-| [3 · Mads-Opt](../coursework/assignments/03-mads-opt/README.md) · [中文作业课件](../doc/zh-doc/slides/8_assignment3.html) | 根据工具记录改进运行框架，比较和回放各次候选。 |
-| [4 · Mads-Serve](../coursework/assignments/04-mads-serve/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment4.html) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
-| [5 · Mads-Stack](../coursework/assignments/05-mads-stack/README.md) · [中文作业课件](../doc/zh-doc/slides/assignment5.html) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
+| [3 · Mads-Opt](../coursework/assignments/03-mads-opt/README.md) · [中文作业课件](../doc/slides/8_assignment3.html) | 根据工具记录改进运行框架，比较和回放各次候选。 |
+| [4 · Mads-Serve](../coursework/assignments/04-mads-serve/README.md) · [中文作业课件](../doc/slides/assignment4.html) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
+| [5 · Mads-Stack](../coursework/assignments/05-mads-stack/README.md) · [中文作业课件](../doc/slides/assignment5.html) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |

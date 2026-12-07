@@ -73,7 +73,7 @@ python3 book/practice/run.py start 01
 
 - 按讲次查[课件与指定阅读](coursework/lectures/README.md)，或浏览[中文课表、汉化课件与英文原件](doc/README.md)。
 - 离线阅读时，用浏览器打开仓库里的 `book/index.html`。目录页可以打印整本教材，各章也可以单独导出 PDF。
-- 参与维护请读[教材构建与发版说明](book/BUILD.md)或[课件汉化指南](doc/zh-doc/AGENTS.md)。
+- 参与维护请读[教材构建与发版说明](book/BUILD.md)或[课件汉化指南](doc/AGENTS.md)。
 
 ## 致谢与引用
 

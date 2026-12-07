@@ -18,7 +18,7 @@
 
 **动手**　先给三项输入补单位。带宽乘计算强度的单位恰好是 TFLOP/s，所以它才可以与算力峰值放在一张图上比较。
 
-> 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=7) · [原课 PDF 第 7–12 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7)
+> 课程出处　[中文课件 · 第 7 页](../../doc/slides/10_llm_serving_basics_2a.html#page=7) · [原课 PDF 第 7–12 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7)
 
 ## 13.2 用 roofline 算一个速度上界
 
@@ -44,7 +44,7 @@ Roofline 是一张性能上界图。横轴表示每搬运一字节做多少次�
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈推理入门〉第 5.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part1/第2章_推理入门.md#51-roofline-model-原理)推导 Roofline 的两个上界。对照本节的图解释：把内存带宽加倍，转折点为什么向左移动？
 
-> 课程出处　[中文课件 · 第 13 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=13) · [原课 PDF 第 13–20 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13)
+> 课程出处　[中文课件 · 第 13 页](../../doc/slides/10_llm_serving_basics_2a.html#page=13) · [原课 PDF 第 13–20 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13)
 
 ## 13.3 一张 3090 实际还有多少空间？
 
@@ -54,7 +54,7 @@ Roofline 是一张性能上界图。横轴表示每搬运一字节做多少次�
 
 **动手**　让两种上界恰好相等，标签写“交点”。再翻到 3090 的实测显存记录，写清这张卡还缺什么数据才能预测一个模型能否装入。在根目录运行 `python3 book/practice/run.py check 13` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 23 页](../../doc/zh-doc/slides/10_llm_serving_basics_2a.html#page=23) · [原课 PDF 第 23–30 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23)
+> 课程出处　[中文课件 · 第 23 页](../../doc/slides/10_llm_serving_basics_2a.html#page=23) · [原课 PDF 第 23–30 页](https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23)
 
 ### 章末练习　买更多算力能帮上忙吗？
 

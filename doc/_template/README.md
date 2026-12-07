@@ -4,8 +4,8 @@
 
 | 输入 | 从这里复制 | 输出 |
 | --- | --- | --- |
-| PDF 幻灯片 | `slides.html`，作业 5 的六页译例 | `doc/zh-doc/slides/<原文件名去掉 .pdf>.html` |
-| 正式作业说明 | `assignment.html` | `doc/zh-doc/assignments/<原文件名>` |
+| PDF 幻灯片 | `slides.html`，作业 5 的六页译例 | `doc/slides/<原文件名去掉 .pdf>.html` |
+| 正式作业说明 | `assignment.html` | `doc/assignments/<原文件名>` |
 
 - 保留模板的 16:9、深红标题、字号、翻页控件和打印样式。作业说明沿用同一配色和字体，使用纵向阅读布局。保留共享资源引用，单个任务只提交自己的 HTML。
 - 幻灯片一页原文对应一个 `section`，按原顺序保留标题、项目符号、公式和图表含义。译文尽量适配原版面。必要图示可用行内 SVG 或内嵌图片，图片补中文替代文本。

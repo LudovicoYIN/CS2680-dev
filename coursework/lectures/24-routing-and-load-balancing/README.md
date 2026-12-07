@@ -8,4 +8,4 @@
 
 ## 阅读材料
 
-- 本讲阅读：[中文版](../../../doc/zh-doc/readings/dec-02.html) · [英文原版](https://cs2680.seas.harvard.edu/readings/dec-02)
+- 本讲阅读：[中文版](../../../doc/readings/dec-02.html) · [英文原版](https://cs2680.seas.harvard.edu/readings/dec-02)

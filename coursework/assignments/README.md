@@ -32,4 +32,4 @@
 | 4 · 测量推理服务 | 选同一组输入与同一份权重，分别测单槽、双槽的首词元延迟和吞吐；然后在整题记录中找评分耗时。 | 能解释为什么双并发吞吐提高，单个请求仍可能等得更久。核对作业允许的引擎配置，再解读草稿模型扩展实验。[单卡对照](04-mads-serve/README.md#engine-comparison) |
 | 5 · 跑完整技术栈 | 在同一模型服务上先交付一道文件任务，再交付一道仓库修复题。每轮用同一个归档包。 | 前一轮查看产物和 `reward.txt`，后一轮查看补丁及 `verdict.json`。用各轮的计时和通过数解释结果。[同进程双轮实测](05-mads-stack/README.md#在同一个模型进程上连续跑两轮) |
 
-五份录像都有中文合成旁白和字幕。教程公开了本机测量、代码和复现步骤；课程账户的隐藏题排名另由教学平台给出。正式修课时，请保留你自己的开发会话；按相应作业要求自行撰写报告或博客、录制演示。作业 3、4 的演示要求本人出镜并用自己的声音讲解。[作业 1](../../doc/zh-doc/assignments/assignment1.html) · [作业 2](../../doc/zh-doc/assignments/assignment2.html) · [作业 3](../../doc/zh-doc/assignments/assignment3.html) · [作业 4](../../doc/zh-doc/assignments/assignment4.html) · [作业 5](../../doc/zh-doc/assignments/assignment5.html)
+五份录像都有中文合成旁白和字幕。教程公开了本机测量、代码和复现步骤；课程账户的隐藏题排名另由教学平台给出。正式修课时，请保留你自己的开发会话；按相应作业要求自行撰写报告或博客、录制演示。作业 3、4 的演示要求本人出镜并用自己的声音讲解。[作业 1](../../doc/assignments/assignment1.html) · [作业 2](../../doc/assignments/assignment2.html) · [作业 3](../../doc/assignments/assignment3.html) · [作业 4](../../doc/assignments/assignment4.html) · [作业 5](../../doc/assignments/assignment5.html)

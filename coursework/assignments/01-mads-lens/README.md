@@ -6,7 +6,7 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment1.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment1)
+- 作业说明：[中文版](../../../doc/assignments/assignment1.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment1)
 - [第 05 讲：作业 1 经验分享](../../lectures/05-assignment-1-student-sharing/README.md)
 
 ## 动手实验 · 跟踪一次文件读取，再恢复同一会话

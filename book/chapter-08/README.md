@@ -28,7 +28,7 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 **动手**　在 Ansible 记录里把“原来坏的行为修好了”和“原来好的行为保住了”分别对应到 fail_to_pass 与 pass_to_pass。
 
-> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=5) · [原课 PDF 第 5–11 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5)
+> 课程出处　[中文课件 · 第 5 页](../../doc/slides/7_agent_design_4.html#page=5) · [原课 PDF 第 5–11 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5)
 
 ## 8.2 选基准前先看评分单位
 
@@ -42,7 +42,7 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 **延伸阅读**　[Datawhale《Hello-Agents》第 12.2.1 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter12/第十二章%20智能体性能评估.md#1221-bfcl-基准介绍)介绍工具调用基准 BFCL。把“调用的函数和参数正确”与“补丁通过仓库测试”分别写成验收条件，看看两种成绩各能说明什么。
 
-> 课程出处　[中文课件 · 第 12 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=12) · [原课 PDF 第 12–24 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12)
+> 课程出处　[中文课件 · 第 12 页](../../doc/slides/7_agent_design_4.html#page=12) · [原课 PDF 第 12–24 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12)
 
 ## 8.3 给评测器做一次反向检查
 
@@ -56,7 +56,7 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 在根目录运行 `python3 book/practice/run.py check 08` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 25 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=25) · [原课 PDF 第 25–34 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25)
+> 课程出处　[中文课件 · 第 25 页](../../doc/slides/7_agent_design_4.html#page=25) · [原课 PDF 第 25–34 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25)
 
 ### 章末练习　一份成绩单，两种结论
 

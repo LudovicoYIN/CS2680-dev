@@ -34,7 +34,7 @@ def main():
     for name in ("observe.py", "work.py", "reference.py", "report.css", "preview.html", "tree.html"):
         files.add(workshop / name)
 
-    slides = ROOT / "doc/zh-doc/slides"
+    slides = ROOT / "doc/slides"
     if args.release_source:
         files.update(ROOT / name for name in (
             "README.md", ".gitignore", ".github/workflows/coursebook.yml",
@@ -66,10 +66,10 @@ def main():
         content = doc.read_text(encoding="utf-8")
         if args.release_source:
             # Each numbered slide already has an adjacent link to the official PDF.
-            content = re.sub(r"\[中文课件 · 第 [^\]]+\]\([^)]*/doc/zh-doc/slides/[^)]+\) · (?=\[原课)", "", content)
-            content = re.sub(r"\[中文作业课件\]\([^)]*/doc/zh-doc/slides/([^/)]+)\.html\)",
+            content = re.sub(r"\[中文课件 · 第 [^\]]+\]\([^)]*/doc/slides/[^)]+\) · (?=\[原课)", "", content)
+            content = re.sub(r"\[中文作业课件\]\([^)]*/doc/slides/([^/)]+)\.html\)",
                              r"[原课作业课件](https://cs2680.seas.harvard.edu/slides/\1.pdf)", content)
-            if re.search(r"\]\([^)]*/doc/zh-doc/slides/", content):
+            if re.search(r"\]\([^)]*/doc/slides/", content):
                 raise ValueError(f"Unmapped slide reference in {doc}")
         markdown[doc] = LINK.sub(packaged_link, content)
 

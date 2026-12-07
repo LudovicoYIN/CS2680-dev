@@ -4,9 +4,9 @@
 
 ## 课件
 
-- 大语言模型简介：[中文版](../../../doc/zh-doc/slides/9_llm_serving_basics_1.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf)
+- 大语言模型简介：[中文版](../../../doc/slides/9_llm_serving_basics_1.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf)
 
 ## 阅读材料
 
-- 本讲阅读：[中文版](../../../doc/zh-doc/readings/oct-19.html) · [英文原版](https://cs2680.seas.harvard.edu/readings/oct-19)
-- Transformer 与大语言模型基础：[中文版](../../../doc/zh-doc/notes/transformers.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/transformers)
+- 本讲阅读：[中文版](../../../doc/readings/oct-19.html) · [英文原版](https://cs2680.seas.harvard.edu/readings/oct-19)
+- Transformer 与大语言模型基础：[中文版](../../../doc/notes/transformers.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/transformers)

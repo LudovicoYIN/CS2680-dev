@@ -6,7 +6,7 @@
 
 ## 课件
 
-- 课程导论：[中文版](../../../doc/zh-doc/slides/1_intro.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/1_intro.pdf)
+- 课程导论：[中文版](../../../doc/slides/1_intro.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/1_intro.pdf)
 
 ## 阅读材料
 

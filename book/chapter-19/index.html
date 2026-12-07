@@ -99,7 +99,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>把草稿加长到 A、B、C、E，目标在第三步选 D，即便写在纸上的下一个字恰好也是 E，也要在新前缀 A、B、D 上验证。未经这次验证就把 E 交给用户，相当于用了另一个上下文的答案。</p>
 <p><strong>卡住时</strong>　把 A B C E 与 A B D 上下对齐。到第三列时，先写此次可提交的目标词，再遮住右侧所有草稿。另试一组完全匹配的输入，检查目标多给的那个词是否丢失。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5" class="slide-reference" data-print-path="doc/zh-doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5">原课 PDF 第 5–10 页</a></p>
+<p>课程出处　<a href="../../doc/slides/12_llm_serving_spec_decoding.html#page=5" class="slide-reference" data-print-path="doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5">原课 PDF 第 5–10 页</a></p>
 </blockquote>
 <h2 id="section-2">19.2 从“猜中”走到保持采样分布</h2>
 <p>采样场景中，草稿分布 q 与目标分布 p 可能各自偏向不同的词元。经典接受规则对草稿抽到的 x 以 min(1, p(x)/q(x)) 接受，拒绝时从目标相对草稿欠采样的部分重新抽。这样做是为了让最终输出遵循目标分布。简单地保留所有看起来合理的猜测，会悄悄改变结果。</p>
@@ -109,7 +109,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>动手</strong>　换成全部匹配和首词就分歧两种输入。在笔记上另标“贪心”；回到本节的概率例子说明要保持采样分布还需知道哪些概率。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC10%E7%AB%A0_%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81.md#34-%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%952%E9%9A%8F%E6%9C%BA%E9%87%87%E6%A0%B7%E9%AA%8C%E8%AF%81%E4%BF%9D%E6%8C%81%E7%9B%AE%E6%A0%87%E5%88%86%E5%B8%83">Datawhale《Zero-to-SGLang》〈投机解码〉第 3.4 节</a>推导随机采样时的接受和修正规则。用本节的小概率表核对一次：草稿被拒以后，剩余概率应当分给哪个词元？</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8" class="slide-reference" data-print-path="doc/zh-doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 8 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8">原课 PDF 第 8–20 页</a></p>
+<p>课程出处　<a href="../../doc/slides/12_llm_serving_spec_decoding.html#page=8" class="slide-reference" data-print-path="doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 8 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8">原课 PDF 第 8–20 页</a></p>
 </blockquote>
 <h2 id="section-3">19.3 速度收益的账怎么算？</h2>
 <p>作一个理想化估算：普通解码每个词元 10 毫秒，一轮草稿加验证需 16 毫秒。平均每轮交付 2.4 个词元时，平均代价约 6.67 毫秒/词元；若只能交付 1.2 个，则涨到约 13.33 毫秒。盈亏点在每轮交付 1.6 个。改变并发、草稿长度或输入类型都会改变这些量。</p>
@@ -128,7 +128,7 @@ print(r[&quot;candidate&quot;][&quot;solved&quot;], &quot;/&quot;, r[&quot;total
 <p><strong>动手</strong>　数一下每种输入实际提交了多少词，再写出还缺的草稿与验证耗时。仅有正确词元列表时，能核对输出，尚不能报告加速比。在根目录运行 <code>python3 book/practice/run.py check 19</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/%E7%AC%AC10%E7%AB%A0_%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81.md#41-%E6%AF%94%E8%BE%83%E6%AF%8F%E4%B8%AA%E6%9C%89%E6%95%88%E8%BE%93%E5%87%BA-token-%E7%9A%84%E6%88%90%E6%9C%AC">Datawhale《Zero-to-SGLang》〈投机解码〉第 4.1 节</a>把验证开销摊到每个有效输出词元。用这个分母解释草稿何时能省时，再用本章的二十题实测单独核对解题成功数。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62" class="slide-reference" data-print-path="doc/zh-doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 62 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62">原课 PDF 第 62–75 页</a></p>
+<p>课程出处　<a href="../../doc/slides/12_llm_serving_spec_decoding.html#page=62" class="slide-reference" data-print-path="doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 62 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62">原课 PDF 第 62–75 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　草稿接受率多高才划算？</h3>
 <p>普通解码每词元 10 毫秒，推测解码每轮 24 毫秒。只知道一轮最多交付 4 个词元。写出持平所需的平均交付数，再分别算平均 2 个、3 个时的代价。</p>

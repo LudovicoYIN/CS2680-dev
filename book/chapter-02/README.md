@@ -20,7 +20,7 @@
 
 **延伸阅读**　[Datawhale《Hello-Agents》第 9.2.2 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/第九章%20上下文工程.md#922-上下文检索与智能体式搜索)讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。
 
-> 课程出处　[中文课件 · 第 6 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=6) · [原课 PDF 第 6–10 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6)
+> 课程出处　[中文课件 · 第 6 页](../../doc/slides/2_agent_use_1.html#page=6) · [原课 PDF 第 6–10 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6)
 
 ## 2.2 把终端输出变成一轮可恢复的对话
 
@@ -53,7 +53,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 **卡住时**　若结果只剩最后一轮，依次写下处理甲第一轮、乙第一轮、甲第二轮后的字典。比较第一步和第三步，找到原列表被新值覆盖的位置。工具数为 0 的那一轮也需要保留。
 
-> 课程出处　[中文课件 · 第 9 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=9) · [原课 PDF 第 9–13 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9)
+> 课程出处　[中文课件 · 第 9 页](../../doc/slides/2_agent_use_1.html#page=9) · [原课 PDF 第 9–13 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9)
 
 ## 2.3 什么值得在下一次启动时保留？
 
@@ -65,7 +65,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 **动手**　把纸条打乱成“甲第一轮、乙第一轮、甲第二轮”。按最后一次出现覆盖旧值会丢失哪一轮？用这个顺序检验恢复逻辑。
 
-> 课程出处　[中文课件 · 第 15 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=15) · [原课 PDF 第 15–26 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15)
+> 课程出处　[中文课件 · 第 15 页](../../doc/slides/2_agent_use_1.html#page=15) · [原课 PDF 第 15–26 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15)
 
 ## 2.4 给观察台选择扩展点
 
@@ -77,7 +77,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 **动手**　将分组表当作观察台的会话选择器数据源。选择甲时要看到甲的两轮，选择乙时只看到乙；在学习笔记里写明这里保存了哪些信息。在根目录运行 `python3 book/practice/run.py check 02` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 28 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=28) · [原课 PDF 第 28–40 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28)
+> 课程出处　[中文课件 · 第 28 页](../../doc/slides/2_agent_use_1.html#page=28) · [原课 PDF 第 28–40 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28)
 
 ### 章末练习　断线后还缺哪条消息？
 

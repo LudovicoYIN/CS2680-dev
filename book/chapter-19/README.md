@@ -18,7 +18,7 @@
 
 **卡住时**　把 A B C E 与 A B D 上下对齐。到第三列时，先写此次可提交的目标词，再遮住右侧所有草稿。另试一组完全匹配的输入，检查目标多给的那个词是否丢失。
 
-> 课程出处　[中文课件 · 第 5 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5) · [原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5)
+> 课程出处　[中文课件 · 第 5 页](../../doc/slides/12_llm_serving_spec_decoding.html#page=5) · [原课 PDF 第 5–10 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5)
 
 ## 19.2 从“猜中”走到保持采样分布
 
@@ -34,7 +34,7 @@
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈投机解码〉第 3.4 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第10章_投机解码.md#34-验证方法2随机采样验证保持目标分布)推导随机采样时的接受和修正规则。用本节的小概率表核对一次：草稿被拒以后，剩余概率应当分给哪个词元？
 
-> 课程出处　[中文课件 · 第 8 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8) · [原课 PDF 第 8–20 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8)
+> 课程出处　[中文课件 · 第 8 页](../../doc/slides/12_llm_serving_spec_decoding.html#page=8) · [原课 PDF 第 8–20 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8)
 
 ## 19.3 速度收益的账怎么算？
 
@@ -61,7 +61,7 @@ print(r["candidate"]["solved"], "/", r["total"])
 
 **延伸阅读**　[Datawhale《Zero-to-SGLang》〈投机解码〉第 4.1 节](https://github.com/datawhalechina/zero-to-sglang/blob/deaa48bc6d8b3efe31e6038d1e313ee4b8f7ba45/course-material/ch/part2/第10章_投机解码.md#41-比较每个有效输出-token-的成本)把验证开销摊到每个有效输出词元。用这个分母解释草稿何时能省时，再用本章的二十题实测单独核对解题成功数。
 
-> 课程出处　[中文课件 · 第 62 页](../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62) · [原课 PDF 第 62–75 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62)
+> 课程出处　[中文课件 · 第 62 页](../../doc/slides/12_llm_serving_spec_decoding.html#page=62) · [原课 PDF 第 62–75 页](https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62)
 
 ### 章末练习　草稿接受率多高才划算？
 

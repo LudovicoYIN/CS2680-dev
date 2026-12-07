@@ -26,7 +26,7 @@
 
 **延伸阅读**　想把纸上的依赖图变成程序，可以读[Datawhale《Hello-Agents》第 6.5.1 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter6/第六章%20框架开发实践.md#651-langgraph-的结构梳理)里的 LangGraph 节点与边，再为“提交评分”画出收到回执后才能走的那条边。
 
-> 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/5_agent_design_2.html#page=7) · [原课 PDF 第 7–18 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7)
+> 课程出处　[中文课件 · 第 7 页](../../doc/slides/5_agent_design_2.html#page=7) · [原课 PDF 第 7–18 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=7)
 
 ## 6.2 交接消息里要有哪几个字段？
 
@@ -38,7 +38,7 @@
 
 **动手**　将任务名、指纹组成字典键。首次提交时分配新号，原样重试时取出旧号；仍要为每次提交保留一个输出，才能对齐日志。
 
-> 课程出处　[中文课件 · 第 19 页](../../doc/zh-doc/slides/5_agent_design_2.html#page=19) · [原课 PDF 第 19–33 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19)
+> 课程出处　[中文课件 · 第 19 页](../../doc/slides/5_agent_design_2.html#page=19) · [原课 PDF 第 19–33 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=19)
 
 ## 6.3 等待、重试与任务结束
 
@@ -62,7 +62,7 @@ for submission in [("题1", "补丁A"), ("题1", "补丁A"), ("题1", "补丁B")
 
 在根目录运行 `python3 book/practice/run.py check 06` 核对本章样本。
 
-> 课程出处　[中文课件 · 第 33 页](../../doc/zh-doc/slides/5_agent_design_2.html#page=33) · [原课 PDF 第 33–45 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33)
+> 课程出处　[中文课件 · 第 33 页](../../doc/slides/5_agent_design_2.html#page=33) · [原课 PDF 第 33–45 页](https://cs2680.seas.harvard.edu/slides/5_agent_design_2.pdf#page=33)
 
 ### 章末练习　迟到的回执
 

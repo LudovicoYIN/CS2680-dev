@@ -109,14 +109,14 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p><strong>动手</strong>　从 public-20 对照记录中找到 input_tokens 和 requests，先估算每次请求读入多少词元，再对照计算值。所有练习输入的请求数均为正。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/diy-llm/blob/f329bf96ab359eec3445a03909a826baeab301da/docs/zh/chapter10/chapter10_%E6%8E%A8%E7%90%86.md#34-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8E%8B%E7%BC%A9">Datawhale《DIY-LLM》第 10 章第 3.4 节</a>讲解提示词压缩。如果要减少本节反复发送的历史，先圈出必须保留的工具返回，再算三次请求各少传多少词元。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=6" class="slide-reference" data-print-path="doc/zh-doc/slides/8_agent_design_5.html">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
+<p>课程出处　<a href="../../doc/slides/8_agent_design_5.html#page=6" class="slide-reference" data-print-path="doc/slides/8_agent_design_5.html">中文课件 · 第 6 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a></p>
 </blockquote>
 <h2 id="section-2">10.2 哪一步真的在关键路径上？</h2>
 <p>示例任务先用 2 秒定位文件，再同时运行耗时 5 秒和 8 秒的两组只读检查，最后用 1 秒汇总。并行资源足够时总时间为 2＋8＋1＝11 秒。把 5 秒那组优化到 2 秒，对这次任务的完工时间没有影响。若改为串行执行，两组都会出现在关键路径上。</p>
 <p>画出依赖箭头，再给每个节点附上资源需求。两组检查若争用同一张已饱和的 GPU，纸上的并行不一定实际发生。要判断是排队还是计算慢，至少记录排队时间、开始时间、返回时间。一次“总共 11 秒”的汇总无法提供这些边界。</p>
 <p><strong>卡住时</strong>　如果两列单位说不清，用笔将 input_tokens 连到 requests，将整批 wall_seconds 连到 solved。第二列表示整批开销分摊到成功题上，不能据此推断某道成功题实际运行了多少秒。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=28" class="slide-reference" data-print-path="doc/zh-doc/slides/8_agent_design_5.html">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
+<p>课程出处　<a href="../../doc/slides/8_agent_design_5.html#page=28" class="slide-reference" data-print-path="doc/slides/8_agent_design_5.html">中文课件 · 第 28 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
 </blockquote>
 <h2 id="section-3">10.3 两个更快的方案该选哪个？</h2>
 <p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/main/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
@@ -124,7 +124,7 @@ for name in (&quot;baseline&quot;, &quot;candidate&quot;):
 <p>先给自己定一个明确时限再选。如果只有 80 分钟，4,650.556 秒约为 77.5 分钟，6,731.678 秒约为 112.2 分钟。现有记录中只有候选在这次运行中赶上了截止时间；基线在第 80 分钟已经修好几题，则要另看各题完成时间。换一个期限，所需证据也会改变。</p>
 <p><strong>动手</strong>　比较基线与候选两行，再加一行“跑完但零题通过”。最后一行仍能报告每次请求的输入量，每成功题用时填 None，不能填 0 秒。在根目录运行 <code>python3 book/practice/run.py check 10</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/8_agent_design_5.html#page=25" class="slide-reference" data-print-path="doc/zh-doc/slides/8_agent_design_5.html">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
+<p>课程出处　<a href="../../doc/slides/8_agent_design_5.html#page=25" class="slide-reference" data-print-path="doc/slides/8_agent_design_5.html">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　最低延迟与最多成功数</h3>
 <p>某批任务方案甲用 100 秒通过 4 题，乙用 80 秒通过 3 题。分别计算整批用时和每个成功任务分摊的秒数。若要求至少交付 4 题，该选哪个？</p>
