@@ -10,6 +10,16 @@
 
 再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。
 
+**在原观察台加第二个指标。** 在 `work.py` 加入下面的函数，并把 `metrics` 的返回行改为 `return [first_visible(run), throughput(run)]`。
+
+```python
+def throughput(run):
+    tokens = sum(row["usage"]["completion_tokens"] for row in run["requests"])
+    return "整批输出吞吐", f"{tokens / run['summary']['wall_s']:.2f} 词元/秒"
+```
+
+运行 `python3 observe.py --case serving`，刷新页面并固定“2 个客户端”。核对两张卡上的四个输入编号和 4/4 正确数，单槽与双槽吞吐分别为 **41.46 和 68.16 词元/秒**。用每个请求用时之和当分母会重复计算并行重叠的区间；这里取了整批墙钟时间。
+
 > 课程出处　[中文课件 · 第 7 页](../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7) · [原课 PDF 第 7–19 页](https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7)
 
 ## 17.2 画一张连续批处理的排班表

@@ -2,7 +2,7 @@
 
 原课 9 月 2 日 · [本讲课件与阅读](../../coursework/lectures/01-course-intro/README.md)
 
-对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章从两段读取文件的真实会话入手，最后换一段修复程序的记录，请你独立判断哪一步成功了。只看讲义就能完成观察；想复查每个字段，可以打开随书记录。阅读本章无需 GPU。
+对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。[看成品的两轮回放](workshop/preview.html)
 
 ## 1.1 它怎么知道文件里的编号？
 
@@ -18,7 +18,23 @@
 
 把图里的两轮简写成一行也很有用：第一轮是「问题 → Read → 工具结果 → 回答」，第二轮是「追问 → 回答」。在这两行中，只有“工具结果”能告诉我们文件当时写了什么。如果你只记下两次答案相同，明天就很难解释第二次为什么可以少做一步。
 
-**停下来想一想。** 如果只拿到这张截图，你能证明第一次打开的是哪条绝对路径吗？截图里折叠了工具参数。要回答这个问题，还得查实际读取请求。下一节我们换一段保留了参数的记录。
+**动手做第一屏。** 上面的截图来自 ORCHID 会话。我们接下来用另一段带有完整工具参数的匿名实录，两轮问答围绕编号 `JADE-2525F1` 展开。先预测：只展示每轮最后一句，能判断哪一轮真正读过文件吗？
+
+1. 解压整份阅读包。在同时看得到 `book` 和 `coursework` 的那层文件夹打开终端，运行 `cd book/chapter-01/workshop`。如已克隆仓库，则从仓库根目录执行同一条命令。
+2. 运行 `python3 observe.py`（Windows 下把本章命令里的 `python3` 换成 `py -3`）。双击同目录新生成的 `report.html`。现在能看到两轮的题目说明，回复位置提示你完成 1.1。以后每次保存代码，都要重跑命令再刷新浏览器。
+3. 在文本编辑器里打开同目录的 `work.py`，**只替换 `answer` 函数**。页面外壳已提供，每次把一个文件解成一组事件，下面的函数决定这一轮要显示什么。
+
+```python
+def answer(events):
+    for event in reversed(events):
+        if event.get("type") == "result" and not event.get("parent_tool_use_id"):
+            return event.get("result") or "整轮结束，未附回复文本。"
+    return "节选中没有整轮回复。"
+```
+
+从后往前找 `result`，可以跳过中途的助手发言；带 `parent_tool_use_id` 的结果属于子调用。保存并重新运行 `python3 observe.py`。第一轮应该出现子智能体报告的编号，第二轮应该出现同一个编号，两行的来源文件分别以 `turn1.jsonl`、`turn2.jsonl` 结尾。页面上的中文题目是依据实验说明补的标题，英文回复来自日志。此时还看不出是哪一轮读的文件，这正是下一节要添上的信息。
+
+若终端提示找不到 `observe.py`，先确认当前目录里能看到它和 `work.py`。若提示找不到 JSONL，请解压整个包并保留两个顶层文件夹的位置。
 
 > 课程出处　[中文课件 · 第 36 页](../../doc/zh-doc/slides/1_intro.html#page=36) · [原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
 
@@ -35,6 +51,28 @@
 拿[实际运行记录](../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl)检验这张图。先看第 3 行，Read 的参数指出要读取 `/course/demo/sample.txt`；再看第 4 行，返回文本里第一次出现 `JADE-2525F1`。这两行为什么能配成一对？请求的 `id` 和返回的 `tool_use_id` 相同，都是 `call-read`。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。
 
 试着把手指停在图 2 的文件工具上。假如这时磁盘返回“找不到文件”，框架仍能把错误送回模型；下一条合理动作是核对路径。对照运行记录时，请先分清这次拿到的是内容还是错误，再判断模型有没有依据报告编号。
+
+**给同一页加上可以展开的工具。** 保留上一节的 `answer`，把 `work.py` 里的 `tools` 换成下面的函数。它把请求和回执分别按编号收集，再把匹配的两条交给页面画成同一张卡。还没收到回执时，第二项为 `None`，页面会显示“尚无回执”。
+
+```python
+def tools(events):
+    requests = {}
+    results = {}
+    for event in events:
+        message = event.get("message")
+        if not isinstance(message, dict):
+            continue
+        for block in message.get("content", []):
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_use":
+                requests[block["id"]] = block
+            elif block.get("type") == "tool_result":
+                results[block["tool_use_id"]] = block
+    return [(call, results.get(key)) for key, call in requests.items()]
+```
+
+再运行 `python3 observe.py` 并刷新。首轮应有两张卡：`Agent · 完成` 和 `Read · 完成`。点开 `Read`，在请求参数里找 `/course/demo/sample.txt`，在工具返回里找 `JADE-2525F1`。第二轮有回复而没有工具卡。这次你能用页面回答 1.1 留下的问题了。若只有一张卡，先检查两个字典是否每读一行就被清空了。
 
 原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 [Hello-Agents 第四章，ReAct 小节](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/第四章%20智能体经典范式构建.md)。
 
@@ -55,7 +93,21 @@
 
 **你会在哪里加一只秒表？** 假如最想知道的是“读文件慢不慢”，就记下运行框架开始执行 Read 和收到对应结果的时刻，两者相减。想知道“用户等了多久”，则从提交到这一轮结束计时。只测 GPU 推理会漏掉工具和等待时间；只量整轮又很难找出最慢的一步。先给指标起一个不会误解的名字，再定起止点。
 
-把两次总用时写成一道减法，5.1 − 2.7 = 2.4 秒。假如日志另有一对 Read 开始和结束时间，相差 0.1 秒，这两个结果能同时成立吗？可以。2.4 秒比较的是两轮任务，0.1 秒量的是一轮中的单个工具。这个小例子说明了为什么图上的秒数旁边要写清起止事件。
+**让时间和错误出现在正确的位置。** 在同一个 `work.py` 中替换 `outcome`，保留前两节的两个函数。它返回“整轮状态、整轮毫秒数”。工具是否成功，仍由各自的回执决定。
+
+```python
+def outcome(events):
+    runtime_error = any(event.get("type") == "lens_error" for event in events)
+    for event in reversed(events):
+        if event.get("type") == "result" and not event.get("parent_tool_use_id"):
+            failed = runtime_error or event.get("is_error") or event.get("subtype", "").startswith("error")
+            return ("失败" if failed else "完成"), event.get("duration_ms")
+    return ("失败" if runtime_error else "节选 · 整轮状态未知"), None
+```
+
+先运行 `python3 observe.py` 并刷新。JADE 两轮应分别显示 **96.189 秒、1.525 秒**，第一轮还包含本地接口重试。图 1 中的 5.1 秒和 2.7 秒来自另一段 ORCHID 会话，两份记录各有自己的计时。
+
+接着运行 `python3 observe.py --case failure`，刷新同一个页面。应当只剩一轮，状态为**失败**，整轮 **0.055 秒**，正文包含 `401 Invalid API Key`。如果仍显示完成，打开这份 JSONL 的 result 行，对照 `subtype` 与 `is_error`。如果两轮旧回复仍在，确认终端刚写入的路径与浏览器打开的 report.html 相同。
 
 > 课程出处　[中文课件 · 第 41 页](../../doc/zh-doc/slides/1_intro.html#page=41) · [原课导论 PDF 第 41–43 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41)
 
@@ -63,29 +115,15 @@
 
 **给一次修复写验收意见。** 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开[这次修复的匿名轨迹节选](../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl)，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。
 
-在仓库根目录用 Python 3 运行下面的代码，或用编辑器按 ID 查找。尝试先预测有几次工具失败，再与输出核对。
-
-```python
-import json
-from pathlib import Path
-
-folder = Path("coursework/assignments/01-mads-lens/results")
-requests = {}
-for line in (folder / "latency-excerpt.jsonl").read_text().splitlines():
-    for block in json.loads(line)["message"]["content"]:
-        if block["type"] == "tool_use":
-            requests[block["id"]] = block["name"]
-        elif block["type"] == "tool_result":
-            key = block["tool_use_id"]
-            status = "失败" if block.get("is_error") else "完成"
-            print(key, requests[key], status)
-```
+**这一次不改代码，换输入验收自己的程序。** 在刚才的终端运行 `python3 observe.py --case repair`，刷新观察台。先保留自己的判断，再展开下方证据。你应当看到八张工具卡；文件只节选了工具事件，所以整轮状态未知，时间留空。若显示“整轮完成”，请回查你在没有 result 时返回了什么。
 
 1. 找出最早失败的 Read。比较那次请求和后来成功请求的文件路径。第一次失败能说明源码不存在吗？
 2. 找到 Edit 和 Bash 的结果。只看这两条，你愿意在验收意见上写“文件已修改”还是“测试已通过”？写出两条结论各自需要的证据。
-3. 最后打开[独立测试输出](../../coursework/assignments/01-mads-lens/results/latency-tests.json)。计算输入 `[2, 4, 16, 8]` 的中位数，再看是哪项测试从红变绿。现在用一句话修订开头的汇报，交代谁完成了验证。
+3. 运行 `python3 observe.py --case repair --with-tests`，刷新后页面末尾会多出“独立终端的测试记录”。这是附加的另一份文件。打开[独立测试输出](../../coursework/assignments/01-mads-lens/results/latency-tests.json)。计算输入 `[2, 4, 16, 8]` 的中位数，再看是哪项测试从红变绿。现在用一句话修订开头的汇报，交代谁完成了验证。
 
 **完成后核对。** 前两个 Read 收到权限错误，改到练习目录后读取成功。节选里先后发出了三次 Read，结果再陆续返回。按相邻两行配对就会认错文件。`call-6` 的 Edit 已执行；`call-7` 的 Bash 因需要批准而未完成。独立终端的测试显示原先偶数样本算成 8，修改后得到 6，四项测试全部通过。可以据此写下：“智能体修改了文件，独立终端验证了修复。”只拿到会话节选时，最后半句仍待核实。
+
+**带走自己的作品。** 程序也接受其他同格式的 JSONL。在同一目录试 `python3 observe.py --log ../../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl`，应只有一轮追问，没有工具卡。换成你自己的文件时，用引号括住路径；每个文件代表一轮。生成的 `report.html` 内含样式和所选记录，可以复制到别处继续阅读。若要对照实现，可另存参考输出：`python3 observe.py --reference --case repair --output reference-report.html`。
 
 **接入原作业。** 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照[作业原题](https://cs2680.seas.harvard.edu/assignments/assignment1)和[实录的 0:25–0:59](../../coursework/assignments/01-mads-lens/results/lesson-full.mp4)。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。
 

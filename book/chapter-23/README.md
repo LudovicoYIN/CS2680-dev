@@ -34,6 +34,17 @@ for reuse in (False, True):
 
 请先按 reuse 分组，再取中位数；原记录并没有把六个关闭、六个开启严格存成前后两半。误按数组位置切片会把开关条件混在一起。这种小错误足以改变你对缓存收益的解释。
 
+**回到先前的四个请求查命中。** 在第一章的 `work.py` 中加入下列函数，将 `metrics` 的返回行改为 `return [first_visible(run), throughput(run), cached_input(run)]`，再次运行 `python3 observe.py --case serving`。
+
+```python
+def cached_input(run):
+    counts = [row["usage"]["prompt_tokens_details"]["cached_tokens"]
+              for row in run["requests"]]
+    return "按请求顺序命中的词元数", "、".join(map(str, counts))
+```
+
+在 parallel2、两个客户端下，编号 21、43、65、87 的缓存命中数依次为 **112、112、112、115**。单客户端那一组则都是 0。前后负载和运行顺序都变了，四请求记录只能证明观测到了命中。要估算复用对等待时间的影响，再回到本节上方六道题的缓存开关对照，分别计算两组中位数。
+
 > 课程出处　[原课 PDF 第 29–41 页](https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=29)
 
 ## 23.3 先处理谁：最短队列还是最多共享？

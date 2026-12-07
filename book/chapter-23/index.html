@@ -92,6 +92,13 @@ for reuse in (False, True):
     print(reuse, len(group), round(median(r[&quot;first_visible_s&quot;] for r in group), 3))
 </code></pre>
 <p>请先按 reuse 分组，再取中位数；原记录并没有把六个关闭、六个开启严格存成前后两半。误按数组位置切片会把开关条件混在一起。这种小错误足以改变你对缓存收益的解释。</p>
+<p><strong>回到先前的四个请求查命中。</strong> 在第一章的 <code>work.py</code> 中加入下列函数，将 <code>metrics</code> 的返回行改为 <code>return [first_visible(run), throughput(run), cached_input(run)]</code>，再次运行 <code>python3 observe.py --case serving</code>。</p>
+<pre><code class="language-python">def cached_input(run):
+    counts = [row[&quot;usage&quot;][&quot;prompt_tokens_details&quot;][&quot;cached_tokens&quot;]
+              for row in run[&quot;requests&quot;]]
+    return &quot;按请求顺序命中的词元数&quot;, &quot;、&quot;.join(map(str, counts))
+</code></pre>
+<p>在 parallel2、两个客户端下，编号 21、43、65、87 的缓存命中数依次为 <strong>112、112、112、115</strong>。单客户端那一组则都是 0。前后负载和运行顺序都变了，四请求记录只能证明观测到了命中。要估算复用对等待时间的影响，再回到本节上方六道题的缓存开关对照，分别计算两组中位数。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=29">原课 PDF 第 29–41 页</a></p>
 </blockquote>

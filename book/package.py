@@ -24,6 +24,10 @@ def main():
     for directory in ("latency-exercise", "vendor"):
         files.update(p for p in (LAB / directory).iterdir() if p.is_file())
 
+    workshop = BOOK / "chapter-01/workshop"
+    for name in ("observe.py", "work.py", "reference.py", "report.css", "preview.html"):
+        files.add(workshop / name)
+
     slides = ROOT / "doc/zh-doc/slides"
     files.update(slides.glob("*.html"))
     files.update(p for p in (slides / "assets").rglob("*") if p.is_file() and not p.name.startswith("."))

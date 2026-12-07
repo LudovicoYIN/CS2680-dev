@@ -28,6 +28,8 @@ Git 的 worktree（工作树）可以让两个任务在同一仓库的不同工�
 
 用手遮住最后一列，自己在 JSONL 中填回行号。若把父任务的结果错误地连到 Read，界面会把一份模型报告当成文件原文。二者都是文本，只有调用关系能可靠地区分来源。
 
+用第一章做好的观察台打开 JADE 首轮，展开 Agent 和 Read。页面已经按调用 ID 配好了回执，但两张卡目前平铺。要进一步画出一棵树，还要读外层事件的 `parent_tool_use_id`，把 Read 挂到对应的 Agent 下面。可用上表的行号检验这条边。
+
 > 课程出处　[中文课件 · 第 31 页](../../doc/zh-doc/slides/3_agent_use_2.html#page=31) · [原课 PDF 第 31–37 页](https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31)
 
 ## 3.3 子任务还是团队讨论？

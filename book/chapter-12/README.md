@@ -18,6 +18,21 @@
 
 想象用户看到的是整块文本而非逐词元流。即使设备更早算出了首个词元，浏览器可能一直等到缓冲区刷新才显示文字。做两组实验时要保持客户端的读取与显示方式相同，并写明指标取的是服务端还是客户端时间。
 
+**把第一章的观察台接到服务端。** 回到 `book/chapter-01/workshop`，在同一个 `work.py` 顶部加入 `from statistics import median`，再把文件末尾预留的 `metrics` 函数替换为下面两段。服务记录中每个 run 是同一次提交的四个请求，页面已按配置和客户端数分组。
+
+```python
+def first_visible(run):
+    seconds = median(row["first_visible_s"] for row in run["requests"])
+    return "首个可见输出中位时间", f"{seconds:.3f} 秒"
+```
+
+```python
+def metrics(run):
+    return [first_visible(run)]
+```
+
+运行 `python3 observe.py --case serving` 并刷新 report.html。先找 parallel2 的两个客户端，四个输入编号应是 21、43、65、87，首个可见输出的中位时间约为 **0.522 秒**。这是四请求微基准，与上面单独展示的 4B 服务记录分开计量。后续第 17、23 章继续用这四个输入。
+
 > 课程出处　[中文课件 · 第 4 页](../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4) · [原课 PDF 第 4–10 页](https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4)
 
 ## 12.2 为什么推理要留一份 KV？

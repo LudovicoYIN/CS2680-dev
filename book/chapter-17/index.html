@@ -73,6 +73,12 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <h2 id="section-1">17.1 分母是一个请求，还是整个批次？</h2>
 <p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
 <p>再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。</p>
+<p><strong>在原观察台加第二个指标。</strong> 在 <code>work.py</code> 加入下面的函数，并把 <code>metrics</code> 的返回行改为 <code>return [first_visible(run), throughput(run)]</code>。</p>
+<pre><code class="language-python">def throughput(run):
+    tokens = sum(row[&quot;usage&quot;][&quot;completion_tokens&quot;] for row in run[&quot;requests&quot;])
+    return &quot;整批输出吞吐&quot;, f&quot;{tokens / run['summary']['wall_s']:.2f} 词元/秒&quot;
+</code></pre>
+<p>运行 <code>python3 observe.py --case serving</code>，刷新页面并固定“2 个客户端”。核对两张卡上的四个输入编号和 4/4 正确数，单槽与双槽吞吐分别为 <strong>41.46 和 68.16 词元/秒</strong>。用每个请求用时之和当分母会重复计算并行重叠的区间；这里取了整批墙钟时间。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
 </blockquote>

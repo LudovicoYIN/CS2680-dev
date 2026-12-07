@@ -47,6 +47,8 @@ function render(directory) {
     const repoPath = path.relative(root, target);
     if (repoPath.startsWith('book/') && href.endsWith('README.md')) {
       token.attrSet('href', href.replace(/README\.md$/, 'index.html'));
+    } else if (repoPath.startsWith('book/chapter-01/workshop/')) {
+      token.attrSet('data-print-path', repoPath);
     } else if (repoPath.startsWith('doc/zh-doc/slides/')) {
       token.attrSet('data-print-url', publicFiles + repoPath);
     } else if (repoPath.startsWith('coursework/assignments/') && /\/(results|latency-exercise)\//.test(repoPath)) {
@@ -83,7 +85,12 @@ window.addEventListener('afterprint', () => {
   for (const answer of closedAnswers) answer.open = false;
   closedAnswers.clear();
 });
-for (const a of document.querySelectorAll('[data-print-url]')) {
+${source.includes('](workshop/') ? `for (const a of document.querySelectorAll('[data-print-path]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.removeAttribute('href'));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+` : ''}for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
   window.addEventListener('afterprint', () => a.setAttribute('href', local));

@@ -41,6 +41,8 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 第一轮的工具列表应为 Agent、Read，第二轮为空，两行的会话标识相同。试删掉对工具类型的判断：文本块没有 name 字段，读取时会报错。这个小故障解释了为什么网页需要按事件类型渲染。
 
+继续使用第一章的观察台时，把新录制的首轮、追问各存为一个 JSONL，然后在 workshop 目录运行 `python3 observe.py --log "首轮文件的路径" "追问文件的路径"`。页面应按传入顺序展示两轮。若只有普通文本回复，请核对 CLI 输出格式是否保留了事件。
+
 > 课程出处　[中文课件 · 第 9 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=9) · [原课 PDF 第 9–13 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9)
 
 ## 2.3 什么值得在下一次启动时保留？

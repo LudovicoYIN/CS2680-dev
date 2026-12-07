@@ -77,6 +77,15 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 |─────────────────────────────── 用户等完整回答 ───────────────────────────────|
 </code></pre>
 <p>想象用户看到的是整块文本而非逐词元流。即使设备更早算出了首个词元，浏览器可能一直等到缓冲区刷新才显示文字。做两组实验时要保持客户端的读取与显示方式相同，并写明指标取的是服务端还是客户端时间。</p>
+<p><strong>把第一章的观察台接到服务端。</strong> 回到 <code>book/chapter-01/workshop</code>，在同一个 <code>work.py</code> 顶部加入 <code>from statistics import median</code>，再把文件末尾预留的 <code>metrics</code> 函数替换为下面两段。服务记录中每个 run 是同一次提交的四个请求，页面已按配置和客户端数分组。</p>
+<pre><code class="language-python">def first_visible(run):
+    seconds = median(row[&quot;first_visible_s&quot;] for row in run[&quot;requests&quot;])
+    return &quot;首个可见输出中位时间&quot;, f&quot;{seconds:.3f} 秒&quot;
+</code></pre>
+<pre><code class="language-python">def metrics(run):
+    return [first_visible(run)]
+</code></pre>
+<p>运行 <code>python3 observe.py --case serving</code> 并刷新 report.html。先找 parallel2 的两个客户端，四个输入编号应是 21、43、65、87，首个可见输出的中位时间约为 <strong>0.522 秒</strong>。这是四请求微基准，与上面单独展示的 4B 服务记录分开计量。后续第 17、23 章继续用这四个输入。</p>
 <blockquote>
 <p>课程出处　<a href="../../doc/zh-doc/slides/9_llm_serving_basics_1.html#page=4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/9_llm_serving_basics_1.html">中文课件 · 第 4 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a></p>
 </blockquote>

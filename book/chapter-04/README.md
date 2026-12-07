@@ -33,6 +33,8 @@
 
 再次运行应显示四项全部通过，包括从实际缓存记录读取数据的测试；如果仍返回 8，请先确认改动和终端使用的是同一个副本。
 
+将自己的测试输出与第一章观察台的独立证据并排：在 workshop 目录运行 `python3 observe.py --case repair --with-tests`。一边是你刚才运行的测试，一边是随书实验的原始记录。预期行为应一致，机器路径和执行耗时可以不同。
+
 > 课程出处　[中文课件 · 第 17 页](../../doc/zh-doc/slides/4_agent_design_1.html#page=17) · [原课 PDF 第 17–25 页](https://cs2680.seas.harvard.edu/slides/4_agent_design_1.pdf#page=17)
 
 ## 4.3 上下文装不下整份日志时留什么？
