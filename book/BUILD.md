@@ -15,3 +15,7 @@ v0.1.0 的离线包包含目录与第一章的 MD 和 HTML、正文引用的截�
 逐章练习在 `book/practice/`。修改某章时，同步核对 `chapters.py` 的输入输出说明、`cases.py` 的记录来源和变式、`examples.py` 的参考解法，以及正文各小节的动手步骤。真实样本应读取包内原始记录。发布前用空目录解压阅读包，运行各章 start、check，再运行 report，核对变式和作品集；读者的解法、笔记与回执都保存在个人目录 `my-course/`。
 
 运行 `python3 book/tests/test_practice.py` 可从临时离线包检查 24 章的参考解法、重复开始、过期结果和作品集。
+
+每章的「卡住时」保留在最贴近问题的小节，给出一个能区分两种解释的具体动作。`hint NN` 和函数结果不符时的提示从这段 Markdown 读取。第 1、12、21 章的 `<!-- reading-experiment -->` 在 HTML 构建时嵌入归档实测数据，浏览器可直接打开。修改互动题时同步核对旁边的纸笔题，并在全新解压包检查正确、错误、换条件和打印四种情形。
+
+已有 Playwright 和 Chromium 的维护环境可运行 `node book/tests/test_reading.cjs 解压目录` 断网走完三处互动练习及独立试读单；系统 Chrome 可用 `CHROME_BIN` 指定。学习者只需要浏览器。

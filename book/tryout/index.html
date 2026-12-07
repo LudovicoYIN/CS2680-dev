@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换一份记录，你还能解释吗？</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+
+blockquote { margin: 1.4em 0 0; padding: .15em 0 .15em .85em; border-left: 2px solid var(--line); color: var(--sub); font-size: .86em; }
+blockquote p { margin: 0; }
+@media print { blockquote { margin-top: 2mm; break-before: avoid; break-inside: avoid; } }
+h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
+.answer { margin: .8em 0; padding: .6em 1em; background: #f0f3ed; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.answer summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.answer p { margin: .5em 0 .2em; }
+@media print { .answer summary { list-style: none; } .answer summary::marker { content: ""; } .answer::details-content { content-visibility: visible; } }
+@media print {
+  h1,h2,h3,.answer { break-inside: avoid; }
+  h3[id="practice"] + p { break-after: avoid; }
+  .answer { padding: 1mm 3mm; }
+}
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
+</style></head>
+<body class="contents">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">第一题　工具返回了，可是读到了吗？</a>
+<a href="#section-2">第二题　同一张卡上的另一只秒表</a>
+<a href="#section-3">第三题　吞吐变高，首词也一定更早吗？</a>
+<a href="#section-4">记下第一次卡住的位置</a>
+<a href="#section-5">核对自己的依据</a></nav>
+<main id="main"><h1>换一份记录，你还能解释吗？</h1>
+<p>这张试读单供学过第 1、12、21 章的读者独立完成。三个问题分别换了日志、请求和负载。第一次作答时先收起参考解答，保留原答案，再用随书记录核对。纸上可用计算器，网页可离线打开。</p>
+<h2 id="section-1">第一题　工具返回了，可是读到了吗？</h2>
+<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
+<p>写下你的判断、能支持它的回执行号和 ID。再找到第一次真正返回 report.py 源码的回执，用一个字段将它连回请求。如果只能看到最初四行，你敢把源码内容写进演示词吗？</p>
+<h2 id="section-2">第二题　同一张卡上的另一只秒表</h2>
+<p>从<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
+<p>用户第一次看到输出后还等了多少毫秒？请保留到整数，并写出算式。有人据此说“GPU 单步生成花了这么久”，你会要求他补哪一项测量？</p>
+<h2 id="section-3">第三题　吞吐变高，首词也一定更早吗？</h2>
+<p>这次用 <a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>整批墙钟（秒）</th>
+<th>首词延迟中位数（毫秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>serial</td>
+<td>1.932498</td>
+<td>47.05</td>
+</tr>
+<tr>
+<td>parallel</td>
+<td>1.307492</td>
+<td>78.15</td>
+</tr>
+<tr>
+<td>serial-repeat</td>
+<td>1.911516</td>
+<td>46.31</td>
+</tr>
+</tbody>
+</table>
+<p>分别算前两轮每秒生成的词元数。负责批量作业的同伴和负责聊天首词体验的同伴，在这次观测下会偏好哪一轮？请各用一个数解释。最后写一句说明第三行能检验什么，以及要把结论推广到真实聊天还缺哪类输入。</p>
+<h2 id="section-4">记下第一次卡住的位置</h2>
+<p>每题保留自己的首答。若需要帮助，写下第一次停下来的文件、行号或单位，再记下是哪句话让你能继续。这样整理者才知道应该补哪张图或改哪一步。</p>
+<table class="tryout-notes">
+<thead>
+<tr>
+<th>题目</th>
+<th>我第一次的判断和证据</th>
+<th>我卡在哪一步</th>
+<th>核对后修改了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取回执</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>客户端计时</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>吞吐与首词</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>判断完成度时，第一题要能将请求和回执配对并读出返回含义，第二题要给出单位并划清客户端与设备计时边界，第三题要说出同一次实验中两个指标各自的变化方向。仍需补练时可回到<a href="../chapter-01/index.html#section-2">文件读取</a>、<a href="../chapter-12/index.html#section-1">请求时间线</a>或<a href="../chapter-21/index.html#section-2">吞吐分母</a>。</p>
+<h2 id="section-5" class="tryout-key">核对自己的依据</h2>
+<p>交出首答后再核对这三处。打印时，这一页可留给组织试读的人。</p>
+<p><strong>读取回执</strong></p>
+<details class="answer"><summary>参考解答</summary><p>第 3 行回给 call-1，内容是 EACCES；第 4 行的 call-2 也返回权限错误。第 5 行用 call-3 发起新的 Read，第 8 行的 tool_use_id 相同，这次内容才是带行号的 report.py 源码。前四行能证明发起过读取并遇到错误。</p></details>
+<p><strong>客户端计时</strong></p>
+<details class="answer"><summary>参考解答</summary><p>(7.510851 − 0.437993) × 1000 约为 7073 毫秒。这里起止于客户端的两个观测点，中间可能包含许多生成步和传输等待。要量单步设备执行，可用同一步在 GPU 上的开始、结束事件；若研究客户端相邻输出间隔，则需要逐次流式输出的到达时间。</p></details>
+<p><strong>吞吐与首词</strong></p>
+<details class="answer"><summary>参考解答</summary><p>整批输出 8 × 16 ＝ 128 个词元。并发上限从 1 到 2，输出吞吐由约 66.24 增到 97.90 词元/秒；批量作业更看重这一项。首词延迟中位数从 47.05 增到 78.15 毫秒，在意首词等待的读者会偏好第一轮。恢复到串行后，吞吐约 66.96、首词中位约 46.31 毫秒，接近起点。这个对照有助于检查运行条件漂移；随机词元与真实聊天的长度分布、输入内容仍有差别。</p></details>
+</main></div>
+<script>
+const closedAnswers = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const answer of document.querySelectorAll('details.answer:not([open])')) {
+    closedAnswers.add(answer);
+    answer.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const answer of closedAnswers) answer.open = false;
+  closedAnswers.clear();
+});
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

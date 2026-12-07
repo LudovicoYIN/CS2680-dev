@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -69,7 +86,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 14 章　分享课实践：智能体在哪里白白消耗了轮数？</h1>
 <p>原课 10 月 26 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/14-harness-optimization-sharing/README.md">本讲课件与阅读</a></p>
 <p>当讲分享 PDF 需要课程密码。本章使用我们自己的作业 3 对照记录组织一场诊断练习。目标是在调整提示或工具前，先找到一处能被测量的问题。</p>
-<p><strong>本章作品 · 首次有效编辑结果卡</strong>　从各方案首次编辑的轮号和累计输入词元中选最早者，返回 [方案, 轮号, 词元]；同轮按方案名排序，全缺失返回 None。在仓库根目录运行 <code>python3 book/practice/run.py start 14</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>面对几十轮智能体日志，同伴想知道哪种改动最先让工具真正完成编辑。你要给他一张能向上追到原始轮次、向下接到最终评分的结果卡。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 14</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">14.1 把无效循环从日志里挑出来</h2>
 <p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
 <p>拿 named_tool_choice 做第二次观察。仍然 32 次请求，仍无成功编辑。把“知道有哪些工具”和“能形成并执行编辑”画成两个独立节点，决定下一轮要在哪个节点加观测。一次没有补丁的运行已经能用来排除部分猜测。</p>
@@ -121,7 +139,7 @@ for name, run in json.loads(path.read_text()).items():
 </table>
 <p>在“首次编辑”右边自己加一列“编辑是否正确”。上面三行的数据都不足以把第三行填成“正确”。需要查补丁改了哪段行为，并过独立评分。一个过程指标适合定位瓶颈，不能替代交付指标。</p>
 <p>给同一份报告画两行，一行写“第一次成功编辑在第 4 轮”，一行写“这次编辑修复了用户问题”。第一行可在工具记录中打勾；第二行要到评分端去找证据。假设第 4 轮改的是注释，第一行照样成立。这就是把过程指标和最终行为分开检查的理由。</p>
-<p><strong>动手</strong>　只在有有效编辑的方案之间比较轮号。找到 structured_edit 后回到同一行取词元数；跨行取最小词元数会拼出从未发生的运行。</p>
+<p><strong>卡住时</strong>　一组方案的首次编辑轮号里有空值。先将无编辑者单列，再从余下各行选最早一轮；在同一行读取累计词元。两列各自取最小值，可能拼出并不存在的运行。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/14-harness-optimization-sharing/README.md">第 14 讲资料</a> · 作业 3 的结构化编辑对照</p>
 </blockquote>

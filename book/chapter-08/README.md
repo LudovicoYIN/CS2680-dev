@@ -4,7 +4,9 @@
 
 模型解释得很流畅，补丁也成功应用，是否应该计为解题成功？本章亲手给同一份代码算两种分数，再看为什么评测时需要隔离环境和测试。
 
-**本章作品 · 双组验收判据**　输入目标测试和保留测试的 passed、total，仅两组都非空且全部通过时返回 True。在仓库根目录运行 `python3 book/practice/run.py start 08` 可看到第一组输入、预期输出和要编辑的文件。
+一次修复让原来的失败测试变绿了，能交付吗？你会用真实的 Ansible 成绩写一个验收判据，同时检查旧功能和新修复。
+
+**动笔前**　在仓库根目录运行 `python3 book/practice/run.py start 08`，可以取到本章的第一份输入。
 
 ## 8.1 把题面写成可检验的行为
 
@@ -48,7 +50,9 @@ for name, groups in json.loads(p.read_text())["conditions"].items():
 
 把零容量回看的小测写成可手工执行的顺序。准备数据 [None, 7]，先看一眼，随后连续取出两个元素。期望的两次取出仍是 None、7。若实现把 None 同时用作“没有缓存”标记，第一眼可能看对，下一步却漏掉第一个元素。多查一步状态，就能发现只核对返回文本时漏过的问题。
 
-**动手**　构造目标组 0/0、保留组 1/1 的记录。单纯比较 passed == total 会放行。加上非空条件，再用保留组退步一项的样本反查。在根目录运行 `python3 book/practice/run.py check 08` 核对本章样本。
+**卡住时**　把目标组写成 0/0，保留组写成 1/1。若仍判断通过，把“有没有执行测试”和“执行的是否全通过”分两列填写。然后只让保留组错一项，观察哪列应翻转。
+
+在根目录运行 `python3 book/practice/run.py check 08` 核对本章样本。
 
 > 课程出处　[中文课件 · 第 25 页](../../doc/zh-doc/slides/7_agent_design_4.html#page=25) · [原课 PDF 第 25–34 页](https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25)
 

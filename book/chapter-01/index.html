@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -70,7 +87,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第一章　从一次模型回答，到一个智能体系统</h1>
 <p>原课 9 月 2 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/01-course-intro/README.md">本讲课件与阅读</a></p>
 <p>对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。<a href="workshop/preview.html" data-print-path="book/chapter-01/workshop/preview.html">看成品的两轮回放</a></p>
-<p>本章先完成下文的离线观察台。想把你的结果收进全课程作品集，可同时制作一张<strong>运行状态卡</strong>。在仓库根目录运行 <code>python3 book/practice/run.py start 01</code> 查看两次调用的样本和练习文件。</p>
+<p>同一个编号在两轮回答里都出现了，它第一次是从哪儿来的？先在观察台里找到那一次读取，再制作一张状态卡，说明整轮是完成、失败，还是记录不全。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 01</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">1.1 它怎么知道文件里的编号？</h2>
 <p>有人在练习目录里放了一份 README，里面有一个批次编号。他只给 Claude Code 文件名，要求读文件并报告编号。接着他在同一个会话里追问：“刚才的编号是什么？”两次回答都是 <code>ORCHID-47</code>。先看下图，找出两次回答之间最值得留意的差别。</p>
 <p><img src="../../coursework/assignments/01-mads-lens/results/session.png" alt="会话观察台显示首轮回答前有一次 Read，追问时直接出现回答。"></p>
@@ -94,13 +112,53 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>若终端提示找不到 <code>observe.py</code>，先确认当前目录里能看到它和 <code>work.py</code>。若提示找不到 JSONL，请解压整个包并保留两个顶层文件夹的位置。</p>
 <p><strong>动手</strong>　先在首轮里圈出两次工具请求，在次轮里圈出编号。记下为什么两轮都给了同一个编号，工具请求数却不同。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=36" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=36" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=36">中文课件 · 第 36 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36">原课导论 PDF 第 36–39 页</a></p>
 </blockquote>
+
 <h2 id="section-2">1.2 谁决定读文件，谁真正执行了读取？</h2>
 <p>模型想知道 <code>sample.txt</code> 里写了什么，会先生成一条读取请求，参数里带着文件路径。Claude Code 的运行框架检查权限，再调用文件工具读取磁盘。工具把内容交还给框架，框架把结果放进下一轮模型输入。文件里的编号就是在这一步进入对话的。</p>
 <p>下图以一次文件读取为例。沿箭头向右走，看哪一步交出了文件路径；再沿箭头向左走，看文件里的内容最早在哪一步进入对话。</p>
 <p><img src="assets/read-cycle.png" alt="模型向运行框架请求读取，框架把路径交给文件工具，文件内容经框架进入模型的下一次推理。"></p>
 <p>图 2　沿 ① 至 ④ 读一圈。文件路径向右传，文件内容向左回。GPU 执行模型推理；操作系统的文件访问发生在工具所在的环境。</p>
+<p><strong>自己找一次证据。</strong> 这次换成 JADE 会话。要证明“文件确实被读到”，该给同伴看哪一行？在网页里先选一行，再换到“找到委派回执”和“切到同一会话的追问”。纸上做时，先用下面四条摘录给两个调用各连一条线。</p>
+<table>
+<thead>
+<tr>
+<th>首轮行号</th>
+<th>事件</th>
+<th>原始 ID</th>
+<th>发生了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>tool_use</td>
+<td>call-reader</td>
+<td>发起 Agent 委派</td>
+</tr>
+<tr>
+<td>3</td>
+<td>tool_use</td>
+<td>call-read</td>
+<td>请求读取 sample.txt</td>
+</tr>
+<tr>
+<td>4</td>
+<td>tool_result</td>
+<td>call-read</td>
+<td>返回文件里的批次编号</td>
+</tr>
+<tr>
+<td>6</td>
+<td>tool_result</td>
+<td>call-reader</td>
+<td>子智能体把报告交回主会话</td>
+</tr>
+</tbody>
+</table>
+<section class="evidence-lab" aria-label="用原始记录练习" hidden><script type="application/json">{"kind":"trace","turns":[[{"line":1,"kind":"tool_use","id":"call-reader","summary":"Agent · Read sample.txt batch ID"},{"line":2,"kind":"text","id":"","summary":"Read the file /course/demo/sample.txt. It should contain a batch identifie…"},{"line":3,"kind":"tool_use","id":"call-read","summary":"Read · /course/demo/sample.txt"},{"line":4,"kind":"tool_result","id":"call-read","summary":"1 │ Batch identifier: JADE-2525F1"},{"line":5,"kind":"text","id":"","summary":"Batch identifier: **JADE-2525F1** Note: The identifier is in the form \"JAD…"},{"line":6,"kind":"tool_result","id":"call-reader","summary":"Batch identifier: **JADE-2525F1**"},{"line":7,"kind":"text","id":"","summary":"The child agent read the file and reported the batch identifier: **JADE-25…"},{"line":8,"kind":"result","id":"","summary":"The child agent read the file and reported the batch identifier: **JADE-25…"}],[{"line":1,"kind":"text","id":"","summary":"The batch identifier was **JADE-2525F1**."},{"line":2,"kind":"result","id":"","summary":"The batch identifier was **JADE-2525F1**."}]]}</script></section>
+
 <p>拿<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">实际运行记录</a>检验这张图。先看第 3 行，Read 的参数指出要读取 <code>/course/demo/sample.txt</code>；再看第 4 行，返回文本里第一次出现 <code>JADE-2525F1</code>。这两行为什么能配成一对？请求的 <code>id</code> 和返回的 <code>tool_use_id</code> 相同，都是 <code>call-read</code>。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。</p>
 <p>试着把手指停在图 2 的文件工具上。假如这时磁盘返回“找不到文件”，框架仍能把错误送回模型；下一条合理动作是核对路径。对照运行记录时，请先分清这次拿到的是内容还是错误，再判断模型有没有依据报告编号。</p>
 <p><strong>给同一页加上可以展开的工具。</strong> 保留上一节的 <code>answer</code>，把 <code>work.py</code> 里的 <code>tools</code> 换成下面的函数。它把请求和回执分别按编号收集，再把匹配的两条交给页面画成同一张卡。还没收到回执时，第二项为 <code>None</code>，页面会显示“尚无回执”。</p>
@@ -122,9 +180,9 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 </code></pre>
 <p>再运行 <code>python3 observe.py</code> 并刷新。首轮应有两张卡：<code>Agent · 完成</code> 和 <code>Read · 完成</code>。点开 <code>Read</code>，在请求参数里找 <code>/course/demo/sample.txt</code>，在工具返回里找 <code>JADE-2525F1</code>。第二轮有回复而没有工具卡。这次你能用页面回答 1.1 留下的问题了。若只有一张卡，先检查两个字典是否每读一行就被清空了。</p>
 <p>原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章，ReAct 小节</a>。</p>
-<p><strong>动手</strong>　把观察台里的请求和回执各点开一次。数请求时只认 tool_use，同一次 Read 的回执不能让计数再加一。</p>
+<p><strong>卡住时</strong>　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=40" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=40">中文课件 · 第 40 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40">原课导论 PDF 第 40 页（幻灯片右下角标 41）</a></p>
 </blockquote>
 <h2 id="section-3">1.3 回答正确以后，还要衡量什么？</h2>
 <p>回到图 1。两轮都答对，读者的等待却不同。第一次完成文件读取用了 5.1 秒，追问用了 2.7 秒。下面列出界面显示的指标。想核对原始数字，可打开<a href="../../coursework/assignments/01-mads-lens/results/browser.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/browser.json">浏览器实测记录</a>。</p>
@@ -168,7 +226,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>接着运行 <code>python3 observe.py --case failure</code>，刷新同一个页面。应当只剩一轮，状态为<strong>失败</strong>，整轮 <strong>0.055 秒</strong>，正文包含 <code>401 Invalid API Key</code>。如果仍显示完成，打开这份 JSONL 的 result 行，对照 <code>subtype</code> 与 <code>is_error</code>。如果两轮旧回复仍在，确认终端刚写入的路径与浏览器打开的 report.html 相同。</p>
 <p><strong>动手</strong>　在状态卡上加一栏“整轮状态”。只有 result 事件的 is_error 能在这组输入里决定完成或失败；没有这行时填“未知”。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=41">原课导论 PDF 第 41–43 页</a></p>
 </blockquote>
 <h2 id="section-4">1.4 动手还原一次运行</h2>
 <p><strong>给一次修复写验收意见。</strong> 有人看完一条运行记录，汇报说：“智能体开始时读错了文件，后来修好了程序，并且自己跑过了测试。”这句话里有三个可以独立核实的判断。先打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">这次修复的匿名轨迹节选</a>，遮住下方的核对段落。目标是为每个判断找到证据，或者写下还缺什么。</p>
@@ -183,7 +241,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p><strong>接入原作业。</strong> 试着给 Mads-Lens 的调用树标记“读取失败”“修改完成”“执行待批准”。可对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">作业原题</a>和<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实录的 0:25–0:59</a>。本章采用 3090 本地模型，原课使用校内 Claude Code 登录环境。</p>
 <p><strong>动手</strong>　用截断在工具请求后的样本核对你的状态卡。即使已经看到一次工具调用，仍应得到 [1, &quot;未知&quot;]。把这个反例写在观察台截图旁。在根目录运行 <code>python3 book/practice/run.py check 01</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=43" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/1_intro.html#page=43" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/1_intro.html#page=43">中文课件 · 第 43 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=43">原课导论 PDF 第 43–44 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　哪一轮需要重新读文件？</h3>
 <p>假设第一轮读到编号 A，随后有人把文件改成 B。第二轮问“你刚才读到什么”，第三轮问“磁盘上现在是什么”。给两轮分别写一个答案，并说出你要在记录里查什么。</p>
@@ -211,4 +269,150 @@ for (const a of document.querySelectorAll('[data-print-url]')) {
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
   window.addEventListener('afterprint', () => a.setAttribute('href', local));
 }
+</script><script>// This page works from file://. All measurements are embedded by the book builder.
+(() => {
+  const lab = document.querySelector('.evidence-lab');
+  if (!lab) return;
+  const data = JSON.parse(lab.querySelector('script[type="application/json"]').textContent);
+  const el = (tag, text) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  function table(headers, rows) {
+    const grid = el('table');
+    const head = grid.createTHead().insertRow();
+    for (const name of headers) {
+      const th = el('th', name);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = grid.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const value of row) tr.insertCell().textContent = value;
+    }
+    return grid;
+  }
+
+  const select = el('select');
+  const chooser = el('label', '选择记录 ');
+  chooser.append(select);
+  const task = el('div');
+  const feedback = el('p');
+  feedback.setAttribute('role', 'status');
+  function numeric(question, unit, assess) {
+    const form = el('form');
+    const label = el('label', question + ' ');
+    const input = el('input');
+    input.type = 'number';
+    input.step = 'any';
+    input.required = true;
+    const quantity = el('span');
+    quantity.className = 'quantity';
+    quantity.append(input, document.createTextNode(' ' + unit));
+    label.append(quantity);
+    const button = el('button', '核对计算');
+    button.type = 'submit';
+    form.append(label, button);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      feedback.textContent = assess(input.valueAsNumber);
+    });
+    task.append(form);
+  }
+
+  function trace(mode) {
+    const rows = data.turns[mode === 2 ? 1 : 0];
+    const choices = el('div');
+    const labels = ['哪一行最先给出文件里实际读到的内容？',
+      '主会话在哪一行收到子智能体的报告？', '追问这一轮，哪一行能证明又执行了 Read？'];
+    choices.className = 'record-choices';
+    task.append(el('p', labels[mode]), choices);
+    function choose(row) {
+      if (!row) {
+        feedback.textContent = mode === 2 ? '对。这轮只有回答和整轮结果。要证明文件现在的内容，需要一次新的 Read 及其回执。' : '这轮保留了两次 tool_result。先把它们各自的 ID 与发起调用的行连起来。';
+      } else if (mode === 2) {
+        feedback.textContent = '第 ' + row.line + ' 行记录的是' + (row.kind === 'result' ? '整轮结束' : '模型回答') + '。答案里再次出现编号，也可以来自会话历史。再找找有没有新的工具请求和回执。';
+      } else if (row.kind === 'tool_result' && row.id === (mode === 0 ? 'call-read' : 'call-reader')) {
+        feedback.textContent = mode === 0 ? '对。第 3 行请求 Read，第 4 行用相同的 call-read 返回文件内容。第 6 行属于外层委派。' : '对。第 6 行的 call-reader 连回第 1 行的 Agent。第 4 行是子任务在读取时获得的原文。';
+      } else {
+        feedback.textContent = row.kind === 'tool_use' ? '这行发出了请求。继续向下找 tool_result，并核对它要配给哪次调用。' :
+          row.kind === 'tool_result' ? '这是另一层的回执。把 call-read 连回 Read，把 call-reader 连回 Agent，再看题目问的是哪一层。' :
+          '这行记录文字或整轮结果。要给内容找来源，请定位能连回具体调用的 tool_result。';
+      }
+    }
+    for (const row of [...rows, null]) {
+      const name = row ? '第 ' + row.line + ' 行' : '本轮没有这条记录';
+      const button = el('button', name);
+      button.type = 'button';
+      if (row) {
+        button.setAttribute('aria-label', name);
+        const typeAndId = el('code', [row.kind, row.id].filter(Boolean).join(' · '));
+        const excerpt = el('small', row.summary);
+        typeAndId.id = 'record-type-' + row.line;
+        excerpt.id = 'record-excerpt-' + row.line;
+        button.setAttribute('aria-describedby', typeAndId.id + ' ' + excerpt.id);
+        button.append(typeAndId, excerpt);
+      }
+      button.addEventListener('click', () => {
+        choose(row);
+        button.after(feedback);
+      });
+      choices.append(button);
+    }
+  }
+
+  function timeline(index) {
+    const r = data.rows[index];
+    const end = r.end * 1000;
+    const first = r.first * 1000;
+    const remaining = end - first;
+    task.append(el('p', data.model + ' · ' + r.prompt),
+      table(['客户端观测点', '距发出请求（毫秒）'], [['发出', 0], ['首次看到输出', first.toFixed(3)], ['接收结束', end.toFixed(3)]]));
+    numeric('首次看到输出后，又过了多久才结束？取最近的整数。', '毫秒', answer => {
+      if (answer === Math.round(remaining)) return '对。' + end.toFixed(3) + ' − ' + first.toFixed(3) + ' ≈ ' + Math.round(remaining) + ' 毫秒。这段从客户端首次看到内容开始。要测 GPU 的 prefill，还需要设备侧另两个时间点。';
+      if (answer === Math.round(first)) return '你算的是从发出请求到首次看到内容。把秒表的起点移到第二行。';
+      if (answer === Math.round(end)) return '这是整次请求的耗时。用户已经在第二行看见了输出。';
+      return '表中三行用了同一个起点。用最后一行减去第二行，保持毫秒单位，最后再取整。';
+    });
+  }
+
+  function batch(index) {
+    const clients = index === 0 ? 2 : 1;
+    const rows = data.rows.filter(row => row.clients === clients);
+    const baseline = rows.find(row => row.profile === 'baseline');
+    const candidate = rows.find(row => row.profile === 'parallel2');
+    const rate = row => row.tokens / row.wall;
+    const change = (rate(candidate) / rate(baseline) - 1) * 100;
+    task.append(table(['配置', '客户端', '正确请求', '输出词元', '整批墙钟秒数'],
+      rows.map(row => [row.profile, row.clients, row.passed + '/' + row.count, row.tokens, row.wall.toFixed(3)])));
+    numeric('从 baseline 换成 parallel2，整批吞吐量变化了百分之几？降幅用负数，保留一位小数。', '%', answer => {
+      if (Math.abs(answer - Number(change.toFixed(1))) < 0.0001) return '对。两行分别为 ' + rate(baseline).toFixed(2) + ' 和 ' + rate(candidate).toFixed(2) + ' 词元/秒，变化 ' + change.toFixed(1) + '%。' + (clients === 2 ? '换成一个客户端，检验这句话还成立吗？' : '本批次差异很小，只有一次观测，难以判断稳定的方向。');
+      if ([rate(candidate),rate(baseline)].some(r => Math.abs(r-answer)<0.1)) return '你填的是每秒词元数。现在用候选速率除以基线速率，减 1，再换算成百分数。';
+      return '先用每行的输出词元数除以该行的墙钟秒数。比较两个速率时以 baseline 为分母，保留正负号，最后再四舍五入。';
+    });
+  }
+
+  const modes = {
+    trace: ['追到文件原文', '找到委派回执', '切到同一会话的追问'],
+    time: ['第一题 · 乘法', '第二题 · 反转字符串', '第三题 · 输出数组'],
+    batch: ['两个客户端', '一个客户端']
+  };
+  for (const [index, name] of modes[data.kind].entries()) {
+    const option = el('option', name);
+    option.value = index;
+    select.append(option);
+  }
+  function render() {
+    feedback.textContent = '';
+    lab.append(feedback);
+    task.replaceChildren();
+    ({trace, time:timeline, batch})[data.kind](Number(select.value));
+  }
+  select.addEventListener('change', render);
+  lab.append(chooser, task, feedback);
+  lab.hidden = false;
+  render();
+})();
 </script></body></html>

@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -69,14 +86,15 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 19 章　推测解码：猜对多少，才值得多跑一个模型？</h1>
 <p>原课 11 月 11 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/19-speculative-decoding/README.md">本讲课件与阅读</a></p>
 <p>普通自回归生成的下一步必须等待上一步。推测解码先用便宜的办法猜出一小段，再请目标模型一次验证多个位置。这里的关键是“有条件地接受”，猜一长串并不意味着那一串都能交给用户。</p>
-<p><strong>本章作品 · 贪心推测验证器</strong>　输入 draft 和 target 词元序列，返回本轮可提交的词元；匹配到底时取目标给出的额外一词。在仓库根目录运行 <code>python3 book/practice/run.py start 19</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>草稿已经抢先给出四个词元。你要替目标模型决定这一轮究竟能提交多少，并用第一次分歧说明后面的草稿为什么需要重新验证。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 19</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">19.1 跟一串候选走到第一次分歧</h2>
 <p>用确定性的贪心版本入门。设草稿给出 A、B、C，目标模型在相同前缀上依次同意 A 和 B，但第三个位置选 D。这一步可以交付 A、B、D。草稿中依赖 C 的后续位置全部失去依据，随后从包含 D 的新前缀继续。若三个位置都对，还可用目标模型此次计算的最后一个位置继续生成一个词元。</p>
 <p>拿四张纸表示各个位置，将接受前缀涂绿，在第一次分歧处停止。假如只逐位置比较“猜对了几个”，把错误之后恰好相同的字也算进去，就会高估一次验证能前进多远。服务需要记的是每轮实际提交了几个词元。</p>
 <p>把草稿加长到 A、B、C、E，目标在第三步选 D，即便写在纸上的下一个字恰好也是 E，也要在新前缀 A、B、D 上验证。未经这次验证就把 E 交给用户，相当于用了另一个上下文的答案。</p>
-<p><strong>动手</strong>　逐个比较草稿 A B C E 和目标 A B D。前两步各保留一个词，第三步写入目标词 D 后立即停下。</p>
+<p><strong>卡住时</strong>　把 A B C E 与 A B D 上下对齐。到第三列时，先写此次可提交的目标词，再遮住右侧所有草稿。另试一组完全匹配的输入，检查目标多给的那个词是否丢失。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5">原课 PDF 第 5–10 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=5">原课 PDF 第 5–10 页</a></p>
 </blockquote>
 <h2 id="section-2">19.2 从“猜中”走到保持采样分布</h2>
 <p>采样场景中，草稿分布 q 与目标分布 p 可能各自偏向不同的词元。经典接受规则对草稿抽到的 x 以 min(1, p(x)/q(x)) 接受，拒绝时从目标相对草稿欠采样的部分重新抽。这样做是为了让最终输出遵循目标分布。简单地保留所有看起来合理的猜测，会悄悄改变结果。</p>
@@ -85,7 +103,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>沿图中橙色的 0.30 往下看，这部分概率流到了 B。遮住下排自己填一遍，左右两种最终结果的概率应加起来等于 1。</p>
 <p><strong>动手</strong>　换成全部匹配和首词就分歧两种输入。在笔记上另标“贪心”；回到本节的概率例子说明要保持采样分布还需知道哪些概率。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 8 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8">原课 PDF 第 8–20 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=8">中文课件 · 第 8 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=8">原课 PDF 第 8–20 页</a></p>
 </blockquote>
 <h2 id="section-3">19.3 速度收益的账怎么算？</h2>
 <p>作一个理想化估算：普通解码每个词元 10 毫秒，一轮草稿加验证需 16 毫秒。平均每轮交付 2.4 个词元时，平均代价约 6.67 毫秒/词元；若只能交付 1.2 个，则涨到约 13.33 毫秒。盈亏点在每轮交付 1.6 个。改变并发、草稿长度或输入类型都会改变这些量。</p>
@@ -103,7 +121,7 @@ print(r[&quot;candidate&quot;][&quot;solved&quot;], &quot;/&quot;, r[&quot;total
 <p>第一行约 0.8952，第二行是 5 / 20。二者都来自同一份记录，却服务于不同问题。接受率的分母是草稿词元；任务分母是仓库题。还要知道每轮提议长度、验证耗时和负载，才能把接受率转成速度预测。</p>
 <p><strong>动手</strong>　数一下每种输入实际提交了多少词，再写出还缺的草稿与验证耗时。仅有正确词元列表时，能核对输出，尚不能报告加速比。在根目录运行 <code>python3 book/practice/run.py check 19</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/12_llm_serving_spec_decoding.html">中文课件 · 第 62 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62">原课 PDF 第 62–75 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/12_llm_serving_spec_decoding.html#page=62">中文课件 · 第 62 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/12_llm_serving_spec_decoding.pdf#page=62">原课 PDF 第 62–75 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　草稿接受率多高才划算？</h3>
 <p>普通解码每词元 10 毫秒，推测解码每轮 24 毫秒。只知道一轮最多交付 4 个词元。写出持平所需的平均交付数，再分别算平均 2 个、3 个时的代价。</p>

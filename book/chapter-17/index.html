@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -70,7 +87,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 17 章　批处理、分页与并行：让许多请求共享设备</h1>
 <p>原课 11 月 4 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/17-batching-paging-and-parallelism/README.md">本讲课件与阅读</a></p>
 <p>同样四个短请求，增加并发有时提高总吞吐，却让某一个客户端等得更久。本章从实际数字出发，再拆开服务端的三项资源决策。</p>
-<p><strong>本章作品 · 连续批处理排班表</strong>　输入正整数槽位数及 [唯一请求名, 到达步, 所需步数]，从第 1 步起输出每步正在运行的请求名。在仓库根目录运行 <code>python3 book/practice/run.py start 17</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>两个槽位遇上三个长短不同的请求，短请求完成后谁能顶上？你要画出每一步的排班，再用同一台设备的实测吞吐检验纸上排班能够解释多少。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 17</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">17.1 分母是一个请求，还是整个批次？</h2>
 <p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
 <p>再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。</p>
@@ -82,7 +100,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>运行 <code>python3 observe.py --case serving</code>，刷新页面并固定“2 个客户端”。核对两张卡上的四个输入编号和 4/4 正确数，单槽与双槽吞吐分别为 <strong>41.46 和 68.16 词元/秒</strong>。用每个请求用时之和当分母会重复计算并行重叠的区间；这里取了整批墙钟时间。</p>
 <p><strong>动手</strong>　先把三个请求按到达步排队，同一步沿用输入顺序。画两列槽位，一次只在一个槽位里替一个请求执行一步。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=7">中文课件 · 第 7 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=7">原课 PDF 第 7–19 页</a></p>
 </blockquote>
 <h2 id="section-2">17.2 画一张连续批处理的排班表</h2>
 <p>纸上设置两个槽，三个请求需要生成 1、4、2 个词元，简化为每步每个活动请求各生成 1 个词元，忽略 prefill。前两个请求同时开始。若固定批次必须等较长者结束，第三个请求到第 5 步才开始，到第 6 步结束。允许动态补位时，第 2 步第三个请求便接手空槽，第 4 步全批结束。</p>
@@ -134,9 +152,9 @@ while waiting or active:
     active = {name: left - 1 for name, left in active.items() if left &gt; 1}
 </code></pre>
 <p>输出的四行是 <code>1 A B</code>、<code>2 B C</code>、<code>3 B C</code>、<code>4 B</code>。输出列的是活动请求的名字，表格另有固定的槽编号。把 C 的长度从 2 改成 4，它会在第 5 步独占设备；这个模型用来检查排班，真实设备还要处理输入、传输和不同长度的计算。</p>
-<p><strong>动手</strong>　每步先接纳已到且装得下的请求，再记下活跃列表，最后同时减一并移走完成者。将 C 的到达改到第 3 步，找出排班变化的第一格。</p>
+<p><strong>卡住时</strong>　若 C 提前进了槽，先看当前步是否已到它的到达步；若 B 少执行一步，检查是不是先减一才记活跃列表。用“开头空闲一拍”的输入核对表格有没有保留时间原点。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=16">中文课件 · 第 16 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=16">原课 PDF 第 16–31 页</a></p>
 </blockquote>
 <h2 id="section-3">17.3 为什么 KV 要分块分配？</h2>
 <p>假设每块可容纳 4 个位置，长度为 5 和 7 的两个请求各占两块，容量 16，实际占 12。释放第一个请求后，其两块可回到空闲表；另一个请求仍通过自己的块表找到原有内容。分块可以缓解连续大区间难以找到的问题，末块空位仍会浪费。</p>
@@ -176,7 +194,7 @@ while waiting or active:
 <p>在纸上让长度为 7 的请求再长两步。它先用掉末块的最后一个空位，再申请一块。若两个请求共享前缀，增加共享块引用和释放记账；一个请求结束并不意味着另一个请求也放弃该块。试着画出“引用数从 2 到 1”时仍需保留的块。</p>
 <p><strong>动手</strong>　专门试一次第 2 步才有任务的输入。第 1 步应保留一个空列表。结合 KV 块的讨论，讲清逻辑槽位与实际显存占用之间还差什么信息。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=32">中文课件 · 第 32 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=32">原课 PDF 第 32–40 页</a></p>
 </blockquote>
 <h2 id="section-4">17.4 多张卡怎样分同一份工作？</h2>
 <p>若模型能放进一张卡，部署两个独立副本可以接两组不同请求；若单卡放不下，可将层内矩阵拆到不同卡，或把不同层切成流水段。前者需要在算子边界交换部分结果，后者要考虑微批次能否填满流水线。决定方案时先明确受限的是单个模型容量、一个请求的时延，还是整批吞吐。</p>
@@ -184,7 +202,7 @@ while waiting or active:
 <p>给两张卡各分配 12 GiB 可用空间。假设权重 18 GiB，完整副本就无法装入任一张卡；理想均分后，每张需要存放 9 GiB 权重，约余 3 GiB。剩余空间能否容下运行时状态还要另算。这个例子先用容量排除了一个方案，之后才值得测量通信时间。</p>
 <p><strong>动手</strong>　把手画排班交给同伴，再给他看观察台的批次吞吐量。分别标注哪些数字是这个调度模型推出来的，哪些来自实测，以及单卡记录能支持怎样的并行结论。在根目录运行 <code>python3 book/practice/run.py check 17</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/11_llm_serving_basics_3.html#page=41">中文课件 · 第 41 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf#page=41">原课 PDF 第 41–56 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　让请求晚一步到达</h3>
 <p>两个槽，A 和 B 从第 1 步开始，各需 1、4 步。C 需 2 步，到第 3 步开始时才到达。逐步写下活动请求，C 能赶在 B 之前结束吗？</p>

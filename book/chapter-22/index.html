@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -70,7 +87,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 22 章　模型量化：什么东西真的变小了？</h1>
 <p>原课 11 月 30 日 · <a href="https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf">量化课件</a></p>
 <p>11 月 30 日的原课讲模型量化。我们用一个可手算的量化例子、一份真实权重文件及一项行为检查，分别观察表示误差、存储成本和最终质量。</p>
-<p><strong>本章作品 · 分组量化误差表</strong>　对每个非空组按最大绝对值除以 3 取尺度，四舍到最近整数（正中取偶），反量化并依原序展平，保留三位。在仓库根目录运行 <code>python3 book/practice/run.py start 22</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>一个离群权重把整组小数都挤到了零。你要比较合组和分组后的恢复值，同时说明多保存一份尺度的代价。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 22</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">22.1 用四个整数近似一排权重</h2>
 <p>用简化的对称线性量化，整数取 −3 到 3。让浮点向量为 [−1.0, −0.2, 0.3, 1.0]，尺度取 1/3。逐项除以尺度，舍入最近整数，得到 [−3, −1, 1, 3]；解码回浮点是 [−1, −0.333…, 0.333…, 1]。第二项的绝对误差约 0.133。这里用的小整数范围是教学设定。</p>
 <p>现在把一个极大值 10 加入同一组再定尺度，普通小权重更容易被挤到零附近。分组使用不同尺度可以减少这类误差，但每组也要存尺度。试把大值单独成组，比较普通小权重的误差。Datawhale 的 <a href="https://github.com/datawhalechina/diy-llm/tree/main/docs/zh/chapter10">DIY-LLM 推理章节</a>可用于继续了解实际量化方法。</p>
@@ -89,7 +107,7 @@ print(codes, restored)
 <p>在<a href="../../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
 <p>即使文件能放入 24 GiB，模型运行时仍要容纳 KV、工作缓冲和框架开销。先记录空闲与加载后的全卡显存，再在相同上下文上限发一个真实请求。若失败发生在长输入时，不能只用磁盘上的文件大小解释。优先分开记录加载失败和推理过程中分配失败。</p>
 <p>把文件大小除以两个不同的单位：用十进制十亿字节算约 20.54 GB，用 1,073,741,824 字节算约 19.13 GiB。同一个文件在两个工具里显示出不同的数字，先核对单位再排查权重版本。</p>
-<p><strong>动手</strong>　把 9 单独成组，再算两组尺度。恢复的小权重多了，实际表示还要多存一份尺度；这张表没有计入元数据或运行时临时空间。</p>
+<p><strong>卡住时</strong>　把 9 移到单独一组后，逐组重算尺度。如果恢复结果毫无变化，查是否仍在全体权重上只取了一次最大绝对值。再加入全零组，确认恢复结果是零而不会发生除零。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf#page=53">原课 PDF 第 53–61 页</a></p>
 </blockquote>

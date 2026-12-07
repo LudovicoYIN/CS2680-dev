@@ -4,7 +4,9 @@
 
 对应哈佛 CS2680 第 1 讲「课程导论」，衔接实践项目一 Mads-Lens。本章用 Python 3 和浏览器制作一页可带走的会话观察台。先显示两轮问答，再按编号展开工具，最后加载鉴权失败和修复程序的真实记录。四节一直编辑同一个文件。本地回放无需账号、模型服务或 GPU。[看成品的两轮回放](workshop/preview.html)
 
-本章先完成下文的离线观察台。想把你的结果收进全课程作品集，可同时制作一张**运行状态卡**。在仓库根目录运行 `python3 book/practice/run.py start 01` 查看两次调用的样本和练习文件。
+同一个编号在两轮回答里都出现了，它第一次是从哪儿来的？先在观察台里找到那一次读取，再制作一张状态卡，说明整轮是完成、失败，还是记录不全。
+
+**动笔前**　在仓库根目录运行 `python3 book/practice/run.py start 01`，可以取到本章的第一份输入。
 
 ## 1.1 它怎么知道文件里的编号？
 
@@ -42,6 +44,8 @@ def answer(events):
 
 > 课程出处　[中文课件 · 第 36 页](../../doc/zh-doc/slides/1_intro.html#page=36) · [原课导论 PDF 第 36–39 页](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=36)
 
+<a id="section-2"></a>
+
 ## 1.2 谁决定读文件，谁真正执行了读取？
 
 模型想知道 `sample.txt` 里写了什么，会先生成一条读取请求，参数里带着文件路径。Claude Code 的运行框架检查权限，再调用文件工具读取磁盘。工具把内容交还给框架，框架把结果放进下一轮模型输入。文件里的编号就是在这一步进入对话的。
@@ -51,6 +55,17 @@ def answer(events):
 ![模型向运行框架请求读取，框架把路径交给文件工具，文件内容经框架进入模型的下一次推理。](assets/read-cycle.png)
 
 图 2　沿 ① 至 ④ 读一圈。文件路径向右传，文件内容向左回。GPU 执行模型推理；操作系统的文件访问发生在工具所在的环境。
+
+**自己找一次证据。** 这次换成 JADE 会话。要证明“文件确实被读到”，该给同伴看哪一行？在网页里先选一行，再换到“找到委派回执”和“切到同一会话的追问”。纸上做时，先用下面四条摘录给两个调用各连一条线。
+
+| 首轮行号 | 事件 | 原始 ID | 发生了什么 |
+| --- | --- | --- | --- |
+| 1 | tool_use | call-reader | 发起 Agent 委派 |
+| 3 | tool_use | call-read | 请求读取 sample.txt |
+| 4 | tool_result | call-read | 返回文件里的批次编号 |
+| 6 | tool_result | call-reader | 子智能体把报告交回主会话 |
+
+<!-- reading-experiment -->
 
 拿[实际运行记录](../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl)检验这张图。先看第 3 行，Read 的参数指出要读取 `/course/demo/sample.txt`；再看第 4 行，返回文本里第一次出现 `JADE-2525F1`。这两行为什么能配成一对？请求的 `id` 和返回的 `tool_use_id` 相同，都是 `call-read`。如果同一时间发出了三次读取，只看相邻两行就可能认错文件。第三章将用这段记录展开父子智能体的委派过程。
 
@@ -80,7 +95,7 @@ def tools(events):
 
 原课导论把智能体放进从运行框架到模型服务、再到硬件的系统层次里。想自己用 Python 实现“选择动作、取得观察、继续推理”的循环，可接着读 Datawhale 的 [Hello-Agents 第四章，ReAct 小节](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/第四章%20智能体经典范式构建.md)。
 
-**动手**　把观察台里的请求和回执各点开一次。数请求时只认 tool_use，同一次 Read 的回执不能让计数再加一。
+**卡住时**　如果你把两条 tool_result 都算成读取，把它们的 tool_use_id 分别写在纸上，向上找同 ID 的请求。只有 call-read 连回 Read，另一条连回 Agent。数工具请求时再把 Agent 也算上。
 
 > 课程出处　[中文课件 · 第 40 页](../../doc/zh-doc/slides/1_intro.html#page=40) · [原课导论 PDF 第 40 页（幻灯片右下角标 41）](https://cs2680.seas.harvard.edu/slides/1_intro.pdf#page=40)
 

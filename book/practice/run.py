@@ -53,6 +53,17 @@ def start(directory, n):
     print(f"编辑 {code}\n学习笔记 {note}\n{question}")
 
 
+def reading_hint(n):
+    path = ROOT / f"book/chapter-{n:02}/README.md"
+    section = ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            section = line[3:]
+        if line.startswith("**卡住时**　"):
+            return f"{section}　{line.split('　', 1)[1]}"
+    raise ValueError(f"第 {n} 章缺少练习提示")
+
+
 def same_result(actual, expected):
     if isinstance(expected, list):
         return (
@@ -93,6 +104,7 @@ def check(directory, n):
                 print(
                     f"待修改　{source}\n输入\n{pretty(value)}\n预期 {pretty(expected)}\n实际 {pretty(actual)}"
                 )
+                print(f"复核线索　{reading_hint(n)}")
                 return False
             results.append([source, actual])
             print(f"通过　{source}　{pretty(actual)}")
@@ -100,7 +112,7 @@ def check(directory, n):
         print(f"请先在 {code} 实现 build(data)。可用 example {n:02} 对照。")
         return False
     except Exception as error:  # noqa: BLE001 - arbitrary learner code may fail here.
-        print(f"检查中断　{type(error).__name__}　{error}")
+        print(f"检查中断　{type(error).__name__}　{error}\n复核线索　{reading_hint(n)}")
         return False
     receipt = {"fingerprint": signature, "results": results}
     replace_file(directory / f"ch{n:02}.json", json.dumps(receipt, ensure_ascii=False, indent=2))
@@ -150,6 +162,7 @@ def main():
     for name, description in [
         ("start", "建立工作文件并展示样本"),
         ("check", "检查自己的函数"),
+        ("hint", "查看本章复核线索"),
         ("example", "显示本章参考解法"),
     ]:
         cmd = commands.add_parser(name, help=description)
@@ -160,6 +173,8 @@ def main():
         report(args.workspace)
     elif args.command == "start":
         start(args.workspace, args.chapter)
+    elif args.command == "hint":
+        print(reading_hint(args.chapter))
     elif args.command == "check":
         if check(args.workspace, args.chapter):
             return 0

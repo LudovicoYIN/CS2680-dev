@@ -2,9 +2,11 @@
 
 原课 9 月 9 日 · [本讲课件与阅读](../../coursework/lectures/02-how-claude-code-works/README.md)
 
-第一章里，网页已经替你画好了调用树。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开[实验环境说明](../../coursework/assignments/01-mads-lens/README.md)。
+第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开[实验环境说明](../../coursework/assignments/01-mads-lens/README.md)。
 
-**本章作品 · 分会话轮次表**　输入每轮的 session 和 tools，返回按会话分组、保留轮次顺序的工具计数列表。在仓库根目录运行 `python3 book/practice/run.py start 02` 可看到第一组输入、预期输出和要编辑的文件。
+终端关掉又打开，怎样找回刚才那次追问？你要为观察台做一张分会话的轮次表，让同一人的两轮保留下来，即使其间插进了别的会话。
+
+**动笔前**　在仓库根目录运行 `python3 book/practice/run.py start 02`，可以取到本章的第一份输入。
 
 ## 2.1 模型第一眼能看到什么？
 
@@ -47,7 +49,7 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 继续使用第一章的观察台时，把新录制的首轮、追问各存为一个 JSONL，然后在 workshop 目录运行 `python3 observe.py --log "首轮文件的路径" "追问文件的路径"`。页面应按传入顺序展示两轮。若只有普通文本回复，请核对 CLI 输出格式是否保留了事件。
 
-**动手**　准备一个字典。遇到新会话先建空列表，再把本轮工具数追加到对应列表。同一会话两轮应依次留下 2 和 0。
+**卡住时**　若结果只剩最后一轮，依次写下处理甲第一轮、乙第一轮、甲第二轮后的字典。比较第一步和第三步，找到原列表被新值覆盖的位置。工具数为 0 的那一轮也需要保留。
 
 > 课程出处　[中文课件 · 第 9 页](../../doc/zh-doc/slides/2_agent_use_1.html#page=9) · [原课 PDF 第 9–13 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=9)
 

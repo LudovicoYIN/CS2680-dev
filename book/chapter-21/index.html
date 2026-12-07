@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -69,7 +86,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 21 章　分享课实践：怎样展示一台推理引擎？</h1>
 <p>原课 11 月 18 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">本讲课件与阅读</a></p>
 <p>正式学生分享 PDF 需要课程密码。下面用我们自己保存的单卡记录准备一次可复验的展示，从“服务确实返回结果”逐步走到“在这些条件下表现怎样”。</p>
-<p><strong>本章作品 · 引擎对照表</strong>　逐行返回 [服务配置, 正确数, 请求数, 每墙钟秒输出词元数]，速率保留两位。在仓库根目录运行 <code>python3 book/practice/run.py start 21</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>有人拿一张柱状图说“双槽让服务快了六成”。你要替听众复算这个数字，再切换到单客户端，决定演示标题里必须加上什么条件。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 21</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">21.1 先证明请求走到了哪台服务</h2>
 <p>在<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 记录</a>中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。</p>
 <p>制作一张实验卡：硬件、模型权重、引擎、服务参数、测量入口。将原生 SGLang 的 4B 实验与 27B 模型的课程批次分开填写。若一张表把前者的引擎名和后者的分数拼在同一行，就暗示运行过实际不存在的组合。</p>
@@ -88,9 +106,35 @@ print(first[&quot;expected&quot;], first[&quot;answer&quot;], first[&quot;correc
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 作业 4 原生 SGLang 单卡实验</p>
 </blockquote>
+
 <h2 id="section-2">21.2 给观众一组可以重新计算的数</h2>
+<p><strong>给演示标题补一个条件。</strong> 先给你一张没写结论的实验表。每行都处理了四个请求，均为 4/4 正确，整批生成 1,047 个词元。试着回答“双槽让服务快了百分之几”，再请同伴只改变客户端数量。网页版可以直接填数；纸上用同一行的两次墙钟观测计算。</p>
+<table>
+<thead>
+<tr>
+<th>客户端数</th>
+<th>单槽（秒）</th>
+<th>双槽（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>25.256</td>
+<td>15.361</td>
+</tr>
+<tr>
+<td>1</td>
+<td>25.050</td>
+<td>25.154</td>
+</tr>
+</tbody>
+</table>
+<section class="evidence-lab" aria-label="用原始记录练习" hidden><script type="application/json">{"kind":"batch","rows":[{"profile":"baseline","clients":1,"tokens":1047,"wall":25.05008812500091,"passed":4,"count":4},{"profile":"baseline","clients":2,"tokens":1047,"wall":25.25558195299891,"passed":4,"count":4},{"profile":"parallel2","clients":1,"tokens":1047,"wall":25.153647044000536,"passed":4,"count":4},{"profile":"parallel2","clients":2,"tokens":1047,"wall":15.36107967800126,"passed":4,"count":4}]}</script></section>
+
+<p>如果两位读者得出约 39% 和 64%，先让他们写明算的是哪种变化。两个客户端下，整批墙钟时间缩短约 39%，单位时间完成的输出词元增加约 64.4%。二者用的是同一组数据。切回一个客户端，吞吐约变化 −0.4%；单次观测不足以判断这点差异会不会重复出现。</p>
 <p>展示<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求微基准</a>时，先隐藏 aggregate_output_tokens_s。给观众看输出 1,047 词元、双槽双客户端墙钟 15.361 秒，让他算出约 68.16。再请他看正确请求数是 4/4，确认两边处理了同一批输入。</p>
-<p>变式：如果候选把每个答案截短一半，总用时也会下降。想证明引擎更快，除了时间还需检查输入、输出长度、停止条件和正确性。若关注用户体验，再报告首个可见输出时间，并写明能否从原始观测估计尾部延迟。四个样本给出的尾部统计会很不稳定。</p>
+<p>变式：如果候选把每个答案截短一半，总用时也会下降。想证明引擎更快，除了时间还需检查输入、输出长度、停止条件和正确性。若关注用户体验，再报告首个可见输出时间，并写明能否从原始观测估计尾部延迟。四个样本给出的尾部统计会很不稳定。要为延迟分布设计更大的对照，可选读 <a href="https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC5%E7%AB%A0_Benchmark%E5%85%A5%E9%97%A8.md">Datawhale《Zero-to-SGLang》Benchmark 入门</a>，再为这批请求选择你还想测的分位数。</p>
 <p>做一个观众可以现场更改的计算。把下面代码里的 workers 从 2 改成 1，在打开结果前先预测双槽还能不能产生同等程度的提速。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
@@ -104,7 +148,7 @@ for config in json.loads(p.read_text())[&quot;study&quot;][&quot;conditions&quot
 <p>双客户端对应 41.46 和 68.16；单客户端对应约 41.80 和 41.62。第二个槽只有在负载能利用它时才表现出优势。把两组数都摆出来，比只报最快的一行更有说服力。</p>
 <p><img src="assets/throughput.png" alt="单客户端的两根柱约为 42 词元每秒，双客户端时双槽从约 41 提高到 68。"></p>
 <p>图中每根柱都来自上面的四请求记录。先同组比较两根柱，你比较的是槽数；再沿同一种颜色横向比较，你改变的是客户端数。</p>
-<p><strong>动手</strong>　以整批输出词元除以同一批的 wall_s，和正确数、请求数放在一行。双客户端的两行约为 41.46 和 68.16 词元/秒。</p>
+<p><strong>卡住时</strong>　若得到约 15，检查是否把整批墙钟秒数直接写成了速率。把两个配置各自的输出词元除以各自的墙钟秒数，再比较两个商。每行旁边保留正确数和客户端数，避免跨负载配对。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/21-serving-engine-showcase/README.md">第 21 讲资料</a> · 单卡并发对照</p>
 </blockquote>
@@ -137,4 +181,150 @@ for (const a of document.querySelectorAll('[data-print-url]')) {
   window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
   window.addEventListener('afterprint', () => a.setAttribute('href', local));
 }
+</script><script>// This page works from file://. All measurements are embedded by the book builder.
+(() => {
+  const lab = document.querySelector('.evidence-lab');
+  if (!lab) return;
+  const data = JSON.parse(lab.querySelector('script[type="application/json"]').textContent);
+  const el = (tag, text) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  function table(headers, rows) {
+    const grid = el('table');
+    const head = grid.createTHead().insertRow();
+    for (const name of headers) {
+      const th = el('th', name);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = grid.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const value of row) tr.insertCell().textContent = value;
+    }
+    return grid;
+  }
+
+  const select = el('select');
+  const chooser = el('label', '选择记录 ');
+  chooser.append(select);
+  const task = el('div');
+  const feedback = el('p');
+  feedback.setAttribute('role', 'status');
+  function numeric(question, unit, assess) {
+    const form = el('form');
+    const label = el('label', question + ' ');
+    const input = el('input');
+    input.type = 'number';
+    input.step = 'any';
+    input.required = true;
+    const quantity = el('span');
+    quantity.className = 'quantity';
+    quantity.append(input, document.createTextNode(' ' + unit));
+    label.append(quantity);
+    const button = el('button', '核对计算');
+    button.type = 'submit';
+    form.append(label, button);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      feedback.textContent = assess(input.valueAsNumber);
+    });
+    task.append(form);
+  }
+
+  function trace(mode) {
+    const rows = data.turns[mode === 2 ? 1 : 0];
+    const choices = el('div');
+    const labels = ['哪一行最先给出文件里实际读到的内容？',
+      '主会话在哪一行收到子智能体的报告？', '追问这一轮，哪一行能证明又执行了 Read？'];
+    choices.className = 'record-choices';
+    task.append(el('p', labels[mode]), choices);
+    function choose(row) {
+      if (!row) {
+        feedback.textContent = mode === 2 ? '对。这轮只有回答和整轮结果。要证明文件现在的内容，需要一次新的 Read 及其回执。' : '这轮保留了两次 tool_result。先把它们各自的 ID 与发起调用的行连起来。';
+      } else if (mode === 2) {
+        feedback.textContent = '第 ' + row.line + ' 行记录的是' + (row.kind === 'result' ? '整轮结束' : '模型回答') + '。答案里再次出现编号，也可以来自会话历史。再找找有没有新的工具请求和回执。';
+      } else if (row.kind === 'tool_result' && row.id === (mode === 0 ? 'call-read' : 'call-reader')) {
+        feedback.textContent = mode === 0 ? '对。第 3 行请求 Read，第 4 行用相同的 call-read 返回文件内容。第 6 行属于外层委派。' : '对。第 6 行的 call-reader 连回第 1 行的 Agent。第 4 行是子任务在读取时获得的原文。';
+      } else {
+        feedback.textContent = row.kind === 'tool_use' ? '这行发出了请求。继续向下找 tool_result，并核对它要配给哪次调用。' :
+          row.kind === 'tool_result' ? '这是另一层的回执。把 call-read 连回 Read，把 call-reader 连回 Agent，再看题目问的是哪一层。' :
+          '这行记录文字或整轮结果。要给内容找来源，请定位能连回具体调用的 tool_result。';
+      }
+    }
+    for (const row of [...rows, null]) {
+      const name = row ? '第 ' + row.line + ' 行' : '本轮没有这条记录';
+      const button = el('button', name);
+      button.type = 'button';
+      if (row) {
+        button.setAttribute('aria-label', name);
+        const typeAndId = el('code', [row.kind, row.id].filter(Boolean).join(' · '));
+        const excerpt = el('small', row.summary);
+        typeAndId.id = 'record-type-' + row.line;
+        excerpt.id = 'record-excerpt-' + row.line;
+        button.setAttribute('aria-describedby', typeAndId.id + ' ' + excerpt.id);
+        button.append(typeAndId, excerpt);
+      }
+      button.addEventListener('click', () => {
+        choose(row);
+        button.after(feedback);
+      });
+      choices.append(button);
+    }
+  }
+
+  function timeline(index) {
+    const r = data.rows[index];
+    const end = r.end * 1000;
+    const first = r.first * 1000;
+    const remaining = end - first;
+    task.append(el('p', data.model + ' · ' + r.prompt),
+      table(['客户端观测点', '距发出请求（毫秒）'], [['发出', 0], ['首次看到输出', first.toFixed(3)], ['接收结束', end.toFixed(3)]]));
+    numeric('首次看到输出后，又过了多久才结束？取最近的整数。', '毫秒', answer => {
+      if (answer === Math.round(remaining)) return '对。' + end.toFixed(3) + ' − ' + first.toFixed(3) + ' ≈ ' + Math.round(remaining) + ' 毫秒。这段从客户端首次看到内容开始。要测 GPU 的 prefill，还需要设备侧另两个时间点。';
+      if (answer === Math.round(first)) return '你算的是从发出请求到首次看到内容。把秒表的起点移到第二行。';
+      if (answer === Math.round(end)) return '这是整次请求的耗时。用户已经在第二行看见了输出。';
+      return '表中三行用了同一个起点。用最后一行减去第二行，保持毫秒单位，最后再取整。';
+    });
+  }
+
+  function batch(index) {
+    const clients = index === 0 ? 2 : 1;
+    const rows = data.rows.filter(row => row.clients === clients);
+    const baseline = rows.find(row => row.profile === 'baseline');
+    const candidate = rows.find(row => row.profile === 'parallel2');
+    const rate = row => row.tokens / row.wall;
+    const change = (rate(candidate) / rate(baseline) - 1) * 100;
+    task.append(table(['配置', '客户端', '正确请求', '输出词元', '整批墙钟秒数'],
+      rows.map(row => [row.profile, row.clients, row.passed + '/' + row.count, row.tokens, row.wall.toFixed(3)])));
+    numeric('从 baseline 换成 parallel2，整批吞吐量变化了百分之几？降幅用负数，保留一位小数。', '%', answer => {
+      if (Math.abs(answer - Number(change.toFixed(1))) < 0.0001) return '对。两行分别为 ' + rate(baseline).toFixed(2) + ' 和 ' + rate(candidate).toFixed(2) + ' 词元/秒，变化 ' + change.toFixed(1) + '%。' + (clients === 2 ? '换成一个客户端，检验这句话还成立吗？' : '本批次差异很小，只有一次观测，难以判断稳定的方向。');
+      if ([rate(candidate),rate(baseline)].some(r => Math.abs(r-answer)<0.1)) return '你填的是每秒词元数。现在用候选速率除以基线速率，减 1，再换算成百分数。';
+      return '先用每行的输出词元数除以该行的墙钟秒数。比较两个速率时以 baseline 为分母，保留正负号，最后再四舍五入。';
+    });
+  }
+
+  const modes = {
+    trace: ['追到文件原文', '找到委派回执', '切到同一会话的追问'],
+    time: ['第一题 · 乘法', '第二题 · 反转字符串', '第三题 · 输出数组'],
+    batch: ['两个客户端', '一个客户端']
+  };
+  for (const [index, name] of modes[data.kind].entries()) {
+    const option = el('option', name);
+    option.value = index;
+    select.append(option);
+  }
+  function render() {
+    feedback.textContent = '';
+    lab.append(feedback);
+    task.replaceChildren();
+    ({trace, time:timeline, batch})[data.kind](Number(select.value));
+  }
+  select.addEventListener('change', render);
+  lab.append(chooser, task, feedback);
+  lab.hidden = false;
+  render();
+})();
 </script></body></html>

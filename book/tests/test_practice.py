@@ -35,6 +35,7 @@ class OfflinePracticeTests(unittest.TestCase):
             for chapter in range(1, 25):
                 with self.subTest(chapter=chapter):
                     number = f"{chapter:02}"
+                    self.assertTrue(cli("hint", number).startswith(f"{chapter}."))
                     cli("start", number)
                     cli("check", number, expected_status=1)
                     source = root / f"my-course/ch{number}.py"
@@ -55,7 +56,9 @@ class OfflinePracticeTests(unittest.TestCase):
                 "def build(data):\n    return False\n", encoding="utf-8"
             )
             self.assertIn("23/24", cli("report"))
-            self.assertIn("待修改", cli("check", "08", expected_status=1))
+            failure = cli("check", "08", expected_status=1)
+            self.assertIn("待修改", failure)
+            self.assertIn(cli("hint", "08").strip(), failure)
 
 
 if __name__ == "__main__":

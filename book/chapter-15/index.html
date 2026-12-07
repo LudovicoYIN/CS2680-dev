@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -69,7 +86,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 15 章　反馈课实践：失败的分数能告诉我们多少？</h1>
 <p>原课 10 月 28 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/15-assignment-3-feedback/README.md">本讲课件与阅读</a></p>
 <p>本讲的正式反馈材料加密，本章用可查的作业 3 结果学习如何回应一份评分报告。读者将在不更改评分规则的情况下，区分环境、候选和评分过程的问题。</p>
-<p><strong>本章作品 · 回退复核单</strong>　输入同一套评分下的非空候选历史，返回 [最早最佳候选号, 通过数, 末次指纹是否与最佳一致]。在仓库根目录运行 <code>python3 book/practice/run.py start 15</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>一个补丁退步后又回到原分数。你要决定是否真的恢复了原版本，留下候选号、通过数和可核验的文件指纹。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 15</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">15.1 先辨认报告中的分母</h2>
 <p>在<a href="../../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">公开五题批次</a>中，0/5 的单位是完整任务。它与“所有测试用例都失败”并不等价。找一题的 evaluations，看它是否提交候选、候选多少字节、测试总项数是多少。把单题结果重新写成“整题通过与否；已通过哪些行为”。</p>
 <p>假设同样是 0 分，甲题没有生成补丁，乙题生成了补丁但编译失败，丙题只差一条断言。对甲先查生成和交卷入口，对乙先看编译输出，对丙才直接读失败断言。三种记录混成同一个零，下一轮很容易把时间花在错误的位置。</p>
@@ -98,7 +116,8 @@ for row in report[&quot;evaluations&quot;]:
     print(row[&quot;attempt&quot;], row[&quot;total&quot;] - row[&quot;failed&quot;], row[&quot;sha256&quot;][:8])
 </code></pre>
 <p>只读最后一列，会看见 A、B、A 这样的身份变化；只读中间一列，会看见 4、0、4。把两列合起来，才有“恢复旧候选后重新取得相同分数”的证据。真实运行中，分数相同的两份补丁也可能完全不同。</p>
-<p><strong>动手</strong>　补上恢复轮并比对完整指纹，再做一个“分数相同但指纹不同”的变式。用两个真假值说明为什么只写分数不足以证明回退成功。在根目录运行 <code>python3 book/practice/run.py check 15</code> 核对本章样本。</p>
+<p><strong>卡住时</strong>　把成绩表截到退步轮，先写最佳候选，再写当前候选。补回恢复轮时，逐字比对两者的完整指纹；若相同得分总被判成恢复成功，试用分数相同、指纹不同的一行反查。</p>
+<p>在根目录运行 <code>python3 book/practice/run.py check 15</code> 核对本章样本。</p>
 <blockquote>
 <p>课程出处　<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 原版判分</p>
 </blockquote>

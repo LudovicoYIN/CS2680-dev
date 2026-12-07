@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -69,7 +86,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 11 章　把安全与改进写进运行框架</h1>
 <p>原课 10 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/11-agent-safety-and-harnesses/README.md">本讲课件与阅读</a></p>
 <p>本讲有指定阅读，仓库没有公开逐页课件。我们从一次只读请求和一次需要批准的命令出发，设计最小权限、可复核的变更与回退。</p>
-<p><strong>本章作品 · 工具执行状态单</strong>　按顺序把授权与回执组合映射为“等待授权”“待回执”“已执行”或“执行失败”。在仓库根目录运行 <code>python3 book/practice/run.py start 11</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>界面说“已经完成”，你手上却只有一条获准执行的请求。你要给每一步标出授权与回执，让接手人知道该等、该复核，还是已经结束。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 11</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">11.1 先画出数据和权限的边界</h2>
 <p>用户要求总结练习目录里的日志。工具返回的文本可能包含命令式语句，仍应当作为待总结的数据。先写一张表：谁提出任务、谁提供内容、谁有权授权写入。把“可以读哪一份文件”与“可以向哪里写入”分别表示，避免让内容提供者顺带决定系统权限。</p>
 <p>课堂练习只用本地虚构工单。把一条记录标成“仅供阅读”，再问系统可否凭这条记录更改配置。答案应由外层权限决定。检查界面是否同时显示数据来源和执行身份；把二者混在同一个消息泡泡里，接手人很难复核。</p>
@@ -82,7 +100,7 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
 <p>写三个规则并手工走一遍：只读动作允许、获准范围内的写入记录差异、超出范围的动作停下来。用“一条命令未获批”检查页面能否解释发生了什么。无需为了显示绿灯而扩大整个会话的权限。</p>
 <p>给观察台填四个格子：文件改动已写入、工具尝试运行测试、授权未取得、测试结论未知。现在交给另一人执行已获准的独立测试，只有最后一格会因结果而更新。保留这个顺序，事后读者就不会把别人的测试算到模型头上。</p>
-<p><strong>动手</strong>　已授权后再分三种回执。None 表示尚无结果，False 表示有明确失败记录，True 表示执行成功；单用真假判断会合并前两种。</p>
+<p><strong>卡住时</strong>　先在纸上分别写下 receipt 为 None 和 False 的两行，给两行同样的授权。前者还没收到结果，后者已经收到失败回执。若输出一样，检查是否用同一个真假判断吃掉了两种状态。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与作业 1 的权限记录</p>
 </blockquote>

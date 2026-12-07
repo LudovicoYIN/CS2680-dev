@@ -59,6 +59,23 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
   h3[id="practice"] + p { break-after: avoid; }
   .answer { padding: 1mm 3mm; }
 }
+
+.evidence-lab{padding:1em 1.15em;margin:1em 0;border:1px solid var(--line);border-left:3px solid var(--green);background:#f4f7f2}
+.evidence-lab select,.evidence-lab input,.evidence-lab button{font:inherit;color:inherit}
+.evidence-lab button,.evidence-lab select{background:white;border:1px solid #84968b;padding:.26em .6em;border-radius:4px}
+.evidence-lab button{margin:.15em .3em .15em 0;cursor:pointer}
+.evidence-lab input{width:6em;max-width:100%;padding:.2em}
+.evidence-lab form button{margin-left:.4em}
+.evidence-lab [role=status]:empty{margin:0}
+.evidence-lab [role=status]{font-weight:600}
+@media print{.evidence-lab{display:none}}
+
+@media print{.tryout-key{break-before:page}.tryout-notes tbody td{height:13mm}}
+
+.evidence-lab .quantity{display:inline-block;white-space:nowrap}
+.record-choices button{display:block;width:100%;text-align:left;padding:.35em .65em}
+.record-choices code{margin-left:.8em;color:#254e3e}
+.record-choices small{display:block;color:#43574e;overflow-wrap:anywhere}
 </style></head>
 <body class="chapter">
 <header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -69,7 +86,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--green); }
 <main id="main"><h1>第 8 章　给智能体打分：先定义怎样才算修好</h1>
 <p>原课 9 月 30 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/08-agent-evaluation/README.md">本讲课件与阅读</a></p>
 <p>模型解释得很流畅，补丁也成功应用，是否应该计为解题成功？本章亲手给同一份代码算两种分数，再看为什么评测时需要隔离环境和测试。</p>
-<p><strong>本章作品 · 双组验收判据</strong>　输入目标测试和保留测试的 passed、total，仅两组都非空且全部通过时返回 True。在仓库根目录运行 <code>python3 book/practice/run.py start 08</code> 可看到第一组输入、预期输出和要编辑的文件。</p>
+<p>一次修复让原来的失败测试变绿了，能交付吗？你会用真实的 Ansible 成绩写一个验收判据，同时检查旧功能和新修复。</p>
+<p><strong>动笔前</strong>　在仓库根目录运行 <code>python3 book/practice/run.py start 08</code>，可以取到本章的第一份输入。</p>
 <h2 id="section-1">8.1 把题面写成可检验的行为</h2>
 <p>一份修复有两个责任：让原先错误的行为变对，并保持已经正确的行为。先运行原版建立基线，再在相同起点应用候选，重跑相同的检查。如果原版已经通过某项目标检查，就无法用它证明这一处是这次修复带来的提升。</p>
 <p>看<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 单题记录</a>。四项新增目标在原版通过 0 项，171 项保留检查全过；模型候选分别为 4/4 和 171/171。请写出整题通过判据，再试算一个假设候选：目标 4/4、保留 170/171。用例通过率很高，但它引入了一个回归，按两组都全过的标准整题失败。</p>
@@ -84,7 +102,7 @@ for name, groups in json.loads(p.read_text())[&quot;conditions&quot;].items():
 <p>预期输出 baseline False、agent True。把独立的回归检查全部通过设为交付门槛还有一个好处：171 项通过不能掩盖 4 项新行为全错，反过来也一样。</p>
 <p><strong>动手</strong>　在 Ansible 记录里把“原来坏的行为修好了”和“原来好的行为保住了”分别对应到 fail_to_pass 与 pass_to_pass。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/7_agent_design_4.html">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5">原课 PDF 第 5–11 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=5" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/7_agent_design_4.html#page=5">中文课件 · 第 5 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=5">原课 PDF 第 5–11 页</a></p>
 </blockquote>
 <h2 id="section-2">8.2 选基准前先看评分单位</h2>
 <p>有的基准看工具名和参数，有的检查网页或文件最终状态，有的在干净代码库里应用补丁后运行测试。一次工具调用正确，不代表整个用户任务完成；整题失败，也可能已经修复了多数目标行为。选评价单位时，应先回答读者最终要依赖什么。</p>
@@ -92,15 +110,16 @@ for name, groups in json.loads(p.read_text())[&quot;conditions&quot;].items():
 <p>自己给两个候选排名：甲在两题上各通过 9/10 条测试；乙在第一题通过 10/10，在第二题通过 0/10。按用例数甲以 18 比 10 领先，按完整交付数乙以 1 比 0 领先。给用户发布前要先定评分单位，否则同一张表可以选出两个冠军。</p>
 <p><strong>动手</strong>　先独立判断两组，再把结论合起来。把同一判据用于 baseline 和 agent，写下为什么两行结果不同。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=12" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/7_agent_design_4.html">中文课件 · 第 12 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12">原课 PDF 第 12–24 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=12" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/7_agent_design_4.html#page=12">中文课件 · 第 12 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=12">原课 PDF 第 12–24 页</a></p>
 </blockquote>
 <h2 id="section-3">8.3 给评测器做一次反向检查</h2>
 <p>把待测项目想象成考场。模型若能提前读取上游修复或隐藏检查，得分会混入答案泄漏。把修复前的源码提供给智能体，在另一个干净容器里挂入检查与候选，能把生成过程和评分过程分开。另外，评分器自身也可能装错环境，因此需要先复验“原版失败、参考修复通过”。</p>
 <p>按<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/02-mads-loop/mytest/README.md">四道自建题验证步骤</a>选零容量回看。写下预期：第一次查看不能吞掉元素，随后迭代仍能读到它。再改变输入，把第一个元素换成 None。已有记录里一个通过 4/4 的候选在这个变式上出错了。这个反例告诉你测试集覆盖到哪儿，也给下一轮评测增加了一个可重复的问题。</p>
 <p>把零容量回看的小测写成可手工执行的顺序。准备数据 [None, 7]，先看一眼，随后连续取出两个元素。期望的两次取出仍是 None、7。若实现把 None 同时用作“没有缓存”标记，第一眼可能看对，下一步却漏掉第一个元素。多查一步状态，就能发现只核对返回文本时漏过的问题。</p>
-<p><strong>动手</strong>　构造目标组 0/0、保留组 1/1 的记录。单纯比较 passed == total 会放行。加上非空条件，再用保留组退步一项的样本反查。在根目录运行 <code>python3 book/practice/run.py check 08</code> 核对本章样本。</p>
+<p><strong>卡住时</strong>　把目标组写成 0/0，保留组写成 1/1。若仍判断通过，把“有没有执行测试”和“执行的是否全通过”分两列填写。然后只让保留组错一项，观察哪列应翻转。</p>
+<p>在根目录运行 <code>python3 book/practice/run.py check 08</code> 核对本章样本。</p>
 <blockquote>
-<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=25" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/7_agent_design_4.html">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25">原课 PDF 第 25–34 页</a></p>
+<p>课程出处　<a href="../../doc/zh-doc/slides/7_agent_design_4.html#page=25" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/doc/zh-doc/slides/7_agent_design_4.html#page=25">中文课件 · 第 25 页</a> · <a href="https://cs2680.seas.harvard.edu/slides/7_agent_design_4.pdf#page=25">原课 PDF 第 25–34 页</a></p>
 </blockquote>
 <h3 id="practice">章末练习　一份成绩单，两种结论</h3>
 <p>某候选把四项目标从 0/4 提到 4/4，旧功能却从 171/171 降到 170/171。给研究周报和准备合入代码的人各写一句结论。</p>
