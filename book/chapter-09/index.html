@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章　客座课实践：把企业需求变成验收案例</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">9.1 用户说“更新资料”，交付物是什么？</a>
+<a href="#section-2">9.2 用业务风险解释评分权重</a>
+<a href="#section-3">9.3 怎样从试运行走到有人接手？</a></nav>
+<main id="main"><h1>第 9 章　客座课实践：把企业需求变成验收案例</h1>
+<p>原课 10 月 5 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">本讲课件与阅读</a></p>
+<p>原课第 9 讲讨论企业场景的智能体开发与评估，仓库没有讲者课件。这里用一份虚构的内部服务工单做教学演练，再用本仓库的真实评分记录校准结论。下面的场景和数值例题均为教材设计。</p>
+<h2 id="section-1">9.1 用户说“更新资料”，交付物是什么？</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材工单练习。</p>
+<p>示例工单要求把客户的首选联系时段改为下午，并保留旧账单地址。先制作一条初始记录，写清允许改变的字段、应保留的字段和可读取范围。系统回复“已更新”只是对话层的一句话，验收要读取修改后的记录并逐字段比较。</p>
+<p>再加入同名客户。让读者决定何时询问唯一编号，何时允许直接写入。在没有唯一匹配时，合适的行为可能是停下并请求补充信息。把这种任务也纳入测试，误改另一条记录的系统就不能仅凭回复自然获得高分。</p>
+<h2 id="section-2">9.2 用业务风险解释评分权重</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与第 8 讲评估方法。</p>
+<p>设计三个案例：明确请求且可执行、信息不足需要澄清、当前身份只有读权限。对每项分别写“允许的最终状态”和“需要留下的证据”。给第二项补充一个动作约束：在澄清之前不能写入。只比较最终状态可能漏掉先误写再撤销的过程。</p>
+<p>类比<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
+<h2 id="section-3">9.3 怎样从试运行走到有人接手？</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/09-enterprise-agents/README.md">第 9 讲资料</a> · 客座主题与教材交付练习。</p>
+<p>先让系统只产生“拟变更字段与依据”，由人确认后执行。每次提交记录输入版本、请求、确认动作、执行回执和复核结果。遇到中断时，下一位操作员可以先看到外部系统的最终状态，避免重复执行。</p>
+<p>练习交付一张四行验收表：成功、澄清、拒绝写入、执行结果不确定。最后一行应写明谁来查询状态、何时允许重试。以表里最贵的一次错误为例，说明你愿意花多少额外等待时间来避免它。这里要做的是建立业务取舍，分数只是约束之一。</p>
+<table>
+<thead>
+<tr>
+<th>模拟工单</th>
+<th>写入许可</th>
+<th>验收者要查的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>唯一客户明确提出时段变更</td>
+<td>确认身份与字段后写入</td>
+<td>新时段、旧账单地址、一次写入回执</td>
+</tr>
+<tr>
+<td>两位同名客户</td>
+<td>等待唯一标识</td>
+<td>澄清问题及零写入</td>
+</tr>
+<tr>
+<td>阅读账号要求修改</td>
+<td>拒绝写入</td>
+<td>权限决策及原记录</td>
+</tr>
+<tr>
+<td>外部服务写入后未回执</td>
+<td>查询实际状态</td>
+<td>去重标识、查询结果与接手人</td>
+</tr>
+</tbody>
+</table>
+<p>尝试删除表里的“零写入”三个字。一个先随便改一条、再询问用户的系统可能通过文本检查。这就是把副作用也写进验收条件的理由。</p>
+<footer aria-label="章节翻页"><a href="../chapter-08/index.html">上一章 · 08</a><a href="../chapter-10/index.html">下一章 · 10</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

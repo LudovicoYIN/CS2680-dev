@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10 章　用任务账本定位成本和延迟</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">10.1 钱花在哪些重复输入上？</a>
+<a href="#section-2">10.2 哪一步真的在关键路径上？</a>
+<a href="#section-3">10.3 两个更快的方案该选哪个？</a></nav>
+<main id="main"><h1>第 10 章　用任务账本定位成本和延迟</h1>
+<p>原课 10 月 7 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/10-agent-cost-and-performance/README.md">本讲课件与阅读</a></p>
+<p>一次模型请求便宜，不等于完成整个任务便宜。先把会话拆为步骤，再给等待时间和成功率找合适的分母。</p>
+<h2 id="section-1">10.1 钱花在哪些重复输入上？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=6">原课 PDF 第 6–25 页</a>。</p>
+<p>看课件里一次会话包含哪些重复输入。把同一段前缀画在连续三次请求的开头，然后再算这段文字总共被送入了几次。</p>
+<p>假设三次请求各增加 100 个新输入词元，框架每次都带上之前的输入。忽略输出、系统指令与缓存，服务看到的输入合计是 100＋200＋300＝600 个词元。看最后一条请求的长度只能得到 300。历史越长，每一步重送的内容越值得检查。</p>
+<p>用<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批任务对照</a>里的基线数据动手算：5,607,086 个输入词元分布在 865 次请求中，平均约 6,482 个。平均值不能区分固定前缀和新题面；若要估算实际账单，还要知道缓存命中、不同词元的价格和计费方式。本地 3090 的用电成本则需要功率和持续时间。</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+
+p = Path(&quot;coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json&quot;)
+for name in (&quot;baseline&quot;, &quot;candidate&quot;):
+    run = json.loads(p.read_text())[name]
+    print(name, round(run[&quot;input_tokens&quot;] / run[&quot;requests&quot;]),
+          round(run[&quot;wall_seconds&quot;] / run[&quot;solved&quot;]))
+</code></pre>
+<p>两列分别是每请求平均输入词元、每份成功修复分摊的墙钟秒数。不要再把二者相除去推断模型生成速度：其中一个分母是请求，另一个是成功任务。</p>
+<h2 id="section-2">10.2 哪一步真的在关键路径上？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a>。</p>
+<p>翻到编排和工具耗时部分。在纸上把并发的两段时间上下对齐：若较短的一段再缩短一秒，用户会提前一秒看见答案吗？</p>
+<p>示例任务先用 2 秒定位文件，再同时运行耗时 5 秒和 8 秒的两组只读检查，最后用 1 秒汇总。并行资源足够时总时间为 2＋8＋1＝11 秒。把 5 秒那组优化到 2 秒，对这次任务的完工时间没有影响。若改为串行执行，两组都会出现在关键路径上。</p>
+<p>画出依赖箭头，再给每个节点附上资源需求。两组检查若争用同一张已饱和的 GPU，纸上的并行不一定实际发生。要判断是排队还是计算慢，至少记录排队时间、开始时间、返回时间。一次“总共 11 秒”的汇总无法提供这些边界。</p>
+<h2 id="section-3">10.3 两个更快的方案该选哪个？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=25">原课 PDF 第 25–38 页</a>。</p>
+<p>课件最后把优化写成测量、改动、再测量的循环。先给自己的候选选一个目标指标和一个必须守住的指标，再看真实任务里两者是否同时改善。</p>
+<p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
+<p>若目标是两小时内尽量多修好同一批题，先从两个已观测结果中选择，再列出可能改变选择的证据。例如允许把节余时间用于重试时，需要测重试的成功率和成本。单批结果不能替未来重试预先记分。给下一次实验固定输入、起点和预算，只改一个运行条件。</p>
+<footer aria-label="章节翻页"><a href="../chapter-09/index.html">上一章 · 09</a><a href="../chapter-11/index.html">下一章 · 11</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 24 章　结业项目：让别人现场复验你的结论</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">24.1 海报标题能回答哪个问题？</a>
+<a href="#section-2">24.2 做一场可以临时换输入的演示</a>
+<a href="#section-3">24.3 读懂一份双轮成绩，再写自己的局限</a></nav>
+<main id="main"><h1>第 24 章　结业项目：让别人现场复验你的结论</h1>
+<p>原课 12 月 7 日 · <a href="https://cs2680.seas.harvard.edu/#schedule">海报与现场演示</a></p>
+<p>12 月 7 日是哈佛课表中的期末项目海报与现场演示。前一讲课件列出展示安排。以下用本仓库的实测结果示范怎样准备自己的海报；示例未代表原课学生的项目或评分。<a href="https://cs2680.seas.harvard.edu/#schedule">最终课表</a> · <a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a></p>
+<h2 id="section-1">24.1 海报标题能回答哪个问题？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2">原课展示安排</a>和<a href="https://cs2680.seas.harvard.edu/project">期末项目要求</a>。</p>
+<p>“我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。</p>
+<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，在表中填齐两项：相同的是模型和四道任务，改变的是服务槽数。再标出每组正确数和首个可见词元的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
+<h2 id="section-2">24.2 做一场可以临时换输入的演示</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习。</p>
+<p>先用自己的输入走通，再让观众给一个不同编号。让观众看到文件里的值、真正发生的读取、最后的回答以及独立核对。把真实运行需要的模型服务与离线回放明确标在两个入口：网络中断时可以用回放讲清机制，现场新输入只有真实运行才能验证。复杂的整题评分可在海报上提供完整证据和运行条件。</p>
+<p>请观众提出一个能推翻你的解释的问题，例如“如果第二轮不重读文件，为什么有时仍答对？”回到第一章的变式：问过去读到的值与问文件当前值需要不同证据。把观众的问题连同复验结果记在报告里，能让别人判断你的主张可以推广到哪里。</p>
+<p>一份可以照着彩排的三分钟安排如下。头 30 秒请观众给出编号并提出成功条件；接下来 60 秒让观众在树里指出读取及其结果；再用 60 秒对照另一种配置或失败记录；最后 30 秒留给观众提一个反例。演示时若模型仍在工作，说明当前状态并切换到预先标注的历史回放，别把回放的耗时算进现场测量。</p>
+<p>收尾时把“请扫描完整项目”换成一个具体入口，例如“打开事件记录，检查 call-read 的返回是否包含刚才的编号”。这条操作应当可以由另一人独立完成，不需要作者在旁解释。</p>
+<h2 id="section-3">24.3 读懂一份双轮成绩，再写自己的局限</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment5">作业 5 评分说明</a>与<a href="https://cs2680.seas.harvard.edu/project">期末项目说明</a>。</p>
+<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
+<p>在结业报告里交付三段能被检验的文字：用工具结果证明一次动作；用成对测量比较一项改变；写出一个当前证据还回答不了的问题和最小补测方案。最后让读者遮住你的结论，只拿输入、候选指纹与评分记录重算。若两人分数不同，先核对分母和计时边界。这是从课件走到独立系统实验的最后一步。</p>
+<footer aria-label="章节翻页"><a href="../chapter-23/index.html">上一章 · 23</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

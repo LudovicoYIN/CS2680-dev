@@ -1,8 +1,8 @@
 # CS2680 学习目录
 
-[按篇章阅读中文实践教材](../book/README.md) · [第一章](../book/chapter-01/README.md)
+[按最终课表阅读 24 章教材](../book/README.md) · [第一章](../book/chapter-01/README.md)
 
-24 次课按课表顺序编号，5 份作业按原编号排列。
+以下 24 个资料目录沿用 12 月 1 日保存的课表顺序，5 份作业按原编号排列。
 每个目录的 README 汇集对应的课件、阅读材料或作业说明。作业目录内的 3090 实验从一个可观察的问题出发，给出复现步骤、测试结果和延伸练习。教学组织参考了 Datawhale 的开放课程。[Hello-Agents](https://github.com/datawhalechina/hello-agents)
 
 - [3090 实验环境：从模型启动到容器内发出第一条请求](3090-lab.md)

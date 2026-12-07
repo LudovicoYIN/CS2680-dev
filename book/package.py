@@ -1,0 +1,56 @@
+"""Package the reading edition, keeping the exercises runnable offline."""
+
+import argparse
+import re
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+BOOK = Path(__file__).resolve().parent
+ROOT = BOOK.parent
+LAB = ROOT / "coursework/assignments/01-mads-lens"
+ARCHIVE_URL = "https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/"
+LINK = re.compile(r"\]\(([^)]+)\)")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    output = parser.parse_args().output.resolve()
+    files = set()
+    for pattern in ("README.md", "index.html", "chapter-*/README.md",
+                    "chapter-*/index.html", "chapter-*/assets/*",
+                    "build.cjs", "reader.css"):
+        files.update(BOOK.glob(pattern))
+    for directory in ("latency-exercise", "vendor"):
+        files.update(p for p in (LAB / directory).iterdir() if p.is_file())
+
+    markdown = {}
+    for doc in sorted(p for p in files if p.suffix == ".md"):
+        def packaged_link(match):
+            href = match[1]
+            if href.startswith(("http://", "https://", "#")):
+                return match[0]
+            target = (doc.parent / href).resolve()
+            relative = target.relative_to(ROOT)
+            if not target.is_file():
+                raise FileNotFoundError(target)
+            if "results" in relative.parts:
+                files.add(target)
+            if target in files:
+                return match[0]
+            return "](" + ARCHIVE_URL + relative.as_posix() + ")"
+
+        markdown[doc] = LINK.sub(packaged_link, doc.read_text(encoding="utf-8"))
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
+        for file in sorted(files):
+            name = file.relative_to(ROOT).as_posix()
+            if file in markdown:
+                archive.writestr(name, markdown[file])
+            else:
+                archive.write(file, name)
+
+
+if __name__ == "__main__":
+    main()

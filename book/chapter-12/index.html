@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章　一句提示怎样变成第一个词元？</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">12.1 给请求画时间线</a>
+<a href="#section-2">12.2 为什么推理要留一份 KV？</a>
+<a href="#section-3">12.3 权重、临时计算和请求状态分别属于谁？</a></nav>
+<main id="main"><h1>第 12 章　一句提示怎样变成第一个词元？</h1>
+<p>原课 10 月 19 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/12-llm-serving-intro/README.md">本讲课件与阅读</a></p>
+<p>前半篇把模型当作一个会返回结果的服务。从本章开始，跟着同一条请求穿过服务内部。先追第一个可见字符，再研究哪些状态得保留到下一步。</p>
+<h2 id="section-1">12.1 给请求画时间线</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=4">原课 PDF 第 4–10 页</a>。</p>
+<p>顺着课件的请求生命周期找出排队、处理输入、逐步生成输出。用两个记号分别标「第一个词元可见」与「最后一个词元可见」，下面会用它们读同一条时间线。</p>
+<p>拿纸标四个时刻：客户端发出请求、请求进入执行、用户看到第一段文字、最后一段返回。前两点之间可能包含网络和排队。服务把输入编码成词元，调度到设备，用 prefill 处理输入，再从模型给出的分数选出输出词元。后续 decode 逐步生成；客户端看到的文本还经过解码与流式传输。</p>
+<p>读<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>第一题。17×23 的答案是 391，首个可见输出约 0.304 秒，整个请求约 0.341 秒。相减约 0.037 秒，是首次看见输出后到结束的剩余时间。想从这两个数计算设备每步耗时，还缺少服务端时间戳及流式分块边界。</p>
+<pre><code class="language-text">发出请求 → 等待调度 → prefill 处理已有词元 → 采出首个输出 → 继续 decode → 收到结束
+|────────────────── 用户等第一段可见内容 ──────────────────|
+|─────────────────────────────── 用户等完整回答 ───────────────────────────────|
+</code></pre>
+<p>想象用户看到的是整块文本而非逐词元流。即使设备更早算出了首个词元，浏览器可能一直等到缓冲区刷新才显示文字。做两组实验时要保持客户端的读取与显示方式相同，并写明指标取的是服务端还是客户端时间。</p>
+<h2 id="section-2">12.2 为什么推理要留一份 KV？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=13">原课 PDF 第 13–21 页</a>。</p>
+<p>看课件中一个新位置怎样和前面的位置计算注意力。先指认哪些键和值来自已经处理过的词元，再问下一步能直接保留哪些计算结果。</p>
+<p>在因果注意力中，当前词元的查询向量要与过去位置的键比较，得到的权重再作用于值。前三个位置处理完后，新来第四个位置。过去三个位置不能看见未来，已有的键和值仍可复用。画四个方格，用箭头标出第四个查询能读取的列；现在只需追加第四个位置的键值。</p>
+<p>做一次容量练习。假设有 2 层、每层 2 个 KV 头、每头 4 个元素，每元素 2 字节。每个位置的 K 和 V 共需 2×2×2×4×2＝64 字节，十个位置要 640 字节。增加输出长度会继续占用空间。第 20 章会用同一个算式比较不同模型的 KV 头数。</p>
+<h2 id="section-3">12.3 权重、临时计算和请求状态分别属于谁？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/9_llm_serving_basics_1.pdf#page=22">原课 PDF 第 22–26 页</a>。</p>
+<p>在课件给出的模型例子里，分别找只需加载一次的权重，以及随序列增长的状态。假设第二个用户现在加入，预测哪种占用会随新请求增加。</p>
+<p>同一份服务同时处理甲乙两个用户时，二者通常读相同的模型权重；只要输入不同，就需要分别维护相应请求的中间状态。MoE 模型每步可能只激活部分专家，所以每个词元参与计算的参数量可小于总参数量；部署仍要考虑全部所需权重如何驻留或调入。</p>
+<p>试给显存不足的三种情况排序检查：模型一装载就失败、短请求可跑但长对话失败、单请求可跑但同时两人失败。第一种先查权重与运行时的固定占用，后两种尤其要看上下文长度和并发槽占用。希望进一步手算 prefill 与 decode 的工作量，可读 <a href="https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/ch/part1/%E7%AC%AC2%E7%AB%A0_%E6%8E%A8%E7%90%86%E5%85%A5%E9%97%A8.md">Datawhale 的推理入门</a>。</p>
+<footer aria-label="章节翻页"><a href="../chapter-11/index.html">上一章 · 11</a><a href="../chapter-13/index.html">下一章 · 13</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

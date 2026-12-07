@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章　多个智能体怎样分工</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">3.1 先问哪些工作可以独立完成</a>
+<a href="#section-2">3.2 从一条委派追到文件内容</a>
+<a href="#section-3">3.3 子任务还是团队讨论？</a></nav>
+<main id="main"><h1>第 3 章　多个智能体怎样分工</h1>
+<p>原课 9 月 14 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/03-multi-agent-use/README.md">本讲课件与阅读</a></p>
+<p>你已经能看懂一次 Read。现在主会话发出的是 Agent，真正读取文件的是子会话。先用一份最小任务理解委派，再决定什么时候值得增加协作者。</p>
+<h2 id="section-1">3.1 先问哪些工作可以独立完成</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a>。</p>
+<p>课件从一个有截止时间的作业讲起。先别增加智能体，把必须等待前一步结果的任务用线连起来。没有连线的部分，才是下面要验证的并行机会。</p>
+<p>给两个人一份代码仓库，其中一人查“中位数函数在哪里”，另一人查“现有测试覆盖哪些输入”。两个问题都能在同一版本上独立读文件，返回的路径和行号足以汇总。但若两人同时修改同一函数，最后一个写入可能掩盖前一个修改。并发前先给每项工作写清输入、输出与是否写文件。</p>
+<p>课件中的 worktree 让两个任务拥有各自的工作目录。它能避免共享未提交文件，却无法自动协调两个互相冲突的设计。练习：把“修改函数、补充测试、检验最终补丁”画成依赖图。前两项可以约定接口后并行；最后一项必须针对合并后的版本执行。</p>
+<h2 id="section-2">3.2 从一条委派追到文件内容</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=31">原课 PDF 第 31–37 页</a>。</p>
+<p>看课件里的嵌套子智能体，把委派者和执行者各画一个方框。下面拿真实记录往框里填身份；父任务说自己委派过，仍需要有子任务的执行结果可以对照。</p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
+<p>把一张纸分为主会话和子会话两栏。将“发起 Agent、读取文件、收到编号、交回报告、回答用户”放到相应位置。遮住子会话时，主会话仍能看到交回的报告；要解释报告从哪里得到编号，必须展开子调用。可对照<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/lesson-full.mp4">录像</a>的 0:25–0:59 验收。</p>
+<table>
+<thead>
+<tr>
+<th>你想跟踪的对象</th>
+<th>从哪条记录开始</th>
+<th>在哪条记录闭合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>父会话发出的委派</td>
+<td>第 1 行 Agent 的 id</td>
+<td>第 6 行结果的 tool_use_id</td>
+</tr>
+<tr>
+<td>子智能体的读取</td>
+<td>第 3 行 Read 的 id</td>
+<td>第 4 行结果的 tool_use_id</td>
+</tr>
+<tr>
+<td>谁拥有这次读取</td>
+<td>第 3 行的 parent_tool_use_id</td>
+<td>回到第 1 行找到发起者</td>
+</tr>
+</tbody>
+</table>
+<p>用手遮住最后一列，自己在 JSONL 中填回行号。若把父任务的结果错误地连到 Read，界面会把一份模型报告当成文件原文。二者都是文本，只有调用关系能可靠地区分来源。</p>
+<h2 id="section-3">3.3 子任务还是团队讨论？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=38">原课 PDF 第 38–46 页</a>。</p>
+<p>在课件对照子智能体和团队协作的页面上，沿消息走一圈。若两个执行者要根据彼此的发现更新结论，消息得经过谁？用这个答案来选下面的协作结构。</p>
+<p>委派一次读取时，给定目标后等待一个返回值就够了。若实现者与审阅者要多次协商接口，通信会从一次请求返回变成多个来回。每个协作者需要知道哪些决定已经生效、谁有最终写入权、怎样判断整项任务完成。只增加参与者不会自动产生这些约定。</p>
+<p>请把“再找一个人审阅补丁”改成可以验收的委派。示例：把固定提交、候选差异和测试命令交给只读审阅者，要求返回一处可复现的问题或已执行的检查。然后问：如果子任务耗时 40 秒，汇总再耗 10 秒，而主会话自己只需 8 秒，什么收益能证明这次委派值得？独立判断或上下文隔离可能值得付费；单看并行数量得不出结论。</p>
+<footer aria-label="章节翻页"><a href="../chapter-02/index.html">上一章 · 02</a><a href="../chapter-04/index.html">下一章 · 04</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

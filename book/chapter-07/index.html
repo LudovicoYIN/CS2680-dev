@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章　哪些信息值得记住，过期后怎么办？</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">7.1 给一条记忆加上适用范围</a>
+<a href="#section-2">7.2 从“记住了”测到“用对了”</a>
+<a href="#section-3">7.3 故障最早出现在哪一层？</a></nav>
+<main id="main"><h1>第 7 章　哪些信息值得记住，过期后怎么办？</h1>
+<p>原课 9 月 28 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/07-agent-memory-and-reliability/README.md">本讲课件与阅读</a></p>
+<p>把一个仓库交给智能体连续工作两天。第一天的源码位置、测试命令和测试成绩都曾经正确，第二天却可能只有部分仍适用。记忆系统要处理写入、选择、更新、遗忘和验证。</p>
+<h2 id="section-1">7.1 给一条记忆加上适用范围</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=5">原课 PDF 第 5–15 页</a>。</p>
+<p>在课件里找出关于谁拥有记忆、何时使用记忆的两个问题。下面读到一条历史观察时，同时写下「谁可以复用」和「什么时候得重查」。</p>
+<p>“这里用 pytest”单独保存后几乎无法判断何时使用。把它改写成“在项目 P 的提交 X，测试入口由文件 Y 声明；我在这个工作目录运行过”。当读者切换分支，仍可把这条信息当作定位线索，再查新版本的配置。个人偏好、仓库约定和某个任务的临时结论应各有作用范围。</p>
+<p>现在给“昨天有 4 项检查通过”加上版本和对象。仓库原版、智能体补丁、上游参考补丁是三种不同候选。没有指纹的成绩若被写成跨任务记忆，后来换了源码仍可能被误用。试着写一条带触发条件与失效条件的记忆，例如“当基础提交变化时重新确认测试入口”。</p>
+<h2 id="section-2">7.2 从“记住了”测到“用对了”</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a>。</p>
+<p>找到课件讨论记忆评估的位置。先猜一个系统可否成功写入一条事实，却在应该使用时完全没用它；再把这个猜想转成能打分的例子。</p>
+<p>设计一份小测。第一轮给项目甲登记编号 A，第二轮给项目乙登记编号 B，第三轮回到甲询问；第四轮更新甲的编号，再询问一次。先列出每轮应该取到什么，才有办法分别判断漏取、跨项目污染和过期值。</p>
+<p>把“刚才的编号是什么”换成“文件现在写的是什么”，观察答案需要的证据如何改变。前者可以检查<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">同一会话的追问</a>，后者需要读取当前文件。一个系统能答对前者，只证明它在该会话保留了信息。要评估跨会话检索，还要真正另开会话并控制它能读取的外部存储。</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>范围与操作</th>
+<th>应读到的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上午</td>
+<td>甲登记 A，乙登记 B</td>
+<td>两项分别保存</td>
+</tr>
+<tr>
+<td>中午</td>
+<td>在甲内询问当前编号</td>
+<td>A</td>
+</tr>
+<tr>
+<td>下午</td>
+<td>甲明确更新为 C，仍在甲内询问</td>
+<td>C</td>
+</tr>
+<tr>
+<td>次日</td>
+<td>在乙内询问当前编号</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>如果中午错答 B，检查检索范围；如果下午仍答 A，检查更新和失效；如果次日在乙内答 C，检查项目隔离。虽然三种错误表面都是“编号错了”，加一组时序和范围信息就能把原因分开。</p>
+<h2 id="section-3">7.3 故障最早出现在哪一层？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=22">原课 PDF 第 22–30 页</a>。</p>
+<p>看课件列出的故障来源。把框架、工具和模型画成相邻三格，从用户看见的错误向前追，停在第一个与预期不符的可观察动作上。</p>
+<p>对照<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
+<p>用纸写一张诊断单：第一处异常、它的输入、已经成功的上一步、最小复验。若一次调用没有回执，先检查下游是否已经改变文件；确认状态后再决定重试。对于读操作与会产生副作用的操作，应采取不同恢复策略。这样记录下来，下次接手的人才能辨认是新故障还是同一次未完成的运行。</p>
+<footer aria-label="章节翻页"><a href="../chapter-06/index.html">上一章 · 06</a><a href="../chapter-08/index.html">下一章 · 08</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

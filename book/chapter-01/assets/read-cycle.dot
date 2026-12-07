@@ -1,0 +1,12 @@
+digraph read_cycle {
+  graph [rankdir=LR, bgcolor="#fffefa", pad="0.16", nodesep="0.45", ranksep="0.60", dpi=150];
+  node [shape=box, style="rounded,filled", color="#548775", fillcolor="#e8f0eb", fontname="PingFang SC", fontsize=15, margin="0.16,0.10"];
+  edge [color="#235844", fontcolor="#234536", fontname="PingFang SC", fontsize=12, arrowsize=0.75];
+  model [label="模型服务\nRTX 3090"];
+  harness [label="运行框架\nClaude Code"];
+  tool [label="读文件工具\n练习目录"];
+  model -> harness [label="① 请求 Read"];
+  harness -> tool [label="② 传入文件路径"];
+  tool -> harness [label="③ 返回文件内容"];
+  harness -> model [label="④ 加入下一次推理的上下文"];
+}

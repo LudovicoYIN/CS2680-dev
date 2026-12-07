@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 18 章　客座课实践：基础设施怎样改变实验速度？</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">18.1 把“没通过”拆成几个阶段</a>
+<a href="#section-2">18.2 怎样在不改变题目的情况下加快复验？</a>
+<a href="#section-3">18.3 两次实验怎样证明用的是同一个系统？</a></nav>
+<main id="main"><h1>第 18 章　客座课实践：基础设施怎样改变实验速度？</h1>
+<p>原课 11 月 9 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/18-ai-infrastructure/README.md">本讲课件与阅读</a></p>
+<p>课表把本次课列为基础设施主题客座讲座，仓库没有讲者课件。这里取自作业 5 的真实交卷与评分流程，考察一次迭代从改代码到拿到可信结果要等多久。</p>
+<h2 id="section-1">18.1 把“没通过”拆成几个阶段</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 客座主题与系统题评分日志。</p>
+<p>画出准备镜像、启动环境、模型工作、提交产物、启动评分、运行断言六个节点。在<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>里找四个系统题。会议排程启动 pytest 并通过 3 项；另外三道在评分依赖准备阶段未取得 pytest 结果。整轮仍按宿主报告记 1/4。</p>
+<p>若维护者只收到总分，他可能继续调整模型提示。把故障定位到评分准备阶段后，下一步变成复查下载日志、验证离线依赖、在同一候选上重跑评分。选择动作前先判断缺失的是候选文件、评分入口还是实际断言结果。</p>
+<h2 id="section-2">18.2 怎样在不改变题目的情况下加快复验？</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 教材基础设施练习。</p>
+<p>将固定版本的测试依赖预先放入可校验的缓存，再在一个新容器里装入。同一原题、同一候选、同一评分脚本构成对照条件。把冷启动准备时间与已有依赖后的评分时间分开记录，这样既看得到首次成本，也能观察重复实验的成本。</p>
+<p>算一个假设例子：准备需 6 分钟，断言执行需 15 秒。连续跑 8 个独立候选，若每次都准备，需 50 分钟；缓存可复用且一次准备后每次仍在干净环境跑断言，则理想时间为 8 分钟。缓存失效、传输、启动开销都没计入；把这些项加回后再做容量规划。</p>
+<table>
+<thead>
+<tr>
+<th>一次查询</th>
+<th>候选是否改变</th>
+<th>最值得重做的阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上次下载测试工具失败</td>
+<td>否</td>
+<td>准备依赖、在同一候选上评分</td>
+</tr>
+<tr>
+<td>模型提交了新补丁</td>
+<td>是</td>
+<td>从固定起点应用新补丁，执行原测试</td>
+</tr>
+<tr>
+<td>怀疑评分脚本改变</td>
+<td>否</td>
+<td>同一候选分别用两个已知版本的评分器检查</td>
+</tr>
+</tbody>
+</table>
+<p>假如同时换了模型候选和评分镜像，变绿的检查就有两个解释。保留这张表，先挑一个只改变单项条件的复验，通常比直接重新跑整批更能定位原因。</p>
+<h2 id="section-3">18.3 两次实验怎样证明用的是同一个系统？</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/18-ai-infrastructure/README.md">第 18 讲资料</a> · 双轮实测与作业 5 复现入口。</p>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
+<p>请设计一个最小复验清单，要求另一人能区分“模型重新生成了新解”和“宿主把旧解又评了一遍”。候选指纹、生成记录、评分运行标识应分别保存。把基础设施优化的收益写成“从一次改动到可核对结果的时间”，这往往更贴近开发者的等待。</p>
+<footer aria-label="章节翻页"><a href="../chapter-17/index.html">上一章 · 17</a><a href="../chapter-19/index.html">下一章 · 19</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

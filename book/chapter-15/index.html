@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章　反馈课实践：失败的分数能告诉我们多少？</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">15.1 先辨认报告中的分母</a>
+<a href="#section-2">15.2 加了提示以后，名字该怎么写？</a>
+<a href="#section-3">15.3 决定下一轮继续、回退还是停下</a></nav>
+<main id="main"><h1>第 15 章　反馈课实践：失败的分数能告诉我们多少？</h1>
+<p>原课 10 月 28 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/15-assignment-3-feedback/README.md">本讲课件与阅读</a></p>
+<p>本讲的正式反馈材料加密，本章用可查的作业 3 结果学习如何回应一份评分报告。读者将在不更改评分规则的情况下，区分环境、候选和评分过程的问题。</p>
+<h2 id="section-1">15.1 先辨认报告中的分母</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 加密反馈课的公开替代材料。</p>
+<p>在<a href="../../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">公开五题批次</a>中，0/5 的单位是完整任务。它与“所有测试用例都失败”并不等价。找一题的 evaluations，看它是否提交候选、候选多少字节、测试总项数是多少。把单题结果重新写成“整题通过与否；已通过哪些行为”。</p>
+<p>假设同样是 0 分，甲题没有生成补丁，乙题生成了补丁但编译失败，丙题只差一条断言。对甲先查生成和交卷入口，对乙先看编译输出，对丙才直接读失败断言。三种记录混成同一个零，下一轮很容易把时间花在错误的位置。</p>
+<h2 id="section-2">15.2 加了提示以后，名字该怎么写？</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 的 Element Web 独立复核。</p>
+<p>在<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/element-lab/README.md">Element 实验</a>里，自主运行与人工指出相关代码路径后的候选有不同实验条件。后者的候选曾从 52/61 提高到 61/61。写下提示增加了哪一类信息，再比较变化发生在定位、编辑还是验证阶段。若把已知相关文件名移走，能否在同样预算内再次找到它？这是另一个需要单测的问题。</p>
+<p>请把“系统能独立解决此题”改写为现有证据能支持的版本。一种答案是“给定相关路径之后，这一份候选通过了该组 61 项检查”。下一轮在未提供路径时测试定位策略，才知道这条经验能否迁移。</p>
+<h2 id="section-3">15.3 决定下一轮继续、回退还是停下</h2>
+<p>对照<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/15-assignment-3-feedback/README.md">第 15 讲资料</a> · 作业 3 原版判分。</p>
+<p>给自己一个固定预算：可以再花一次运行，但不能改宿主测试。先将现有最佳候选保存成可重新应用的补丁，再改一个条件，并把结果与最佳候选对照。回退后也要重测，因为工作目录可能夹带了上一次尝试留下的文件。</p>
+<p>在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">回放记录</a>中比较 final 的字节数、指纹与第 0 次的值。先验证文件相同，再看通过数是否恢复。若这次评分所需镜像不可用，把它标为未完成，并保留候选及错误记录；没有执行的用例无法区分两种补丁优劣。</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+
+p = Path(&quot;coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json&quot;)
+report = json.loads(p.read_text())
+for row in report[&quot;evaluations&quot;]:
+    print(row[&quot;attempt&quot;], row[&quot;total&quot;] - row[&quot;failed&quot;], row[&quot;sha256&quot;][:8])
+</code></pre>
+<p>只读最后一列，会看见 A、B、A 这样的身份变化；只读中间一列，会看见 4、0、4。把两列合起来，才有“恢复旧候选后重新取得相同分数”的证据。真实运行中，分数相同的两份补丁也可能完全不同。</p>
+<footer aria-label="章节翻页"><a href="../chapter-14/index.html">上一章 · 14</a><a href="../chapter-16/index.html">下一章 · 16</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

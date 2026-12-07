@@ -36,13 +36,19 @@ function render(directory) {
     const repoPath = path.relative(root, target);
     if (repoPath.startsWith('book/') && href.endsWith('README.md')) {
       token.attrSet('href', href.replace(/README\.md$/, 'index.html'));
-    } else if (repoPath.startsWith('coursework/assignments/01-mads-lens/results/')) {
+    } else if (repoPath.startsWith('coursework/assignments/') && /\/(results|latency-exercise)\//.test(repoPath)) {
       token.attrSet('data-print-url', publicFiles + repoPath);
     } else {
       token.attrSet('href', publicFiles + repoPath);
     }
   }
   const chapter = directory !== __dirname;
+  const index = chapterDirs.indexOf(path.basename(directory));
+  const neighbors = chapter ? [
+    [chapterDirs[index - 1], '上一章'],
+    [chapterDirs[index + 1], '下一章'],
+  ].filter(([name]) => name).map(([name, label]) =>
+    `<a href="../${name}/index.html">${label} · ${name.slice(-2)}</a>`).join('') : '';
   const menu = headings.map(({id, label}) =>
     '<a href="#' + id + '">' + escape(label) + '</a>').join('\n');
   const html = `<!doctype html>
@@ -51,7 +57,7 @@ function render(directory) {
 <body class="${chapter ? 'chapter' : 'contents'}">
 <header><div class="bar"><a href="${chapter ? '../index.html' : '#main'}">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong>${menu}</nav>
-<main id="main">${md.renderer.render(tokens,md.options,{})}</main></div>
+<main id="main">${md.renderer.render(tokens,md.options,{})}${neighbors ? `<footer aria-label="章节翻页">${neighbors}</footer>` : ''}</main></div>
 <script>
 for (const a of document.querySelectorAll('[data-print-url]')) {
   const local = a.getAttribute('href');

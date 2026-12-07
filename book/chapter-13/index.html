@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 13 章　读懂 GPU 的算力、带宽和显存</title><style>:root{color-scheme:light;--ink:#242724;--sub:#545d55;--green:#155541;--line:#d2d8ce;--paper:#fffefa;--shell:#f1f2e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+a:hover{color:#862f24}
+a:focus-visible,button:focus-visible{outline:3px solid #b15527;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:var(--shell)}
+.bar{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px}
+.bar a{font-weight:650;text-decoration:none}
+button{font:inherit;font-size:.87rem;background:var(--paper);border:1px solid #8d9e8e;color:var(--green);border-radius:5px;padding:4px 15px;cursor:pointer}
+.layout{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:214px minmax(0,780px);gap:clamp(24px,5vw,72px);padding:40px 36px 70px}
+nav{align-self:start;position:sticky;top:24px;border-left:2px solid #c4cdc0;padding-left:14px}
+nav strong{display:block;font-size:.85rem;margin-bottom:.65em;color:var(--sub)}
+nav a{display:block;font-size:.87rem;line-height:1.55;text-decoration:none;padding:6px 0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;color:#183d31;text-wrap:pretty;line-height:1.35}
+h1{font-size:clamp(32px,4vw,49px);margin:0 0 17px;letter-spacing:-.03em}
+h1+p{color:var(--sub);font-size:1.02em}
+h2{font-size:1.55em;margin:2em 0 .65em;padding-top:14px;border-top:2px solid var(--green)}
+p{margin:.8em 0}
+table{width:100%;border-collapse:collapse;margin:1.15em 0;font-size:.9em;line-height:1.65}
+td,th{border-bottom:1px solid var(--line);padding:.6em .7em;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th:first-child{min-width:3.5em}
+th{background:#e8eee6;color:#274537}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+p:has(>img)+p{color:var(--sub);font-size:.85em}
+code{font: .9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:14px 18px;background:#f0f2ed;border-left:3px solid var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+ol{padding-left:1.5em}
+li{margin:.4em 0}
+@media(max-width:760px){.bar{padding:10px 16px}.layout{display:block;padding:16px 16px 44px}nav{position:static;margin-bottom:1.6rem}nav a{padding:3px 0}body{font-size:16px}td,th{padding:.45em}.layout>*{min-width:0}}
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
+@media print{
+ body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
+ th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
+ h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
+}
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
+</style></head>
+<body class="chapter">
+<header><div class="bar"><a href="../index.html">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#section-1">13.1 为什么要同时处理许多线程？</a>
+<a href="#section-2">13.2 用 roofline 算一个速度上界</a>
+<a href="#section-3">13.3 一张 3090 实际还有多少空间？</a></nav>
+<main id="main"><h1>第 13 章　读懂 GPU 的算力、带宽和显存</h1>
+<p>原课 10 月 21 日 · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/lectures/13-gpu-intro/README.md">本讲课件与阅读</a></p>
+<p>一张卡有多少显存、每秒能搬多少字节、每秒能做多少次运算，是三个不同问题。本章先做纸上估算，再把结论与 3090 进程的观测对照。</p>
+<h2 id="section-1">13.1 为什么要同时处理许多线程？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=7">原课 PDF 第 7–12 页</a>。</p>
+<p>看课件的 SIMT 示意，把同一组线程执行的指令和它们各自处理的数据分开看。下面先用一组步调一致的工作，再让其中一些线程走另一条路。</p>
+<p>一个线程等待内存时，调度器可以让另一组已就绪线程继续执行，以隐藏部分等待。SIMT 中同一 warp 的线程共享指令执行路径，分支分化会让不同路径依次执行。把 32 个线程想成同时处理 32 项数据：若一半要执行昂贵分支，另一半在线程掩码之外等待，这段工作的有效利用率就会降低。</p>
+<p>检验自己的直觉：任务只剩最后一个长序列正在解码时，GPU 还能单凭“有很多核心”让这条序列的后十个输出同时生成吗？后一个词元依赖前一个结果。能利用的并行来自每步内部的矩阵运算、其他请求等，输出步之间仍有依赖。</p>
+<h2 id="section-2">13.2 用 roofline 算一个速度上界</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13">原课 PDF 第 13–20 页</a>。</p>
+<p>在 roofline 图上先读轴，再找斜线和水平线的交点。一个点落在左侧时，增加峰值算力能否提高它的理论上界？接下来用具体数字计算。</p>
+<p>先用整数字做示意：某设备峰值 100 TFLOP/s，带宽 1 TB/s。一个算子每搬 1 字节做 10 FLOP，则带宽允许的上界约 10 TFLOP/s。取这个数和算力峰值中较小者。本例转折点在 100 FLOP/字节。把强度提高到 200，带宽估算给出 200，但算力上界仍是 100。</p>
+<p>为什么批量有机会提高强度？同一轮从显存读入权重，若能为两个请求做乘法，权重读取可被分摊。序列变长时还要读 KV，并非所有流量都能共享。上面的数是教学假设；在课件的真实设备图上先找到横轴单位，再把点投影到两条边界，不要把厂商峰值当成自己的测量值。</p>
+<table>
+<thead>
+<tr>
+<th>算子示例</th>
+<th style="text-align:right">FLOP/字节</th>
+<th style="text-align:right">带宽给出的上界</th>
+<th style="text-align:right">同时受 100 TFLOP/s 峰值限制后的上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">10 TFLOP/s</td>
+<td style="text-align:right">10 TFLOP/s</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">100 TFLOP/s</td>
+<td style="text-align:right">100 TFLOP/s</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">200 TFLOP/s</td>
+<td style="text-align:right">100 TFLOP/s</td>
+</tr>
+</tbody>
+</table>
+<p>假设带宽翻倍、峰值算力不变，先遮住表格重算。A 的上界升至 20，C 仍为 100。这个对照能检验你的优化是在碰触真正的限制，还是只抬高了本来就用不满的上界。</p>
+<h2 id="section-3">13.3 一张 3090 实际还有多少空间？</h2>
+<p>对照<a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=23">原课 PDF 第 23–30 页</a>。</p>
+<p>课件讲的是 GPU 内部资源，下面的记录来自我们自己的 3090。先分清设备规格、启动前空闲显存和加载后的剩余显存，这三项要从不同地方读取。</p>
+<p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">服务配置测量</a>，找 baseline 的 before 与 loaded。总显存 24,576 MiB，装载后全卡已用 16,817 MiB，采样时剩 7,759 MiB。启动前已用 517 MiB；若问“启动造成的已用差值”，应算 16,300 MiB。这两个减法回答不同的问题。</p>
+<p>再查 parallel2：装载后为 17,991 MiB。两种配置的快照相差 1,174 MiB。它包含运行时分配差异，不能直接当成第二个请求永远固定占用的 KV 大小。若要检验 KV 随长度增长，应固定模型与槽数，逐档改变上下文，在相同运行阶段采样并记录。</p>
+<footer aria-label="章节翻页"><a href="../chapter-12/index.html">上一章 · 12</a><a href="../chapter-14/index.html">下一章 · 14</a></footer></main></div>
+<script>
+for (const a of document.querySelectorAll('[data-print-url]')) {
+  const local = a.getAttribute('href');
+  window.addEventListener('beforeprint', () => a.setAttribute('href', a.dataset.printUrl));
+  window.addEventListener('afterprint', () => a.setAttribute('href', local));
+}
+</script></body></html>

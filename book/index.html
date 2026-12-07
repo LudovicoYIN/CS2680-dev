@@ -34,13 +34,16 @@ li{margin:.4em 0}
 @page{size:A4;margin:18mm 18mm 18mm;@bottom-left{content:"CS2680 现代 AI 系统实践教程";font:9pt sans-serif;color:#526056}@bottom-right{content:counter(page);font:9pt sans-serif;color:#526056}}
 @media print{
  body{background:white;font-size:11.2pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- header,nav{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
+ header,nav,footer{display:none}.layout{display:block;margin:0;padding:0;max-width:none}
  h1{font-size:23pt;margin:0 0 4mm}h2{font-size:17pt;margin:3mm 0;padding-top:3mm}
- h1+p{font-size:10pt}p{margin:2.4mm 0}pre,table,img{break-inside:avoid}pre{font-size:9pt}
+ h1+p{font-size:10pt}p{margin:2.4mm 0}pre,tr,img{break-inside:avoid}table{break-inside:auto}thead{display:table-header-group}pre{font-size:9pt}
  th,td{padding:2mm 2.5mm}img{max-height:105mm;margin:auto}
- a{color:#1c513d}body.chapter h2:not(:first-of-type){break-before:page}
+ a{color:#1c513d}h2:not(:first-of-type){margin-top:6mm}
  h2,h3{break-after:avoid}ol{padding-left:1.3em}li{margin:1.5mm 0}
 }
+
+footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media print{footer{display:none}}
 </style></head>
 <body class="contents">
 <header><div class="bar"><a href="#main">CS2680 · 教材目录</a><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
@@ -48,37 +51,62 @@ li{margin:.4em 0}
 <a href="#section-2">第二篇　大语言模型与智能体系统</a>
 <a href="#section-3">五个实践项目</a></nav>
 <main id="main"><h1>CS2680 现代 AI 系统实践教程</h1>
-<p>从一次文件读取开始，沿着同一个编码智能体向下学习：观察它、编写它的运行循环、改进它，再接手底层推理服务。读者需能阅读 Python 和终端命令。第一章可以离线阅读；要在自己的机器上重做模型实验，再看<a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/3090-lab.md">单卡环境指南</a>。</p>
-<p><strong>v0.1.0 学习目标</strong>　用一段真实会话解释模型、工具、运行框架与 GPU 各承担什么工作，并用事件字段验证自己的判断。第一版交付第一章全文、两篇的课程路线及五个可运行的实践项目。后续主题目前链接到逐讲资料，方便对照原课继续学习。</p>
+<p>从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节对应哈佛 CS2680 的课堂顺序；在章内点击小节旁的课件页码，先看原图，再按正文完成练习。</p>
+<p><a href="chapter-01/index.html">从第一章开始</a> · <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/v0.1.0/coursework/3090-lab.md">3090 实验环境</a> · <a href="https://cs2680.seas.harvard.edu/#schedule">原课最终课表</a></p>
+<p>基础要求是能阅读简单的 Python 和终端命令。读课件、回放随书记录、手算以及运行读取 JSON 的 Python 练习都可以在普通电脑上完成。重新生成模型候选和运行引擎压测时，再进入五个实践项目。命令中的仓库根目录是包含 <code>book/</code> 和 <code>coursework/</code> 的那一级。</p>
+<p>第一次跟练时，先解压阅读包，在解压目录打开终端。遇到 Python 代码块，可以在含有 <code>book/</code> 的那一级新建 <code>practice.py</code>，把整段代码复制进去并保存。macOS 或 Linux 运行 <code>python3 practice.py</code>，Windows 安装 Python 3 后运行 <code>py practice.py</code>。如果提示找不到 JSON 文件，先确认 <code>practice.py</code> 旁边能看到 <code>coursework/</code> 文件夹。先用书中的输入核对输出，再改一处输入，运行前写下自己的预测。</p>
 <h2 id="section-1">第一篇　大语言模型与智能体</h2>
 <table>
 <thead>
 <tr>
-<th>原课讲次</th>
-<th>阅读顺序</th>
-<th>可以接着做什么</th>
+<th>章</th>
+<th>本章各节</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>01</td>
-<td><a href="chapter-01/index.html">第一章　从一次模型回答，到一个智能体系统</a></td>
-<td>找到编号首次出现的事件，验证同一会话的追问是否再次读取文件。</td>
+<td><a href="chapter-01/index.html">01 · 从一次模型回答，到一个智能体系统</a></td>
+<td>它怎么知道文件里的编号？；谁决定读文件，谁真正执行了读取？；回答正确以后，还要衡量什么？；动手还原一次运行</td>
 </tr>
 <tr>
-<td>02–04</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/02-how-claude-code-works/README.md">Claude Code 如何工作</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/03-multi-agent-use/README.md">多智能体协作</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/04-context-and-tool-design/README.md">上下文与工具设计</a></td>
-<td>把终端事件显示在观察台中，再把子智能体的读取挂到正确的父调用下。</td>
+<td><a href="chapter-02/index.html">02 · 从终端读懂 Claude Code 的工作循环</a></td>
+<td>模型第一眼能看到什么？；把终端输出变成一轮可恢复的对话；什么值得在下一次启动时保留？；给观察台选择扩展点</td>
 </tr>
 <tr>
-<td>05–08</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/05-assignment-1-student-sharing/README.md">作业 1 分享</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/06-multi-agent-design/README.md">多智能体架构</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/07-agent-memory-and-reliability/README.md">记忆与可靠性</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/08-agent-evaluation/README.md">评估</a></td>
-<td>用独立测试核对智能体生成的补丁。</td>
+<td><a href="chapter-03/index.html">03 · 多个智能体怎样分工</a></td>
+<td>先问哪些工作可以独立完成；从一条委派追到文件内容；子任务还是团队讨论？</td>
 </tr>
 <tr>
-<td>09–11</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/09-enterprise-agents/README.md">企业场景下的评估</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/10-agent-cost-and-performance/README.md">成本与性能</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/11-agent-safety-and-harnesses/README.md">安全与运行框架</a></td>
-<td>比较不同尝试的用量和任务得分，保留得分更高的候选。</td>
+<td><a href="chapter-04/index.html">04 · 给编码智能体设计工具和上下文</a></td>
+<td>从错误现象找到读文件的位置；编辑工具怎样知道改对了位置？；上下文装不下整份日志时留什么？</td>
+</tr>
+<tr>
+<td><a href="chapter-05/index.html">05 · 分享课实践：怎样演示一个可信的观察台</a></td>
+<td>从观众的问题倒排演示；把失败也放进演示；用三句话完成自己的分享</td>
+</tr>
+<tr>
+<td><a href="chapter-06/index.html">06 · 为多个智能体设计协作结构</a></td>
+<td>先画任务依赖，再选架构；交接消息里要有哪几个字段？；等待、重试与任务结束</td>
+</tr>
+<tr>
+<td><a href="chapter-07/index.html">07 · 哪些信息值得记住，过期后怎么办？</a></td>
+<td>给一条记忆加上适用范围；从“记住了”测到“用对了”；故障最早出现在哪一层？</td>
+</tr>
+<tr>
+<td><a href="chapter-08/index.html">08 · 给智能体打分：先定义怎样才算修好</a></td>
+<td>把题面写成可检验的行为；选基准前先看评分单位；给评测器做一次反向检查</td>
+</tr>
+<tr>
+<td><a href="chapter-09/index.html">09 · 客座课实践：把企业需求变成验收案例</a></td>
+<td>用户说“更新资料”，交付物是什么？；用业务风险解释评分权重；怎样从试运行走到有人接手？</td>
+</tr>
+<tr>
+<td><a href="chapter-10/index.html">10 · 用任务账本定位成本和延迟</a></td>
+<td>钱花在哪些重复输入上？；哪一步真的在关键路径上？；两个更快的方案该选哪个？</td>
+</tr>
+<tr>
+<td><a href="chapter-11/index.html">11 · 把安全与改进写进运行框架</a></td>
+<td>先画出数据和权限的边界；一个工具失败，整项任务怎样结束？；框架怎样学习，又怎样撤销一次坏改动？</td>
 </tr>
 </tbody>
 </table>
@@ -86,34 +114,66 @@ li{margin:.4em 0}
 <table>
 <thead>
 <tr>
-<th>原课讲次</th>
-<th>阅读顺序</th>
-<th>关注的问题</th>
+<th>章</th>
+<th>本章各节</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>12–13</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/12-llm-serving-intro/README.md">推理服务基础</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/13-gpu-intro/README.md">GPU 基础</a></td>
-<td>一个模型请求经过哪些计算？哪些数据要留在显存中？</td>
+<td><a href="chapter-12/index.html">12 · 一句提示怎样变成第一个词元？</a></td>
+<td>给请求画时间线；为什么推理要留一份 KV？；权重、临时计算和请求状态分别属于谁？</td>
 </tr>
 <tr>
-<td>14–16</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/14-harness-optimization-sharing/README.md">运行框架优化分享</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/15-assignment-3-feedback/README.md">作业 3 反馈</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/16-assignment-feedback-and-gpu-programming/README.md">作业反馈与 GPU 编程</a></td>
-<td>哪些失败发生在智能体里，哪些发生在模型服务里？</td>
+<td><a href="chapter-13/index.html">13 · 读懂 GPU 的算力、带宽和显存</a></td>
+<td>为什么要同时处理许多线程？；用 roofline 算一个速度上界；一张 3090 实际还有多少空间？</td>
 </tr>
 <tr>
-<td>17–20</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/17-batching-paging-and-parallelism/README.md">批处理、分页与并行</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/18-ai-infrastructure/README.md">AI 基础设施</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/19-speculative-decoding/README.md">推测解码</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/20-kv-cache-and-model-architectures/README.md">KV 缓存与模型架构</a></td>
-<td>并发提高时，为什么单个请求仍可能等得更久？</td>
+<td><a href="chapter-14/index.html">14 · 分享课实践：智能体在哪里白白消耗了轮数？</a></td>
+<td>把无效循环从日志里挑出来；干预以后先看最近的可观察变化；给同学一张能复验的结果卡</td>
 </tr>
 <tr>
-<td>21–24</td>
-<td><a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/21-serving-engine-showcase/README.md">推理引擎分享</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/22-pruning-and-quantization/README.md">剪枝与量化</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/23-scheduling-and-prefix-caching/README.md">调度与前缀缓存</a> → <a href="https://github.com/LudovicoYIN/CS2680-dev/blob/1cb00795f1e8c5dd875548ae5606bbaa9be2c7bb/coursework/lectures/24-routing-and-load-balancing/README.md">路由与负载均衡</a></td>
-<td>加快单次推理后，整项任务的用时、成本和成功率如何变化？</td>
+<td><a href="chapter-15/index.html">15 · 反馈课实践：失败的分数能告诉我们多少？</a></td>
+<td>先辨认报告中的分母；加了提示以后，名字该怎么写？；决定下一轮继续、回退还是停下</td>
+</tr>
+<tr>
+<td><a href="chapter-16/index.html">16 · GPU 编程与课程反馈：计时点放对了吗？</a></td>
+<td>给异步操作找完成信号；为什么只量 Python 调用会低估耗时？；是算力不够，还是来回搬运太多？</td>
+</tr>
+<tr>
+<td><a href="chapter-17/index.html">17 · 批处理、分页与并行：让许多请求共享设备</a></td>
+<td>分母是一个请求，还是整个批次？；画一张连续批处理的排班表；为什么 KV 要分块分配？；多张卡怎样分同一份工作？</td>
+</tr>
+<tr>
+<td><a href="chapter-18/index.html">18 · 客座课实践：基础设施怎样改变实验速度？</a></td>
+<td>把“没通过”拆成几个阶段；怎样在不改变题目的情况下加快复验？；两次实验怎样证明用的是同一个系统？</td>
+</tr>
+<tr>
+<td><a href="chapter-19/index.html">19 · 推测解码：猜对多少，才值得多跑一个模型？</a></td>
+<td>跟一串候选走到第一次分歧；从“猜中”走到保持采样分布；速度收益的账怎么算？</td>
+</tr>
+<tr>
+<td><a href="chapter-20/index.html">20 · KV 缓存与模型架构：为每个位置算一笔账</a></td>
+<td>一条长会话要留多少键和值？；为什么查询头多，缓存仍可能小？；省容量的三种办法，各丢了什么？</td>
+</tr>
+<tr>
+<td><a href="chapter-21/index.html">21 · 分享课实践：怎样展示一台推理引擎？</a></td>
+<td>先证明请求走到了哪台服务；给观众一组可以重新计算的数；留下可以被推翻的性能结论</td>
+</tr>
+<tr>
+<td><a href="chapter-22/index.html">22 · 模型量化：什么东西真的变小了？</a></td>
+<td>用四个整数近似一排权重；文件大小与运行时显存差多少？；误差小，任务就一定做对了吗？；选权重、激活还是 KV 做低精度？</td>
+</tr>
+<tr>
+<td><a href="chapter-23/index.html">23 · 为智能体提供服务：请求投到哪里，状态留在哪里？</a></td>
+<td>哪些输入能共用一段计算？；读懂一次缓存开关实验；先处理谁：最短队列还是最多共享？；从短请求排队，到整项任务调度；工具等待时，谁保留工作目录？</td>
+</tr>
+<tr>
+<td><a href="chapter-24/index.html">24 · 结业项目：让别人现场复验你的结论</a></td>
+<td>海报标题能回答哪个问题？；做一场可以临时换输入的演示；读懂一份双轮成绩，再写自己的局限</td>
 </tr>
 </tbody>
 </table>
+<p>对照官网最终安排，11 月 23 日为期末项目工作日；11 月 30 日、12 月 2 日、12 月 7 日分别对应本书第 22–24 章。早期离线课表保存于 12 月 1 日。客座课和加密分享课的各节明确标明原课主题及本书补充实验。</p>
 <h2 id="section-3">五个实践项目</h2>
 <table>
 <thead>
