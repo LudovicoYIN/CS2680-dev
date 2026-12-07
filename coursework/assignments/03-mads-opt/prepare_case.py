@@ -1,4 +1,4 @@
-"""Create a fresh single-task copy of the bundled A3 or A4 starter for a local lab."""
+"""Create a fresh single-task copy of the downloaded A3 or A4 starter for a local lab."""
 import argparse
 import json
 from pathlib import Path
@@ -23,7 +23,7 @@ def main():
         parser.error("Python behavior checks apply to the A3 harness")
     package = "assignment" + args.assignment
     here = Path(__file__).resolve().parent
-    archive = here.parents[2] / "doc" / "origin-doc" / "assignments" / (package + ".tar.gz")
+    archive = here.parents[2] / ".course-cache" / "assignments" / (package + ".tar.gz")
     prefix = package + "/starter_code/"
     with tarfile.open(archive) as tar:
         data_path = "evaluation_scripts/agent_task_input.json"

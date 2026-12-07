@@ -6,9 +6,9 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment4.html) · [英文原版](../../../doc/origin-doc/assignments/assignment4.html)
+- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment4.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment4)
 - [中文起始代码指南](../../../doc/zh-doc/assignments/assignment4-starter.html)
-- [原版起始代码包](../../../doc/origin-doc/assignments/assignment4.tar.gz)
+- [原版起始代码包](https://cs2680.seas.harvard.edu/assignments/assignment4.tar.gz)。首次实操时，在仓库根目录运行 `python3 coursework/fetch_starter.py 4` 准备此包。
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment4.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/assignment4.pdf)
 - [第 21 讲：推理引擎展示](../../lectures/21-serving-engine-showcase/README.md)
 

@@ -46,7 +46,7 @@ def main():
         if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password or url.query or url.fragment:
             parser.error("Provide an HTTP(S) API base URL without credentials, a query or a fragment.")
     source = Path(__file__).resolve().parent
-    archive = source.parents[2] / "doc/origin-doc/assignments/assignment2.tar.gz"
+    archive = source.parents[2] / ".course-cache/assignments/assignment2.tar.gz"
     dest = args.destination
     dest.mkdir()
     scripts = dest / "evaluation_scripts"

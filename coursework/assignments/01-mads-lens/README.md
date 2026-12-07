@@ -6,7 +6,7 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment1.html) · [英文原版](../../../doc/origin-doc/assignments/assignment1.html)
+- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment1.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment1)
 - [第 05 讲：作业 1 经验分享](../../lectures/05-assignment-1-student-sharing/README.md)
 
 ## 动手实验 · 跟踪一次文件读取，再恢复同一会话
@@ -107,7 +107,7 @@ tar -czf assignment1-sessions.tar.gz -C "$projects" "./$slug"
 tar -tzf assignment1-sessions.tar.gz
 ```
 
-这次把实时读取、中位数编辑、本地鉴权失败和真实子智能体实验合在一份私有归档里。5 个项目目录共有 20 份 JSONL 会话文件，其中包括独立的子智能体会话。逐一读取归档中的常规文件并与来源的 SHA-256 比对，全部一致。公开教程保留计数和文件摘要，完整归档供本地复核。这里记录的是练习与演示会话。[归档校验记录](results/session-archive-check.json) · [课程原版归档说明](../../../doc/origin-doc/computing/claude-code.html#export)
+这次把实时读取、中位数编辑、本地鉴权失败和真实子智能体实验合在一份私有归档里。5 个项目目录共有 20 份 JSONL 会话文件，其中包括独立的子智能体会话。逐一读取归档中的常规文件并与来源的 SHA-256 比对，全部一致。公开教程保留计数和文件摘要，完整归档供本地复核。这里记录的是练习与演示会话。[归档校验记录](results/session-archive-check.json) · [课程原版归档说明](https://cs2680.seas.harvard.edu/computing/claude-code#export)
 
 ### 子任务结束时，主任务还在运行吗？
 

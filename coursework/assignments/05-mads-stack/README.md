@@ -6,9 +6,9 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment5.html) · [英文原版](../../../doc/origin-doc/assignments/assignment5.html)
+- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment5.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment5)
 - [中文起始代码指南](../../../doc/zh-doc/assignments/assignment5-starter.html)
-- [原版起始代码包](../../../doc/origin-doc/assignments/assignment5.tar.gz)
+- [原版起始代码包](https://cs2680.seas.harvard.edu/assignments/assignment5.tar.gz)。首次实操时，在仓库根目录运行 `python3 coursework/fetch_starter.py 5` 准备此包。
 - 作业讲解课件：[中文版](../../../doc/zh-doc/slides/assignment5.html) · [英文原版](https://cs2680.seas.harvard.edu/slides/assignment5.pdf)
 
 [三分钟中文教学录像](results/stack-walkthrough.mp4)（8 个章节，合成旁白，附中文字幕）。看第 5 章时可以先暂停，写下调用者取消后两个任务各自会进入什么状态，再和第 6 章的评分结果对照。
@@ -260,7 +260,7 @@ WordNet 题演示怎样读 SQL 性能评分。模型把同一查询从 112 秒�
 ```bash
 A5_LESSON="$PWD"
 lab=$(mktemp -d)
-tar -xzf "$A5_LESSON/../../../doc/origin-doc/assignments/assignment5.tar.gz" -C "$lab"
+tar -xzf "$A5_LESSON/../../../.course-cache/assignments/assignment5.tar.gz" -C "$lab"
 cd "$lab/assignment5/starter_code"
 unzip -oq "$A5_LESSON/results/submission.zip"
 python3 - <<'PY'

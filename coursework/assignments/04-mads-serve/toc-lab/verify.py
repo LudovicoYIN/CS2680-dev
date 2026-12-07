@@ -9,7 +9,7 @@ import tarfile
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=here.parents[3] / "doc/origin-doc/assignments/assignment4.tar.gz")
+    parser.add_argument("--archive", type=Path, default=here.parents[3] / ".course-cache/assignments/assignment4.tar.gz")
     parser.add_argument("--candidate", action="store_true", help="apply the production part of candidate.diff")
     args = parser.parse_args()
     with tarfile.open(args.archive) as archive:

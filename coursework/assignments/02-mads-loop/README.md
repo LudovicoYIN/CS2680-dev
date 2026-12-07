@@ -6,9 +6,9 @@
 
 ## 资料
 
-- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment2.html) · [英文原版](../../../doc/origin-doc/assignments/assignment2.html)
+- 作业说明：[中文版](../../../doc/zh-doc/assignments/assignment2.html) · [英文原版](https://cs2680.seas.harvard.edu/assignments/assignment2)
 - [中文起始代码指南](../../../doc/zh-doc/assignments/assignment2-starter.html)
-- [原版起始代码包](../../../doc/origin-doc/assignments/assignment2.tar.gz)
+- [原版起始代码包](https://cs2680.seas.harvard.edu/assignments/assignment2.tar.gz)。首次实操时，在仓库根目录运行 `python3 coursework/fetch_starter.py 2` 准备此包。
 
 ## 先核对课程指定的模型
 
@@ -64,7 +64,7 @@ Ansible 用「命名空间.集合名」定位集合。这个版本误收了 `def
 准备 Python 3.10+、Git 和已经启动的[本地推理服务](../04-mads-serve/README.md)。在本作业目录运行下面的命令。实验会下载题目指定的 Ansible 版本和模型对话所需的任务说明。每次选择一个新的实验目录。
 
 ```bash
-tar -xzf ../../../doc/origin-doc/assignments/assignment2.tar.gz
+tar -xzf ../../../.course-cache/assignments/assignment2.tar.gz
 export COURSE_BASE_URL=http://127.0.0.1:18309/v1
 export COURSE_MODEL=course-local
 python3 run_ansible_case.py assignment2/evaluation_scripts/agent_task_input.json trial-01
@@ -147,7 +147,7 @@ qutebrowser 第 4 号公开实例还有一个容易误判的结果。模型补�
 
 ```bash
 # 在本作业目录运行。两次分别启动全新的容器。
-archive=../../../doc/origin-doc/assignments/assignment2.tar.gz
+archive=../../../.course-cache/assignments/assignment2.tar.gz
 python3 qt-startup-lab/check_startup.py "$archive"
 python3 qt-startup-lab/check_startup.py "$archive" qt-startup-lab/first-candidate.diff
 ```
@@ -235,7 +235,7 @@ MADSLOOP_REPO="$replay" NUM_WORKERS=1 bash evaluation_scripts/evaluate.sh
 
 ## 日志能交给评分器吗？
 
-`--log` 的输出有六类事件：`run_start`、`api_request`、`api_retry`、`tool_call`、`tool_result`、`run_end`。每一类都有固定字段。运行框架缩小工具范围、回归检查通过等开发诊断可以打印到标准错误。在工具结果事件中保存的文本要与当次追加到消息历史中的文本一致。[原版日志规范](../../../doc/origin-doc/assignments/assignment2.html#0-3-agent-logs-madsloop-logs)
+`--log` 的输出有六类事件：`run_start`、`api_request`、`api_retry`、`tool_call`、`tool_result`、`run_end`。每一类都有固定字段。运行框架缩小工具范围、回归检查通过等开发诊断可以打印到标准错误。在工具结果事件中保存的文本要与当次追加到消息历史中的文本一致。[原版日志规范](https://cs2680.seas.harvard.edu/assignments/assignment2#0-3-agent-logs-madsloop-logs)
 
 ```bash
 python3 audit_log.py /path/to/madsLoop_logs

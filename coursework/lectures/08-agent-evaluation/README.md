@@ -8,4 +8,4 @@
 
 ## 阅读材料
 
-- 智能体评估与基准测试：[中文版](../../../doc/zh-doc/notes/agent-evaluation.html) · [英文原版](../../../doc/origin-doc/notes/agent-evaluation.html)
+- 智能体评估与基准测试：[中文版](../../../doc/zh-doc/notes/agent-evaluation.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/agent-evaluation)

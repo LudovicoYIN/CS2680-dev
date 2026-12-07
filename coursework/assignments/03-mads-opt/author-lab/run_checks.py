@@ -10,7 +10,7 @@ def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("patch", nargs="?", type=Path, help="candidate relative to the original task revision")
-    parser.add_argument("--archive", type=Path, default=here.parents[3] / "doc/origin-doc/assignments/assignment3.tar.gz")
+    parser.add_argument("--archive", type=Path, default=here.parents[3] / ".course-cache/assignments/assignment3.tar.gz")
     parser.add_argument("--suite", choices=["existing", "lookup", "fields", "trace"], action="append")
     args = parser.parse_args()
     with tarfile.open(args.archive) as archive:

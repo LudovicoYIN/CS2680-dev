@@ -8,5 +8,5 @@
 
 ## 阅读材料
 
-- 本讲阅读：[中文版](../../../doc/zh-doc/readings/oct-19.html) · [英文原版](../../../doc/origin-doc/readings/oct-19.html)
-- Transformer 与大语言模型基础：[中文版](../../../doc/zh-doc/notes/transformers.html) · [英文原版](../../../doc/origin-doc/notes/transformers.html)
+- 本讲阅读：[中文版](../../../doc/zh-doc/readings/oct-19.html) · [英文原版](https://cs2680.seas.harvard.edu/readings/oct-19)
+- Transformer 与大语言模型基础：[中文版](../../../doc/zh-doc/notes/transformers.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/transformers)

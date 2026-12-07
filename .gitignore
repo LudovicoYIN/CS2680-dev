@@ -1,3 +1,4 @@
 /my-course/
 /book/practice/__pycache__/
-/doc/origin-doc/slides/*.pdf
+/doc/origin-doc/
+/.course-cache/

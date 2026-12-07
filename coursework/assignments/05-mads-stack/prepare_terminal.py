@@ -27,7 +27,7 @@ def main():
     if root.exists():
         parser.error("Choose a new experiment directory")
     here = Path(__file__).resolve().parent
-    package = here.parents[2] / "doc/origin-doc/assignments/assignment5.tar.gz"
+    package = here.parents[2] / ".course-cache/assignments/assignment5.tar.gz"
     entries = [f"{case}/{part}" for case in dict.fromkeys(args.cases) for part in ("instruction.md", "task.toml", "tests")]
     # git archive reads the fixed revision, even if the user's checkout contains local edits.
     archive = subprocess.check_output(["git", "-C", str(catalog), "archive", REVISION, "--", *entries])

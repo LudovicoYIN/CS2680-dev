@@ -10,7 +10,7 @@ def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("patch", nargs="?", type=Path)
-    parser.add_argument("--archive", type=Path, default=here.parents[3] / "doc/origin-doc/assignments/assignment2.tar.gz")
+    parser.add_argument("--archive", type=Path, default=here.parents[3] / ".course-cache/assignments/assignment2.tar.gz")
     args = parser.parse_args()
     with tarfile.open(args.archive) as archive:
         entry = archive.extractfile("assignment2/evaluation_scripts/agent_task_input.json")

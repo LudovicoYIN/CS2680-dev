@@ -27,7 +27,7 @@ def main():
         parser.error("Expected exactly one matching instance_id")
     case = matches[0]
     here = Path(__file__).resolve().parent
-    package = here.parents[3] / "doc/origin-doc/assignments/assignment2.tar.gz"
+    package = here.parents[3] / ".course-cache/assignments/assignment2.tar.gz"
     with tarfile.open(package) as archive:
         runner = archive.extractfile("assignment2/evaluation_scripts/run_task.sh").read()
     out = args.out.resolve()

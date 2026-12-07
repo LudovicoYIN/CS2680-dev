@@ -10,7 +10,7 @@ def main():
     here = Path(__file__).resolve().parent
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("patches", type=Path, nargs="*")
-    cli.add_argument("--archive", type=Path, default=here.parents[3] / "doc/origin-doc/assignments/assignment3.tar.gz")
+    cli.add_argument("--archive", type=Path, default=here.parents[3] / ".course-cache/assignments/assignment3.tar.gz")
     cli.add_argument("--export", type=Path, help="save the combined production diff at a new path")
     args = cli.parse_args()
     with tarfile.open(args.archive) as archive:

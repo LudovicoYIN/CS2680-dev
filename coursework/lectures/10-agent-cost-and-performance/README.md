@@ -8,5 +8,5 @@
 
 ## 阅读材料
 
-- 本讲阅读：[中文版](../../../doc/zh-doc/readings/oct-07.html) · [英文原版](../../../doc/origin-doc/readings/oct-07.html)
-- 高性价比智能体：[中文版](../../../doc/zh-doc/notes/cost-effective-agents.html) · [英文原版](../../../doc/origin-doc/notes/cost-effective-agents.html)
+- 本讲阅读：[中文版](../../../doc/zh-doc/readings/oct-07.html) · [英文原版](https://cs2680.seas.harvard.edu/readings/oct-07)
+- 高性价比智能体：[中文版](../../../doc/zh-doc/notes/cost-effective-agents.html) · [英文原版](https://cs2680.seas.harvard.edu/notes/cost-effective-agents)

@@ -15,7 +15,7 @@
   <meta name="description" content="CS2680 作业 5：将作业 4 的智能体扩展到 Terminal-Bench 2.0，优化全栈，并发表作业 2–5 的经验总结。">
   <meta name="author" content="Juncheng Yang">
 
-  <link rel="icon" href="../../origin-doc/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://cs2680.seas.harvard.edu/favicon.svg" type="image/svg+xml">
 
   <meta property="og:title" content="CS2680 现代 AI 系统：智能体与系统优化 · 作业 5 — Mads-Stack：优化全栈">
   <meta property="og:description" content="CS2680 作业 5：将作业 4 的智能体扩展到 Terminal-Bench 2.0，优化全栈，并发表作业 2–5 的经验总结。">
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="CS2680 现代 AI 系统：智能体与系统优化">
   <meta name="twitter:card" content="summary">
 
-  <link href="../../origin-doc/css/main.css" rel="stylesheet">
+  <link href="https://cs2680.seas.harvard.edu/css/main.css" rel="stylesheet">
   <link href="../_template/article-print.css" rel="stylesheet" media="print">
 
   <title>CS2680 现代 AI 系统：智能体与系统优化 · 作业 5 — Mads-Stack：优化全栈</title>
@@ -63,7 +63,7 @@
 
       <div class="col-12 section" id="assignment-5">
         <h1>作业 5 — <span class="text-nowrap">Mads-Stack</span>：优化全栈 <span class="para-heading-inline">（10%）</span></h1>
-        <p><strong>发布</strong>：11 月 11 日（周三） · <strong>截止</strong>：11 月 24 日（周二）晚上 11:59 · 独立完成 · <a href="../slides/assignment5.html">幻灯片</a> · <a href="index.html">全部五次作业</a> · <a href="../../origin-doc/assignments/assignment5.html" hreflang="en">英文原文</a></p>
+        <p><strong>发布</strong>：11 月 11 日（周三） · <strong>截止</strong>：11 月 24 日（周二）晚上 11:59 · 独立完成 · <a href="../slides/assignment5.html">幻灯片</a> · <a href="index.html">全部五次作业</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment5" hreflang="en">英文原文</a></p>
         <p>作业 5 以<a href="assignment4.html">作业 4</a>为基础，目标是打造一个能力更强的自有智能体。从你在作业 4 中开发的智能体出发，解决制约它的问题，并借鉴其他智能体设计中的好做法。你也可以按需更换模型和推理服务引擎。你仍将在一张 <strong>RTX PRO 4500（32 GB）</strong> 上运行推理服务。</p>
         <ul>
       <li><strong>排行榜（50 分）</strong>按你的智能体在 <a href="#terminal-bench">Terminal-Bench 2.0</a> 上的成绩计分。见<a href="#grading">评分</a>。</li>
@@ -86,7 +86,7 @@
 
         <h2 id="part-1-set-up-and-adapt-your-agent">第 1 部分：配置环境并改造智能体</h2>
         <h3 id="set-up">环境配置</h3>
-        <p>将<a href="../../origin-doc/assignments/assignment5.tar.gz" download>作业 5 起始代码压缩包</a>下载到你的课程仓库根目录并解压。和<a href="assignment4.html#initialize-your-repository">作业 4</a> 一样，在开始使用 Claude Code 之前运行 <code>bash assignment5/starter_code/init.sh</code>。将你在作业 4 中的 <code>src/</code> 和 <code>engine/</code> 复制到 <code>assignment5/starter_code/</code>。起始代码中的 <code>run_all.py</code> 可让你的智能体运行 <a href="#terminal-bench">Terminal-Bench 2.0</a> 或作业 4 起始代码中的 25 项任务。</p>
+        <p>将<a href="https://cs2680.seas.harvard.edu/assignments/assignment5.tar.gz" download>作业 5 起始代码压缩包</a>下载到你的课程仓库根目录并解压。和<a href="assignment4.html#initialize-your-repository">作业 4</a> 一样，在开始使用 Claude Code 之前运行 <code>bash assignment5/starter_code/init.sh</code>。将你在作业 4 中的 <code>src/</code> 和 <code>engine/</code> 复制到 <code>assignment5/starter_code/</code>。起始代码中的 <code>run_all.py</code> 可让你的智能体运行 <a href="#terminal-bench">Terminal-Bench 2.0</a> 或作业 4 起始代码中的 25 项任务。</p>
         <p><a href="assignment5-starter.html">阅读起始代码附带的中文指南</a></p>
         <p>在集群上，作业 5 有独立的课程环境。它基于作业 4 的环境，改动有两处：模型以 <code>cs2680-model</code> 为名提供服务，且 <code>engine.json</code> 可以指定你自己的<a href="#model-folder">模型目录</a>。每次打开新的 shell 都要设置此环境变量，凡是作业 4 页面使用 <code>$A4</code> 的地方都改用 <code>$A5</code>：</p>
         <pre><code>export A5=/shared/courseSharedFolders/176914outer/176914/a5   # the course environment</code></pre>
